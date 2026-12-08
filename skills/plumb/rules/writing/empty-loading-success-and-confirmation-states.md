@@ -1,0 +1,35 @@
+# Writing: Empty, loading, success and confirmation states
+Each state gets its own short, parallel wording.
+
+- **WRI-27** `must` `std` Write an empty state as what belongs here plus the first action, with one button.
+  values: An empty state holds a next step, never information the user needs later.
+  why: A bare 'No data' looks broken and leaves the user without a way forward.
+  check: Render every list with zero items; the text names the object and one action is present.
+- **WRI-28** `should` `practice` For a filtered or search empty state, name the query and offer a way out.
+  why: The user must see that the filter caused the emptiness and how to undo it.
+- **WRI-29** `must` `std` In a destructive confirmation, name action and object in the title, state what is lost, and repeat the action on the button.
+  values: Title: 'Delete "Q3 report"?' Body: 'This permanently deletes the report and its 4 comments.' Buttons: 'Delete report' / 'Cancel'. One question, one consequence sentence, two buttons. Buttons are one or two words taken from the title's verb. Use OK only on a purely informational alert. Add a confirmation only where the risk warrants it, and scale friction to risk, never to dramatic wording. NN/g and Apple HIG: skip the dialog for common, undoable actions and offer undo.
+  why: The dialog must be answerable from the buttons alone, and Yes or No forces a re-read.
+  check: Search for 'Are you sure'; no dialog button reads Yes, No or OK.
+- **WRI-30** `should` `consensus` Write status strings as a parallel set: verb-ing plus object while working, object plus past participle when done.
+  values: 'Saving changes…' then 'Changes saved'. Failure: 'Changes not saved. Check your connection and try again.' Partial: '9 of 12 files uploaded. Retry 3 failed files' Tense matches the moment: never 'Searched' while still searching. An inline approval replaces its buttons with the answer ('Approved') in the same slot.
+  why: Parallel phrasing lets the user see one message resolve into the next.
+- **WRI-31** `should` `practice` Cut 'successfully' from confirmations and 'please' from routine instructions, and end toasts without a period.
+  values: GOV.UK drops "please" from error messages because it implies a choice.
+  why: Those words add length without information.
+  check: Case-insensitive search for 'successfully' and 'please' in UI strings.
+- **WRI-32** `should` `consensus` Show a success message only when the result is not already visible; name what changed and offer undo or the next step.
+  values: For an action with no visible effect (copy, background save, send), the message states the result itself: 'Copied: sk-…4f2a'. An undo label names what it reverses ('Undo typing').
+  why: Confirming something the user can already see is noise.
+- **WRI-33** `should` `consensus` Name the real operation in loading text for waits long enough to notice, and never invent progress.
+  why: Honest loading text sets expectations; text that flashes or progress that is faked does the opposite.
+- **WRI-34** `should` `practice` Write onboarding copy about what the user can now do, one concept at a time, with a way to skip.
+  why: Reading without doing does not stick, and forced tours are resented.
+- **WRI-78** `should` `std` Write notification bodies as complete sentences without the app name or sensitive details, and supply generic text for hidden previews.
+  values: Apple HIG: a short title in title-style capitals with no end punctuation; body in complete sentences, sentence case; hidden-preview text such as "Friend request".
+  why: Notifications show on lock screens next to the app name, where private details are visible to anyone nearby.
+  check: Send each notification type to a locked device with previews hidden and with previews shown; read both.
+- **WRI-79** `consider` `opinion` Show a missing value as 'None' or the specific absence, never as a lone dash.
+  values: 'None', 'Not set', 'No due date', 'Never'
+  why: A dash is read aloud as nothing or as 'dash', and gives no reason for the gap.
+  check: Render a record with every optional field empty; no cell holds only a dash or hyphen.

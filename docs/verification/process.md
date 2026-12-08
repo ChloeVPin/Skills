@@ -1,0 +1,66 @@
+# Verification log: process
+
+Checked 128 rules against Nielsen Norman Group (severity ratings, heuristic evaluation, design critiques, five-user testing, parallel design, prototype fidelity), Google Engineering Practices, the Microsoft Engineering Fundamentals Playbook, W3C WCAG-EM, WCAG 2.2 Understanding documents (Conformance, 1.4.10, 2.1.1, 2.4.7, 2.3.3), W3C WAI tool guidance, W3C Internationalization, GOV.UK Service Manual and Service Standard, Anthropic's Agent Skills documentation, the Claude Code memory documentation, web.dev, the Lighthouse variability document, MDN, Deque and Apple HIG (Designing for iOS). Result: 138 rules (128 kept, 10 added). Basis: consensus 84, practice 21, opinion 16, research 9, standard 8. The script that applies every change is scripts/verify_process.py; it rebuilds from canon_v2/process.json.
+
+Labelling method: an explicit basis where a primary source or the brief's rules decide it; otherwise the backing data decides (3 or more credible voices consensus, 1 or 2 practice, 0 opinion). Tells of generated UI with fewer than 3 credible voices are opinion. Refs on a consensus or practice rule mean a primary source agrees with part of it, not that it sets the rule.
+
+## (a) Corrections
+
+| Rule | Was | Now | Source |
+|---|---|---|---|
+| PRO-54 | "Needs changes on P2 or P3. Approve only when none remain." | Needs changes on any P2; approve when only P3 remain, each listed as optional | https://google.github.io/eng-practices/review/reviewer/standard.html and https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/ (severity 1 cosmetic: fix only if time allows) |
+| PRO-68 | "Do not graft parts of rejected variants onto the winner; build any hybrid as a new variant and compare again." | Merge ideas from rejected variants only as a new, fully rendered variant, compared again. Merging is the expected route: NN/g measured a merged design at 70% above the average original against 56% for the best single one | https://www.nngroup.com/articles/parallel-and-iterative-design/ |
+| PRO-80 | "Double labels under 11 characters; lengthen longer text by 40 to 60%" | W3C and IBM table: up to 10 characters 200 to 300%, 11 to 20 180 to 200%, 21 to 30 160 to 180%, 31 to 50 140 to 160%, 51 to 70 151 to 170%, over 70 130% | https://www.w3.org/International/articles/article-text-size |
+| PRO-107 | Level must; "Automated rules catch roughly 57% of real defects (Deque)" | Level should (one credible voice; WCAG-EM does not define the six states). 57% is by issue volume in Deque's 2021 study of 13,000+ pages; by criteria the usual figure is 20 to 30% | https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues/ and https://www.w3.org/TR/WCAG-EM/ |
+| PRO-47 | List presented as uniform P1 failures | Values now say which items are WCAG 2.2 A or AA, that reduced-motion support is 2.3.3 at AAA (P1 by house policy), and that the last three are judgement calls | https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html |
+| PRO-93 | Level must | Level should: two credible voices, no primary source | backing data |
+| PRO-113 | Level must | Level should: one credible voice (no tier A), no primary source | backing data |
+| PRO-19 | "Gallery survey (filipwojda): ..." stated as fact | "One unaudited gallery survey (filipwojda) reports ..." | source is tier C in cred/sources.json |
+| PRO-91, PRO-105, PRO-117, PRO-122, PRO-123, PRO-125, PRO-127 | Level should, zero credible voices | Basis opinion, level consider, note added to conflict | backing data |
+| PRO-97 | Level consider, zero credible voices | Basis opinion, note added | backing data |
+| PRO-100 | Level should | Opinion, level consider (a tell with one credible voice, none tier A) | backing data |
+
+Clarifications added without changing the position:
+
+- PRO-46: mapped P0 to P3 onto NN/g's severity 4 to 1; NN/g rates on frequency, impact and persistence. Basis research. The 0 to 4 scale confirmed exactly (0 not a problem, 1 cosmetic, 2 minor, 3 major, 4 catastrophe).
+- PRO-65: NN/g parallel design gives the same numbers (at least 3 alternatives, 5 at most). Basis research.
+- PRO-34: basis standard for the keyboard (2.1.1, F54), focus (2.4.7, F78) and zoom items only; tokens and transition: all rest on two practitioners. Stays must on the strength of the WCAG items.
+- PRO-81: 320 CSS px reflow (1.4.10 AA, equal to 1280px at 400%) and 200% resize (1.4.4 AA) are the two WCAG requirements in the list.
+- PRO-108: p75 and the 28-day CrUX window confirmed on web.dev. Lighthouse documents the median of 5 runs as twice as stable as 1; three runs kept as the floor.
+- PRO-111: the 200-line figure matches Claude Code's guidance for CLAUDE.md ("target under 200 lines"). A SKILL.md body has a different limit, 500 lines.
+- PRO-62, PRO-112: Claude Code loads CLAUDE.md every session, reads AGENTS.md when no CLAUDE.md exists, and treats both as guidance, with hooks for enforcement.
+- PRO-84: GOV.UK Service Manual says not to copy prototype code into production. Basis research, stays must.
+- PRO-102: HIG (Designing for iOS) backs swipe back, Dark Mode and Dynamic Type; scoped to Apple platforms.
+- PRO-89: Google's size guide added (about 100 lines reasonable, 1,000 usually too large).
+- PRO-59, PRO-103, PRO-106, PRO-109: supporting statements from WCAG-EM, W3C WAI and Anthropic added to values.
+
+SKILL.md check: the canon made no false claim about SKILL.md structure. It only named "a skill" as the last rung in PRO-112. The documented structure is now in new rules PRO-134 to PRO-136.
+
+## Rules added (10)
+
+PRO-129 heuristic evaluation with 3 to 5 independent evaluators (NN/g). PRO-130 mean severity of 3 or more raters (NN/g). PRO-131 critique tied to objectives (NN/g). PRO-132 WCAG-EM audit order with 10% random sample (W3C). PRO-133 label optional review comments (Google, Microsoft). PRO-134 SKILL.md frontmatter limits (Anthropic). PRO-135 SKILL.md under 500 lines, references one level deep (Anthropic). PRO-136 audit third-party skills (Anthropic). PRO-137 five users per round (NN/g). PRO-138 automated plus manual accessibility testing before release (GOV.UK, W3C WAI, Deque).
+
+## (b) Not verified, and why
+
+- PRO-19, PRO-22, PRO-29: percentages from filipwojda's gallery survey. Single tier C source, no published method found.
+- PRO-70: "screenshot under about 700 bytes is blank" and the 10s settle timeout. Tool heuristics with no primary source.
+- PRO-81: safe-area insets 44px top and 34px bottom at 375x812. Matches the iPhone X layout from memory; no Apple page fetched that states it.
+- PRO-85: social preview image "near 1200x630". Common practice; the Open Graph protocol sets no size and no primary page was fetched.
+- PRO-102, PRO-126: only HIG "Designing for iOS" was fetched. Material guidance and the simctl and adb commands were not checked this session.
+- PRO-106: the GOV.UK page listing assistive technology and browser pairs failed to load; the rule cites the general testing page.
+- PRO-109: "native HTML first, ARIA only when HTML cannot express the pattern" is the first rule of ARIA; the W3C page was not fetched here.
+- PRO-114: the npm view command and the 12-month release window are practice, not checked.
+- PRO-132: the fetched WCAG-EM text refers to WCAG 2.2; numbers (10% random sample, five steps) match WCAG-EM 1.0 as well.
+- NN/g's lorem ipsum article failed to load, so PRO-14 cites the prototype fidelity article instead.
+- Most direction-setting and agent-workflow rules (PRO-01 to PRO-17, PRO-62 to PRO-77) state no checkable fact; they are labelled from the backing data alone.
+
+## (c) Weakest rules
+
+- PRO-30 (four stock looks, exact hex values): three credible voices by count, but the description is one author's snapshot and will date.
+- PRO-27 (overused font list) and PRO-29 (template chrome): taste lists; the survey in PRO-29's conflict field points the other way for mono labels.
+- PRO-101 (six-axis fingerprint, share at most 3 of 6) and PRO-100 (one-word composition per viewport): single-author procedures with invented thresholds.
+- PRO-105, PRO-122, PRO-123, PRO-125, PRO-127, PRO-117, PRO-91: zero credible voices. PRO-105 (watch a check fail first) and PRO-122 (walk state sequences) are sound testing habits and deserve a credible source before promotion.
+- PRO-51 (cap of 15 lower-severity findings) and PRO-96 (5 to 15 criteria): numbers are a compromise between sources, with no research behind them.
+- PRO-47: three of its items ("hero looks like placeholder art", "no primary action within 3 seconds", semantic colour misuse) are judgement calls inside a must rule.
+- PRO-94 and PRO-115 remain must on two credible voices each, kept because ignoring them breaks behaviour or writes to live data.
+- PRO-133 and PRO-84 use basis research for Google's and GOV.UK's published guidance; these are institutional practice guides, not studies.

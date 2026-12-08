@@ -1,0 +1,62 @@
+# Verification log: accessibility
+
+Checked 96 rules against WCAG 2.2 (spec and Understanding documents), WAI-ARIA APG, W3C WAI tutorials, MDN, Apple HIG, Android accessibility documentation, GOV.UK Design System, WebAIM and published research. Result: 111 rules (96 kept, 15 added). Basis: standard 80, practice 15, consensus 12, research 3, opinion 1. The script that applies every change is scripts/verify_a11y.py; it rebuilds from canon_v2/accessibility.json.
+
+Every success criterion number in the file now carries its conformance level (A, AA or AAA). All levels that were already stated were correct.
+
+## (a) Corrections
+
+| Rule | Was | Now | Source |
+|---|---|---|---|
+| A11-05 | Level must; cited WCAG 1.3.1 and 2.4.6 as requiring one h1 and no skipped levels | Level should; values state that 1.3.1 (A) requires real heading elements, while one h1 and unskipped levels are W3C WAI advice | https://www.w3.org/WAI/tutorials/page-structure/headings/ |
+| A11-06 | Worded as if 2.4.1 required a skip link | 2.4.1 (A) requires a bypass mechanism; skip link (G1) is one sufficient technique beside landmarks and headings. Level must kept | https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html |
+| A11-15 | aria-current takes "page" or "step" | page, step, location, date, time or true | https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current |
+| A11-24 | 1.4.2 cited for "never autoplay sound" with no threshold | Added the 3-second threshold and marked the outright ban as our stricter rule | https://www.w3.org/TR/WCAG22/#audio-control |
+| A11-32 | "The browser default ring counts as 1px" | An unmodified browser default ring is exempt from 1.4.11 and 2.4.13 but must stay visible; 2.4.13 labelled AAA | https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html and https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html |
+| A11-39 | "bold meaning weight 700 or more" presented as WCAG; 18.66px | WCAG gives bold no numeric weight (700 is our reading); 14pt = 18.67 CSS px, which WCAG rounds to about 18.5 | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html |
+| A11-44 | Hover and focus cue presented as part of technique G183 | G183 as now published asks only for 3:1 against surrounding text; the cue is kept as our default | https://www.w3.org/WAI/WCAG22/Techniques/general/G183 |
+| A11-45 | "Backgrounds and box-shadows are dropped" | Colours are replaced with system colours, box-shadow and text-shadow are forced to none, gradient backgrounds are removed (url images stay) | https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors |
+| A11-49 | Why: "A fingertip covers about 44px"; "Material 48dp" | Why cites Apple 44pt and Android 48dp, about 9mm; values add 8dp between targets | https://support.google.com/accessibility/android/answer/7101858?hl=en |
+| A11-53 | Worded as if 1.4.4 required rem or em | 1.4.4 (AA) requires 200% resize; browser zoom can meet it and relative units are a sufficient technique. Level must kept on usability grounds | https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html |
+| A11-56 | "same relative position" | "same order relative to other content"; criterion does not require offering help | https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html |
+| A11-57 | "WCAG 2.3.3" with no level on a must rule | Marked Level AAA; must kept on consensus of 12 sources plus Apple HIG, and the note says so | https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html |
+| A11-61 | 5-second threshold applied to auto-updating content | Threshold covers moving, blinking, scrolling only; auto-updating content has no 5-second allowance. Loading exception narrowed | https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html |
+| A11-62 | "near 0.2 Hz", "about one cycle per 5 seconds is the worst band" | 0.2 to 0.4 Hz, one cycle every 2.5 to 5 seconds | https://repository.lboro.ac.uk/articles/journal_contribution/Frequency_characteristics_of_visually_induced_motion_sickness/9346865 |
+| A11-68 | Minimum Windows pairing NVDA with Firefox | Pairings by survey share: JAWS with Chrome 24.7%, NVDA with Chrome 21.3%, NVDA with Firefox 10.0%, VoiceOver with Safari 7.0% | https://webaim.org/projects/screenreadersurvey10/ |
+| A11-69 | "Scanners find roughly 30 to 40 percent of issues" | Best tool about 40 percent, worst 17 percent, of 143 known barriers | https://accessibility.blog.gov.uk/2017/02/24/what-we-found-when-we-tested-tools-on-the-worlds-least-accessible-webpage/ |
+| A11-74 | until-found fails with display: none | Fails with display: none, contents or inline | https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden |
+
+Smaller clarifications with no change of position (not counted as corrections): A11-31 (2.4.13 wording: area equal to a 2 CSS px perimeter), A11-33 (2.4.11 means "not entirely hidden"), A11-41 (border needs 3:1 only where it identifies the control; inactive and default controls exempt), A11-43 (1 in 12 applies to men of Northern European descent, per MedlinePlus), A11-46 (prefers-reduced-transparency has limited availability), A11-48 (all exceptions listed), A11-52 (256 CSS px height case added), A11-54 (object recognition passes AA, fails 3.3.9 AAA), A11-55 (security and no-longer-valid exceptions), A11-85 (10x and 20-second figures added).
+
+Confirmed exact with no change: 1.4.3 4.5:1 and 3:1; 1.4.6 7:1 and 4.5:1; no rounding of ratios; placeholder text held to 1.4.3; 1.4.11 3:1; 2.5.8 24 by 24 CSS px and the 20px plus 4px spacing example; 2.5.5 44 by 44; Apple control size table for all platforms and the 12pt and 24pt padding figures; Apple 200% and 140% text enlargement; 1.4.12 spacing values; 2.3.1 three flashes; 1.4.10 320 CSS px; the nine criteria added in WCAG 2.2 with their levels, and the removal of 4.1.1; APG tab activation, dialog focus and landmark labelling; role="status" polite and atomic; live regions present and empty before update; outline radius support (Chrome 94, Firefox 88, Safari 16.4).
+
+## (b) Rules not verified by fetch
+
+- A11-10, A11-75, A11-90: logical properties, translate="no" and the semantics of kbd, samp, data and output. Behaviour is known from the HTML and CSS specs but no page was fetched this session, so basis is practice with no refs. The claim in A11-90 that output is a polite live region was not confirmed on the MDN pages fetched.
+- A11-11: Apple HIG confirms logos, checkmarks and clocks stay unflipped. Media controls are not mentioned there; Material's bidirectionality page was not reachable.
+- A11-46: the Bold Text, Button Shapes and Smart Invert guidance no longer appears on the HIG Accessibility page (reorganised March 2025). The 0.15 OKLCH L figure is a practitioner value.
+- A11-47: APCA thresholds (Lc 75 to 90, 36px and 24px bold large text) come from practitioners and the APCA author; APCA is not part of WCAG 2.2. HIG only names APCA as a popular measure.
+- A11-49: Material Design 3 pages render with script and could not be read; the 48dp and 8dp figures were confirmed on Google's Android Accessibility Help instead.
+- A11-51: the iOS 16px input zoom behaviour and touch-action advice were not checked.
+- A11-78: scrollable region focus (axe rule, browser behaviour) not fetched; the 2.1.1 basis is direct.
+- A11-93, A11-88: Compose semantics confirmed on Android Developers; the SwiftUI and UIKit specifics were not fetched.
+- A11-60: View Transitions and GSAP idioms not checked against their documentation.
+- A11-34: accessibilityViewIsModal and the scrub gesture not checked.
+- developer.apple.com and w3.org were readable only through WebFetch summaries; quoted thresholds were cross-checked against the spec text returned.
+
+## (c) Weakest rules
+
+- A11-96 (opinion, consider): a fixed order for fixing findings is one author's triage habit.
+- A11-47 (practice, consider): APCA as a second reading has no standing in conformance and its thresholds are still in flux.
+- A11-62 (research, should): rests on one lab study of simulated fore-and-aft motion; the link to interface backgrounds is an extrapolation.
+- A11-57 (must on a Level AAA criterion): the strongest gap between the stated AA floor and the level given. Defensible on consensus and Apple HIG, but an auditor would not fail AA for it.
+- A11-53 (must): px font sizes do not fail WCAG 1.4.4 when browser zoom works; the must rests on respecting the default font-size setting.
+- A11-05 (now should): one h1 per page is convention, not in WCAG or the WAI tutorial.
+- A11-81 and A11-25 (practice): role="slider" with aria-roledescription on charts, and aria-label over split text, behave unevenly across screen readers.
+- A11-84 (consensus): new-tab warnings rest on advisory technique G201 only.
+- A11-70: the 32px default font test is one practitioner's proxy for text-only zoom.
+- A11-95: "five swipes where a sighted user needs one is a defect" has no published threshold behind it.
+
+## Rules added (A11-97 to A11-111), all basis standard
+
+97 data table headers (1.3.1 A); 98 fieldset and legend (1.3.1 A, 3.3.2 A); 99 consistent navigation and identification (3.2.3 AA, 3.2.4 AA); 100 multiple ways (2.4.5 AA); 101 images of text (1.4.5 AA); 102 audio description and live captions (1.2.5 AA, 1.2.4 AA); 103 sensory characteristics (1.3.3 A); 104 character key shortcuts (2.1.4 A); 105 on focus and on input (3.2.1 A, 3.2.2 A); 106 orientation (1.3.4 AA); 107 pointer cancellation (2.5.2 A); 108 motion actuation (2.5.4 A); 109 input purpose (1.3.5 AA); 110 error suggestion (3.3.3 AA); 111 error prevention (3.3.4 AA).
