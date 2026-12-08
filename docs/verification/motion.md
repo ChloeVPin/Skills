@@ -1,0 +1,51 @@
+# Verification log: motion
+
+Canon: canon/motion.json (122 rules checked, 12 added, now 134). Pristine copy: canon_v2/motion.json. Script: scripts/verify_motion/apply.py.
+
+Basis counts: standard 19, research 6, consensus 73, practice 33, opinion 3.
+
+## (a) Corrections
+
+| Rule | Was | Now | Source |
+|---|---|---|---|
+| MOT-33 | values: allow-discrete must be its own declaration after the shorthand; no support note | allow-discrete may sit in the shorthand per property, or as a longhand after it; @starting-style Baseline Aug 2024, transition-behavior limited availability, overlay Chrome 117 | https://developer.mozilla.org/en-US/docs/Web/CSS/transition-behavior ; https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style ; https://developer.chrome.com/blog/entry-exit-animations |
+| MOT-35 | values: interpolate-size listed as a plain CSS-only option | marked experimental, limited availability, enhancement only; grid 0fr to 1fr is the portable option | https://developer.mozilla.org/en-US/docs/Web/CSS/interpolate-size |
+| MOT-84 | values: no support information | same-document Baseline Oct 2025; cross-document limited availability (Chrome/Edge 126, Safari 18.2), same-origin only | https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition ; https://developer.mozilla.org/en-US/docs/Web/CSS/@view-transition ; https://developer.chrome.com/docs/web-platform/view-transitions/cross-document |
+| MOT-87 | level must | level should (one credible voice, visual preference) | verify/backing_motion.json |
+| MOT-90 | level must | level consider, basis opinion (credible_voices = 0, no primary source) | verify/backing_motion.json |
+| MOT-47 | values: CSS transitions and springs retarget automatically (implying both keep velocity) | CSS transitions keep the current value but restart velocity; springs keep velocity | https://developer.apple.com/videos/play/wwdc2023/10158/ |
+| MOT-104 | values: auto-advancing carousels pause on hover and focus | stop on hover and focus entry, plus a stop button first in tab order; hover/focus pause alone fails 2.2.2 | https://www.w3.org/WAI/ARIA/apg/patterns/carousel/ ; https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html |
+| MOT-105 | values: 'animation-duration: 1ms for Firefox'; no support status | 1ms as in MDN's examples; scroll-driven animations Baseline newly available since Oct 2026 | https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline |
+| MOT-117 | unless: loaders and progress indicators that end when the work ends; values silent on hover-only pause | unless: essential motion and loaders shown as the only content; hover/focus-only pause does not qualify; Level A stated | https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html |
+| MOT-119 | level must | level should (one credible voice; other restart methods exist) | verify/backing_motion.json |
+
+Annotations that add primary-source context without changing a value (recorded in each rule's conflict field): MOT-11 (300ms cap is stricter than NN/g 100-400ms and Material), MOT-12, MOT-13 (NN/g 300ms in, 200-250ms out confirms the 60-80% ratio), MOT-16 and MOT-17 (Material 1 and 3 use accelerating curves for exits; the ease-out exit default is practitioner preference), MOT-50 (Apple spring guidance: bounce 0 default, about 0.3 after a gesture), MOT-69 (NN/g scrolljacking study), MOT-73 (WCAG 2.3.3 is AAA; its motion definition excludes colour and opacity), MOT-08 (0.2Hz from Apple HIG, 5s from WCAG 2.2.2), MOT-106 (unless clause added: higher specificity also works, per MDN).
+
+Verified as stated, no change: MOT-85 (Chrome skips cross-document transitions after more than four seconds, TimeoutError), MOT-37 (duplicate view-transition-name skips the transition), MOT-33 placement of @starting-style after the open rule or nested, MOT-106 (animation shorthand resets animation-timeline), MOT-48 (transitionend does not fire on cancel or display none), MOT-121 (linear() Baseline Dec 2023), MOT-117 5-second threshold, MOT-77 (transform and opacity stay on the compositor).
+
+## (b) Could not verify
+
+- Material Design 3 site (m3.material.io) and the Apple HIG HTML page need JavaScript. Material tokens were taken from Google's material-components-android Motion.md; HIG from Apple's own Markdown rendering of the Motion page. Web-specific M3 guidance (for example the 'emphasized' default) was not read first hand.
+- MOT-86: pointer-events: none on ::view-transition. Chrome's guide does not discuss pointer handling during a transition. Left as practice.
+- MOT-109, MOT-110: GSAP 'scrub or toggleActions, never both' and 'never animate the pinned element'. GSAP's mistakes page confirms MOT-111 and MOT-112 but does not list these two. Left as practice without refs.
+- MOT-105: the claim that Firefox needs a non-zero animation-duration. MDN's examples use 1ms without naming Firefox; wording changed to match.
+- MOT-33: whether overlay is Chromium-only. Sources confirm only that it shipped in Chrome 117. MDN's 'limited availability' label on transition-behavior was taken as given; per-browser tables did not load.
+- MOT-84: Chrome's page lists a Firefox version for cross-document transitions that I could not confirm; MDN still says limited availability, which is what the rule now states.
+- MOT-88: view-transition-name: match-element support per browser (table did not load).
+- MOT-53, MOT-54: the projection formula (d = 0.998) and rubber-band constant 0.55 are attributed by practitioners to Apple; no Apple page was fetched for them.
+- MOT-99 (pathLength), MOT-80 (transform-box), MOT-91 (offsetTop unaffected by transforms), MOT-120 (individual transform properties), MOT-114 (scroll-behavior): standard platform features, believed accurate, not fetched this session, so basis stays consensus or practice with no refs.
+- All per-component millisecond, pixel and scale values (MOT-22, 25, 27-29, 38-41, 45, 56, 94-103): no primary source exists. NN/g and Material only bound the overall range.
+
+## (c) Weakest rules
+
+- MOT-90, MOT-98, MOT-115: zero credible voices and no primary source. Now opinion, consider.
+- MOT-17 (exit half): contradicts Material 1 and 3; sources split evenly. Kept as should with the disagreement recorded.
+- MOT-11 as a must: the 300ms cap is tighter than NN/g and Material; it holds only because of its long exemption list.
+- Must-level rules resting on one or two voices: MOT-86, MOT-109, MOT-110, MOT-111, MOT-118, MOT-120, MOT-122. Correctness rules, mostly GSAP-specific; candidates for should.
+- MOT-87, MOT-119: lowered from must to should (single voice, nothing breaks).
+- MOT-93 (opacity sum 0.95-1.05), MOT-113 (1.15 screens dwell), MOT-70 (5% parallax), MOT-08 (caret blinks at most 5 times), MOT-07 (280ms): precise numbers from one author each.
+- MOT-18: the 'stronger custom curves' are taste; three different ease-out curves are in circulation and Material uses a fourth.
+
+## Rules added (MOT-123 to MOT-134)
+
+123 three-flash limit (WCAG 2.3.1); 124 auto-updating content control (WCAG 2.2.2); 125 interaction motion can be disabled (WCAG 2.3.3, AAA); 126 matchMedia change listener (web.dev, MDN); 127 no autoplay under reduced motion (web.dev); 128 will-change as last resort (MDN, web.dev); 129 transform avoids layout shifts (web.dev CLS); 130 startViewTransition feature detection (MDN); 131 Material 3 duration tokens; 132 Material 3 easing tokens; 133 response-time limits and progress indicators (NN/g); 134 carousel rotation control (WAI-ARIA APG).

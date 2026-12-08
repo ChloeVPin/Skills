@@ -1,0 +1,46 @@
+# Surfaces: verification log
+
+98 rules (83 checked, 15 added). Basis: standard 22, research 0, consensus 32, practice 43, opinion 1.
+Sources fetched this session: WCAG 2.2 Understanding 1.4.11 and 1.1.1; W3C CSS Backgrounds and Borders 3 (sections 4 and 6); MDN (forced-colors, mask-image, backdrop-filter, outline, light-dark(), vector-effect, isolation, ::backdrop, CSS scrollbars styling); Apple HIG (Materials, Icons, Tab bars); Google Fonts Material Symbols guide; Android Developers Material 3 in Compose; Microsoft Fluent 2 Elevation; Lucide icon design guide; web.dev (maskable icons, CLS); caniuse (SVG favicons).
+
+## (a) Corrections
+
+| Rule | Old | New | Source |
+|---|---|---|---|
+| SUR-28 | why: "Safari still needs the prefix" | unprefixed mask-image is Baseline since December 2023; the -webkit- copy only serves older browsers | https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image |
+| SUR-22 | why: "Control boundaries need 3:1 non-text contrast"; values: "3:1 for input and ghost-button borders" | 3:1 is required only where the border is the cue that identifies the control (AA); disabled controls exempt; 2.999:1 fails | https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html |
+| SUR-66 | no support data | Safari reads SVG favicons from version 26; keep a PNG or ICO fallback | https://caniuse.com/link-icon-svg |
+| SUR-36 | no support data | backdrop-filter Baseline since September 2024; prefixed copy for older Safari; HIG placement of glass noted | https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter |
+| SUR-83 | no safe zone | maskable safe zone: circle of radius 40% of width; separate "any" and "maskable" files | https://web.dev/articles/maskable-icon |
+| SUR-69 | faint thumb at 8 to 12% ink, unchallenged | note: MDN asks for thumb and track contrast and a touch-sized hit area; new SUR-97 states it | https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scrollbars_styling |
+| SUR-17 | conflict resolved for rings and lighter fills only | note: Material 3 uses tonal overlays in dark themes (supports the rule); Fluent 2 keeps shadows at higher opacity (supports the other side) | https://developer.android.com/jetpack/compose/themes/material3 , https://fluent2.microsoft.design/elevation |
+| SUR-50 | outline at rest, fill for selected, everywhere | note: Apple HIG prefers filled symbols in tab bars and draws selected states itself | https://developer.apple.com/design/human-interface-guidelines/tab-bars |
+| SUR-18 | transparent border presented as the fix | note: MDN confirms box-shadow is forced to none and shows a system-colour border in a forced-colors query | https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors |
+| SUR-62 | level should | level consider, basis opinion (zero credible voices, no primary source) | verify/backing_surfaces.json |
+
+Confirmed as stated: inner radius equals outer radius minus border thickness, which SUR-30 extends to padding (CSS Backgrounds 3); shadows take no layout space and do not extend scrollable overflow (SUR-67, SUR-25); two-layer key plus ambient shadows (SUR-11, Fluent 2); icon weight matched to adjacent text (SUR-47, HIG); one consistent icon size, detail and stroke weight (SUR-43, HIG); optical centring fixed in the asset with padding (SUR-52, HIG); standard glyphs for close, delete, search, done, share and More (SUR-78, HIG table); artwork at about 80% of the canvas (SUR-74, HIG); culturally neutral imagery (SUR-57, HIG); Lucide's 24px canvas, 2px stroke, round caps and joins, 2px gaps and pixel-grid alignment (SUR-53, SUR-73, SUR-75, SUR-76); non-scaling-stroke (SUR-48); outlines take no layout space and follow border-radius (SUR-58); ::backdrop only under showModal() (SUR-10); light-dark() Baseline May 2024 (SUR-58).
+
+## (b) Not verified, and why
+
+- Material Design 3 elevation levels, scrim opacity and the shape scale: m3.material.io needs JavaScript and never loaded. Only the Android Compose page was read; it names five shape sizes without default dp values. SUR-04, SUR-05, SUR-10 and SUR-32 carry no Material numbers as a result.
+- SF Symbols guidance: not fetched separately; the HIG Icons and Tab bars pages cover weight matching and filled variants.
+- Phosphor's grid: not fetched; Lucide alone stands as practitioner evidence for SUR-73 to SUR-76.
+- SUR-45: unsized SVG at 300x150 is CSS replaced-element behaviour; no page stating it was fetched.
+- SUR-83: the 180x180 apple-touch-icon size; the web.dev page failed to load and Apple's page was not fetched.
+- SUR-72: Safari 26 toolbar tinting from fixed elements; only a practitioner post and WebKit bug titles appeared in search, no WebKit documentation.
+- SUR-79 (icons on all menu items or none) and SUR-80 (chevron only for navigation): HIG Menus and Lists pages were not fetched.
+- SUR-81: the HIG Dark Mode advice on darkening images, quoted in the rule's conflict, was not re-read.
+- SUR-48: Lucide's absoluteStrokeWidth prop; not on the design guide page.
+- All shadow, alpha and radius numbers (SUR-04, SUR-11, SUR-13, SUR-16, SUR-23, SUR-31, SUR-32): no standard sets them.
+
+## (c) Weakest rules
+
+- SUR-62 (same aspect ratio in a row): zero credible voices; now opinion and consider.
+- SUR-12 and SUR-73: level must on one voice each; neither breaks usability if ignored. Candidates for should.
+- SUR-37: level must on one voice; the legibility aim is sound, the hex values are one author's.
+- SUR-69: faint 4px scrollbar thumb conflicts with MDN's contrast and hit-area advice (SUR-97).
+- SUR-26 and SUR-55: bans on side stripes and icon tiles are anti-template taste; real products use both.
+- SUR-15, SUR-35, SUR-39, SUR-40: style preferences from one or two voices.
+- SUR-72: tied to one Safari release's behaviour and likely to date quickly.
+- SUR-31: the 24px cut-off and 6px floor split the sources five ways.
+- SUR-50: contradicts Apple's tab bar guidance on its home platform.
