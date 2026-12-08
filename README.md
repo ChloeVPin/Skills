@@ -26,7 +26,7 @@ plumb review src/components
 A review changes no files and reports findings in this form:
 
 ```text
-src/components/Menu.tsx:42  MOT-13  medium  exit 250ms equals enter 250ms -> exit 180ms
+src/styles.css:467  A11-38  high  light rich-colour text is 3.07-4.36:1 at 13px -> darken status text to 4.5:1
 ```
 
 `plumb fix` then applies only the findings already reported.
