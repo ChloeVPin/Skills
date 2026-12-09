@@ -1,0 +1,499 @@
+[
+ {
+  "id": "PRF-93",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Keep the DOM small: stay under about 800 nodes in body, and treat 1,400 as the failure line.",
+  "values": "800 and 1,400 body nodes are this canon's own lines, carried over from Lighthouse's DOM-size audit, which Lighthouse 13 retired; Chrome's replacement Optimize DOM size insight counts no nodes and flags layout or style work over 40ms that touches more than 100 layout objects or 300 elements. Remove wrapper elements, render hidden panels on demand, and window long lists.",
+  "why": "Every node adds style, layout and memory cost on load and again after each interaction.",
+  "check": "document.body.querySelectorAll('*').length on the heaviest route.",
+  "unless": "A document page whose length is the content; apply content-visibility to its sections instead.",
+  "change": "rebasised",
+  "changed_fields": [
+   "basis",
+   "values"
+  ],
+  "reason": "WP1/WP7: stale tool behaviour. The cited Lighthouse page now says the audit moved into the Optimize DOM size insight as of Lighthouse 13, and that insight has no node-count threshold. Rule text unchanged: whether to keep 800/1,400 as the canon's own line is an owner decision (open-questions.md item 15). Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice. Values now state that the numbers are the canon's own.",
+  "evidence": "Lighthouse docs, Avoid an excessive DOM size (https://developer.chrome.com/docs/lighthouse/performance/dom-size, read 2026-12-08): \"Warning: This audit has moved into the Optimize DOM size insight as of Lighthouse 13.\" Chrome DevTools source, front_end/models/trace/insights/DOMSize.ts: DOM_SIZE_DURATION_THRESHOLD = 40ms, LAYOUT_OBJECTS_THRESHOLD = 100, STYLE_RECALC_ELEMENTS_THRESHOLD = 300 (https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/trace/insights/DOMSize.ts) Thresholds came from a Lighthouse audit retired in Lighthouse 13; owner decision 2026-12-08 keeps 800/1,400 as the canon's own line (open-questions.md item 15)."
+ },
+ {
+  "id": "PRF-97",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Serve every text response compressed with Brotli, with gzip as the fallback.",
+  "values": "content-encoding: br or gzip. Since Lighthouse 13 the compression check sits in the Document request latency insight: it looks only at the main document and flags it when estimated savings reach 1,400 bytes, with no percentage threshold.",
+  "why": "HTML, CSS, JavaScript, JSON and SVG shrink sharply under compression at almost no cost.",
+  "check": "Response headers on text assets include content-encoding: br or gzip.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "basis",
+   "values"
+  ],
+  "reason": "WP1/WP7: stale tool behaviour. The cited Lighthouse page says the audit moved into the Document request latency insight as of Lighthouse 13; the insight checks the document request only and drops the 10% rule. Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "Lighthouse docs, Enable text compression (https://developer.chrome.com/docs/lighthouse/performance/uses-text-compression, read 2026-12-08): \"Warning: This audit has moved into the Document request latency insight as of Lighthouse 13.\" Chrome DevTools source, front_end/models/trace/insights/DocumentLatency.ts: IGNORE_THRESHOLD_IN_BYTES = 1400; comment: \"Note that the estimated gzip savings are always more than 10%, so there is no percent threshold.\"; savings computed for documentRequest only (https://raw.githubusercontent.com/ChromeDevTools/devtools-frontend/main/front_end/models/trace/insights/DocumentLatency.ts) Source is a Lighthouse audit page (tool guidance); RFC 9110 defines content-encoding but does not recommend Brotli (notes/wp1-batch-1.md)."
+ },
+ {
+  "id": "PRF-53",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Virtualise lists and tables above about 50 rows so only visible rows are in the DOM.",
+  "values": "> 50 rows. Lighthouse's former DOM-size audit warned above about 800 body nodes and failed above about 1,400; since Lighthouse 13 the Optimize DOM size insight counts no nodes and flags slow layout or style work instead. A windowing library renders the visible range plus a small overscan. React Native and native lists always use the recycling component: FlatList or FlashList, LazyColumn, List.",
+  "why": "Thousands of nodes slow style, layout and memory even when they are scrolled out of view.",
+  "check": "Scroll a 1,000-row list and count rendered row elements: it stays near the visible count.",
+  "unless": "Rows are simple and content-visibility is enough.",
+  "change": "corrected",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP7: stale tool behaviour, found while auditing PRF-93 (same claim). The Lighthouse DOM-size audit moved into the Optimize DOM size insight in Lighthouse 13, which has no node-count threshold. The rule's own 50-row windowing threshold is unchanged.",
+  "evidence": "Lighthouse docs, Avoid an excessive DOM size (https://developer.chrome.com/docs/lighthouse/performance/dom-size, read 2026-12-08): \"Warning: This audit has moved into the Optimize DOM size insight as of Lighthouse 13.\" Chrome DevTools source, front_end/models/trace/insights/DOMSize.ts: thresholds are 40ms duration, 100 layout objects, 300 style-recalc elements; no node count."
+ },
+ {
+  "id": "PRF-02",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Test on a throttled connection with cache disabled, at phone and desktop widths.",
+  "values": "Slow 4G, cache off, 390px and 1440px viewports, 4x CPU slowdown on the phone profile; take the median of 3 loads. Lighthouse mobile profile: simulated 150ms round trip, 1.6 Mbps down, 750 Kbps up, 4x CPU; the DevTools-applied equivalent is 562.5ms request latency, 1474.56 kbps down, 675 kbps up. Emulated screen 412 by 823 at 1.75 device pixel ratio. Production build.",
+  "why": "A warm cache on office fibre hides late fonts, late images and layout shift.",
+  "check": "DevTools network and CPU throttling set as listed; record the load at both widths and step through the frames.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "tier",
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice and must drops to should, because practice cannot carry a must.",
+  "evidence": "Values are Lighthouse lab presets (tool settings), not a testing standard (notes/wp1-batch-1.md)."
+ },
+ {
+  "id": "PRF-27",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Prioritise the largest above-the-fold image and lazy-load every image below the fold.",
+  "values": "Hero: fetchpriority=\"high\" and no loading attribute. Others: loading=\"lazy\" decoding=\"async\". Preload only the next likely image in a gallery. Give fetchpriority=\"high\" to at most two images per page; more than that cancels the benefit. A hero video takes autoplay muted loop playsinline and a preloaded poster.",
+  "why": "The hero image usually decides LCP, and eager off-screen images compete with it for bandwidth.",
+  "check": "The LCP element in the trace is not lazy; every img below the first viewport has loading=\"lazy\".",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "LCP half is backed by web.dev Optimize LCP; the lazy-load-everything half rests on a 'Fast load times' article (notes/wp1-batch-1.md)."
+ },
+ {
+  "id": "PRF-28",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Serve images with srcset width descriptors and sizes, and use picture for different crops per breakpoint.",
+  "values": "srcset=\"a-400.jpg 400w, a-800.jpg 800w, a-1200.jpg 1200w\" sizes=\"(max-width: 768px) 100vw, 50vw\" A full-bleed hero uses sizes=\"100vw\", never a vh term. Use picture to serve a separate 4:5 phone crop.",
+  "why": "One fixed file is either oversized on phones or soft on large screens.",
+  "check": "Content images above icon size carry srcset and sizes; currentSrc changes between 390px and 1440px viewports.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "Cited source is a web.dev Learn course; MDN documents the mechanism only (notes/wp1-batch-1.md)."
+ },
+ {
+  "id": "PRF-31",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Preconnect to the origins that serve critical fonts, images and API data.",
+  "values": "<link rel=\"preconnect\" href=\"https://cdn.example.com\" crossorigin>; keep it to the two or three origins used in the first viewport; browsers close an unused preconnection after 10s. Fonts need the crossorigin attribute.",
+  "why": "DNS, TCP and TLS setup can add hundreds of milliseconds to the first request on each origin.",
+  "check": "Each third-party origin in the critical path has a preconnect in head; none is unused.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "Image and API preconnect rests on a 2019 web.dev article; 'two or three origins' is the canon's own number (notes/wp1-batch-1.md)."
+ },
+ {
+  "id": "PRF-32",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Split code by route and load heavy components on demand.",
+  "values": "Dynamic import() for editors, charts, maps and modals; start the import on hover or focus of the trigger.",
+  "why": "Users should not download and parse an editor, chart or map on pages that never show one.",
+  "check": "The first-load JavaScript for a route contains no chart, editor or map library; coverage shows under half the bytes unused.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "Only source is a 2018 web.dev 'Fast load times' article; no standard found (notes/wp1-batch-1.md)."
+ },
+ {
+  "id": "PRF-35",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Use muted looping video in place of animated GIFs, with a still under reduced motion.",
+  "values": "<video autoplay muted loop playsinline poster=\"…\">; long or spoken video stays click-to-play with preload=\"none\".",
+  "why": "A video of the same clip is a fraction of the GIF's size and decodes on the GPU.",
+  "check": "grep for .gif sources larger than 200 KiB.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "Only source is a 2018 web.dev article, which also advises against the poster the values add (notes/wp1-batch-1.md)."
+ },
+ {
+  "id": "PRF-37",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Animate transform and opacity by default, and require a stated reason for any other animated property.",
+  "values": "Compositor: transform (translate, scale, rotate), opacity. Paint: color, background, box-shadow, border-radius. Layout: width, height, padding, margin, top, left. Allowed with a reason: clip-path, small filter values, a measured height. React Native follows the same split: animate transform and opacity, such as scaleY with transformOrigin top for a collapsing panel.",
+  "why": "Only these two properties skip layout and paint, so they stay smooth while the main thread is busy.",
+  "check": "grep transition and @keyframes for width, height, top, left, margin, padding; each hit needs a justification or a swap. Record the animation in the Performance panel: no Layout or Paint events repeat per frame.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "tier",
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice and must drops to should, because practice cannot carry a must.",
+  "evidence": "Stated only in general web.dev animation articles; which properties are compositor-only is engine behaviour, specified nowhere (notes/wp1-batch-1.md)."
+ },
+ {
+  "id": "PRF-80",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Replace heavy third-party embeds with a static facade and load the real widget on first interaction.",
+  "values": "Video: thumbnail plus play button, swapped for the iframe on click. Chat: a button that loads the widget. Show a loading state at once on that first click.",
+  "why": "A video or chat embed can cost more script than the rest of the page for a widget most visitors never use.",
+  "check": "Load the page without interacting: no requests go to the embed origin.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "Only source is a Lighthouse audit page, which says 'This audit has been removed as of Lighthouse 13.' (notes/wp1-batch-1.md)."
+ },
+ {
+  "id": "PRF-98",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Cache fingerprinted static assets for one year, and make HTML revalidate on every request.",
+  "values": "Hashed JS, CSS, fonts and images: Cache-Control: max-age=31536000 (immutable is optional and ignored by some browsers). HTML: Cache-Control: no-cache with ETag or Last-Modified.",
+  "why": "A hashed file never changes, so a year-long cache is safe, while HTML must point at the newest hashes.",
+  "check": "Reload with a warm cache: hashed assets come from cache with no request, and the document returns 304 or fresh HTML.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "Source is a 2018 web.dev article; RFC 9111 and RFC 8246 define the directives but not this policy (notes/wp1-batch-1.md)."
+ },
+ {
+  "id": "PRF-99",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Set loading=\"lazy\" on every iframe below the first viewport.",
+  "values": "<iframe loading=\"lazy\" width=\"560\" height=\"315\" src=\"…\">. Supported in Chrome 77, Edge 79, Safari 16.4 and Firefox 121. Browsers without support ignore the attribute.",
+  "why": "An off-screen embed can pull about 500 KB of script and media that most visitors never scroll to.",
+  "check": "Every iframe outside the first viewport has loading=\"lazy\" and explicit dimensions.",
+  "unless": "An iframe in the first viewport, which loads eagerly.",
+  "change": "rebasised",
+  "changed_fields": [
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "Instruction comes from a general web.dev article; std sources document only the attribute and its support (notes/wp1-batch-1.md)."
+ },
+ {
+  "id": "PRF-81",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "std",
+  "text": "On Apple platforms, draw the first frame about 400ms after a cold launch, behind a matching placeholder, and be interactive when the launch animation ends.",
+  "values": "About 400ms from icon tap to the first frame (Apple's WWDC 2019 target). Do only the minimum before the first frame. The launch screen matches the first real screen and carries no text, and no logo unless the logo is a fixed part of that first screen. Restore prior state, including scroll position.",
+  "why": "People abandon an app that shows nothing useful within a couple of seconds.",
+  "check": "Measure a release build on the oldest supported device with the network off.",
+  "unless": null,
+  "change": "corrected",
+  "changed_fields": [
+   "text",
+   "values"
+  ],
+  "reason": "Owner request 2026-12-08 (open-questions.md item 11): the old text joined Apple's two launch targets into one 'first interactive frame'. Scoped to Apple platforms because both sources are Apple's (batch 1 flagged the extension to all native apps).",
+  "evidence": "Apple WWDC 2019 session 423, Optimizing App Launch (https://developer.apple.com/videos/play/wwdc2019/423/): \"we need to hit the goal of rendering our first frame within 400 milliseconds ... by the time that launch animation is complete, your app is interactive and responsive.\""
+ },
+ {
+  "id": "PRF-48",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "std",
+  "text": "Register touch and wheel listeners as passive, and use native scrolling with IntersectionObserver for scroll effects.",
+  "values": "addEventListener('touchstart', fn, { passive: true }); passive is already the default for touchstart and touchmove on window, document and body, and for wheel there only in Chrome and Firefox, not Safari (MDN browser-compat-data), so set it on element listeners and on every wheel listener. scroll-driven effects through IntersectionObserver or CSS scroll timelines. Block gestures with touch-action, which keeps listeners passive. Run post-scroll work on scrollend. Link motion to scroll with animation-timeline: view() or scroll() (Baseline newly available, October 2026; keep a static fallback); never animate from a scroll listener or polled scrollY.",
+  "why": "A blocking listener makes the browser wait for script before every scroll frame.",
+  "check": "grep for wheel, touchstart and touchmove listeners without passive: true, and for handlers that set scroll position on wheel.",
+  "unless": "Canvas and WebGL scenes, which cannot take a CSS scroll timeline: read a ViewTimeline's currentTime once per animation frame (clamped), or the section's position once per frame only while an IntersectionObserver reports it on screen (VIS-26).",
+  "change": "corrected",
+  "changed_fields": [
+   "values",
+   "unless"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 23): \"never animate from a scroll listener or polled scrollY\" left no route for canvas and WebGL scroll scenes, which VIS-26 describes. The exception allows a bounded per-frame read while the scene is on screen; scroll event listeners stay forbidden. Freshness re-check (2026-12-08): Corrected against MDN browser-compat-data: wheel listeners on window, document and body default to passive only in Chrome (73) and Firefox (84); Safari never made wheel passive by default.",
+  "evidence": "web-features 3.49.0: api.ViewTimeline is part of scroll-driven-animations, baseline low 2026-10-27 (Chrome 115, Firefox 159, Safari 26). MDN addEventListener and animation-timeline pages already cited for this rule. MDN browser-compat-data api/EventTarget.json, addEventListener options_passive_parameter_default_true_wheel: chrome version_added \"73\", firefox \"84\", safari version_added false. Fetched 2026-12-08, saved in wp5-cache/round5/bcd/.",
+  "evidence_links": [],
+  "source_pids": []
+ },
+ {
+  "id": "PRF-13",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "opinion",
+  "text": "Never fake progress or delay a finished result to stage an animation.",
+  "values": "AI status: the activity indicator and its label follow the phase the agent reports, such as searching, solving or composing, and change only when that activity changes; when the phase is unknown, show a generic working state rather than a more interesting guess; never rotate status labels on a timer (Meng To thinking-orbs)",
+  "why": "Invented waiting spends user time and destroys trust in every later progress sign.",
+  "check": "grep for setTimeout or sleep calls around success handlers and for progress bars driven by a timer. For AI status, grep for label lists cycled by setInterval, and confirm each label change follows a phase event from the agent.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P287): Extends the ban on invented progress to AI status labels, which must follow the agent's real phase and fall back to a generic working state.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/thinking-orbs/SKILL.md` L50: \"Prefer a truthful generic `working` state over a visually interesting but inaccurate state.\"; the same line goes on: \"Change the state only when the underlying activity changes.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P287"
+  ]
+ },
+ {
+  "id": "PRF-57",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Initialise WebGL contexts and WASM modules only when their container nears the viewport.",
+  "values": "IntersectionObserver with a rootMargin of about one viewport; dynamic import() for the effect module; for a decorative effect, a small gate module imports the heavy one only when the visitor can see it: the GPU API it needs (WebGPU in the Meng To recipe), matchMedia('(hover: hover) and (pointer: fine)') when it follows the cursor, prefers-reduced-motion and prefers-reduced-transparency not set to reduce, a visible document and a focused window (Meng To add-shader-cursor-trail); visitors who fail the gate never download the effect bundle",
+  "why": "Compiling shaders at load competes with the content the user came for.",
+  "check": "Load the page without scrolling: no WebGL context exists for below-the-fold effects, and their modules are not fetched. Emulate prefers-reduced-motion: reduce or a touch device, then scroll to the effect: the network panel shows no request for its module.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P293): Adds a capability and preference gate before the dynamic import, so visitors who would never see the effect do not download it.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/add-shader-cursor-trail/SKILL.md` L15: \"Keep the lightweight capability gate separate from the heavy shader module so ineligible visitors do not request the shader bundle.\"; L17 lists the gates: \"Gate loading on WebGPU, a fine hover pointer, normal motion/transparency preferences, document visibility, window focus, and section intersection.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P293"
+  ]
+ },
+ {
+  "id": "PRF-100",
+  "topic": "performance",
+  "file": "skills/plumb/rules/performance/heavy-effects-and-large-data.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Before showing a WebGL effect, link all its programs and draw one real frame into a 1x1 viewport, so the first visible frame never stalls.",
+  "values": "Call linkProgram on every program before reading any status; with KHR_parallel_shader_compile, skip per-shader COMPILE_STATUS checks, which defeat it; warmUp(): draw a real frame of every program into a 1x1 viewport, then readPixels one pixel and wait for it; start requestAnimationFrame only after; without warm-up the source measured first frames of 30-130ms",
+  "why": "A program's first draw builds its GPU pipeline, and that cost lands on whichever frame makes it.",
+  "check": "Record the effect's first second in the Performance panel: frames after the canvas appears are no slower than later ones; grep for COMPILE_STATUS reads between compileShader and linkProgram.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P283): PRF-57 defers compiling until the effect nears the viewport but nothing warms the pipeline before the first visible frame.",
+  "evidence": "Meng To (MengTo/Skills, agent-skills/web-design/fire-paper-loader/SKILL.md, line 28): \"`warmUp()`: run a real frame's draws of both programs into a 1x1 viewport, then `readPixels` 1 pixel, waited.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P283"
+  ]
+ },
+ {
+  "id": "PRF-101",
+  "topic": "performance",
+  "file": "skills/plumb/rules/performance/rendering-and-animation-cost.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Give an animating container its final display value before the transition starts, and animate only its size.",
+  "values": "No block-to-flex or block-to-grid swap in the frame a transition begins; set display: flex or grid at rest and change only sizes",
+  "why": "Switching the display type rebuilds the layout of everything inside the container in the very frame the motion starts.",
+  "check": "Record the transition in the Performance panel: its first frame has no large Layout task; grep for class swaps that change display between block, flex and grid alongside a transition class.",
+  "unless": "Showing an element from display: none, which MOT-33 handles with transition-behavior: allow-discrete.",
+  "change": "added",
+  "reason": "WP5 adoption (P333): MOT-33 covers display: none toggles only; filed beside PRF-75 and PRF-39, since the reason is rendering cost.",
+  "evidence": "fluid-functionalism (mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `motion` entry, ts:87; craft.md line 83): \"Don't switch a container's `display` (block to flex) in the frame a transition starts\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P333"
+  ]
+ },
+ {
+  "id": "PRF-102",
+  "topic": "performance",
+  "file": "skills/plumb/rules/performance/response-and-waiting.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Refresh changing content automatically at regular intervals, and keep manual refresh as an extra, never the only way to update.",
+  "values": "Pull-to-refresh or a Refresh button for an immediate update, beside regular automatic updates; a refresh control's optional title says something useful, such as when content last updated, never how to refresh; regions that update on their own get MOT-124's pause or frequency control; staleness is marked as UXF-87 sets out",
+  "why": "People expect data to stay fresh on its own and should not have to keep asking for it.",
+  "check": "Leave a feed or inbox open while new data arrives on the server: it updates with no pull or button press, and pull-to-refresh still updates it at once.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P206): PRF-12 and UXF-87 cover how a refresh looks, not manual refresh as the only route.",
+  "evidence": "Apple HIG Progress indicators (https://developer.apple.com/design/human-interface-guidelines/progress-indicators): \"Don’t make people responsible for initiating every update.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Progress indicators",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators"
+   }
+  ],
+  "source_pids": [
+   "P206"
+  ]
+ },
+ {
+  "id": "PRF-72",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "std",
+  "text": "Keep pages eligible for the back/forward cache.",
+  "values": "Back and forward are about 1 in 10 desktop and 1 in 5 mobile navigations. No unload listeners (use pagehide), and no Cache-Control: no-store on pages that do not need it. Our addition: pagehide is not teardown. When its event.persisted is true the page may come back from the back/forward cache, so pause loops and keep GPU resources, then resume them in a pageshow handler whose event.persisted is true; dispose (PRF-61) only when persisted is false, or rebuild everything on pageshow. Meng To's three.js demos show the failure: three of them dispose their renderer on pagehide and have no pageshow handler.",
+  "why": "A cached page restores instantly on back and forward, which covers a large share of navigations.",
+  "check": "DevTools Application > Back/forward cache > Test; or read performance.getEntriesByType(\"navigation\")[0].notRestoredReasons. Open a page with a canvas effect, go to another page and press Back: the effect runs again.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q102): PRF-72 points to pagehide but says nothing of the restore side; adds pause on pagehide, resume on a persisted pageshow, and a Back-button check.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/add-mouse-driven-orbit/demo/index.html` L162 (commit 6f5ed48): \"addEventListener(\"pagehide\",destroy,{once:true});\"; destroy() disposes the renderer, and no pageshow listener exists in this demo or its two siblings (build-interactive-particle-trail L206, build-wireframe-scan-reveal L213).",
+  "evidence_links": [],
+  "source_pids": [
+   "Q102"
+  ]
+ },
+ {
+  "id": "PRF-86",
+  "topic": "performance",
+  "tier": "consider",
+  "basis": "opinion",
+  "text": "Enable shadows only on the key light and main meshes, with a tight shadow frustum and a stable light set.",
+  "values": "Switch a light off through intensity or visible, never by removing it or toggling castShadow. Fit the directional light shadow camera to the objects that need shadows. When nothing that casts a shadow moves, render the shadow map once and redraw it only when a caster or the light changes (Meng To's scroll-worlds demo; three.js: light.shadow.autoUpdate = false, then light.shadow.needsUpdate = true for each redraw). When a shadow changes slowly, redraw its map on a timer rather than every frame (Meng To's light-threejs-backgrounds city redraws its fixed sun's shadow map every 1.2s and a slowly sweeping roof lamp's every 0.12s).",
+  "why": "Each shadow-casting light renders the scene again, and adding or removing a light recompiles every material.",
+  "check": "Count lights with castShadow = true, and watch for shader recompiles when lights toggle. With a static scene, the shadow pass does not run every frame.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q108): PRF-86 limits which lights cast shadows but not how often the shadow map is redrawn; adds a once-only map for static casters. WP5 third-round reading (Q213): PRF-86 says to bake a static scene's shadow map once; this adds Meng To's timed redraw for shadows that change slowly.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/build-threejs-scroll-worlds/demo/index.html` L4663 (commit 6f5ed48): \"/* nothing that casts a shadow ever moves, so bake it once */\"; L4664 sets WORLD.key.shadow.autoUpdate = false and needsUpdate = true. Meng To, MengTo/Skills `agent-skills/web-design/light-threejs-backgrounds/demo/assets/district-light.js` L195 (commit 6f5ed48): \"if(Math.abs(time-lastSolar)>1.2){shadowPass(shadow,lightCamera);lastSolar=time;}\"; L181: \"if(Math.abs(time-lastLamp)<.12)return;\" for the motorised roof lamp, whose aim follows a slow sine in `district-beacon.js` L37; the sun direction is a constant (L3).",
+  "evidence_links": [],
+  "source_pids": [
+   "Q108",
+   "Q213"
+  ]
+ },
+ {
+  "id": "PRF-60",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Scale effect quality from measured frame time, and simplify when the rate falls below 50fps.",
+  "values": "Target 60fps. If frames exceed about 21 to 24ms, lower the pixel ratio first, then particle count and blur layers. Quality changes must never alter behaviour. Downgrade the technique before removing the motion. Use hysteresis: drop to alternate-frame rendering when average frame work passes 14ms and restore below 9ms. On native, also reduce effects under Low Power Mode or a raised thermal state. Meng To's scroll-worlds reference adds: start sampling frame time only after shader warm-up (PRF-100); downgrade on a sustained run of misses, not single frames (its example: 120 frames above 22ms); do not swing between tiers, and raise quality again only after a long stable interval or a reload.",
+  "why": "Fixed quality tuned on a laptop overloads phones and wastes headroom on fast machines.",
+  "check": "With 4x CPU throttle, watch the effect: the pixel ratio or detail drops and the frame rate recovers.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (Q112): PRF-60 has thresholds and hysteresis but no warm-up exclusion, no sustained-miss window and no slow upgrade.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/build-threejs-scroll-worlds/references/realtime-architecture.md` L429 (commit 6f5ed48): \"Downgrade only after sustained misses, for example 120 frames above 22 ms.\"; same paragraph: \"Do not oscillate tiers; require a reload or a long stable interval before upgrading.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "Q112"
+  ]
+ },
+ {
+  "id": "PRF-62",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Agree target devices and download budgets before building a 3D experience, and ship compressed textures and geometry.",
+  "values": "KTX2 textures sized to on-screen pixel coverage, Draco or Meshopt geometry, glTF/GLB, levels of detail switched by screen size with hysteresis. Meshopt is the default geometry codec; use Draco when only triangle meshes need shrinking. KTX2 uses ETC1S or UASTC. Budget textures by decoded GPU memory as well as transfer size, about width x height x 4 bytes x 1.33 with mipmaps (Meng To): a 4K JPEG can still take roughly 85 MB decoded (4096 x 4096 x 4 x 1.33 bytes: about 89 million bytes, or 85 MiB), however small the file; KTX2 stays compressed on the GPU, which changes this materially, so confirm with renderer and browser memory figures.",
+  "why": "3D assets are the largest files on the page, and retrofitting compression is costly.",
+  "check": "List model and texture transfer sizes against the agreed budget, with each texture's estimated decoded memory beside its transfer size.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q113): PRF-62 budgets downloads and names KTX2 without the decoded-memory arithmetic; adds the estimate and lists it beside transfer sizes.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/build-threejs-scroll-worlds/references/world-bible.md` L257 (commit 6f5ed48): \"RGBA texture memory ≈ width × height × 4 bytes × mip factor 1.33\"; L260: \"A compressed 4K JPEG can still occupy roughly 85 MB decoded with mipmaps.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "Q113"
+  ]
+ },
+ {
+  "id": "PRF-52",
+  "topic": "performance",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Pause looping animations, videos and render loops when they are off-screen or the tab is hidden.",
+  "values": "IntersectionObserver toggling animation-play-state: paused (include ::before and ::after); cancelAnimationFrame when hidden and restart on return; visibilitychange for hidden tabs; clamp each frame's delta so a resumed loop does not jump: dt = Math.min(dt, 1/30), where dt is the time between consecutive animation frames. Cap ambient loops at 30fps by adding each clamped dt to a running sum; once the sum reaches 1/30s less about 1ms, advance by the sum, draw and reset it to zero. Never gate at exactly 1/30s and then clamp the gated interval: a 75Hz screen passes every third frame (40ms), which a 1/30s clamp cuts to 33.3ms, so motion runs about 17% slow (about 4% at 144Hz), and at 60Hz a frame that arrives a fraction early skips to 50ms. Use an observer threshold near 0.2 and keep elapsed time across the pause. Three.js: renderer.setAnimationLoop(null) on visibilitychange.",
+  "why": "Invisible animation burns battery and competes with visible work for the frame budget.",
+  "check": "Scroll the effect out of view and count running animations with document.getAnimations(); CPU use falls to idle.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (X1): The 30fps cap and the 1/30s resume clamp together slowed animation on screens whose refresh rate does not divide into 30fps (about 17% at 75Hz, 4% at 144Hz); the cap now sums clamped per-frame deltas, which keeps real time at every refresh rate while keeping the owner's 1/30s clamp (open-questions item 20).",
+  "evidence": "Computed 2026-12-08 in the delegated review and re-run here: a 20-second simulation at 60, 75, 90, 120, 144, 165 and 240Hz. Gating at exactly 1/30s and clamping the gated interval ran the animation clock at 0.80 to 0.96 of real time (0.83 at 75Hz, 0.96 at 144Hz); summing the clamped per-frame deltas and drawing within about 1ms of 1/30s ran at 1.00 at every rate. Raised by the third-round reading of Meng To's capped loops, which leave similar slack (a 0.8ms tolerance in painted-product-showcase, a 32ms threshold in light-threejs-backgrounds).",
+  "evidence_links": [],
+  "source_pids": [
+   "X1"
+  ]
+ },
+ {
+  "id": "PRF-103",
+  "topic": "performance",
+  "file": "skills/plumb/rules/performance/heavy-effects-and-large-data.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "When a 3D scene misses its frame budget, find the dominant cost by switching costs off one at a time before fixing anything.",
+  "values": "Meng To's order: lower the pixel ratio; turn off post-processing; turn off shadows or freeze their updates; hide transparent atmosphere and particles; hide chapter groups; swap levels of detail; replace materials with plain ones. Reading the result: a gain from the pixel ratio means fill, post-processing or shadow cost; from plain materials, shader cost; from hiding groups, geometry and draw calls (PRF-85); from particles, overdraw; no gain from any, with high scripting time, means update, layout, raycast or DOM work. Measure after shader warm-up (PRF-100), during the heaviest transition.",
+  "why": "Each fix targets a different cost, so a fix chosen before the dominant cost is found can leave the frame time where it was.",
+  "check": "The performance note names which toggle recovered the frame time, recorded before any fix was made.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 third-round reading (Q109): The canon has the fixes (PRF-60, PRF-73, PRF-85) but no rule on finding which one applies.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/build-threejs-scroll-worlds/references/quality-and-qa.md` L220 (commit 6f5ed48): \"Profile toggles in this order to identify the real bottleneck\"; L232: \"DPR win means fill-rate/post/shadow cost dominates.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "Q109"
+  ]
+ }
+]

@@ -1,0 +1,782 @@
+[
+ {
+  "id": "WRI-15",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "std",
+  "text": "Label a toggle for what happens when it is on, in positive terms.",
+  "values": "State the setting's scope and whether it applies at once. A menu item that flips uses a changing action label ('Show map' / 'Hide map'); add a verb where the label could read as a state ('Turn HDR on').",
+  "why": "A negative label turns the switch into a double negative.",
+  "check": "List every toggle label: each states what happens when it is on, in positive terms, and says the setting's scope and whether it applies at once. Flag negative labels. A menu item that flips uses a changing action label ('Show map' / 'Hide map'); add a verb where the label could read as a state.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check audits labels for the on-state, positivity, scope and the flipping-item case."
+ },
+ {
+  "id": "WRI-18",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "std",
+  "text": "State requirements positively as helper text before the user types.",
+  "values": null,
+  "why": "Showing the rule up front prevents the error, and saying what to do is clearer than what to avoid.",
+  "check": "For each constrained field, find its helper text and confirm it exists before the user types (present at rest, not only after an error) and states the requirement positively ('Use 8+ characters', not 'don't use short passwords').",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check tests both conditions: before typing, and positive phrasing."
+ },
+ {
+  "id": "WRI-19",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Beside a disabled control, say why it is unavailable and what unlocks it.",
+  "values": null,
+  "why": "A disabled control with no reason leaves the user stuck.",
+  "check": "Enumerate disabled controls in the UI: each has text beside it saying why it is unavailable and what unlocks it. A disabled control with no adjacent reason is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check counts disabled controls against explanations."
+ },
+ {
+  "id": "WRI-20",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "std",
+  "text": "Link straight to a setting you mention instead of describing the path to it.",
+  "values": null,
+  "why": "A link is one step; a described path is several.",
+  "check": "grep copy for described paths to settings ('go to Settings, then Network'). Replace each with a direct link to the setting and verify the link target resolves.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check greps for the described-path pattern the rule replaces."
+ },
+ {
+  "id": "WRI-21",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "research",
+  "text": "Explain why a permission or sign-in is needed before the system prompt appears.",
+  "values": "NN/g pattern: \"[App] would like to access your [resource] so that you can [benefit]\", shown when the user picks the feature that needs it. Apple purpose string (the copy the system alert shows): one brief, complete sentence in sentence case and active voice, ending with a period, saying how and why the data is used, such as \"The app records during the night to detect snoring sounds.\"; never a vague reason such as \"Microphone access is needed for a better experience.\" or a bare instruction such as \"Turn on microphone access.\"",
+  "why": "Unexplained system prompts get denied.",
+  "check": "For each permission or sign-in request, confirm an in-app explanation appears before the system prompt, in the form '[App] would like to access your [resource] so that you can [benefit]', triggered when the user picks the feature that needs it. Trigger the prompt and check the order.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check tests the explanation's presence, form and timing against the system prompt. WP5 adoption (P019): WRI-21 said to explain why; Apple adds a checkable form for the purpose text and rejects vague 'better experience' reasons. Only values change, since a pending patch already sets WRI-21's check.",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "evidence": "Apple HIG Privacy (https://developer.apple.com/design/human-interface-guidelines/privacy): \"Aim for a brief, complete sentence that’s straightforward, specific, and easy to understand. Use sentence case, avoid passive voice, and include a period at the end.\"; the incorrect example \"Microphone access is needed for a better experience.\" is \"A passive sentence that provides a vague, undefined justification.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Privacy",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/privacy"
+   }
+  ],
+  "source_pids": [
+   "P019"
+  ]
+ },
+ {
+  "id": "WRI-28",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "practice",
+  "text": "For a filtered or search empty state, name the query and offer a way out.",
+  "values": null,
+  "why": "The user must see that the filter caused the emptiness and how to undo it.",
+  "check": "Render a filtered or search empty state with a query that matches nothing: the empty state names the active query or filter and offers a way out (clear the filter, broaden, or a suggested result). An empty state that explains neither is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check is the rendered-state test with the rule's two required elements."
+ },
+ {
+  "id": "WRI-30",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Write status strings as a parallel set: verb-ing plus object while working, object plus past participle when done.",
+  "values": "'Saving changes…' then 'Changes saved'. Failure: 'Changes not saved. Check your connection and try again.' Partial: '9 of 12 files uploaded. Retry 3 failed files' Tense matches the moment: never 'Searched' while still searching. An inline approval replaces its buttons with the answer ('Approved') in the same slot.",
+  "why": "Parallel phrasing lets the user see one message resolve into the next.",
+  "check": "For each async action, list its status strings as a set: working is verb-ing plus object ('Saving changes...'), done is object plus past participle ('Changes saved'), failure offers recovery, partial reports counts ('9 of 12 files uploaded'). Flag tense mismatches. An inline approval replaces its buttons with the answer in the same slot.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check compares each action's string set against the parallel form."
+ },
+ {
+  "id": "WRI-32",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Show a success message only when the result is not already visible; name what changed and offer undo or the next step.",
+  "values": "For an action with no visible effect (copy, background save, send), the message states the result itself: 'Copied: sk-…4f2a'. An undo label names what it reverses ('Undo typing').",
+  "why": "Confirming something the user can already see is noise.",
+  "check": "Enumerate action confirmations: any action whose effect is already visible on screen gets no success message. Actions with no visible effect (copy, background save, send) show a message stating the result itself and offering undo or the next step; an undo label names what it reverses.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check sorts each confirmation by whether the result is already visible."
+ },
+ {
+  "id": "WRI-33",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Name the real operation in loading text for waits long enough to notice, and never invent progress.",
+  "values": null,
+  "why": "Honest loading text sets expectations; text that flashes or progress that is faked does the opposite.",
+  "check": "grep loading strings for waits long enough to notice: each names the real operation. Flag generic text that does not say what is happening. Inspect progress indicators for faked or time-based fills not tied to real progress; invented progress is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check audits both halves: honest naming and no invented progress."
+ },
+ {
+  "id": "WRI-34",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Write onboarding copy about what the user can now do, one concept at a time, with a way to skip.",
+  "values": null,
+  "why": "Reading without doing does not stick, and forced tours are resented.",
+  "check": "Walk the onboarding: each step says what the user can now do, covers one concept, and offers a visible skip. A step that only describes a feature, stacks concepts, or cannot be skipped is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check tests the three properties the rule states."
+ },
+ {
+  "id": "WRI-24",
+  "topic": "writing",
+  "tier": "must",
+  "basis": "research",
+  "text": "Keep blame, 'Oops', exclamation marks and raw error codes out of error text.",
+  "values": "A code may follow the message in small text when support needs it",
+  "why": "Blame and forced cheer add frustration, and a code is a diagnosis the user cannot act on.",
+  "check": "Search error strings for 'Oops', '!', blame phrasing (user-directed fault) and bare error codes inside the message. Each failure is a violation; a support code may appear only after the message, in its own small-text slot.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "must rule had no check; the check greps for exactly the four banned elements the rule names and tests the one exception it allows."
+ },
+ {
+  "id": "WRI-26",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "research",
+  "text": "Show each error beside the field or control that caused it.",
+  "values": "GOV.UK adds an error summary at the top of the page that repeats each message.",
+  "why": "A message far from its source forces the user to hunt for the problem.",
+  "check": "Submit a form with errors: each error renders beside the field or control that caused it (and is programmatically tied to it). A GOV.UK-style summary at the top may repeat the messages; a message with no field adjacency is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check is the rendered submission test the rule describes."
+ },
+ {
+  "id": "WRI-51",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "std",
+  "text": "Write headings that name the thing or state the finding, never a genre title or a line that needs the body.",
+  "values": "Section heads of at most 6 words. Accepted forms: the section's name plus a one-line claim beneath, a verb and its object, a plain claim with its noun, or a figure. Questions stay in the FAQ. Name steps by their verb ('Install'), never 'Step 1' or 'Phase 02'. WCAG 2.4.6 (AA): headings and labels describe topic or purpose. GOV.UK: avoid generic headings such as \"Introduction\" and question headings.",
+  "why": "Headings are the scan path and must carry content alone.",
+  "check": "List every heading: flag genre titles, questions outside an FAQ, and 'Step 1' or 'Phase 02' numbering; steps are named by their verb. Section heads run at most 6 words. Each heading must state its topic or purpose and read alone, without the body (WCAG 2.4.6).",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check audits headings against the rule's banned forms, length and stand-alone test."
+ },
+ {
+  "id": "WRI-52",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "research",
+  "text": "State each benefit as a concrete outcome with a sourced number and its unit.",
+  "values": "Describe a feature as a mechanism in verb-led steps or as an outcome in a concrete moment. A hero figure always sits beside a worded line saying what the number means. Values are stated as behaviors with numbers ('We pay growers twice the market price'). NN/g 1997: objective wording in place of promotional claims raised measured usability by 27%.",
+  "why": "Specific outcomes persuade, and abstract verbs fit any product.",
+  "check": "For each benefit claim, check it states a concrete outcome with a number and its unit, that the number is sourced, and that a worded line says what the number means. Flag unsourced figures; where no sourced number exists, the copy states the plain fact without one.",
+  "unless": "No sourced number exists; then state the plain fact without one.",
+  "change": "corrected",
+  "reason": "should rule had no check; the check tests each claim's outcome, sourcing and explanation, plus the unless."
+ },
+ {
+  "id": "WRI-54",
+  "topic": "writing",
+  "tier": "consider",
+  "basis": "opinion",
+  "text": "Write form errors, confirmations and thank-you lines in the same voice as the page.",
+  "values": "A sent message says what happens next and when; a 404 points somewhere useful.",
+  "why": "A tuned hero above stock form messages exposes a template.",
+  "check": "Read form errors, confirmations and thank-you lines next to the page's own copy: flag a voice or register mismatch. A sent message says what happens next and when; a 404 points somewhere useful.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check compares the strings' voice against the page and tests the two named cases."
+ },
+ {
+  "id": "WRI-44",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Invent demo data freely for product mocks, and label it as sample data.",
+  "values": "One 'Sample data' label per mock; on live pages mark unverified facts for review: <span data-assumed>3.60 €</span> A missing fact gets a visibly marked slot ('time to be announced'), at most two per page, and never a value a visitor could take as true.",
+  "why": "Demo content is needed to show a design, but it must never pass as a real claim.",
+  "check": "grep mocks for invented data: each mock carries one 'Sample data' label. On live pages, unverified facts are marked for review (a marked slot such as data-assumed), at most two per page, and no invented value could pass as true. A missing fact reads as a visibly marked placeholder.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check audits labelling, marking and the two-per-page cap."
+ },
+ {
+  "id": "WRI-45",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Mark data as live only when a current source backs it, and never stage speed or output quality in a demo.",
+  "values": "Waitlist counts, subscriber counts, seats left and ratings appear only when current, verified and dated; otherwise omit them.",
+  "why": "A fake live feed or a staged demo is deceptive proof.",
+  "check": "List every displayed count, rating or seats-left figure: each is backed by a current, verified, dated source, or omitted. Inspect demos for staged speed or output-quality figures; a staged demo metric is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check traces each live-looking figure to a dated source."
+ },
+ {
+  "id": "WRI-46",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Claim a measured improvement only with before and after measurements; otherwise write 'should improve'.",
+  "values": "Give both ends and the method: 'The bundle went from 212kB to 127kB (measured with the production build)'. Date any claim that will age and mark inferences as guesses.",
+  "why": "Precise claim language prevents overclaiming.",
+  "check": "grep copy for improvement claims: each measured claim carries both ends and the method ('212kB to 127kB, measured with the production build'). Claims without measurements use 'should improve'. Claims that will age are dated; inferences are marked as guesses.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check audits each claim for endpoints, method and honest hedging."
+ },
+ {
+  "id": "WRI-47",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "std",
+  "text": "Without real contact details, use reserved example domains and invent nothing that could belong to someone.",
+  "values": "Email on a reserved domain (hello@brand.example); street and district without number or postcode; no phone number or tel: link IANA reserves example.com and example.org for documentation (RFC 2606, RFC 6761).",
+  "why": "A plausible invented phone number or address can point at a real stranger.",
+  "check": "grep mocks for contact details: emails use reserved example domains (example.com, example.org, .test); streets and districts carry no number or postcode; no phone number or tel: link unless real. An invented plausible number or address is a failure (RFC 2606, RFC 6761).",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check greps each contact-detail class against the reserved-domain rule."
+ },
+ {
+  "id": "WRI-36",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Format dates with Intl, show recent times as relative, and switch to an absolute date after 7 days.",
+  "values": "Intl.RelativeTimeFormat; Intl.DateTimeFormat; under a minute: 'just now'; handle future dates and time zones Absolute form after 7 days: '12 Dec 2025'. Show the time only for near events.",
+  "why": "Hand-built time strings produce nonsense at the edges, and large relative values are hard to interpret.",
+  "check": "grep for hand-built date and time strings: formatting goes through Intl.DateTimeFormat and Intl.RelativeTimeFormat. Render timestamps across the boundary: under a minute reads 'just now', relative form up to 7 days, absolute date after. Test future dates and a second time zone.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check verifies the Intl usage and tests the stated 7-day switch at the edges."
+ },
+ {
+  "id": "WRI-39",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "std",
+  "text": "Show currency as whole units or with the currency's full minor units, the same throughout one context.",
+  "values": "Intl.NumberFormat takes the digits from ISO 4217: 2 for USD and EUR, 0 for JPY, 3 for KWD. { trailingZeroDisplay: 'stripIfInteger' } drops '.00'. GOV.UK: '£75.50 but not £75.00'.",
+  "why": "Mixed precision looks inconsistent and misaligns columns.",
+  "check": "List currency renderings per context: minor-unit digits follow the currency's ISO 4217 value (2 for USD and EUR, 0 for JPY, 3 for KWD), and the trailing-zero policy is consistent throughout (stripIfInteger or fixed). Mixed precision inside one context is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check audits digits and trailing-zero consistency per context."
+ },
+ {
+  "id": "WRI-55",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Fix generic copy by adding a fact or a decision, never by swapping in a synonym.",
+  "values": "Take every specific from the brief or the client's words; where no fact exists, shorten or remove the section Where the source gives only an abstract benefit, name the missing mechanism, owner, metric or evidence, or ask for it. Replacing one formula with another (clipped aphorisms, tidy triads, dramatic fragments) fixes nothing.",
+  "why": "Generic copy comes from missing input, so a synonym is only the next tell.",
+  "check": "For each fix to generic copy, check the diff: a fact or decision was added, or the section was shortened or removed. A synonym swap, or a swap to another formula (clipped aphorism, tidy triad, dramatic fragment), is a failure. Where the source gives only an abstract benefit, the missing mechanism, owner, metric or evidence is named or requested.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check reads the diffs for the banned substitution patterns."
+ },
+ {
+  "id": "WRI-62",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Replace abstract container words with the concrete noun.",
+  "values": "landscape, ecosystem, journey, 'in the X space', hub, 'the world of', 'where X meets Y', 'in the heart of'",
+  "why": "Dead metaphors hide the thing the sentence is about.",
+  "check": "grep copy for the container words (landscape, ecosystem, journey, 'in the X space', hub, 'the world of', 'where X meets Y', 'in the heart of'): each is replaced with the concrete noun unless used literally (ecology, an actual trip, a transport hub), which is recorded.",
+  "unless": "The literal sense: an ecosystem in ecology, a journey that is a trip, a transport hub.",
+  "change": "corrected",
+  "reason": "should rule had no check; the check greps the rule's list and applies its literal-sense unless."
+ },
+ {
+  "id": "WRI-63",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Delete virtue words about the product or company, and show the quality with a fact.",
+  "values": "honest, thoughtful, passionate, genuinely, truly, simply, carefully, intentional, dependable Also condescending words: just, easy, obviously, clearly, basically; intensifiers: really, fundamentally, actually; the house-voice sincerity set: calm, quiet, quietly. Fix: show what makes the thing hard, honest or careful.",
+  "why": "A page that calls itself honest proves nothing.",
+  "check": "grep copy for the virtue, condescending and intensifier lists (honest, thoughtful, passionate, genuinely, truly, simply, carefully, intentional, dependable; just, easy, obviously, clearly, basically; really, fundamentally, actually; calm, quiet, quietly): each is deleted and the quality shown with a fact. An adverb that changes meaning, or a third-party attested quality, is kept and recorded.",
+  "unless": "An adverb that changes the meaning (\"partly refunded\") or a quality a named third party attests.",
+  "change": "corrected",
+  "reason": "should rule had no check; the check greps the stated word lists and applies its unless."
+ },
+ {
+  "id": "WRI-69",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Drop exclamation marks, question headlines, hero greetings and invented capitalized concepts from page copy.",
+  "values": "Budget for prose: at most one exclamation mark per 1,000 words and one ellipsis per piece. Semicolons and colons are fine.",
+  "why": "Each substitutes tone for information.",
+  "check": "Count per piece: at most one exclamation mark per 1,000 words and one ellipsis. Flag question headlines outside an FAQ, hero greetings, and invented capitalized concepts. Allowed exceptions are recorded: a user-typed question on a help page, one congratulation exclamation.",
+  "unless": "Questions inside an FAQ. A congratulation may carry one exclamation mark, as Apple's own Activity message does. A question a user would type is a fair heading on a help page.",
+  "change": "corrected",
+  "reason": "should rule had no check; the check applies the rule's budgets and scans for the named forms."
+ },
+ {
+  "id": "WRI-70",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Judge tells by clusters and repetition, and recheck after editing for the habit each fix breeds.",
+  "values": "Severity: ban (one is a tell), cap (fine once), context (counts only beside others). Side effects: no em dashes breeds comma splices; 'be specific' breeds invented numbers; short sentences breed a drumbeat of fragments; 'add personality' breeds a joke per section. Leave alone: correct grammar, a real list of three, the client's own wording. Mark exact spans (span, pattern, reason); a critique that cannot point to a span is too vague. For each flagged phrase ask: does cutting it lose meaning, would the author defend it as a choice, does it announce or deliver.",
+  "why": "One instance proves little, and a banned habit usually returns in a new uniform shape.",
+  "check": "Inspect the critique: each flagged phrase carries an exact span, pattern and reason; a finding with no span is rewritten. Severity classes (ban, cap, context) are applied. After editing, re-scan for the side effects the rule names: comma splices, invented numbers, fragment drumbeats, a joke per section.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check audits the report's spans and the post-edit re-scan the rule requires."
+ },
+ {
+  "id": "WRI-88",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Give actions a human actor; do not let abstractions emerge, shift or tell us things.",
+  "values": "'the decision emerges', 'the data tells us', 'the culture shifts', 'X becomes Y'. Fix: name who did it, or use 'you' or 'we' when no person fits.",
+  "why": "An inanimate subject hides who acted, which is usually the fact the reader needs.",
+  "check": "grep copy for inanimate subjects that emerge, shift, become or tell ('the decision emerges', 'the data tells us', 'the culture shifts'): each names the human actor, or uses 'you' or 'we' where no person fits. Status text and technical or scientific prose are exempt and recorded.",
+  "unless": "Status text and technical or scientific prose, where an abstract subject is normal (\"Sales rose\", \"The build failed\").",
+  "change": "corrected",
+  "reason": "should rule had no check; the check greps the named patterns and applies its unless."
+ },
+ {
+  "id": "WRI-91",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "opinion",
+  "text": "State the point plainly; use no performed-wit metaphor, and no metaphor more than twice.",
+  "values": "At most two uses of one metaphor per piece; no stacked historical analogies",
+  "why": "A showy figure of speech reads as a model performing, and the plain version is shorter.",
+  "check": "Count each metaphor's uses per piece: more than two is a failure. Flag stacked historical analogies and performed-wit metaphor; keep a metaphor that explains a mechanism faster than the literal description, recorded as the unless.",
+  "unless": "A metaphor that explains a mechanism faster than the literal description.",
+  "change": "corrected",
+  "reason": "should rule had no check; the check counts uses against the rule's cap of two."
+ },
+ {
+  "id": "WRI-94",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Cut empty hedges and both-sides wrap-ups, and keep qualifiers that carry scope, uncertainty or risk.",
+  "values": "Cut: 'It's important to consider', 'on one hand… on the other' when the author has a view, 'could potentially perhaps'. Keep: 'untested above 10k rows', 'I think' when it marks real doubt. A counterpoint gets one sentence.",
+  "why": "Symmetric hedging commits to nothing, while a real caveat is information the reader will act on.",
+  "check": "grep copy for empty hedges ('It's important to consider', 'could potentially perhaps') and both-sides wrap-ups where the author has a view: cut them. Qualifiers carrying scope, uncertainty or risk ('untested above 10k rows', a real 'I think') are kept. A counterpoint runs at most one sentence.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check sorts each hedge into cut or keep by the rule's test."
+ },
+ {
+  "id": "WRI-100",
+  "topic": "writing",
+  "tier": "consider",
+  "basis": "opinion",
+  "text": "Never add contractions, fragments, friction or personal asides only to make text seem human.",
+  "values": null,
+  "why": "A trick that makes text less true or less like its author swaps one formula for another.",
+  "check": "Diff copy edits for text that gained contractions, fragments, friction or personal asides without a content change: each is a failure unless it serves the author's real voice. The check is the diff itself: style-only 'humanising' edits are reverted.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check inspects the edit diff for the four named tricks."
+ },
+ {
+  "id": "WRI-101",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "When judging whether text reads as machine-written, name each pattern, quote the line and give the fix.",
+  "values": "Finding format: quoted line, pattern name, fix. Never state that text is or is not detectable.",
+  "why": "An authorship percentage is a guess, while a quoted line with a named pattern can be acted on.",
+  "check": "Inspect the critique output: every finding quotes the exact line, names the pattern and gives a fix. Any statement about whether text is detectable as machine-written, or any authorship percentage, is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check audits the report's format against the rule's three-part finding form."
+ },
+ {
+  "id": "WRI-03",
+  "topic": "writing",
+  "tier": "must",
+  "basis": "research",
+  "text": "Name things in the user's words, and describe what a thing does instead of selling it.",
+  "values": null,
+  "why": "Interface vocabulary is navigation, and internal names or marketing terms slow recognition.",
+  "check": "List every user-visible noun (navigation, buttons, menu items, settings rows) beside the term the code or team uses for it. Flag internal names, marketing adjectives and sales phrasing; each label must name what the thing is or does in the user's words.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "must rule had no check; the check compares labels against internal and marketing vocabulary, which is what 'name things in the user's words' means in practice."
+ },
+ {
+  "id": "WRI-04",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "research",
+  "text": "Write in plain words a tired reader understands on first pass, and cut idioms, jargon and filler.",
+  "values": "Test: a stranger understands the line in 5 seconds Expand an acronym on first use. Present tense. GOV.UK: check any sentence over 25 words. NN/g: aim at grade 6 to 8 for general audiences. WCAG 3.1.5 (AAA) asks for a lower secondary reading level or a simpler version.",
+  "why": "Interface text is read while doing something else, and plain copy survives translation.",
+  "check": "Score body copy with a readability formula against grade 6 to 8 for general audiences; flag sentences over 25 words; list idioms, jargon and filler for cutting; expand each acronym on first use; keep present tense. Spot-check: a stranger understands a sample line within 5 seconds.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check applies the rule's own measurements: grade, word length, first-use expansion, comprehension spot-check."
+ },
+ {
+  "id": "WRI-05",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "research",
+  "text": "Write instructions in active voice, imperative mood, addressed to 'you'.",
+  "values": "Never mix 'my' and 'your' in one flow; drop the possessive where the noun works alone ('Favorites') 'We' is for something a person on the team does; otherwise drop it ('Couldn't save').",
+  "why": "Active imperatives are shorter and say who does what.",
+  "check": "grep instructions for passive constructions and mixed person ('my' beside 'your' in one flow): rewrite in active voice, imperative mood, addressed to 'you'. 'We' appears only where a person on the team acts; a possessive is dropped where the noun works alone.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check greps for the three failures the rule names."
+ },
+ {
+  "id": "WRI-06",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "std",
+  "text": "Hold voice constant and set tone by stakes: warm for success, neutral for routine, calm and plain for errors.",
+  "values": "Record voice as 3 to 5 traits, each with a limit ('confident, not arrogant'), plus person, sentence length and banned words One register per page: do not mix telemetry-style fragments, editorial prose and sales punch. Pick the register from the buyer, the price and the client's character, and borrow at most one move from a second.",
+  "why": "Voice is the product's identity, while tone answers the user's state in the moment.",
+  "check": "Confirm a voice record exists: 3 to 5 traits, each with a limit, plus person, sentence length and banned words. Sample strings per stake: success reads warm, routine neutral, errors calm and plain. Flag a page mixing registers (telemetry fragments, editorial prose, sales punch) or borrowing more than one move from a second register.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check verifies the voice artefact and samples tone per stakes."
+ },
+ {
+  "id": "WRI-07",
+  "topic": "writing",
+  "tier": "must",
+  "basis": "research",
+  "text": "Never joke in messages about loss, money, privacy or blocked work.",
+  "values": "Humor, where used, is aimed at the product itself, stays in asides, and is absent from money and health purchases.",
+  "why": "Humor trivializes a moment the user experiences as serious.",
+  "check": "Classify each message template by situation (loss, money, privacy, blocked work). Zero humor in those classes: no jokes, puns or playful asides in errors, billing, permission or lockout strings. Humor elsewhere stays product-directed and out of the message body.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "must rule had no check; the check tests the rule's own scope: the four named situations must contain no jokes."
+ },
+ {
+  "id": "WRI-10",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "std",
+  "text": "Describe the outcome in a label, never the gesture; where a gesture must be named, match the device.",
+  "values": "'tap' on touch, 'click' with a pointer, 'select' when both apply GOV.UK: write \"select\", never \"click\", because not every user clicks.",
+  "why": "A gesture word says nothing about the result and is wrong on the other input type.",
+  "check": "grep copy for gesture words: 'click' and 'tap' are replaced by the outcome ('Save', 'Select'). Where a gesture must be named, it matches the device: 'tap' on touch, 'click' with a pointer, 'select' when both apply. GOV.UK-facing copy never says 'click'.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check greps the gesture words and tests device matching."
+ },
+ {
+  "id": "WRI-11",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "research",
+  "text": "Write counts as numerals.",
+  "values": "NN/g: use digits even for the first word of a sentence; write big numbers as a numeral plus a word (24 billion).",
+  "why": "Digits scan faster than spelled-out numbers.",
+  "check": "grep copy for spelled-out counts: each becomes a numeral, including at the start of a sentence; big numbers read numeral plus word ('24 billion'). Vague quantities stay words ('thousands of users'); GOV.UK copy spells 'one' where a digit reads oddly.",
+  "unless": "Vague quantities stay as words (\"thousands of users\"). GOV.UK spells \"one\" where a digit reads oddly.",
+  "change": "corrected",
+  "reason": "should rule had no check; the check greps number words against the rule's numeral policy and its two exceptions."
+ },
+ {
+  "id": "WRI-110",
+  "topic": "writing",
+  "tier": "consider",
+  "basis": "research",
+  "text": "Reserve 'must' for legal requirements, use 'need to' for administrative steps and 'can' for options.",
+  "values": "GOV.UK: 'must' for a legal duty, 'need' for an administrative step with no criminal consequence, 'can' for an optional action.",
+  "why": "Readers decide what to do from these words, so each has to signal one level of obligation.",
+  "check": "List obligation words in copy: 'must' appears only for a legal requirement (or a recorded hard-constraint exception such as a password rule), 'need to' for administrative steps, 'can' for options. Flag each misuse.",
+  "unless": "Products with no legal duties may keep 'must' for hard constraints such as password rules.",
+  "change": "corrected",
+  "reason": "consider rule had no check; the check sorts each obligation word against the rule's three-level scheme."
+ },
+ {
+  "id": "WRI-113",
+  "topic": "writing",
+  "tier": "consider",
+  "basis": "research",
+  "text": "Use simple contractions for a conversational voice, and write 'cannot' or 'do not' where a missed negative would mislead.",
+  "values": "Microsoft: use it's, you'll, you're, we're, let's. GOV.UK: 'you'll' is fine; avoid can't, don't, should've, could've, would've.",
+  "why": "Contractions sound like speech, but a negative contraction is easier to misread as its opposite.",
+  "check": "grep copy for contractions: simple ones (it's, you'll, you're, we're, let's) pass. Flag can't, don't, should've, could've and would've wherever a missed negative would mislead; expand those to 'cannot' or 'do not'.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check greps the rule's allowed and banned contraction lists."
+ },
+ {
+  "id": "WRI-115",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "std",
+  "text": "Start an instruction with the user's goal, then give the action.",
+  "values": "'To save your changes, select Save.' Name a control by its label without its type: 'Select Save', not 'Select the Save button'.",
+  "why": "A reader who sees the goal first can skip an instruction that does not apply.",
+  "check": "Inspect each instruction: it opens with the user's goal, then the action ('To save your changes, select Save.'). Controls are named by their label without the type: 'Select Save', never 'Select the Save button'. Flag goal-last or type-named instructions.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check reads each instruction's opening and its control naming."
+ },
+ {
+  "id": "WRI-29",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "practice",
+  "text": "In a destructive confirmation, name action and object in the title, state what is lost, and repeat the action on the button.",
+  "values": "Title: 'Delete \"Q3 report\"?' Body: 'This permanently deletes the report and its 4 comments.' Buttons: 'Delete report' / 'Cancel'. One question, one consequence sentence, two buttons. Buttons are one or two words taken from the title's verb. Use OK only on a purely informational alert. Add a confirmation only where the risk warrants it, and scale friction to risk, never to dramatic wording. NN/g and Apple HIG: skip the dialog for common, undoable actions and offer undo.",
+  "why": "The dialog must be answerable from the buttons alone, and Yes or No forces a re-read.",
+  "check": "Search for 'Are you sure'; no dialog button reads Yes, No or OK.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "tier",
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice and must drops to should, because practice cannot carry a must.",
+  "evidence": "Apple Alerts backs the button half only; the title formula and consequence sentence rest on NN/g, and Apple says to add body text only if it adds value (notes/wp1-batch-4.md)."
+ },
+ {
+  "id": "WRI-108",
+  "topic": "writing",
+  "tier": "should",
+  "basis": "std",
+  "text": "Put no full stop at the end of headings, titles, labels, buttons or tooltips.",
+  "values": "Microsoft: no period or colon after titles, headings and UI titles. Apple: none on button titles, notification titles and tooltips; an alert title that is a complete sentence keeps its punctuation; in macOS a label that introduces a control, such as a combo box or slider, ends with a colon, and so does a box title in a settings pane.",
+  "why": "These are labels, and the platform style guides tell writers to drop their end punctuation.",
+  "check": "Search heading, button and title-attribute text for a trailing '.' or ':'; in macOS apps, a colon after a label that introduces a control passes.",
+  "unless": "A label that is a question keeps its question mark, and in macOS apps a label that introduces a control ends with a colon.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check",
+   "unless"
+  ],
+  "reason": "WP5 adoption (P179): WRI-108's check flagged every trailing colon, which marks correct macOS control labels as errors; Apple states the colon on its combo box and slider pages.",
+  "evidence": "Apple HIG Combo boxes (https://developer.apple.com/design/human-interface-guidelines/combo-boxes): \"Use an introductory label to let people know what types of items to expect. Generally, use title-style capitalization for labels and end them with a colon.\"; Sliders (https://developer.apple.com/design/human-interface-guidelines/sliders), macOS: \"Consider using a label to introduce a slider.\" Labels there \"end with a colon.\"; Boxes (https://developer.apple.com/design/human-interface-guidelines/boxes): \"Avoid ending punctuation unless you use a box in a settings pane, where you append a colon to the title.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Combo boxes",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/combo-boxes"
+   }
+  ],
+  "source_pids": [
+   "P179"
+  ]
+ },
+ {
+  "id": "WRI-116",
+  "topic": "writing",
+  "file": "skills/plumb/rules/writing/buttons-links-and-form-text.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Summarise sharing access in one short phrase that says who can do what, and keep the options behind it few and grouped.",
+  "values": "Apple HIG examples: 'Only invited people can edit', 'Everyone can make changes'. On Apple platforms the system shows this summary on the button that opens the sharing options. Options cover who can access, whether they can edit or only read, and whether collaborators can add people; keep custom choices to a minimum, grouped so they read at a glance (UXF-11).",
+  "why": "People judge what they are about to share from the summary, so it must state the access without opening the options.",
+  "check": "Open the share control: one short phrase names who has access and what they can do, it updates when the setting changes, and the options behind it form one small grouped set.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P033): No rule covered access summaries; Apple gives a concrete phrase pattern and asks for few, grouped options.",
+  "evidence": "Apple HIG Collaboration and sharing (https://developer.apple.com/design/human-interface-guidelines/collaboration-and-sharing): \"Write succinct phrases that summarize the sharing permissions you support.\" and \"Keep the number of custom choices to a minimum and group them in ways that help people understand them at a glance.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Collaboration and sharing",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/collaboration-and-sharing"
+   }
+  ],
+  "source_pids": [
+   "P033"
+  ]
+ },
+ {
+  "id": "WRI-117",
+  "topic": "writing",
+  "file": "skills/plumb/rules/writing/buttons-links-and-form-text.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Name only the sign-in methods the current device offers, checking its capabilities before mentioning Face ID, Touch ID or a passkey.",
+  "values": "Apple HIG: never reference Face ID on a device that does not offer it; check the device's capabilities and use the matching term (developer guidance: LABiometryType). Name the method on the button ('Sign In with Face ID', WRI-12). On the web, the site gets a user-verified flag but never the biometric data, so say passkey rather than Face ID or Touch ID, and check PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable() before offering to create one with this device's own unlock (WebAuthn Level 3).",
+  "why": "Naming a method the device lacks sends people looking for an option that does not exist.",
+  "check": "Open sign-in and security settings on a device or simulator without biometrics: no string names Face ID, Touch ID or Optic ID; grep for those names hard-coded rather than chosen from the detected type.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P050): Not covered; the device's authenticator has to be detected before any method is named.",
+  "evidence": "Apple HIG Managing accounts (https://developer.apple.com/design/human-interface-guidelines/managing-accounts): \"Refer only to authentication methods that are available in the current context. For example, don’t reference Face ID on a device that doesn’t offer it. Check the device’s capabilities and use the appropriate terminology.\" Detail checked 2026-12-08 against first-party documentation (partly): Web Authentication Level 3: 5.1.6 isUserVerifyingPlatformAuthenticatorAvailable() and 14.3 Authenticator-local Biometric Recognition (https://www.w3.org/TR/webauthn-3/#sctn-isUserVerifyingPlatformAuthenticatorAvailable): \"WebAuthn Relying Parties use this method to determine whether they can create a new credential using a user-verifying platform authenticator.\". Saved in wp5-cache/ownreading/.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Managing accounts",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/managing-accounts"
+   }
+  ],
+  "source_pids": [
+   "P050"
+  ]
+ },
+ {
+  "id": "WRI-118",
+  "topic": "writing",
+  "file": "skills/plumb/rules/writing/buttons-links-and-form-text.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Label a select-all toggle with the number of items it will act on, matching the count shown elsewhere.",
+  "values": "fluid-functionalism data table: the select-all box's tooltip names the next click with the row count the footer shows, 'Select all 35' or 'Unselect all 35'; it selects every row the current search leaves, on every page, and shows the indeterminate dash for a partial selection. Screen reader announcement of the count: A11-63.",
+  "why": "A bare 'all' leaves people unsure whether it covers this page, the filtered rows or everything.",
+  "check": "Filter the table, then read the select-all label or tooltip: its number equals the count in the footer, and after clicking the selected count matches it.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P353): Bulk toggles that state their count remove doubt about their scope; no canon rule covered it.",
+  "evidence": "mickadesign/fluid-functionalism `lib/docs/prompt-entries.ts`, `data-table` entry (ts:872; craft.md line 435): \"The select-all box selects every row the search leaves, on every page\"; \"its tooltip names the next click with the row count the footer shows (Select all 35 / Unselect all 35), so “all” never reads as more or fewer than it is.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P353"
+  ]
+ },
+ {
+  "id": "WRI-119",
+  "topic": "writing",
+  "file": "skills/plumb/rules/writing/headlines-and-page-copy.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "On Apple platforms, title a toolbar or navigation bar with a word or short phrase under 15 characters, never the app name.",
+  "values": "Apple HIG Toolbars: a word or short phrase that distills the purpose of the window or view; under 15 characters leaves room for other controls; the app name says nothing about where people are; leave the title area empty where a title would be redundant (Notes with a single window). In iOS a navigation-specific toolbar is called a navigation bar. Web document titles: WRI-111 and A11-12.",
+  "why": "A short title confirms where people are and leaves the bar room for its controls.",
+  "check": "List every toolbar and navigation-bar title string: each is under 15 characters, and none is the app's name.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P132): A concrete, checkable Apple figure, scoped to Apple toolbars and navigation bars; web page titles stay with WRI-111 and A11-12.",
+  "evidence": "Apple HIG Toolbars (https://developer.apple.com/design/human-interface-guidelines/toolbars): \"Write a concise title. Aim for a word or short phrase that distills the purpose of the window or view, and keep the title under 15 characters long so you leave enough room for other controls.\"; \"Don’t title windows with your app name.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Toolbars",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars"
+   }
+  ],
+  "source_pids": [
+   "P132"
+  ]
+ },
+ {
+  "id": "WRI-120",
+  "topic": "writing",
+  "file": "skills/plumb/rules/writing/vocabulary-and-voice.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Think twice before putting humour in a string that will be translated or that people see repeatedly.",
+  "values": "Higher risk: any string sent for translation, and lines shown on every visit such as labels, empty states and loading text. WRI-07 still bans jokes in serious moments, and WRI-04 already cuts idioms.",
+  "why": "Humour depends on culture and taste: it can confuse people who miss it, wear on people who meet it again and again, and offend people who read it differently.",
+  "check": "List every string that contains a joke; for each, note whether it is translated and how often one person sees it.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P013): Decided in the delegated review of must-rule maybes: a separate rule beside WRI-07, which stays unchanged.",
+  "evidence": "Apple HIG Inclusion (https://developer.apple.com/design/human-interface-guidelines/inclusion): \"Consider carefully before including humor.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Inclusion",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/inclusion"
+   }
+  ],
+  "source_pids": [
+   "P013"
+  ]
+ },
+ {
+  "id": "WRI-121",
+  "topic": "writing",
+  "file": "skills/plumb/rules/writing/vocabulary-and-voice.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Refer to unspecified people without gendered words, using plural or role nouns, and show a generic person with a non-gendered figure.",
+  "values": "Apple HIG: 'Subscribers can post recipes to your shared folder', not 'a subscriber can post his or her recipes'; dropping his and her also keeps the sentence inclusive when localised into languages with gendered pronouns. Generic person glyphs: SF Symbols figure and person. Avatars, emoji and characters: let people customise them rather than fixing a gender.",
+  "why": "Gendered references to an unknown person exclude some readers and carry needless gender into translations.",
+  "check": "Search copy for he, she, him, his, her, he or she, his or her and s/he referring to an unspecified person; check that the icon for a generic user is not gendered.",
+  "unless": "Copy about a specific person uses the pronouns that person gives.",
+  "change": "added",
+  "reason": "WP5 adoption (P014): The canon had nothing on gendered language; Apple gives a rewrite and a figure for generic people, both checkable by search.",
+  "evidence": "Apple HIG Inclusion (https://developer.apple.com/design/human-interface-guidelines/inclusion): \"You can help everyone feel welcome in your app or game by avoiding unnecessary references to specific genders.\" and \"If you need to depict a generic person or people, use a nongendered human image\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Inclusion",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/inclusion"
+   }
+  ],
+  "source_pids": [
+   "P014"
+  ]
+ },
+ {
+  "id": "WRI-122",
+  "topic": "writing",
+  "file": "skills/plumb/rules/writing/vocabulary-and-voice.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Never use a disability to stand for a fault, and write about people's goals and achievements before any disability they have.",
+  "values": "Apple HIG: avoid language that uses a disability to express a negative quality; take a people-first approach; include people with disabilities when you represent a variety of people. Phrases to replace, such as 'crippled', 'lame', 'blind to' and 'tone-deaf' used for a fault, are the canon's own examples.",
+  "why": "Disability used as a byword for failure tells disabled readers the product thinks less of them.",
+  "check": "Search copy for crippl, lame, blind to, deaf to, dumb and insane used for a fault; read copy about a person with a disability and confirm the disability is not the first thing said.",
+  "unless": "Writing about a specific person or community uses the terms they use for themselves.",
+  "change": "added",
+  "reason": "WP5 adoption (P018): The canon had no rule on disability language; Apple's caveat to follow how a person self-identifies is kept as the exception.",
+  "evidence": "Apple HIG Inclusion (https://developer.apple.com/design/human-interface-guidelines/inclusion): \"Avoid images and language that exclude people with disabilities.\" ... \"avoid language that uses a disability to express a negative quality\"; \"Take a people-first approach when writing about people with disabilities.\" ... \"find out how they self-identify\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Inclusion",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/inclusion"
+   }
+  ],
+  "source_pids": [
+   "P018"
+  ]
+ },
+ {
+  "id": "WRI-123",
+  "topic": "writing",
+  "file": "skills/plumb/rules/writing/vocabulary-and-voice.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "On Apple platforms, never call an app's account password or code a passcode.",
+  "values": "Apple HIG: people create a passcode to unlock their device or authenticate for Apple services, so the word suggests reusing it in your app. Say password, or name the method itself (the canon's own suggestion).",
+  "why": "People read passcode as their device unlock code and may think the app wants them to reuse it.",
+  "check": "Search the app's strings for 'passcode': none refers to the app's own sign-in.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P051): Apple-scoped word choice with a stated reason; nothing in the canon covered it.",
+  "evidence": "Apple HIG Managing accounts (https://developer.apple.com/design/human-interface-guidelines/managing-accounts): \"Avoid using the term *passcode* to refer to account authentication.\" and \"If you use the term in your interface, people might think you’re asking them to reuse their passcode in your app or game.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Managing accounts",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/managing-accounts"
+   }
+  ],
+  "source_pids": [
+   "P051"
+  ]
+ }
+]

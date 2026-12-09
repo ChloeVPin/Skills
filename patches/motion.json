@@ -1,0 +1,515 @@
+[
+ {
+  "id": "MOT-21",
+  "topic": "motion",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "When an animation feels slow, shorten its duration before changing its curve.",
+  "values": "If motion feels late, shorten the duration; do not add delay. The only useful delay is about 80ms to filter accidental hover triggers.",
+  "why": "Duration dominates perceived speed, and an extreme curve on a long duration still drags through its tail.",
+  "check": "For each animation flagged as slow, check the diff: duration was shortened before any curve change. grep for animation-delay or transition-delay additions: zero new delays, except one hover debounce of about 80ms. Record the before and after durations.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check enforces the rule's order of operations and its one allowed delay."
+ },
+ {
+  "id": "MOT-127",
+  "topic": "motion",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Serve a still image and no autoplaying video to users who prefer reduced motion.",
+  "values": "<picture><source srcset=\"hero.avif\" media=\"(prefers-reduced-motion: no-preference)\"><img src=\"hero.png\" alt=\"\"></picture>. Video: start playback from script only when the query reports no-preference; keep controls visible.",
+  "why": "web.dev advises against autoplaying video and animated images for users who asked for less motion.",
+  "check": "Enable Reduce Motion and reload; no video, GIF or animated image plays without input.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "Only reference is a web.dev article's suggestion; WCAG 2.2.2 requires a pause control but does not tie autoplay to the reduced-motion preference (notes/wp1-batch-6.md)."
+ },
+ {
+  "id": "MOT-131",
+  "topic": "motion",
+  "tier": "consider",
+  "basis": "std",
+  "text": "When building for Material Design 3, take durations from its 16-step token scale.",
+  "values": "Short 50, 100, 150, 200ms. Medium 250, 300, 350, 400ms. Long 450, 500, 550, 600ms. Extra long 700, 800, 900, 1000ms. The Android library's MaterialFade defaults to 150ms in and 75ms out; those are library defaults, not M3 token values (the token table sets short1 to 50ms and short2 to 100ms). Material now calls this duration system legacy: still used for transitions, no longer maintained; M3 Expressive components move with springs (MOT-138).",
+  "why": "Material defines duration as tokens and lengthens them as the animated area or distance grows.",
+  "check": "Grep durations in a Material codebase; each maps to a motionDuration token.",
+  "unless": "Products outside Material use the token set in MOT-15 and the cap in MOT-11.",
+  "change": "corrected",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 second round: the fade figures were presented beside the token scale as Material values, but Google's own Motion doc gives them as MaterialFade's default durations while its token table sets the same token names to 50ms and 100ms. WP5 m3.material.io read: the easing and duration system is marked legacy (notes/wp5-m3-site.md).",
+  "evidence": "material-components-android docs/theming/Motion.md (https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md, read 2026-12-08): token table \"?attr/motionDurationShort1 | 50ms\", \"?attr/motionDurationShort2 | 100ms\"; the attributes table inside the \"Fade\" section (the doc reuses the heading \"Fade through attributes\" there): \"Duration (incoming) | motionDurationShort2 | ... | 150ms\", \"Duration (outgoing) | motionDurationShort1 | ... | 75ms\". Material Design 3, Easing and duration (https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration): the system \"is still used for transitions and can be used by teams that haven't yet updated to M3 Expressive, but is no longer maintained\"."
+ },
+ {
+  "id": "MOT-132",
+  "topic": "motion",
+  "tier": "consider",
+  "basis": "std",
+  "text": "When building for Material Design 3, use its emphasized easing set for most transitions and the standard set for small utility ones: decelerate to enter, accelerate to exit.",
+  "values": "Emphasized decelerate cubic-bezier(0.05, 0.7, 0.1, 1). Emphasized accelerate cubic-bezier(0.3, 0, 0.8, 0.15). Emphasized for motion that begins and ends on screen is a two-segment path on Android with no single cubic-bezier, so on the web and iOS Material falls back to standard. Standard cubic-bezier(0.2, 0, 0, 1). Standard decelerate cubic-bezier(0, 0, 0, 1). Standard accelerate cubic-bezier(0.3, 0, 1, 1). Starting durations: emphasized 500ms, emphasized decelerate 400ms, emphasized accelerate 200ms, standard 300ms, standard decelerate 250ms, standard accelerate 200ms. An exit the user can bring back uses emphasized, not accelerate. Material now calls this easing and duration system legacy: still used for transitions, no longer maintained; M3 Expressive components move with springs (MOT-138).",
+  "why": "Material ties each curve to whether the element enters, leaves or stays, so one token set covers every transition.",
+  "check": "Grep cubic-bezier values in a Material codebase; each equals a token value, and full-screen and common transitions use the emphasized set rather than standard.",
+  "unless": "Products outside Material follow MOT-16 to MOT-18.",
+  "change": "refined",
+  "changed_fields": [
+   "text",
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P242): Read first-hand on m3.material.io (notes/wp5-m3-site.md): emphasized is the recommended set for most transitions, standard is for small utility transitions and the web and iOS fallback; the page also gives starting durations and marks the system as legacy.",
+  "evidence": "Material Design 3, Easing and duration: Applying (https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration, content updated 2026-11-30): \"The emphasized easing set is recommended for most transitions to capture the style of M3.\" and \"The standard set is also a fallback for platforms that don't support emphasized easing, like iOS and web.\"",
+  "evidence_links": [
+   {
+    "title": "Material Design 3: Easing and duration",
+    "url": "https://m3.material.io/styles/motion/easing-and-duration/applying-easing-and-duration"
+   }
+  ],
+  "source_pids": [
+   "P242"
+  ]
+ },
+ {
+  "id": "MOT-50",
+  "topic": "motion",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Default springs to zero bounce; allow bounce 0.1-0.3 only after a drag release or on a rare celebratory moment.",
+  "values": "{ type: \"spring\", duration: 0.3-0.5, bounce: 0 }. Physics form: stiffness 300-500, damping 25-30, mass 1. Apple form: damping ratio 1.0, response 0.3-0.4. After a flick: bounce 0.2 or damping ratio 0.8. A spring that feels odd: raise damping first. Overshoot scales inversely with area: pages and panels at most 1-2%, badges and checkmarks 10-20%. Routine curves keep cubic-bezier y values within 0-1. Dismissal off screen: critically damped with overshoot clamped.",
+  "why": "Overshoot implies the user threw the object; on a menu that merely opened it looks childish and delays settling.",
+  "check": "Grep bounce values above 0, damping below 20 with stiffness above 300, and overshoot beziers (any y value above 1 or below 0, e.g. cubic-bezier(0.68,-0.55,0.27,1.55), back.out, elastic).",
+  "unless": "Material 3 Expressive products, whose expressive scheme overshoots by design; follow its spring tokens there.",
+  "change": "refined",
+  "changed_fields": [
+   "unless"
+  ],
+  "reason": "WP5 adoption (P244): Material 3 Expressive springs overshoot on purpose, so MOT-50's zero-bounce default yields inside those products.",
+  "evidence": "Material Design 3, Motion physics system (https://m3.material.io/styles/motion/overview/how-it-works): \"The expressive motion scheme overshoots the final values to add bounce\"; the standard scheme \"feels more functional with minimal bounce\".",
+  "evidence_links": [
+   {
+    "title": "Material Design 3: Motion physics system",
+    "url": "https://m3.material.io/styles/motion/overview/how-it-works"
+   }
+  ],
+  "source_pids": [
+   "P244"
+  ]
+ },
+ {
+  "id": "MOT-02",
+  "topic": "motion",
+  "tier": "must",
+  "basis": "consensus",
+  "text": "Set the amount of motion by how often the user triggers the element, and give actions used 100+ times a day none.",
+  "values": "100+/day (shortcuts, command palette, typing, list navigation): none. Tens/day (hover, row state): colour or opacity only, <= 150ms. Occasional (modal, drawer, toast): standard recipes. Rare or first-run (onboarding, success): expressive motion allowed. Bands: above 100/day none; 10-100/day functional motion only; under 10/day may add one expressive touch. A constantly seen animation is removed, never just shortened.",
+  "why": "An animation that pleases once becomes a delay on the hundredth repeat.",
+  "check": "For each animated element estimate daily triggers per user and compare with the tier table. Skip animations the platform supplies on standard components, but count any motion the product adds to them or swaps in for them.",
+  "unless": "The animation is one the platform supplies on a standard, unmodified component (back or tab transition, keyboard, scroll). Keep it as shipped and add nothing to it.",
+  "change": "refined",
+  "changed_fields": [
+   "check",
+   "unless"
+  ],
+  "reason": "Source audit follow-up (Appllama, MOT-02): The rule's 'none' is about motion the product adds; read literally it could strip a native app's own back, tab or keyboard transitions, which also adapt to accessibility settings and input method. Apple's Motion page places its frequent-interaction advice under custom motion and says the system already animates standard elements. Android's predictive back page agrees: back-to-home, cross-task and cross-activity animations are system animations. Decided in the delegated review.",
+  "evidence": "Apple HIG Motion (https://developer.apple.com/design/human-interface-guidelines/motion): \"In apps, generally avoid adding motion to UI interactions that occur frequently.\" and \"The system already provides subtle animations for interactions with standard interface elements.\"; the page introduces its best practices with \"If you design custom motion, follow the guidelines below.\" Android Developers, Add support for the predictive back gesture (https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture): \"System animations such as back-to-home, cross-task, and cross-activity now appear for apps that have opted in to the predictive back gesture\".",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Motion",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/motion"
+   }
+  ],
+  "source_pids": []
+ },
+ {
+  "id": "MOT-84",
+  "topic": "motion",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Reserve the View Transitions API for navigation-level changes, and use transitions or springs for anything the user can interrupt.",
+  "values": "@view-transition { navigation: auto } for cross-document moves. Toggles, drags, menus: CSS transitions. Support: same-document startViewTransition is Baseline since October 2025; cross-document @view-transition is limited availability (Chrome and Edge 126, Safari 18.2), same-origin only; Firefox adds it in 162, in beta as of 2026-12-08, so re-check its Baseline status once that ships.",
+  "why": "A view transition freezes the page into snapshots and cannot be retargeted mid-flight.",
+  "check": "Grep startViewTransition; each call site must be a route change or a one-shot layout change, never a toggle or drag handler.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "Freshness re-check (2026-12-08): MDN browser-compat-data now lists Firefox 162 for the @view-transition at-rule; Firefox 162 is in beta, so cross-document view transitions are still limited availability (web-features 3.49.0: not Baseline).",
+  "evidence": "MDN browser-compat-data css/at-rules/view-transition.json (https://github.com/mdn/browser-compat-data/blob/main/css/at-rules/view-transition.json): Firefox version_added \"162\"; browsers/firefox.json: 162 status \"beta\", release_date 2026-12-08. web-features 3.49.0, cross-document-view-transitions: baseline false. Fetched 2026-12-08.",
+  "evidence_links": [],
+  "source_pids": []
+ },
+ {
+  "id": "MOT-88",
+  "topic": "motion",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Choose view-transition variants with an attribute or transition type on the root, and give untyped back and forward navigation a default.",
+  "values": "html[data-vt=\"morph\"]::view-transition-old(card) { display: none }. Forward and back types set on the link or router call. Types (startViewTransition({ types }), :active-view-transition-type()): Chrome and Edge 125, Safari 18.2, Firefox 147, Baseline since 13 January 2026; the :active-view-transition selector alone is Safari 18 and Firefox 144; they are cleared when the transition ends and do not carry across documents.",
+  "why": "Pseudo-classes such as :not() cannot follow ::view-transition pseudo-elements, and browser history moves carry no type.",
+  "check": "Grep ::view-transition-*( selectors for trailing :not( or state pseudo-classes. Press the browser back button and confirm a sensible default plays.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "Freshness re-check (2026-12-08): Corrected against web-features: view-transition types shipped in Safari 18.2 and Firefox 147 (Baseline 13 January 2026); Safari 18 and Firefox 144 are the versions for the :active-view-transition selector, which the value had given for types.",
+  "evidence": "web-features 3.49.0 (the data behind MDN's Baseline badges), feature active-view-transition: api.ViewTransition.types and css.selectors.active-view-transition-type Baseline low since 2026-01-13 with Chrome 125, Firefox 147, Safari 18.2; css.selectors.active-view-transition since 2025-10-14 with Firefox 144, Safari 18.",
+  "evidence_links": [],
+  "source_pids": []
+ },
+ {
+  "id": "MOT-135",
+  "topic": "motion",
+  "file": "skills/plumb/rules/motion/authored-moments-scroll-and-loops.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Let a visitor's own input take over a self-playing product demo: stop the scripted playback and never overwrite what they set.",
+  "values": "The first press, key or focus inside the demo stops the script (the triggers are ours); a visible pause control as well (MOT-117); the demo plays only while visible and not under reduced motion; its buttons and tabs are real controls with real state; the art stays visible when playback stops",
+  "why": "A script that keeps driving the demo undoes what the visitor just did and takes control away from them.",
+  "check": "Let the demo play, then click a tab inside it: the script stops, the chosen tab stays selected, and nothing changes until the next input.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P270): MOT-117 requires a pause control, but nothing hands a self-playing demo to the visitor when they interact.",
+  "evidence": "Meng To (MengTo/Skills, agent-skills/web-design/painted-product-showcase/SKILL.md, line 26): \"Give the viewer a pause control and let manual interaction take precedence.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P270"
+  ]
+ },
+ {
+  "id": "MOT-136",
+  "topic": "motion",
+  "file": "skills/plumb/rules/motion/authored-moments-scroll-and-loops.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "While a modal is open or a critical task is under way, freeze any decorative motion that competes with it for attention.",
+  "values": "Ambient particles, loops and pointer-driven glows stop when the dialog opens and resume from their current state when it closes; a pointer-driven effect stays scoped to the active dialog surface while a modal is open (gradient-border-flashlight); reuse the offscreen and hidden-tab pause path (MOT-71)",
+  "why": "Movement behind a dialog or a task pulls the eye away from the one thing that needs attention.",
+  "check": "Open each modal over a section with ambient or pointer-driven motion; nothing behind the scrim moves until the modal closes.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P298): MOT-08 pauses an idle cue only during interaction; nothing pauses decoration still visible behind an open modal.",
+  "evidence": "Meng To (MengTo/Skills, agent-skills/web-design/ambient-section-particles/SKILL.md, line 74): \"Pause decorative motion while a modal or critical task in the section is active when it competes for attention.\"; gradient-border-flashlight/SKILL.md line 28 agrees: \"Scope to active dialog surfaces if the page uses modals.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P298"
+  ]
+ },
+ {
+  "id": "MOT-137",
+  "topic": "motion",
+  "file": "skills/plumb/rules/motion/deciding-what-moves.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "When people scrub across a page control, switch pages with no scroll animation, and animate the page change only on a tap.",
+  "values": "Scrub (press and drag along the dots): set each page instantly, as MOT-07 does for updates under ~100ms apart; tap beside the current dot: animated scroll to the next or previous page; UIKit reports tapping as a discrete and scrubbing as a continuous interaction (UIPageControl.InteractionState); web: scrollTo({ behavior: \"instant\" }) while scrubbing",
+  "why": "People scrub fast, and animating every step makes the view lag and flash.",
+  "check": "Drag quickly across the page dots while recording: each page appears on its first frame with no slide; tap beside the current dot: the page slides.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P159): Applies MOT-07's rule for closely spaced updates to scrubbable pagers, as Apple does.",
+  "evidence": "Apple HIG Page controls (https://developer.apple.com/design/human-interface-guidelines/page-controls): \"Use the animated scrolling transition only for tapping.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Page controls",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/page-controls"
+   }
+  ],
+  "source_pids": [
+   "P159"
+  ]
+ },
+ {
+  "id": "MOT-138",
+  "topic": "motion",
+  "file": "skills/plumb/rules/motion/springs-gestures-and-interruption.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "When building for Material 3 Expressive, move elements with its spring tokens: spatial springs for movement and size, effects springs for colour and opacity.",
+  "values": "Schemes: expressive overshoots and bounces into place; standard has minimal bounce and suits utilitarian products. Speeds: default for most motion and partial-screen surfaces such as bottom sheets; fast for small components such as switches and buttons; slow for full-screen animations. Effects springs never overshoot. On the web use springs where possible; for motion with no interruption or gesture, Material gives matching curves: expressive spatial fast cubic-bezier(0.42, 1.67, 0.21, 0.90) 350ms, default cubic-bezier(0.38, 1.21, 0.22, 1.00) 500ms, slow cubic-bezier(0.39, 1.29, 0.35, 0.98) 650ms; standard spatial cubic-bezier(0.27, 1.06, 0.18, 1.00) at 350, 500 and 750ms; effects in both schemes fast cubic-bezier(0.31, 0.94, 0.34, 1.00) 150ms, default cubic-bezier(0.34, 0.80, 0.34, 1.00) 200ms, slow cubic-bezier(0.34, 0.88, 0.34, 1.00) 300ms. Token values differ by device class (wearable, phone, tablet).",
+  "why": "One spring set covers transitions, gestures and interruptions, so motion stays consistent and retargets without jumping.",
+  "check": "In a Material 3 Expressive product, list each animated property: position, size and rotation use a spatial token, colour and opacity an effects token, and any web curve matches the conversion table.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P243): M3 Expressive replaced the easing system with springs; the canon had no rule for them. Values read first-hand on m3.material.io (notes/wp5-m3-site.md).",
+  "evidence": "Material Design 3, Motion physics system (https://m3.material.io/styles/motion/overview/how-it-works, content updated 2026-07-17): \"Use springs when possible, otherwise use curves that mimic the springs for animations without interruptions or gestures.\" and \"Most motion should use the default speed\".",
+  "evidence_links": [
+   {
+    "title": "Material Design 3: Motion physics system",
+    "url": "https://m3.material.io/styles/motion/overview/how-it-works"
+   }
+  ],
+  "source_pids": [
+   "P243"
+  ]
+ },
+ {
+  "id": "MOT-69",
+  "topic": "motion",
+  "tier": "must",
+  "basis": "research",
+  "text": "Keep native scrolling: never hijack the wheel, and derive scroll-linked state from scroll position alone.",
+  "values": "progress = scrollY / (scrollHeight - innerHeight). No preventDefault on wheel. At most one smooth-scroll engine, and at most 1-2 pinned sections per page. Stage: position: sticky inside a tall track. One scroll-linked pattern per page, on structural elements only. No scroll story on docs, dashboards, forms or readers. Where a scene damps its render progress for weight, Meng To's scroll-worlds recipe takes the navigation highlight, progress rail, chapter labels and control availability from the exact scroll position, and uses the damped value only for the camera and other visuals.",
+  "why": "Scripted scroll breaks keyboard scrolling, anchors, restoration and every user's learned sense of speed.",
+  "check": "Grep wheel listeners with preventDefault and accumulated delta counters; test Space, Page Down, Home, anchor links and back-navigation restoration.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (Q105): Adds the damped-scene case of deriving state from scroll position alone, as Meng To's guidance; the must rule's requirement and check are unchanged.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/build-threejs-scroll-worlds/demo/PROMPT.md` L33 (commit 6f5ed48): \"Chapter links and the right rail scroll to exact anchors and follow exact progress, not the damped camera.\"; `references/realtime-architecture.md` L308: \"discrete interaction availability: exact progress range, no damping.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "Q105"
+  ]
+ },
+ {
+  "id": "MOT-74",
+  "topic": "motion",
+  "tier": "must",
+  "basis": "consensus",
+  "text": "Under reduced motion, show authored sequences, scroll-scrubbed timelines and demos as a designed final frame.",
+  "values": "Bypass smooth scrolling and scrubbed timelines. Demos: the payoff frame, never a mid-change frame. Marquee: static wrapped list. Pinned narrative: stacked document, class applied before paint, return before any animation code runs. Meng To's scroll-worlds recipe treats a scroll-driven 3D camera this way: it holds the authored pose of the chapter in view and changes pose at chapter boundaries, snapping to the nearest camera waypoint with stagger and blur removed. Clear inline animation styles (GSAP clearProps). No carousel auto-advance. Give each moment the same still on phones under 640px.",
+  "why": "A shortened animation is still motion; the user asked for the result without the journey.",
+  "check": "With Reduce Motion on, load each marketing page: hero, pinned sections and demos render their end state and nothing auto-plays.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (Q106): Names the scroll-driven 3D camera, the common 3D case of a scrubbed timeline, as Meng To's guidance; the must rule's check is unchanged.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/build-threejs-scroll-worlds/demo/PROMPT.md` L36 (commit 6f5ed48): \"On reduced motion, snap to the nearest camera waypoint and remove stagger/blur.\"; `references/quality-and-qa.md` L184: \"Under reduced motion, snap to designed chapter frames\".",
+  "evidence_links": [],
+  "source_pids": [
+   "Q106"
+  ]
+ },
+ {
+  "id": "MOT-112",
+  "topic": "motion",
+  "tier": "must",
+  "basis": "consensus",
+  "text": "Recalculate scroll trigger positions after images, fonts or injected content change the layout, and create triggers in page order.",
+  "values": "ScrollTrigger.refresh() after load and document.fonts.ready; refreshPriority when creation order differs from page order. Hand-rolled: re-render on scroll, resize, pageshow, load and fonts.ready. Meng To's scroll-worlds reference does not re-measure on touch browsers when only the viewport height changes and width and orientation stay the same (the URL bar showing or hiding), and re-measures on a width change, an orientation change, inserted content and a font swap. Our condition: skip height-only resizes only where sections are sized in svh or fixed units (LAY-61), so a height-only change does not move them.",
+  "why": "Start and end offsets are measured once, so any later layout shift makes scenes fire early or late.",
+  "check": "Throttle the network so images load late, then scroll; each scene must start at its intended position. Restore the page from back-forward cache and check again.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (Q110): Adds Meng To's exception for height-only resizes from the mobile URL bar as attributed guidance, with our svh condition; the must rule's requirement and check are unchanged.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/build-threejs-scroll-worlds/references/realtime-architecture.md` L210 (commit 6f5ed48): \"Ignore touch-browser URL-bar height noise when width and orientation are unchanged.\"; L415: \"Ignore height-only touch-browser resizes; rebuild on width/orientation change.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "Q110"
+  ]
+ },
+ {
+  "id": "MOT-113",
+  "topic": "motion",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Give each scene of a scroll story a resting plateau, and make something move from the first pixel of every segment.",
+  "values": "Dwell about 1.15 screens per scene, about 0.85 screens of travel between scenes; first change begins at about 1% of the segment. Pinned hero: 100-200vh (80-120vh on phones); main layer scales or moves at least 15%. No scroll-snap. On coarse pointers and narrow screens, multi-step pinned sequences (word-by-word reading, counters, catalogues, sticky stacks) become ordinary stacked sections with at most a simple reveal per section, and only the short phone-sized pinned hero above stays (Meng To's editorial-portfolio-chapters article); under reduced motion MOT-74's stills apply instead. When the scroll viewport is under 450px tall, such as a phone in landscape, nothing pins and the scenes stack in their final, interactive states (Meng To's scroll-scrubbed-object-handoff gates its pinned scene on a 450px height; applying the gate to the phone hero as well is our choice).",
+  "why": "A plateau gives a natural stop without scroll-snap, and dead scroll makes the page feel stuck.",
+  "check": "Scroll one wheel notch at a time through the story; every notch produces a visible change or sits inside a plateau no longer than about one screen. On a phone, no section other than the hero is pinned. At 800x400, no section is pinned.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q120): MOT-113 sizes a phone pin but never says to drop long pins on touch screens; the article says so in several chapters. WP5 third-round reading (Q209): MOT-113 drops long pins on touch and narrow screens but not on short ones; adds Meng To's 450px height gate.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/editorial-portfolio-chapters/ARTICLE.md` L54 (commit 6f5ed48): \"Touch layouts should use natural flow and a lightweight section reveal instead of a long pin.\"; L112: \"Mobile uses ordinary stacked sections.\" Meng To, MengTo/Skills `agent-skills/web-design/scroll-scrubbed-object-handoff/references/handoff.js` L87 (commit 6f5ed48): \"const active=!reduced.matches && page.clientHeight>=450;\"; L108-116 set every scene to its final state and leave the controls usable when the gate is off.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q120",
+   "Q209"
+  ]
+ },
+ {
+  "id": "MOT-115",
+  "topic": "motion",
+  "tier": "consider",
+  "basis": "opinion",
+  "text": "Build a marquee by translating exactly half a duplicated track including half a gap, and pause it with animation-play-state.",
+  "values": "translate: calc(-50% - var(--gap) / 2); linear; infinite. Pause on hover and focus-within on the track. Customer logos stay still; a marquee may carry plain words. Put inert on the duplicated half of the track, and on any visual clone such as a frozen copy used in a scroll hand-off, so its text is not read twice and its links take no focus. Meng To's editorial-portfolio-chapters article asks the same of a hand-off clone (mark it aria-hidden and take its controls out of the tab order); we do both with inert, because aria-hidden on focusable content breaks A11-13.",
+  "why": "Any other distance produces a visible jump at the seam, and removing the animation to pause resets its position.",
+  "check": "Watch the seam at 0.25x for a jump. Hover: the track stops in place and resumes from the same position. Tab through the marquee: each link is reached once.",
+  "unless": "MOT-08 advises against marquees; this applies only when one is required.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q121): No rule hides a marquee's duplicated half or a hand-off clone; the source states the aim and A11-13 decides the mechanism.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/editorial-portfolio-chapters/ARTICLE.md` L80 (commit 6f5ed48): \"Clone only the visual final state needed for the handoff, mark the clone `aria-hidden`, and remove its controls from tab order.\"; L70: \"cloned handoff content is `aria-hidden`\".",
+  "evidence_links": [],
+  "source_pids": [
+   "Q121"
+  ]
+ },
+ {
+  "id": "MOT-48",
+  "topic": "motion",
+  "tier": "must",
+  "basis": "std",
+  "text": "Set final state in code directly, and never rely on an animation-end event for correctness.",
+  "values": "If unmount must wait for an exit, back it with a one-shot timer of exit duration + 100ms. transitionend never fires when the transition is cancelled, the property is removed, or display becomes none. Meng To's fire-paper-loader resolves each wait on requestAnimationFrame at once while document.hidden is true, because a background tab runs no animation frames and the page build would stall behind them: the same hazard as an end event that never fires.",
+  "why": "End events do not fire when an animation is interrupted, skipped by reduced motion or throttled in a background tab.",
+  "check": "Grep animationend, transitionend and onAnimationComplete; no state update, focus move or unmount may depend on them alone. Test with animations disabled.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (Q125): Adds the hidden-tab case of waiting on animation frames as Meng To's guidance; the must rule's requirement and check are unchanged.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/fire-paper-loader/demo.html` L1101 (commit 6f5ed48): \"if (document.hidden || now - lastYield < (here ? 45 : 90)) return Promise.resolve();\"; its `PROMPT.md` L16: \"Hidden tab: no waiting.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "Q125"
+  ]
+ },
+ {
+  "id": "MOT-114",
+  "topic": "motion",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Enable smooth scrolling only under a no-preference motion query and fine pointers, and set scroll-behavior: auto where script drives scroll position.",
+  "values": "@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }. Jump instantly for distances beyond one viewport height. Library: lerp about 0.08, driven from the animation ticker, off under (pointer: coarse). A script-driven scroll stops on wheel, touchstart and any scrolling key (arrows, Page Up and Down, Home, End, Space), and the page stays where the user took over (Meng To's horizontal-scroll-scenes; INT-54 says the same for a chat glide).",
+  "why": "Smoothed scrolling can cause motion sickness and fights touch momentum, and two smoothing systems double the lag.",
+  "check": "Enable Reduce Motion and click an in-page anchor: the page jumps. Grep for scroll-behavior: smooth on pages that also load a smooth-scroll library. Start an anchor glide and wheel during it: the glide stops at once and does not resume.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q127): MOT-114 covers when to smooth-scroll, not handing control back the moment the user scrolls.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/horizontal-scroll-scenes/demo.html` L588 (commit 6f5ed48): \"addEventListener('wheel', () => { if (glide || S.glideTo >= 0) stopGlide(); }, {passive: true});\"; L589-590 do the same for touchstart and the Arrow, Page, Home, End and Space keys, and `PROMPT.md` L15 says \"Wheel, touch or nav key cancels.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "Q127"
+  ]
+ },
+ {
+  "id": "MOT-134",
+  "topic": "motion",
+  "tier": "should",
+  "basis": "std",
+  "text": "Stop carousel auto-rotation when focus enters or the pointer hovers, and put a stop button first in its tab order.",
+  "values": "Rotation does not resume after focus unless the user restarts it. The button is a native button whose label names the next action, such as Stop slide rotation; no aria-pressed. While slides advance on their own, the element wrapping them has aria-live=\"off\"; once rotation stops, set it to polite, so only changes the visitor causes are announced (APG carousel pattern, where this wrapper is optional and also carries aria-atomic=\"false\"). We apply the same to a self-playing story or demo. Meng To's paper-cinder-transition shows the failure: it writes every automatic chapter change to a polite status region.",
+  "why": "The APG carousel pattern requires it so keyboard, pointer and assistive technology users can all halt the movement.",
+  "check": "Tab into the carousel: rotation stops and the first stop is the rotation button. Hover: rotation stops. With a screen reader on, let it rotate through three changes and hear nothing; press Next and hear the new slide once.",
+  "unless": "Carousels that never rotate on their own.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q203): Nothing in the canon covers live regions during automatic rotation; adds APG's off-while-rotating, polite-otherwise setting and extends it to self-playing stories as our choice.",
+  "evidence": "WAI-ARIA Authoring Practices Guide, Carousel pattern (https://www.w3.org/WAI/ARIA/apg/patterns/carousel/): an optional element wrapping the slides has aria-atomic false and aria-live \"off: if the carousel is automatically rotating.\"; polite if it is not. Meng To, MengTo/Skills `agent-skills/web-design/paper-cinder-transition/demo.html` L839 (commit 6f5ed48): \"document.getElementById('live').textContent = `Chapter ${to + 1} of ${CHAPTERS.length}\"; L88 makes #live a polite status region, and L877 moves to the next chapter on its own after 1.4 to 2.6s at rest, until the first input.",
+  "evidence_links": [
+   {
+    "title": "WAI-ARIA Authoring Practices Guide: Carousel (Slide Show or Image Rotator) Pattern",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"
+   }
+  ],
+  "source_pids": [
+   "Q203"
+  ]
+ },
+ {
+  "id": "MOT-81",
+  "topic": "motion",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Convert per-frame smoothing factors to time-based damping so motion matches at every refresh rate.",
+  "values": "k = 1 - Math.pow(1 - 0.055, dt * 60); x += (target - x) * k Equivalent: x += (target - x) * (1 - Math.exp(-dt / tau)), tau 0.1-0.3s, dt taken from frame timestamps and clamped to 1/30s. Under reduced motion, a pointer-driven reveal that is content and stays sets k to 1, so the value sits on its target with no trailing ease, as A11-58 keeps a drag 1:1 (Meng To's reveal-ink-on-hover and pollen-pointer-trail); a decorative pointer trail is not loaded at all (PRF-57).",
+  "why": "A fixed per-frame lerp runs twice as fast on a 120Hz display as on a 60Hz one.",
+  "check": "Grep x += (target - x) * constant inside requestAnimationFrame loops; compare the result at 60Hz and 120Hz. With reduced motion on, move the pointer and stop: the effect stops on the same frame.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q217): MOT-81 holds the damping formula but not its reduced-motion setting; adds Meng To's smoothing factor of 1.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/reveal-ink-on-hover/demo/index.html` L19 (commit 6f5ed48): \"const f=reduced.matches?1:1-Math.exp(-dt/65);\"; `pollen-pointer-trail/demo/index.html` L117 sets its damping factor to 1 the same way.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q217"
+  ]
+ },
+ {
+  "id": "MOT-83",
+  "topic": "motion",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Play an entrance only the first time content appears; never replay it on re-render, state restore, cached views or route swaps.",
+  "values": "Presence wrappers: initial={false} at route and state-swap level. Chat history present at first render mounts with no entrance. Hero sequence: first entry only. A one-shot entrance that scrolls out of view before it ends jumps to its final state and frees its canvas; it neither pauses nor replays on return (Meng To's paint-ink-on-scroll).",
+  "why": "A replayed entrance tells the user something new arrived when nothing did.",
+  "check": "Navigate away and back, switch tabs and trigger a re-render while recording; content already seen must not fade or slide in again. Start an entrance, scroll past before it ends, then scroll back: it is finished and does not play again.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q221): No rule says what an unfinished one-shot entrance does when it leaves the viewport; adds Meng To's jump to the end state.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/paint-ink-on-scroll/demo/assets/painted-drawings.js` L128 (commit 6f5ed48): \"if(entered)finish();\"; L126-129 call finish() when a started drawing leaves the preparation band, and finish() (L98-101) cancels the frame loop and drops the print canvas; L118-119: \"Once painted it stays dry on return visits.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "Q221"
+  ]
+ },
+ {
+  "id": "MOT-109",
+  "topic": "motion",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Decide for each scroll effect whether scroll position scrubs it or triggers it, and never mix both on one property.",
+  "values": "Scrubbed: progress = clamp((y - start) / (end - start), 0, 1). GSAP: scrub or toggleActions, never both; numeric scrub is catch-up seconds. One continuous narrative: one master timeline, not per-section triggers. For scrubbed text, end is at most about a quarter of the viewport height past start, so a title resting anywhere above the bottom quarter is fully revealed (Meng To's scroll-scrubbed-object-handoff starts at 97.5% of the viewport height and runs for the smaller of 25% of that height and 88% of the element's height, with a 106px floor). A11-42 still sets the contrast of words not yet revealed.",
+  "why": "Two clocks writing one property fight, which shows as jitter and snapping when the scroll direction reverses.",
+  "check": "Grep ScrollTrigger configs containing both scrub and toggleActions. Scroll up and down across the trigger point quickly; the value must not jump. Stop scrolling with the heading at mid-viewport: it is fully revealed.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q225): Bounds where unfinished scrubbed text can rest, from Meng To's reveal range.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/scroll-scrubbed-object-handoff/references/engraving.js` L67 (commit 6f5ed48): \"const amount=clamp((height*.975-y)/Math.min(height*.25,Math.max(106,box.height*.88)));\"; L66: \"The reveal finishes early enough to read a title from the bottom of a laptop.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "Q225"
+  ]
+ },
+ {
+  "id": "MOT-139",
+  "topic": "motion",
+  "file": "skills/plumb/rules/motion/authored-moments-scroll-and-loops.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Put a skip link just before a long pinned or scroll-scrubbed sequence, pointing to the content that follows it.",
+  "values": "A link ahead of the sequence, visually hidden until focused, whose href points to the first content after it (Meng To's scroll-scrubbed-visual-sequence: \"Skip sequence\" ahead of a 380vh pinned section, as the first focusable element on the page). A11-06 covers chrome before main; this link covers a sequence inside it.",
+  "why": "A pinned sequence holds several screens of scrolling, and a visitor paging through it by keyboard has no quicker way to the content after it.",
+  "check": "Tab to the sequence: a skip link shows, and Enter lands on the content after it.",
+  "unless": "The sequence already renders as stacked sections or a still (MOT-74, MOT-113).",
+  "change": "added",
+  "reason": "WP5 third-round reading (Q212): No rule offers a way past a long pinned sequence; adds a skip link before it, outside the WCAG 2.4.1 rule.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/scroll-scrubbed-visual-sequence/demo/index.html` L98 (commit 6f5ed48): \"<a class=\"skip\" href=\"#after\">Skip sequence</a>\"; L25-26 keep it off screen until focused, L32 sets the sequence to 380vh, and #after (L136) is the section that follows it.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q212"
+  ]
+ }
+]

@@ -1,0 +1,37 @@
+[
+ {
+  "id": "PRO-17",
+  "topic": "process",
+  "tier": "consider",
+  "basis": "consensus",
+  "text": "Find a preference by showing two renders of the same content that differ in exactly one property.",
+  "values": "Same content, same size, one variable. Ask which they would keep and why. Separate task requirements from taste choices. Show options without style names or rationales first, collect the reaction, then reveal the reasoning.",
+  "why": "People cannot answer abstract taste questions reliably but can pick between two concrete renders.",
+  "check": "For each preference question, diff the two renders: same content, same size, exactly one property differs. The ask is which to keep and why. Style names and rationales are revealed only after the reaction is collected; task requirements are marked separately from taste.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check verifies the single-variable setup and the reveal order the rule states."
+ },
+ {
+  "id": "PRO-116",
+  "topic": "process",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "After a comp or reference is approved, keep its topology and exact words, and build unseen sections inside its system.",
+  "values": "Do not tighten generous spacing, swap distinctive sections for generic rows, flatten type or reintroduce nested boxes. Extract first: visible text, type relationships, spacing between each pair of elements, radius logic, border and shadow use. Fix differences in order: largest type size and weight, line height and tracking, ink levels, hairlines and radii, spacing, states and timing. Never rasterise UI text or controls. Where the reference shows no evidence for an interaction, mark it missing and invent nothing. Meng To's rebuild prompts ask for a faithful copy that is also responsive, keyboard accessible and stable under reduced motion, so fidelity covers the reference's look and behaviour, never its defects. Our addition: before rebuilding, list the reference's failures against the accessibility floor (SYS-23) and the performance rules, such as content hidden until script runs, no focus styles, no reduced-motion path, unnamed controls and uncapped canvases, and fix each in the rebuild.",
+  "why": "Keeping the palette while redrawing the layout is a second art direction that nobody approved.",
+  "check": "Overlay build and comp at the same size; region boxes align and the copy matches word for word. The list of the reference's failures exists, and the rebuild passes each item on it.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q103): PRO-116 says what to keep from a reference but not that its defects are excluded; adds a defect list made before rebuilding.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/agency-grid-layout-minimal/demo/PROMPT.md` L35 (commit 6f5ed48): \"Make the result responsive from mobile to desktop, keyboard accessible, and stable when reduced motion is enabled.\"; L32 asks to \"Match the reference's composition, information density, type scale, spacing rhythm\", and the same line is in all 35 Neuform rebuild prompts.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q103"
+  ]
+ }
+]

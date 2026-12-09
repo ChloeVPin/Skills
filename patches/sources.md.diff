@@ -1,0 +1,27 @@
+--- a/docs/sources.md
++++ b/docs/sources.md
+@@ -43,6 +43,7 @@
+ | Thomas Ricouard (Dimillian) | [dimillian/skills](https://github.com/dimillian/skills) | MIT | 10 | Authority is SwiftUI engineering on Apple platforms, not web UI or visual design; use for SwiftUI patterns and performance only. Half the re |
+ | Edenspiekermann (commit author Chris Goebel, @edenspiekermann.com address) | [edenspiekermann/Skills](https://github.com/edenspiekermann/Skills) | No licence file | 6 | Three short Figma workflow skills (apply, audit, fix design-system drift), no licence file and one commit; attribution to the agency rests o |
+ | Pasquale Vitiello | [pasqualevitiello/plotter](https://github.com/pasqualevitiello/plotter) | MIT | 5 | Illustration grammar for one visual style, with evals and a careful ATTRIBUTION.md. Narrow: little general UI/UX guidance. |
++| Anthony Fu (antfu) | [antfu/design](https://github.com/antfu/design) | MIT | 0 | His own hand-built devtools UI written up as a system; scoped to Vue 3 and UnoCSS. Package-coupled token and component rules are opinion unless generalised. Named in disagreements only (TYP-45). |
+ 
+ ## Tier B
+ 
+@@ -70,6 +71,8 @@
+ | Nick Villapiano | [nvillapiano/component-contracts-figma](https://github.com/nvillapiano/component-contracts-figma) | No licence file | 3 | His employment at One North is self-stated in the README (LinkedIn link, not read). README says the output was 'generated with Figma MCP + C |
+ | Enes Ozturk | [enesozturk/dimensional-drawing](https://github.com/enesozturk/dimensional-drawing) | MIT | 3 | Record is in React Native engineering, adjacent to design. The skill produces spec-sheet drawings; it measures UI but states few rules. No e |
+ | Oğuz Bülbül | [moguzbulbul/blueprint-animation](https://github.com/moguzbulbul/blueprint-animation) | CC BY-NC 4.0 | 2 | Licence is CC BY-NC 4.0: non-commercial only, so check before reusing any text. One skill for a before/after explainer animation; technique  |
++| 's13k' (s0xDk) | [s0xDk/refactoring-ui-skill](https://github.com/s0xDk/refactoring-ui-skill) | MIT | 0 | Attributed restatement of the book Refactoring UI (Wathan and Schoger); the MIT licence excludes the book, which was not read. Author's record is creative coding. Named in disagreements only (LAY-01). |
++| Dipesh (diip3sh) | [diip3sh/feel](https://github.com/diip3sh/feel) | MIT | 0 | Self-reported design engineer at Originkit. Original physics-only motion runtime with a test rig and an audit script; rejects fixed durations. Vocabulary file not read. Named in disagreements only (MOT-12). |
+ 
+ ## Tier C
+ 
+@@ -103,6 +106,7 @@
+ | 'tylerj' (tjcages) | [tjcages/linear](https://github.com/tjcages/linear) | MIT | 3 | Out of scope for UI/UX: it is project-tracking process for the Linear app, not Linear-style interface design. 'A proven methodology' is asse |
+ | 'cyw' (oso95) | [oso95/scroll-world](https://github.com/oso95/scroll-world) | MIT | 3 | No real name or design record. One skill reproducing a single scroll-flight effect seen on another site. |
+ | Sam Yost (samyost1) | [samyost1/3dicon](https://github.com/samyost1/3dicon) | MIT | 2 | No verifiable record. A generation pipeline for animated icons; contains no design rules to back. |
++| Appllama (Antmind Ventures Pvt Ltd) | [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills) | MIT | 0 | No named practitioner; the skill leads to a paid MCP product. Original Expo and React Native navigation and motion laws, unchecked against platform docs. Named in disagreements only (MOT-02). |
+ 
+ ## Primary references
+ 
