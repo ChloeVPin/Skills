@@ -1,0 +1,487 @@
+[
+ {
+  "id": "A11-96",
+  "topic": "accessibility",
+  "tier": "consider",
+  "basis": "opinion",
+  "text": "Fix audit findings in a fixed order, starting with accessible names and keyboard access.",
+  "values": "Order: names, keyboard access, focus and dialogs, semantics, forms and errors, announcements, contrast and states, media and motion.",
+  "why": "Names and keyboard access block whole flows, while later items degrade them.",
+  "check": "Order the audit findings by the stated sequence (names, keyboard access, focus and dialogs, semantics, forms and errors, announcements, contrast and states, media and motion). Any finding that blocks a core flow outright is marked as the exception and scheduled first; the rest keep the order.",
+  "unless": "A finding blocks a core flow outright; fix that first.",
+  "change": "corrected",
+  "reason": "consider rule had no check; the check verifies the fix list follows the rule's stated order with its stated exception."
+ },
+ {
+  "id": "A11-85",
+  "topic": "accessibility",
+  "tier": "must",
+  "basis": "std",
+  "text": "Let users turn off or extend every time limit, and never auto-dismiss content that holds an action.",
+  "values": "WCAG 2.2.1 (A): let users turn the limit off, adjust it to at least 10 times the default, or extend it at least 10 times after a warning that leaves 20 seconds to respond. Session expiry warns first and offers more time. One-time-code entry has no short timeout. Toasts with an action stay until dismissed. Sensitive fields offer a show and hide toggle.",
+  "why": "People using switch access, screen readers or magnifiers need several times longer to read and respond.",
+  "check": "List every setTimeout that hides UI or ends a session: each has a pause, extend or persist path. For controls that fade during playback, move the pointer, tap, and press Tab in turn: each brings them back.",
+  "unless": "The limit is essential, as in a live auction, or is longer than 20 hours. Controls that fade or minimise while content plays or is read, such as video playback controls or a minimised toolbar, when pointer movement, a tap, a key press or keyboard focus brings them back and they stay while hovered or focused.",
+  "change": "corrected",
+  "changed_fields": [
+   "check",
+   "unless"
+  ],
+  "reason": "Decided 2026-12-08 in the delegated review of must-rule maybes (open-questions.md, 'Must-rule maybes'; proposals-triage.md P219). As written, \"never auto-dismiss content that holds an action\" banned the fading controls of every video player. The exception holds only when any input brings them back; the touch, key and focus triggers come from A11-27 (must/std).",
+  "evidence": "Apple HIG Pointing devices (https://developer.apple.com/design/human-interface-guidelines/pointing-devices): \"Let people use the pointer to reveal and hide controls that automatically minimize or fade out.\" Its examples are the minimised Safari toolbar and full-screen video playback controls. A11-27 requires focus and touch triggers for hover-revealed actions (WCAG 2.1.1)."
+ },
+ {
+  "id": "A11-15",
+  "topic": "accessibility",
+  "tier": "must",
+  "basis": "std",
+  "text": "Expose every visual state as a programmatic state: expanded, pressed, selected, current, sorted, invalid.",
+  "values": "WCAG 4.1.2 (A). aria-expanded on disclosure and menu buttons; aria-pressed on toggles; aria-selected on tabs; one aria-current per navigation group; aria-sort on sortable column headers. Pair aria-expanded with aria-controls naming the region. aria-checked may be \"mixed\"; a native checkbox exposes mixed through input.indeterminate = true. Apple HIG suggests the mixed state for a parent checkbox whose group holds differing states; aria-current takes page, step, location, date, time or true. A list of toggle buttons marks the active one with aria-pressed inside role=\"group\" with aria-labelledby.",
+  "why": "A state shown only through styling does not exist for a screen reader user.",
+  "check": "Toggle each control and confirm the attribute value changes in the DOM along with the visual state.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P194): A11-15 allowed the mixed state but never said when a parent checkbox must show it; Apple ties it to children whose states differ. Delegated review of must-rule refinements: soften; The rule requires exposing whatever state is shown; saying a parent checkbox must show mixed whenever its children differ dictates the visual state itself, which neither the rule text nor WCAG 4.1.2 asks for. Kept the indeterminate technique (it is how a native checkbox exposes mixed) and turned Apple's 'when' into attributed guidance.",
+  "evidence": "Apple HIG Toggles (https://developer.apple.com/design/human-interface-guidelines/toggles): \"show a mixed state when the subordinate checkboxes have different states\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Toggles",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+   }
+  ],
+  "source_pids": [
+   "P194"
+  ]
+ },
+ {
+  "id": "A11-20",
+  "topic": "accessibility",
+  "tier": "must",
+  "basis": "std",
+  "text": "Write alt text by purpose: empty for decoration, the meaning for information, the action for linked or button images.",
+  "values": "WCAG 1.1.1 (A). alt=\"\" for decorative; alt=\"Search\" for a magnifier button; the exact words for an image of text; a summary plus nearby data for complex images. Where a caption or label sits beside the image, Apple HIG suggests the alt carry only what the image itself adds, not the caption again. Render content images with img, since CSS backgrounds have no alt.",
+  "why": "Alt text replaces the image, so it must carry what the image contributes and nothing else.",
+  "check": "document.querySelectorAll('img:not([alt])') is empty; no alt starts with \"image of\" or repeats a file name.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P240): Neither A11-20 nor VIS-14 stopped alt text from repeating an adjacent caption, which a screen reader then reads twice; Apple asks for only what the image itself conveys. Delegated review of must-rule refinements: soften; WCAG 1.1.1 does not fail alt text for repeating a caption; the source is Apple guidance on describing only what the image conveys. Useful, and in line with the rule's why, so it stays in values as attributed advice, but the new fail condition comes out of check.",
+  "evidence": "Apple HIG VoiceOver (https://developer.apple.com/design/human-interface-guidelines/voiceover): \"Because VoiceOver helps people understand the interface surrounding images too, such as nearby captions, describe only the information the image itself conveys.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: VoiceOver",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/voiceover"
+   }
+  ],
+  "source_pids": [
+   "P240"
+  ]
+ },
+ {
+  "id": "A11-25",
+  "topic": "accessibility",
+  "tier": "should",
+  "basis": "practice",
+  "text": "When splitting text into spans for animation, keep one unsplit accessible copy of the text and hide the fragments.",
+  "values": "aria-label with the full string on the parent only when its role takes a name, such as a heading, link or button; on p, div or span, whose roles take none (A11-14), put the full string in a visually hidden copy (A11-21) beside the fragments instead; aria-hidden=\"true\" on each fragment only while that unsplit copy exists. Never split links or inline markup, and keep the text visible without JavaScript. Build the spans by walking text nodes with a TreeWalker; never rewrite innerHTML. Skip script, style and form controls. When text is split into word spans, leave the space between words as a text node, as TYP-108 says for letter splitting; margin or padding never stands in for it, or copied text and find-in-page run the words together (the Neuform demo pages in Meng To's recipes give each word span a right margin in place of the space).",
+  "why": "Screen readers announce each span separately, so split headlines are read letter by letter.",
+  "check": "Read the split element in the accessibility tree: one node carries the full sentence, and no aria-label sits on a p, div or span. Select the split text, copy and paste it: the words are separated by spaces.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "text",
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P273): A11-25 put aria-label on any parent, which a paragraph or generic element cannot carry; it now names the roles that take a label and uses a visually hidden copy for the rest, as Meng To's recipe keeps one untouched text source. WP5 third-round reading (Q116): TYP-108 keeps the spaces between letter-split words; A11-25 did not say it for word splitting.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/scroll-scrubbed-word-reveal/SKILL.md` L12: \"Keep one untouched accessible text source in the DOM.\"; that p, div and span take no aria-label is A11-14's position, not the recipe's. Meng To, MengTo/Skills `agent-skills/web-design/company-logos/demo/index.html` L535 (commit 6f5ed48): \"outer.className = 'masked-word mr-[0.25em]';\"; decoded copy of the demo page; the spans come from a whitespace split with no space left between them.",
+  "evidence_links": [],
+  "source_pids": [
+   "P273",
+   "Q116"
+  ]
+ },
+ {
+  "id": "A11-31",
+  "topic": "accessibility",
+  "tier": "should",
+  "basis": "std",
+  "text": "Draw the focus ring as a solid outline at least 2px thick, offset 2px, shown instantly with no transition.",
+  "values": "WCAG 2.4.13 (AAA) asks for an indicator area at least equal to a 2 CSS px thick perimeter of the component. outline: 2px solid; outline-offset: 2px. Outlines follow border-radius in current browsers (Safari from 16.4). Where a ring is drawn with box-shadow, write outline: 2px solid transparent, not outline: none: forced colours drop box-shadow and paint the transparent outline in a system colour, which keeps the outline this rule's exception asks for (SUR-18 does the same for borders). This is our addition; Hallmark shows the failure: its dusk, refract, specimen and vantage themes remove the outline and draw focus with box-shadow alone.",
+  "why": "A thick offset outline stays visible on any fill and survives forced-colours mode, where box-shadows disappear.",
+  "check": "Inspect :focus-visible computed style: outline-style solid, outline-width >= 2px; no transition on outline. For rows that show focus as a highlight, the focused fill differs from the unfocused row by 3:1 or more and from the selected fill. Emulate forced-colors: active and Tab to each field: a ring shows.",
+  "unless": "Text fields may show a border colour change plus a soft 3px ring, and items inside a list, listbox, menu or grid a full-row highlight at 3:1 against the unfocused row and distinct from selection, provided an outline remains in forced colours.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check",
+   "unless"
+  ],
+  "reason": "WP5 adoption (P217): Apple uses a focus ring for fields and a full-row highlight in lists and collections, as web listboxes and menus already do; the unless now allows that highlight with its contrast and forced-colours conditions. WP5 third-round reading (Q131): A11-31's exception requires an outline in forced colours but named no way to keep one under a box-shadow ring.",
+  "evidence": "Apple HIG Focus and selection (https://developer.apple.com/design/human-interface-guidelines/focus-and-selection): \"In general, use a focus ring for a text or search field, but use a highlight in a list or collection.\" Hallmark, nutlope/hallmark `site/themes/vantage/style.css` L200 (commit 04977e1): \".field-row input:focus, .field-row select:focus { outline: none; box-shadow: inset 0 0 0 var(--rule-hair) var(--color-accent),\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Focus and selection",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/focus-and-selection"
+   }
+  ],
+  "source_pids": [
+   "P217",
+   "Q131"
+  ]
+ },
+ {
+  "id": "A11-42",
+  "topic": "accessibility",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Measure contrast on the real surface, at the rendered size and weight, for every state and theme.",
+  "values": "Check default, hover, active, selected and error states; text on images and translucent or blurred surfaces; light and dark themes. Report each failure as measured ratio against required ratio. On translucent or blurred panels measure against the brightest region of the backdrop, and add a scrim under the text when it fails. On textured or gradient surfaces measure the rendered result. Automated engines skip text over images and gradients, so check those by hand. Scroll-scrubbed text can come to rest at any scroll position, so words not yet revealed meet the text contrast floor too: dim them no lower than 4.5:1 (3:1 for large text) and reveal to full ink. A blend mode is not a scrim: text set with mix-blend-mode (difference, exclusion and the like) over media takes a different colour over each tone, and contrast tools cannot compute it, so we work out or sample the blended colour over each region the text crosses and hold each to the text ratio (COL-22). Meng To's editorial-portfolio-chapters demo shows the failure: its difference-blended headline crosses a multi-tone hero.",
+  "why": "A pair that passes on white can fail on a tinted card, on hover, over an image or in dark mode.",
+  "check": "For each text token list every background token it can sit on and compute each ratio. Stop a scroll-scrubbed reveal halfway and measure the dimmest unrevealed word. For blended text, sample the rendered text and its ground in the lightest and darkest regions it crosses.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P276): A reader can stop mid-passage, so the dimmed words of a scrubbed reveal are a resting state that A11-42 already covers; this says so. Meng To lets them sit at 0.12-0.3 opacity, which the canon does not accept. WP5 third-round reading (Q123): A11-42 measures rendered contrast but did not name blended text, which contrast tools cannot compute.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/scroll-scrubbed-word-reveal/SKILL.md` L67: \"Verify contrast in both the hidden and final states\"; the same line says \"hidden words may be quiet\" and L44 sets hidden opacity at 0.12-0.3, so the recipe checks only the final text against the floor. Meng To, MengTo/Skills `agent-skills/web-design/editorial-portfolio-chapters/demo/index.html` L10 (commit 6f5ed48): \"letter-spacing:-.09em;text-align:center;mix-blend-mode:difference}\"; the declaration block is the hero h1's.",
+  "evidence_links": [],
+  "source_pids": [
+   "P276",
+   "Q123"
+  ]
+ },
+ {
+  "id": "A11-45",
+  "topic": "accessibility",
+  "tier": "should",
+  "basis": "std",
+  "text": "Test in forced-colours mode and keep system colours; never set forced-color-adjust: none on controls.",
+  "values": "@media (forced-colors: active) { … }; system colours such as Highlight, ButtonText, CanvasText. Colours are replaced with system colours, box-shadow and text-shadow are forced to none, and gradient backgrounds are removed, so state needs a border or outline. Example: [aria-selected=\"true\"] { outline: 2px solid Highlight; outline-offset: -2px }; .button { border: 2px solid currentColor }; .card { border: 1px solid CanvasText }; links underlined. Draw icons as inline SVG in currentColor. Consider hiding decorative canvas, WebGL and shader layers under forced-colors: active and prefers-reduced-transparency: reduce, leaving the static background in place (Meng To).",
+  "why": "Windows high-contrast users replace the palette, and custom overrides bring back the colours they removed.",
+  "check": "Emulate forced-colors: active in DevTools rendering: every control boundary, focus ring and selected state remains visible.",
+  "unless": "Chart marks may set forced-color-adjust: none when every mark is repainted in system colours and series differ by dash pattern or outline.",
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P294): A11-45 covers controls and A11-46 translucent surfaces, but neither says what becomes of a decorative canvas layer; Meng To's recipes drop it under forced colours and reduced transparency.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/add-shader-cursor-trail/SKILL.md` L18: \"Hide the layer for reduced motion, reduced transparency, coarse/no-hover pointers, and forced colors.\"; gradient-border-flashlight agrees: \"skip the decorative layers for touch and forced colors\".",
+  "evidence_links": [],
+  "source_pids": [
+   "P294"
+  ]
+ },
+ {
+  "id": "A11-63",
+  "topic": "accessibility",
+  "tier": "must",
+  "basis": "std",
+  "text": "Choose the announcement by case: none when focus moves there, aria-describedby for field messages, status for updates, alert for urgent errors.",
+  "values": "WCAG 4.1.3 (AA). role=\"status\" is polite and atomic; role=\"alert\" is assertive and atomic. Announce counts as a full phrase, such as \"12 results\". Never move focus to a toast. A step that becomes active through passive scrolling is not an update to announce: Meng To marks it with aria-current=\"step\" alone and adds no live region.",
+  "why": "Overusing assertive alerts interrupts speech, and using nothing leaves changes silent.",
+  "check": "Trigger each toast, save, filter and async result with a screen reader on: one announcement, and focus has not moved. Markup proves only that a live region exists; whether it speaks needs a real screen reader.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P278): A11-63's \"status for updates\" could be read to announce every scrolled step; passive scroll state now goes in aria-current alone. Delegated review of must-rule refinements: soften; The scoping is sound (the rule's why warns against over-announcing) but WCAG 4.1.3 does not forbid announcing a scrolled step, and the URL and history clause has nothing to do with announcements. Kept it as attributed scope guidance in values, dropped URL and history, and removed the new screen-reader test from check.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/scroll-progress-timeline/SKILL.md` L52: \"do not announce every scroll update with a live region.\"; L60 \"Preserve focus and do not move it during passive scrolling.\"; L61 \"Keep URLs and browser history stable unless the user explicitly selects a step.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P278"
+  ]
+ },
+ {
+  "id": "A11-81",
+  "topic": "accessibility",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Expose a scrubbable chart or figure as one tab stop with a slider role and a spoken sentence per position.",
+  "values": "tabindex=\"0\" role=\"slider\" aria-roledescription=\"interactive chart\" aria-valuetext=\"Sep 14: 2,071 sign-ups, goal reached\". Arrow keys step in a logical order, such as along the x axis rather than back and forth; Home and End jump, Escape clears. For a very large dataset, step through subsets of values instead of every point (Apple HIG). Where the scrub runs along one axis, prefer a native input type=\"range\" laid over the plot at opacity: 0, one step per data point, with a name and an aria-valuetext sentence per position (Meng To's painted-product-showcase); it brings the slider role and keys with it (A11-03, INT-68), and a mouse moving over it with no button pressed sets the same value (VIS-84). Draw the focus ring on the wrapper with :has(input:focus-visible), as A11-112 does; the source uses :focus-within, which also shows on click. Keep the custom slider for plots a range input cannot cover.",
+  "why": "One stop with arrow keys gives keyboard and screen reader users the same readout as the hover tooltip.",
+  "check": "Focus the chart and press the arrow keys: the screen reader speaks date and value, and a focus ring is visible. On a very large dataset each press moves to the next subset, not the next point. The scrubber is an input element, or the custom slider passes INT-68.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P080): A11-81 stepped point by point; adds Apple's predictable path along the x axis and stepping between subsets for very large datasets. WP5 third-round reading (Q210): A11-81 builds a custom slider where a native range input fits (A11-03); adds Meng To's overlaid range input as the first choice.",
+  "evidence": "Apple HIG Charts (https://developer.apple.com/design/human-interface-guidelines/charts): \"let people move focus among subsets of values instead of navigating through all individual data points\"; \"you might want to let people navigate along the X axis instead of jumping back and forth\" Meng To, MengTo/Skills `agent-skills/web-design/painted-product-showcase/references/ledger.js` L78 (commit 6f5ed48): \"if (event.pointerType !== \"mouse\" || event.buttons) return;\"; L69-72 write aria-valuetext such as \"<amount> in receipts, sample 113 of 175\"; the demo's input is named \"Explore receipts along the chart\" with min 0 and max 174, and `demo/assets/style.css` L1030-1031 lay it over the plot at opacity 0 with a :focus-within ring on the wrapper.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Charts",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/charts"
+   }
+  ],
+  "source_pids": [
+   "P080",
+   "Q210"
+  ]
+ },
+ {
+  "id": "A11-112",
+  "topic": "accessibility",
+  "file": "skills/plumb/rules/accessibility/keyboard-and-focus.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "When a whole card selects a checkbox or radio, draw the keyboard focus ring around the card, not the small control inside.",
+  "values": "label.card:has(input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px }; the input inside draws no ring of its own; the card ring meets A11-31 and A11-32.",
+  "why": "The ring should mark the whole area that a click or Space acts on, and a ring on the small box misstates it.",
+  "check": "Tab to each choice card: one ring surrounds the whole card and none sits on the checkbox or radio.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P356): No rule places the focus ring when a card is the target for a small control; fluid-functionalism moves it to the card so it matches what a click selects.",
+  "evidence": "mickadesign/fluid-functionalism `lib/docs/prompt-entries.ts`, `field` entry (ts:1202): \"Keyboard focus rings the card's outline in --focus-ring and the checkbox's own ring steps aside\"; the same sentence ends \"so the focus mark matches the target\".",
+  "evidence_links": [],
+  "source_pids": [
+   "P356"
+  ]
+ },
+ {
+  "id": "A11-113",
+  "topic": "accessibility",
+  "file": "skills/plumb/rules/accessibility/names-and-text-alternatives.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Write each chart description as context followed by the actual value, never with subjective words, ambiguous formats or colour names.",
+  "values": "\"June 6: 7,962 steps\", not \"almost 8,000 steps\"; no rapidly, gradually or almost; \"June 6\", not \"6/6\"; \"60 minutes\" or \"60 meters\", not \"60m\"; name what each series represents, never its colour; mention the axes in the same order everywhere; leave out context an axis name or the summary already gives. Applies to aria-label, aria-valuetext and the summary sentence (A11-22, A11-81).",
+  "why": "Subjective words pass on the author's reading of the data, while actual values let screen reader users judge it for themselves.",
+  "check": "Read every chart label, aria-valuetext and summary: each value carries its date or category, none uses rapidly, gradually, almost or a colour name, and dates and units are written out.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P084): A11-22 requires a summary but says nothing about its wording; Apple sets it: actual values, unambiguous formats, and what a series means rather than how it looks.",
+  "evidence": "Apple HIG Charts (https://developer.apple.com/design/human-interface-guidelines/charts): \"To help people form their own interpretations, use actual values in your descriptions.\"; \"using “June 6” is clearer than using “6/6”\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Charts",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/charts"
+   }
+  ],
+  "source_pids": [
+   "P084"
+  ]
+ },
+ {
+  "id": "A11-114",
+  "topic": "accessibility",
+  "file": "skills/plumb/rules/accessibility/names-and-text-alternatives.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Label every gauge or meter with its current value and both ends of its range, and expose all three to screen readers.",
+  "values": "<label for=\"disk\">Storage</label> <meter id=\"disk\" min=\"0\" max=\"500\" value=\"320\">; or role=\"meter\" with aria-valuenow, aria-valuemin, aria-valuemax and aria-valuetext such as \"320 of 500 GB\"; keep the labels short.",
+  "why": "Screen readers read these labels in place of the drawing, and a value means little without the range around it.",
+  "check": "Inspect each gauge in the accessibility tree: it has a name, a value, a minimum and a maximum, and the spoken value includes its unit.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P197): The canon has no gauge or meter rule; A11-22 covers charts but not a single value with its range.",
+  "evidence": "Apple HIG Gauges (https://developer.apple.com/design/human-interface-guidelines/gauges): \"Write succinct labels that describe the current value and both endpoints of the range.\"; \"VoiceOver reads the visible labels to help people understand the gauge without seeing the screen.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Gauges",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/gauges"
+   }
+  ],
+  "source_pids": [
+   "P197"
+  ]
+ },
+ {
+  "id": "A11-115",
+  "topic": "accessibility",
+  "file": "skills/plumb/rules/accessibility/semantics-and-structure.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Expose every grouping that is shown only visually, such as an image and its caption or a card's parts, to assistive technology.",
+  "values": "WCAG 1.3.1 (A). <figure><img alt=\"…\"><figcaption>…</figcaption></figure> for an image and its caption; each card's image, title and details inside one li or article; role=\"group\" with aria-labelledby for other sets; form fields: A11-98.",
+  "why": "Without grouping a screen reader can read every image before any caption, so pairs that look joined are heard apart.",
+  "check": "Read a gallery and a card list with a screen reader: each image is followed by its own caption, and each card's parts are read together before the next card starts.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P241): A11-98 groups form fields only; Apple asks for every relationship shown by proximity or alignment to be described, as WCAG 1.3.1 does.",
+  "evidence": "Apple HIG VoiceOver (https://developer.apple.com/design/human-interface-guidelines/voiceover): \"Examine your app for places where relationships among elements are visual only.\"; \"In the grouped example, VoiceOver describes each image with its respective caption.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: VoiceOver",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/voiceover"
+   }
+  ],
+  "source_pids": [
+   "P241"
+  ]
+ },
+ {
+  "id": "A11-116",
+  "topic": "accessibility",
+  "file": "skills/plumb/rules/accessibility/semantics-and-structure.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Build a process or scroll timeline as an ordered list whose steps each carry a heading, and draw its line and dots on top.",
+  "values": "<ol> with one <li> per step and a heading one level below the section's as each step title; base line, progress line, dots, media and active state decorate the list and never replace it; on small screens collapse an alternating layout into one left rail in reading order.",
+  "why": "The list tells assistive technology how many steps there are and in what order, and the headings let people jump between steps.",
+  "check": "Inspect the accessibility tree: the timeline is one list with an item per step, each holding a heading; with CSS and JavaScript off the steps still read in order.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P277): No canon rule gives a step sequence list semantics; Meng To builds the timeline on an ordered list and treats the drawing as enhancement.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/scroll-progress-timeline/SKILL.md` L22: \"Render it as an ordered list with real headings.\"; L48 \"Collapse to a simple left rail on small screens.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P277"
+  ]
+ },
+ {
+  "id": "A11-117",
+  "topic": "accessibility",
+  "file": "skills/plumb/rules/accessibility/names-and-text-alternatives.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Give a scripted or self-playing product demo a text transcript of its steps and a replay that runs the same way every time.",
+  "values": "Transcript as real text beside the demo, one line per step in order; a Replay control that restarts from the first step with the same data and timing; no random content between runs (Meng To).",
+  "why": "A demo that plays itself is lost to anyone who cannot see it or who looks away, and a run that differs each time cannot be followed or checked against its transcript.",
+  "check": "With the demo hidden, the transcript alone tells what it shows. Press Replay twice: both runs show the same steps in the same order.",
+  "unless": "The demo is a prerecorded video, which A11-24 covers with captions.",
+  "change": "added",
+  "reason": "WP5 adoption (P261): Split from A11-24 in the delegated review of must-rule refinements: A scripted, self-playing interface demo is not prerecorded video or audio, so a transcript and a repeatable replay are a new requirement, not part of this rule or its WCAG criteria. The only source is one practitioner's checklist line, so it becomes a separate should rule with basis practice; the must rule keeps its shipped values.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/product-proof-saas/SKILL.md` L47: \"Provide a deterministic replay and a text transcript.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P261"
+  ]
+ },
+ {
+  "id": "A11-94",
+  "topic": "accessibility",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Have exactly one element announce each status message.",
+  "values": "When live text announces the state, set aria-hidden on the adjacent animated indicator. In scrolling stories announce the scene only once navigation settles. We never copy a focused native control's own value into a live region: the control already announces its value changes, so the copy doubles every step; announce only a consequence the control does not voice itself, once input settles. Two Meng To demos (falling-leaves, add-mouse-driven-orbit) show the failure, writing each range-input step into a polite status region.",
+  "why": "A spinner label, a live region and a toast that all speak the same event read it three times.",
+  "check": "Trigger each status with a screen reader on and count the announcements: one per event.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (Q124): Names a common case of more than one element announcing: a live region that echoes a slider's own value.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/falling-leaves/demo/index.html` L370 (commit 6f5ed48): \"say.textContent = el.previousElementSibling.textContent + ' ' + fmt(v);\"; runs on every input event and writes into a role=\"status\" paragraph (L153).",
+  "evidence_links": [],
+  "source_pids": [
+   "Q124"
+  ]
+ },
+ {
+  "id": "A11-89",
+  "topic": "accessibility",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Keep name, value, state and hint in their own properties; never write state into the name.",
+  "values": "Web: name plus aria-checked, aria-invalid, aria-required, aria-busy, aria-valuetext. iOS: accessibilityLabel, accessibilityValue, accessibilityHint and traits. Android: contentDescription and stateDescription. Error and required glyphs fold into the state. Our addition: a toggle button either keeps one fixed label and carries its state in aria-pressed, or changes its label to name the next action (Pause, then Play) and carries no aria-pressed, as MOT-134 asks of a carousel's stop button; doing both announces \"Play, pressed\". The same holds for a disclosure whose label swaps while aria-expanded changes. Meng To's html-demo, pricing-page, reveal-hover-effect and reveal-ink-on-hover demos show the failure: each rewrites the label and sets aria-pressed in the same handler.",
+  "why": "Assistive technology announces and updates each property separately, and a baked-in state goes stale.",
+  "check": "grep aria-label values for on, off, selected, checked, required or error; each belongs in a state attribute. grep handlers that set both textContent or aria-label and aria-pressed or aria-expanded on one control; each control keeps only one of the two.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q201): A11-89 keeps state out of the name but says nothing of toggles that rename themselves; adds the either-or choice and a grep for handlers that do both.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/html-demo/demo/index.html` L1324 (commit 6f5ed48): \"play.setAttribute('aria-pressed', String(s.paused));\"; L1323 sets the button's text to 'Play' when paused, so a paused demo reads as \"Play, pressed\"; the same pairing is in `pricing-page/demo/index.html` L34, `reveal-hover-effect/demo/index.html` L10 and `reveal-ink-on-hover/demo/index.html` L38.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q201"
+  ]
+ },
+ {
+  "id": "A11-64",
+  "topic": "accessibility",
+  "tier": "should",
+  "basis": "std",
+  "text": "Render live regions empty at page load and change only their text.",
+  "values": "<div role=\"status\" class=\"sr-only\"></div> present from first render; set textContent to announce. To repeat or replace a message, clear the region, then write the text on the next animation frame. Our addition: a live region carries messages, not a value that keeps changing on its own; a playing clock, a running timer or a frame counter goes in a plain element with no live role, and never in output, which is a polite live region (A11-90). Meng To's html-demo shows the failure: it rewrites an output element with the playback time on every 40ms tick.",
+  "why": "Many screen readers ignore a region that is inserted already filled.",
+  "check": "View source or the initial DOM: the status container exists before any message is shown. grep output elements and live regions whose text is written from a timer or a frame loop; expect none.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q202): A11-64 covers how live regions are fed but not what must stay out of them; adds continuously changing values, with a grep.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/html-demo/demo/index.html` L878 (commit 6f5ed48): \"<output id=\"time\" for=\"clock\">0:00.0 / 0:18.0</output>\"; L1322 writes the elapsed time into it on every change, and `html-demo/scripts/step-window.js` L170-183 emits a change every 40ms while the demo plays.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q202"
+  ]
+ },
+ {
+  "id": "A11-35",
+  "topic": "accessibility",
+  "tier": "should",
+  "basis": "practice",
+  "text": "After client-side navigation, move focus to the new view's h1 or main element.",
+  "values": "tabindex=\"-1\" on the h1 or main, then .focus(). Restore scroll position on back and forward; scroll to top on new navigation. In-page links into a pinned scroll scene (Meng To's scroll-scrubbed-object-handoff): the link scrolls to the position where that scene is fully shown; after a keyboard activation (the click event's detail is 0), focus moves to the destination heading (tabindex=\"-1\") with focus({ preventScroll: true }) once scroll progress has settled (past 0.96 in the source); in the stacked layout the anchor sits at the final scene's own offset.",
+  "why": "A route change without a page load is silent, and focus stays on a link that may no longer exist.",
+  "check": "Activate an in-app link, then read document.activeElement: it sits inside the new view. Activate a link into a pinned scene with Enter: the destination scene is complete and document.activeElement is its heading.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q222): A11-35 covers route changes only, and a pinned scene breaks the browser's own anchor behaviour; adds where such a link lands and when focus moves.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/scroll-scrubbed-object-handoff/references/handoff.js` L69 (commit 6f5ed48): \"if(event.detail===0 && event.target.closest('a[href=\"#solutions\"]')){\"; L74 focuses #sv-title with preventScroll, L167 calls it once progress passes 0.96, and L115 moves the #solutions anchor to the final scene's offset in the stacked layout.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q222"
+  ]
+ },
+ {
+  "id": "A11-58",
+  "topic": "accessibility",
+  "tier": "must",
+  "basis": "std",
+  "text": "Under reduced motion, stop parallax, autoplay, smooth scroll and looping decoration; keep spinners, progress and press feedback.",
+  "values": "Slides and scales become cross-fades of about 150ms; staggered groups appear together with no delays; carousels start paused; skeleton shimmer stops; drags keep 1:1 tracking and drop momentum and bounce. Remove outright: parallax, large-area slides, zoom of large elements, 3D spin, marquees, scroll hijacking and pinned scroll scenes. Looping Lottie files show a static frame or a play control. Travelling or pulsing borders become a static border with a soft ring. A scroll story becomes a stacked document of finished scenes that the user reads by ordinary scrolling; scroll position scrubs nothing (MOT-74).",
+  "why": "The preference targets movement across the screen, and small in-place feedback remains useful.",
+  "check": "With reduced motion on, scroll the full page and trigger each gesture: no element travels unless the finger moves it.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (X2): Consistency with MOT-74: \"scroll stories still advance with the user's own scrolling\" read as permission to keep scroll-scrubbed scenes under reduced motion, which MOT-74 (must) replaces with a designed final frame. The sentence now says a scroll story becomes a stacked document read by ordinary scrolling. Neither rule's requirement changes.",
+  "evidence": "Internal consistency with MOT-74 (\"Under reduced motion, show authored sequences, scroll-scrubbed timelines and demos as a designed final frame\"; values: \"Pinned narrative: stacked document\"). Raised by the third-round reading; decided in a delegated review 2026-12-08.",
+  "evidence_links": [],
+  "source_pids": [
+   "X2"
+  ]
+ },
+ {
+  "id": "A11-118",
+  "topic": "accessibility",
+  "file": "skills/plumb/rules/accessibility/names-and-text-alternatives.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Keep a decorative glyph added with CSS content out of the accessible name of the link or control it decorates.",
+  "values": "Generated content counts toward the accessible name, so an arrow or plus sign on ::before or ::after is read with the link or summary text; give it an empty alternative (content: \"\\2192\" / \"\") or put the glyph in an aria-hidden element (A11-17). The fix is ours; Hallmark's dusk theme shows the failure, appending \" →\" to a link with ::after.",
+  "why": "Screen readers read the glyph as part of the name, so links and buttons are announced with stray words such as \"right arrow\".",
+  "check": "Read each link, button and summary in the accessibility tree: its name holds no stray arrow or symbol.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 third-round reading (Q129): A11-17 and SUR-90 hide icons and SVGs but say nothing of glyphs inserted with CSS content; A11-17 stays untouched.",
+  "evidence": "Hallmark, nutlope/hallmark `site/themes/dusk/style.css` L174 (commit 04977e1): \".note__link::after { content: \" →\"; }\"; L92 does the same on .run__flag-go.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q129"
+  ]
+ }
+]

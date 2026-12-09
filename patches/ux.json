@@ -1,0 +1,1069 @@
+[
+ {
+  "id": "UXF-120",
+  "topic": "ux",
+  "tier": "consider",
+  "basis": "research",
+  "text": "When redesigning a familiar interface, let users keep the old version for a limited time.",
+  "values": "Jakob's law: people spend most of their time on other sites and expect yours to work the same way. Offer a dated opt-out and a short guide to what moved.",
+  "why": "Users bring expectations from the product they know, and a forced switch breaks them all at once.",
+  "check": "Check the migration plan for a dated opt-out to the old interface and a short guide to what moved. Verify the opt-out is offered at launch, its end date is stated, and after that date the old version is retired.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check verifies the plan contains the dated opt-out and guide the rule requires."
+ },
+ {
+  "id": "UXF-122",
+  "topic": "ux",
+  "tier": "consider",
+  "basis": "research",
+  "text": "Write each user need as 'I need to ... so that ...', from research, describing the problem and no solution.",
+  "values": "GOV.UK Service Manual: 'I need/want/expect to [do what], so that [why]'; sounds like a real user; based on research; treat opinions that do not come from users as assumptions to test.",
+  "why": "A need that names a solution closes off better designs, and one with no evidence is an assumption.",
+  "check": "Read each user need: it is written as 'I need (or want, or expect) to do what, so that why', comes from research rather than opinion, and names no solution. Opinions without user evidence are marked as assumptions to test. An agent proposes these to the team; it does not run them or invent results.",
+  "unless": "Needs real users, so an agent cannot run it alone. Propose it to the team and do not invent results.",
+  "change": "corrected",
+  "reason": "consider rule had no check; the check audits each need's form, source and solution-freedom, plus the rule's unless."
+ },
+ {
+  "id": "UXF-116",
+  "topic": "ux",
+  "tier": "consider",
+  "basis": "research",
+  "text": "Have three to five evaluators run a heuristic review independently, then merge and rank their findings.",
+  "values": "NN/g: 3 to 5 evaluators; about 1 to 2 hours each; first use the product, then walk the task again and note violations; consolidate by grouping similar issues.",
+  "why": "Each evaluator misses problems the others find, and working alone stops them steering one another.",
+  "check": "Confirm the review records three to five evaluators working independently, each about 1 to 2 hours, using the product first then walking the task again to note violations. Findings are grouped by similarity, merged and ranked. The report notes that this cannot replace research with users.",
+  "unless": "A heuristic review cannot replace research with users.",
+  "change": "corrected",
+  "reason": "consider rule had no check; the check verifies the stated process parameters and its unless."
+ },
+ {
+  "id": "UXF-100",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "std",
+  "text": "Send one notification per event, never repeat it, and never use notifications for errors or to prompt opening the app.",
+  "values": "title in title case with no end punctuation; up to 4 actions with labels that describe the result, none that only opens the app; a generic body for hidden previews, such as 'Friend request'; no sensitive details; background work: notify on completion only for an important or time-sensitive task the person started and then left; a routine or secondary task's completion sends nothing and is seen when the person returns (Apple HIG Multitasking)",
+  "why": "Repeats and nagging get notification permission revoked.",
+  "check": "Review each notification type for one trigger event, no resend logic, no error or 'come back' copy, and no completion notice for routine background work.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P059): Adds that routine background completions send no notification and wait for the person's return.",
+  "evidence": "Apple HIG Multitasking (https://developer.apple.com/design/human-interface-guidelines/multitasking): \"people don’t generally need to know the moment a routine or secondary task completes\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Multitasking",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/multitasking"
+   }
+  ],
+  "source_pids": [
+   "P059"
+  ]
+ },
+ {
+  "id": "UXF-104",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Label AI output as AI, put Edit, Undo and Retry beside it, and confirm before any hard-to-undo automated action.",
+  "values": "match safeguards to the stakes; show the automated steps so people can refine them; let corrections change later behaviour; earn autonomy in stages, from showing all reasoning to acting alone with light confirmation; say beside generated content that it may contain errors; ask the model for factual information, such as dates or facts about people, only when it has verified, up-to-date information for the task, and keep generated content out of uses where a made-up detail could harm someone (Apple HIG Generative AI); where possible, offer guided corrections, a few suggested alternatives to pick from as speech-to-text lists alternative completions, before freeform editing (Apple HIG Machine learning)",
+  "why": "Output is non-deterministic, and one unrecoverable mistake ends trust in the feature.",
+  "check": "Generate content and run an automated action. Expect an AI label with a note that it may contain errors, three adjacent controls, and a confirmation before anything destructive.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P228, P239): Adds Apple's error notice beside AI output, its limit on generated factual claims, and suggested alternatives as the first correction path.",
+  "evidence": "Apple HIG Generative AI (https://developer.apple.com/design/human-interface-guidelines/generative-ai): \"it’s important to clearly communicate that AI-generated content may contain errors\"; Apple HIG Machine learning (https://developer.apple.com/design/human-interface-guidelines/machine-learning): \"When possible, use guided corrections instead of freeform corrections.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Generative AI",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+   }
+  ],
+  "source_pids": [
+   "P228",
+   "P239"
+  ]
+ },
+ {
+  "id": "UXF-105",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "practice",
+  "text": "When a product remembers things about the user, show what it holds, how it shaped the result, and a forget control.",
+  "values": "state why a result was suggested as an observed fact, such as 'Because you've read nonfiction', never as a feeling or judgement, such as 'Because you love nonfiction'; no reason that implies knowing the person's emotions, preferences or beliefs (Apple HIG Machine learning, Attribution)",
+  "why": "Invisible memory feels like surveillance, and visible, editable memory builds trust.",
+  "check": "Find a memory view that lists stored items with delete per item and delete all. A personalised result links to the memory it used. Its stated reason names something the person did, not a feeling or belief.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P237): Adds how a personalised result explains itself: factual reasons from the person's activity, never claims about their emotions, preferences or beliefs.",
+  "evidence": "Apple HIG Machine learning (https://developer.apple.com/design/human-interface-guidelines/machine-learning): \"Don’t provide an attribution that implies understanding or judgment of people’s emotions, preferences, or beliefs.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Machine learning",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/machine-learning"
+   }
+  ],
+  "source_pids": [
+   "P237"
+  ]
+ },
+ {
+  "id": "UXF-106",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Offer starter prompts and state limits beside an open AI input, and keep the product usable without AI.",
+  "values": "curated starter prompts; when output is blocked, say why and suggest a better request; ask for personal attributes of people and never infer them; show confidence with reasoning on expand for uncertain suggestions, expressed as a factual reason such as 'Because you listen to pop music', a ranking, a category such as 'high chance' or 'low chance', or an actionable suggestion such as 'Consider waiting for a better price', never a bare '97% match'; show numbers where people expect them, as in weather, sports statistics and polling (Apple HIG Machine learning, Confidence); stream responses and show progress at once",
+  "why": "A blank prompt box and a silent refusal leave people guessing what the feature can do.",
+  "check": "Open the AI input empty and expect examples. Disable the AI service and confirm core tasks still complete. Uncertain suggestions show a reason or category, not a bare percentage.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P235): Sets the form of displayed confidence: reasons, ranking, categories or actionable suggestions, with numbers only where the domain expects them.",
+  "evidence": "Apple HIG Machine learning (https://developer.apple.com/design/human-interface-guidelines/machine-learning): \"If you must display confidence directly, consider expressing it in terms of semantic categories.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Machine learning",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/machine-learning"
+   }
+  ],
+  "source_pids": [
+   "P235"
+  ]
+ },
+ {
+  "id": "UXF-109",
+  "topic": "ux",
+  "tier": "consider",
+  "basis": "opinion",
+  "text": "Answer the top buying objections in an FAQ of five to eight questions, with answers visible on load.",
+  "values": "questions in the buyer's words, 60 characters or fewer; answers under 50 words that begin with the answer; at least one risk reducer such as a free trial, no card or cancel anytime; move the FAQ earlier for high-friction offers; on a pricing page, answer refunds, trial length, cancellation, what counts as a seat or usage unit, and enterprise procurement (Meng To pricing-page); link each ambiguous plan term or usage unit in the plan comparison to the FAQ answer that defines it (Meng To product-proof-saas)",
+  "why": "Unanswered objections stop sign-ups, and an accordion hides exactly what an anxious buyer came for.",
+  "check": "Count FAQ items and confirm the answers are in the rendered text without a click. Each limit or usage unit in the plan comparison that needs explaining links to its answer.",
+  "unless": "A support FAQ with dozens of entries may collapse answers and add search.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P262, P266): Names the pricing FAQ topics and links ambiguous plan terms in the comparison to their answers.",
+  "evidence": "MengTo/Skills, agent-skills/web-design/product-proof-saas/SKILL.md L39: \"FAQ: deep-link ambiguous plan terms from the comparison table.\"; agent-skills/web-design/pricing-page/SKILL.md L181: \"what counts as a seat/usage\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P262",
+   "P266"
+  ]
+ },
+ {
+  "id": "UXF-12",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "research",
+  "text": "Show common options first and place advanced ones behind a labelled disclosure that expands in place.",
+  "values": "<details><summary>Advanced</summary>...</details> NN/g: keep to 2 disclosure levels, put everything frequently needed on the first, and label the control so users know what is behind it. Apple HIG: no more than one disclosure button per view, the control that expands the view with more options, as in the macOS Save sheet, placed next to what it reveals; disclosure triangles, each with a descriptive label such as 'Advanced Options', show and hide sections of a list or view.",
+  "why": "Most users need a few options, and inline expansion keeps them in context.",
+  "check": "Confirm no primary action and no frequently used option sits inside a collapsed element, tab or modal. Count controls that expand the whole view with more options: at most one per view.",
+  "unless": "Never hide primary actions, critical decisions or options that expert users reach for often.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P093): Caps a view at one show-more-options button and keeps disclosure triangles descriptively labelled.",
+  "evidence": "Apple HIG Disclosure controls (https://developer.apple.com/design/human-interface-guidelines/disclosure-controls): \"Use no more than one disclosure button in a single view.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Disclosure controls",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/disclosure-controls"
+   }
+  ],
+  "source_pids": [
+   "P093"
+  ]
+ },
+ {
+  "id": "UXF-31",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Keep primary content within three levels of hierarchy and show breadcrumbs at three or more levels.",
+  "values": "max 3 levels; breadcrumbs from depth 3; URL pattern /section/subsection/item-slug; last crumb is plain text with aria-current=\"page\"; crumbs show hierarchy, never history; when the trail is wider than its container, fold the middle crumbs, from the second on, into one ellipsis button whose accessible name counts them, such as '3 hidden steps', and which opens them as a menu; the first crumb, the parent link and the current page stay, and a folded crumb returns as soon as it fits (fluid-functionalism breadcrumb; Apple's path control likewise hides the names between the first and last items); on phones show only the parent",
+  "why": "Deep trees hide content, and breadcrumbs show how to climb back.",
+  "check": "Compute the maximum path depth from the route table. Pages at depth 3 or more need a breadcrumb nav. The last breadcrumb must not be a link. Narrow the container until the trail overflows: the middle crumbs fold into one counted menu, and the first crumb, the parent and the current page stay.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P138, P337): Fills the gap between a full trail and the phone rule: an overflowing trail folds its middle crumbs into one counted menu.",
+  "evidence": "mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `breadcrumb` entry (ts:493; craft.md line 262): \"useBreadcrumbCollapse({ count }) hides middle steps while the trail is wider than its Breadcrumb\"; Apple HIG Path controls (https://developer.apple.com/design/human-interface-guidelines/path-controls): \"If the list is too long to fit within the control, it hides names between the first and last items.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Path controls",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/path-controls"
+   }
+  ],
+  "source_pids": [
+   "P138",
+   "P337"
+  ]
+ },
+ {
+  "id": "UXF-35",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Keep search reachable at every screen size, and answer zero results with suggestions and a way to clear filters.",
+  "values": "recent or suggested queries on focus; on zero results: a message, alternative queries, a clear-filters action; one app-wide search location; current scope named in the placeholder or a scope bar, broad by default, about 3 scopes at most; a clear button in the field; a clear-history action; zero results name the query; where search is a main task, give it a primary position, such as its own tab in a tab bar or a place among the main toolbar actions (Apple HIG Searching); where search takes filter tokens, offer them among the suggestions so people learn which exist (Apple HIG Search fields). WCAG 2.4.5 (AA): more than one way to reach a page, such as navigation plus search.",
+  "why": "Search is the fallback when browsing fails, so it must never end in a blank page.",
+  "check": "Check search is present at 375px wide. Search a nonsense string and confirm the page offers a next step.",
+  "unless": "Search does not replace clear structure. Fix the navigation as well.",
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P075, P141): Adds prominence for search when it is a main task, and filter tokens shown among suggestions.",
+  "evidence": "Apple HIG Searching (https://developer.apple.com/design/human-interface-guidelines/searching): \"If search is important, give it a primary position in your app or view.\"; Apple HIG Search fields (https://developer.apple.com/design/human-interface-guidelines/search-fields): \"Consider pairing tokens with search suggestions.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Searching",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/searching"
+   }
+  ],
+  "source_pids": [
+   "P075",
+   "P141"
+  ]
+ },
+ {
+  "id": "UXF-72",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Pick controls by selection model: switch for instant on/off, checkboxes for multi-select, radios for two to five options, a select beyond.",
+  "values": "radios 2 to 5; select or picker for 6 or more; searchable list for very large sets; a Custom entry for rare values; long option lists in a predictable order such as alphabetical; time pickers in 15-minute steps where exact minutes do not matter; a switch sits only in a list or settings row, whose content names what it controls; outside a list, such as a toolbar filter, use a toggle button whose background changes when on (Apple HIG, iOS and iPadOS; we apply it to the web as well), exposed with aria-pressed (A11-15); on macOS, keep switches, checkboxes and radios out of toolbars and status bars (Apple HIG)",
+  "why": "Each control signals a different selection model, and its visual weight should match the number of options.",
+  "check": "Find radio groups with more than 5 inputs and switches that need a Save button. Both fail. A switch outside a list or settings row, such as in a toolbar, also fails.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P192): Adds where a switch may sit and what replaces it elsewhere; the selection model is unchanged.",
+  "evidence": "Apple HIG Toggles (https://developer.apple.com/design/human-interface-guidelines/toggles): \"Use the switch toggle style only in a list row.\" and \"Outside of a list, use a button that behaves like a toggle, not a switch.\" Scope wording settled in a delegated review (2026-12-08): the part beyond the source is stated as the canon's own choice.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Toggles",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+   }
+  ],
+  "source_pids": [
+   "P192"
+  ]
+ },
+ {
+  "id": "UXF-73",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Put task-specific options on the screen they affect, and keep only general, rarely changed options in settings.",
+  "values": "on the screen: sort order, filters, view toggles; detect appearance mode and connected devices; never duplicate system-wide settings such as text size or reduced motion; offer as few settings as possible, since too many make the product less approachable and each one harder to find; add one only when no single default serves the people who need it (Apple HIG Settings)",
+  "why": "Opening settings suspends the task, and every setting is a decision pushed onto the user.",
+  "check": "For each settings item, name the screens it affects. An item that affects exactly one screen moves there. Name who needs a value other than the default; an item nobody needs to change is removed.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P076): Adds the test of whether each setting should exist at all, not only where it lives.",
+  "evidence": "Apple HIG Settings (https://developer.apple.com/design/human-interface-guidelines/settings): \"Minimize the number of settings you offer.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Settings",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/settings"
+   }
+  ],
+  "source_pids": [
+   "P076"
+  ]
+ },
+ {
+  "id": "UXF-75",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "std",
+  "text": "Use tab bars for navigation only, segmented controls to switch or filter the current view, and toolbars for actions.",
+  "values": "segments all text or all icons, noun labels, similar widths; no action segment among selection segments; in-page tabs also take a noun or short noun phrase that predicts the panel, a verb phrase only where it fits better (Apple HIG Tab views); on macOS, switch views in the main window area with a tab view, and keep segmented controls for switching views in a toolbar or inspector pane (Apple HIG Segmented controls)",
+  "why": "Mixing actions and destinations in one bar makes both unpredictable.",
+  "check": "For each item in a tab bar or segmented control, confirm it changes the view and triggers no create, delete or submit. Each tab and segment label is a noun or short noun phrase.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P110, P185): Extends noun labels to in-page tabs and, on macOS, gives main-window view switching to a tab view.",
+  "evidence": "Apple HIG Tab views (https://developer.apple.com/design/human-interface-guidelines/tab-views): \"In general, use nouns or short noun phrases for tab labels.\"; Apple HIG Segmented controls (https://developer.apple.com/design/human-interface-guidelines/segmented-controls): \"Use a tab view in the main window area — instead of a segmented control — for view switching.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Tab views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/tab-views"
+   }
+  ],
+  "source_pids": [
+   "P110",
+   "P185"
+  ]
+ },
+ {
+  "id": "UXF-78",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Hold results still while focus is in a filter panel or a cell editor, and on phones apply filters only on an Apply action.",
+  "values": "dim the whole result set while refetching; phones: a filter sheet with an Apply button; inline editing: while a cell editor has focus or an open popup, rows keep their sort order, filtering and page, and edits still show; when the editor lets go, its row settles into its sorted, filtered and paged place (fluid-functionalism data-table)",
+  "why": "Results that jump on every change and update piecemeal make people lose their place.",
+  "check": "Change three filters in a row by keyboard. The result list does not scroll, and it dims as one block during refetch. Sort by a column and edit a cell in it so the row would move: it stays until focus leaves the editor, then settles.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "text",
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P348): Extends the hold to inline cell editing, so a sorted or filtered row never moves from under the editor.",
+  "evidence": "mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `data-table` entry (ts:939; craft.md line 526): \"While any editor has focus or an open popup the rows hold their order (and their page)\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P348"
+  ]
+ },
+ {
+  "id": "UXF-91",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "On relaunch, restore the task the user was in, with scroll position, drafts, filters and window arrangement.",
+  "values": "store an item identifier per window; restore deliberate arrangement such as sidebar state, split positions and sort order; save irreplaceable state to the server because browsers evict local storage; media resumes from its saved position automatically, with no prompt asking whether to resume (Apple HIG Playing video, in its guidance for apps the TV app opens)",
+  "why": "People expect to continue where they stopped, and long-lived work depends on the workspace staying as arranged.",
+  "check": "Quit mid-task and relaunch. The same item, scroll offset and panel layout return. A video stopped midway plays on from the same point without a prompt.",
+  "unless": "Do not restore transient state such as an open menu or tooltip.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P067): Adds media position to the restored state and rules out a 'Resume playback?' prompt.",
+  "evidence": "Apple HIG Playing video (https://developer.apple.com/design/human-interface-guidelines/playing-video): \"If playback can be resumed, do so automatically without prompting for confirmation.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Playing video",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/playing-video"
+   }
+  ],
+  "source_pids": [
+   "P067"
+  ]
+ },
+ {
+  "id": "UXF-98",
+  "topic": "ux",
+  "tier": "must",
+  "basis": "std",
+  "text": "Offer cancellation and account deletion inside the product, in no more steps than sign-up, and state when it completes.",
+  "values": "a direct path from account settings; show the completion date; offer data export in settings and in context Apple requires in-app account deletion wherever accounts can be created: easy to find, full deletion, no support-only flow, a stated completion time. Apple HIG also asks: where deletion can be scheduled for later, offer immediate deletion beside it; notify people when deletion has finished; in the deletion flow, say whether deleting the account stops billing, and where a store such as Apple bills the subscription, say it continues until cancelled there and describe how to cancel or request a refund.",
+  "why": "A buried exit is a dark pattern and breaks app store rules.",
+  "check": "From account settings, count the steps to Delete account and Cancel plan. Both exist and finish without contacting support.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P053, P054): Adds an immediate option beside scheduled deletion, a notice when deletion finishes, and the billing that a separate store keeps charging.",
+  "evidence": "Apple HIG Managing accounts (https://developer.apple.com/design/human-interface-guidelines/managing-accounts): \"If you offer a way to schedule account deletion, offer an option for immediate deletion as well.\"; same page: \"Billing for an auto-renewable subscription continues through Apple until people cancel the subscription, regardless of whether they delete their account.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Managing accounts",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/managing-accounts"
+   }
+  ],
+  "source_pids": [
+   "P053",
+   "P054"
+  ]
+ },
+ {
+  "id": "UXF-99",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "research",
+  "text": "Ask for a permission at the moment a feature needs it, state the benefit, and design the denied state.",
+  "values": "never at first launch; a pre-prompt screen has one button labelled Continue that leads to the system prompt, with no incentive, no imitation of the system dialog, no picture of the system prompt and no arrow or 'Choose Allow' note aimed at it (Apple HIG names all four as grounds for App Review rejection of a tracking pre-prompt); prefer APIs that need no permission, such as a system photo picker or one-time location",
+  "why": "A request with no context gets denied, and permission is revocable, so denied is a real state.",
+  "check": "Launch fresh and expect no permission prompt. Deny each permission and confirm the feature explains how to turn it on. On any pre-prompt screen, find no image of the system prompt and no arrow or text telling people which button to choose.",
+  "unless": "Ask at launch only when the product cannot function without the permission.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P021): UXF-99 banned incentives and imitation of the dialog but not a picture of the prompt or arrows and notes steering people to Allow, which Apple lists beside them.",
+  "evidence": "Apple HIG Privacy (https://developer.apple.com/design/human-interface-guidelines/privacy): \"There are several prohibited custom-screen designs that will cause rejection. Some examples are offering incentives, displaying a screen or window that looks like a request, displaying an image of the alert, and annotating the screen behind the alert\"; the examples show a circled Allow button in an image of the alert and an arrow with \"Choose Allow\".",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Privacy",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/privacy"
+   }
+  ],
+  "source_pids": [
+   "P021"
+  ]
+ },
+ {
+  "id": "UXF-81",
+  "topic": "ux",
+  "tier": "should",
+  "basis": "research",
+  "text": "Use a modal only for a short, self-contained task, and never stack modals or open one on page load.",
+  "values": "title names the task; one path; visible exit; try inline editing or in-place disclosure first; repeated input-and-watch work such as find and replace goes in a non-modal panel; startup problems show as an inline marker over cached content",
+  "why": "A modal hides its context, so one that lingers, branches or arrives unasked traps and annoys people.",
+  "check": "Load each route and expect no open dialog. Trigger every dialog and confirm none opens a second dialog above it, other than a single alert.",
+  "unless": "A single alert that warns about or confirms an action inside the open modal may appear above it (INT-67); never more than one alert at a time.",
+  "change": "refined",
+  "changed_fields": [
+   "check",
+   "unless"
+  ],
+  "reason": "WP5 adoption (P057): Keeps UXF-81 consistent with INT-67, which now allows one alert above an open modal as Apple does; without the exception UXF-81's check would fail that case.",
+  "evidence": "Apple HIG Modality (https://developer.apple.com/design/human-interface-guidelines/modality): \"Although an alert can appear on top of all other content — including other modal views — you never want to display more than one alert at the same time.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Modality",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/modality"
+   }
+  ],
+  "source_pids": [
+   "P057"
+  ]
+ },
+ {
+  "id": "UXF-96",
+  "topic": "ux",
+  "tier": "must",
+  "basis": "std",
+  "text": "Leave opt-ins, data sharing, marketing messages and paid add-ons unchecked until the user chooses them.",
+  "values": "<input type=\"checkbox\"> with no checked attribute; promotional notifications need explicit opt-in on a screen that says what will be sent, plus an in-app setting to reverse it GDPR Recital 32: silence, pre-ticked boxes or inactivity do not constitute consent. Consumer Rights Directive Art. 22: a trader needs the buyer's express consent to any extra payment, and one taken through a default option the buyer had to reject must be refunded.",
+  "why": "A pre-ticked box turns inattention into consent.",
+  "check": "Grep consent and add-on checkboxes for checked or defaultChecked. Expect none.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "Freshness re-check (2026-12-08): Re-sourced to the law itself: the GDPR reference was a private consultancy's copy (gdpr-info.eu). Regulation 2016/679 Recital 32 and Directive 2011/83/EU Art. 22 were read in their Official Journal text through the EU Publications Office (EUR-Lex itself answers automated requests with a bot challenge, which was not worked around). The values now name the Directive's rule on paid add-ons, which the rule text already covers.",
+  "evidence": "Directive 2011/83/EU on consumer rights, Art. 22 (OJ L 304, 22.11.2011; read via http://publications.europa.eu/resource/celex/32011L0083): \"Before the consumer is bound by the contract or offer, the trader shall seek the express consent of the consumer to any extra payment\" and \"If the trader has not obtained the consumer’s express consent but has inferred it by using default options which the consumer is required to reject in order to avoid the additional payment, the consumer shall be entitled to reimbursement of this payment.\" Regulation (EU) 2016/679, Recital 32 (OJ L 119, 4.5.2016; read via http://publications.europa.eu/resource/celex/32016R0679): \"Silence, pre-ticked boxes or inactivity should not therefore constitute consent.\" EDPB Guidelines 05/2020 on consent (https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en), para. 79: \"Silence or inactivity on the part of the data subject, as well as merely proceeding with a service cannot be regarded as an active indication of choice.\" Fetched 2026-12-08, saved in wp5-cache/round5/.",
+  "evidence_links": [
+   {
+    "title": "EDPB Guidelines 05/2020 on consent under Regulation 2016/679",
+    "url": "https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-052020-consent-under-regulation-2016679_en"
+   }
+  ],
+  "source_pids": []
+ },
+ {
+  "id": "UXF-123",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/ai-and-automated-features.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Where a single generated result may miss what the person meant, offer a few meaningfully different results to choose from.",
+  "values": "results that differ in kind, not near-duplicates, as Image Playground generates several images of a person to pick from; not too many options, listed on one screen without scrolling; the most likely option first; a brief description of each that highlights how it differs (Apple HIG Machine learning, Multiple options)",
+  "why": "Picking from several results puts people in charge and narrows the distance between what the model guessed and what they meant.",
+  "check": "For each generative feature that returns several results, confirm they differ visibly, fit on one screen, lead with the most likely and each carry a short description.",
+  "unless": "A feature whose design is better served by a single result.",
+  "change": "added",
+  "reason": "WP5 adoption (P230): No canon rule covers offering alternative generated results; Apple names the benefit and leaves the single-result case open.",
+  "evidence": "Apple HIG Generative AI (https://developer.apple.com/design/human-interface-guidelines/generative-ai): \"Offering people a choice can give them a greater sense of control\"; Apple HIG Machine learning (https://developer.apple.com/design/human-interface-guidelines/machine-learning), Multiple options: \"In general, avoid providing too many options.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Generative AI",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+   }
+  ],
+  "source_pids": [
+   "P230"
+  ]
+ },
+ {
+  "id": "UXF-124",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/ai-and-automated-features.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Put a voluntary feedback control beside AI output, with positive and negative choices and a way to send details, placed where it never interrupts.",
+  "values": "always voluntary; a clear location that does not interrupt the experience; a one-step positive and negative pair (Apple's example: thumbs-up and thumbs-down; for international products the canon draws them without hand gestures, SUR-57); an optional way to send detailed feedback for complicated issues (Apple HIG Generative AI); an option that changes what the product shows says its consequence, such as 'Suggest less pop music', never only 'Dislike' (Apple HIG Machine learning)",
+  "why": "Feedback reveals problems that testing missed, and an interrupting request costs people's time.",
+  "check": "Generate output and find the feedback control beside it: one action each for positive and negative, an optional detail path, and nothing that blocks the next step.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P231): No canon rule asks for a feedback control on AI output.",
+  "evidence": "Apple HIG Generative AI (https://developer.apple.com/design/human-interface-guidelines/generative-ai): \"Consider offering a quick and easy way to give positive and negative feedback, like simple thumbs-up and thumbs-down buttons.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Generative AI",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/generative-ai"
+   }
+  ],
+  "source_pids": [
+   "P231"
+  ]
+ },
+ {
+  "id": "UXF-125",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/ai-and-automated-features.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "When people mark content as unwanted, hide it at once, keep it out of every other part of the product, and remember the choice.",
+  "values": "act on explicit feedback immediately and persist the change (Apple HIG Machine learning, Explicit feedback); the item leaves the current view without a reload; it appears on no other surface that lists content; the choice holds after reload and in a new session",
+  "why": "Reacting at once and showing the product remembers the choice builds trust that feedback is worth giving.",
+  "check": "Mark an item as unwanted, then reload and visit every list, feed, search suggestion and recommendation surface: it appears in none.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P233): UXF-104 to UXF-106 say nothing about honouring a 'not interested' choice across the product.",
+  "evidence": "Apple HIG Machine learning (https://developer.apple.com/design/human-interface-guidelines/machine-learning): \"if people identify content they don’t want to see, hide it from their view and ensure it doesn’t appear elsewhere in your app.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Machine learning",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/machine-learning"
+   }
+  ],
+  "source_pids": [
+   "P233"
+  ]
+ },
+ {
+  "id": "UXF-126",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/ai-and-automated-features.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Withhold recommendations drawn from private or sensitive behaviour, since accounts and devices are often shared.",
+  "values": "people share accounts and devices with others or move from a personal device to a communal one (Apple HIG Machine learning, Implicit feedback); behaviour on private or sensitive topics feeds no visible recommendation; Apple names no topics; our examples: health, religion, sexuality",
+  "why": "Anyone else at the same screen can read a sensitive interest straight off a recommendation.",
+  "check": "List the signals behind each recommendation surface; none draws on behaviour in a topic the product classes as private or sensitive.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P234): UXF-105 makes memory visible but does not keep sensitive behaviour out of recommendations.",
+  "evidence": "Apple HIG Machine learning (https://developer.apple.com/design/human-interface-guidelines/machine-learning): \"If your app receives implicit feedback related to private or sensitive topics, avoid offering recommendations based on that feedback.\" Scope wording settled in a delegated review (2026-12-08): the part beyond the source is stated as the canon's own choice.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Machine learning",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/machine-learning"
+   }
+  ],
+  "source_pids": [
+   "P234"
+  ]
+ },
+ {
+  "id": "UXF-127",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/ai-and-automated-features.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Where confidence is known to track result quality, show no proactive suggestion below a set confidence threshold.",
+  "values": "applies most to proactive features that suggest without being asked; first verify that confidence values correspond to result quality, for example by reviewing several thresholds or comparing app versions, and convey no confidence while that is unknown; between high and low confidence, adapt the presentation, as Photos asks people to confirm a face when confidence is lower (Apple HIG Machine learning, Confidence)",
+  "why": "Poor suggestions that arrive unasked annoy people and cost the feature their trust.",
+  "check": "Find the threshold for each proactive suggestion surface in code, then feed it low-confidence results: nothing is shown.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P236): UXF-106 shows confidence for uncertain suggestions but never withholds low-confidence proactive ones.",
+  "evidence": "Apple HIG Machine learning (https://developer.apple.com/design/human-interface-guidelines/machine-learning): \"When you know that confidence values correspond to result quality, you generally want to avoid showing results when confidence is low.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Machine learning",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/machine-learning"
+   }
+  ],
+  "source_pids": [
+   "P236"
+  ]
+ },
+ {
+  "id": "UXF-128",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/ai-and-automated-features.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "On pages selling automation or agents, say per capability what it changes, what needs approval, where actions are logged and how they are undone.",
+  "values": "per capability: workflow, permissions, action, approval, output, audit, exception, rollback, in text and not only in diagrams or animation; security, governance, exceptions and rollback come before the conversion ask; no automation claim without a permissions or exception model (Meng To operational-enterprise-ai)",
+  "why": "Buyers of automation judge risk, and a page that hides limits, approvals and rollback reads as a magic claim.",
+  "check": "After one read of the page, say for each capability what it changes on its own, what waits for a person's approval and how it is undone; each answer is in the page text, not only in a diagram.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P259): UXF-104 covers safeguards inside the product only; this asks a sales page to state them per capability.",
+  "evidence": "MengTo/Skills, agent-skills/web-design/operational-enterprise-ai/SKILL.md L34: \"Solution rows: summarize workflow, permissions, action, approval, output, audit, exception, and rollback.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P259"
+  ]
+ },
+ {
+  "id": "UXF-129",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/ai-and-automated-features.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Queue chat messages sent while a reply streams, send them in order when it ends, and hold the queue after a failed reply.",
+  "values": "a submit while streaming enqueues the draft with a snapshot of its attached files; the queue head sends when the reply ends; an error holds the queue, and clearing it releases the messages in the order written; a polite live region announces \"Message sent. N still queued.\"; queued rows can be edited, removed and reordered from the keyboard (fluid-functionalism input-message)",
+  "why": "A follow-up written for a reply that failed would otherwise go out with no answer before it.",
+  "check": "Send two messages while a reply streams, then fail that reply: neither sends until the error is cleared, then both go in order and a screen reader hears each send.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P358): No canon rule covers messages sent during a streaming reply; a queued draft is a new message, so INT-42 is untouched.",
+  "evidence": "mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `input-message` entry (ts:1291; craft.md line 676): \"error holds the queue so a failed reply never sends the next message\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P358"
+  ]
+ },
+ {
+  "id": "UXF-130",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/ai-and-automated-features.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Turn a model-supplied address into a link only when it is an http or https URL or a path on the same site.",
+  "values": "linked: http(s) addresses and site paths (fluid-functionalism thinking-steps); any other value, such as a javascript: or data: address, stays plain text, and the scheme is checked after parsing, e.g. new URL(value, location.origin).protocol is 'http:' or 'https:', since protocol returns the scheme with its colon (URL Standard)",
+  "why": "Model output is untrusted, so a link it supplies must not run script or open an unexpected scheme on click.",
+  "check": "Feed the component javascript:alert(1), data:text/html,x and https://example.com as source addresses: only the https value renders as a link.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P366): No canon rule restricts the schemes of links built from model output.",
+  "evidence": "mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `thinking-steps` entry (ts:1644; craft.md line 802): \"only http(s) addresses and site paths are linked, since the value often comes from a model\" Detail checked 2026-12-08 against first-party documentation (confirmed): URL Standard, URL class: protocol getter (https://url.spec.whatwg.org/#dom-url-protocol): \"The protocol getter steps are to return this's URL's scheme, followed by U+003A (:).\". Saved in wp5-cache/ownreading/.",
+  "evidence_links": [],
+  "source_pids": [
+   "P366"
+  ]
+ },
+ {
+  "id": "UXF-131",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/choices-defaults-and-cognitive-limits.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Where a setting changes how something looks, show its effect in a live preview before the person commits.",
+  "values": "a thumbnail or sample that updates as the control changes, such as a print thumbnail reflecting a tone control (Apple HIG Printing)",
+  "why": "Seeing the result lets people settle a visual setting without applying, checking and undoing.",
+  "check": "Change each visual setting in a dialog or settings screen: a preview updates before Apply, Save or Print is pressed.",
+  "unless": "Settings that apply at once to the visible content, which is already its own preview.",
+  "change": "added",
+  "reason": "WP5 adoption (P071): Adds live previews for visual settings, which no rule covers.",
+  "evidence": "Apple HIG Printing (https://developer.apple.com/design/human-interface-guidelines/printing): \"Consider letting people preview the effect of a setting.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Printing",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/printing"
+   }
+  ],
+  "source_pids": [
+   "P071"
+  ]
+ },
+ {
+  "id": "UXF-132",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/choices-defaults-and-cognitive-limits.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Present nested settings as checkboxes indented under the setting that governs them, not as a stack of switches.",
+  "values": "checkboxes aligned on their leading edge, dependents indented under their parent; a parent shows the mixed state when its children differ (A11-15); a group label when the relationship is not obvious (Apple HIG, macOS)",
+  "why": "Checkboxes line up in a column, so indentation can show which settings depend on which.",
+  "check": "Find settings that depend on another setting: each is a checkbox indented under it, and setting the children differently puts the parent in the mixed state.",
+  "unless": "A macOS grouped form, where a regular switch may lead mini switches for its subordinate settings (Apple HIG).",
+  "change": "added",
+  "reason": "WP5 adoption (P193): Adds the control choice for nested settings; UXF-72 picks controls by selection model but not for hierarchies.",
+  "evidence": "Apple HIG Toggles (https://developer.apple.com/design/human-interface-guidelines/toggles): \"Use a checkbox instead of a switch if you need to present a hierarchy of settings.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Toggles",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/toggles"
+   }
+  ],
+  "source_pids": [
+   "P193"
+  ]
+ },
+ {
+  "id": "UXF-133",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/consent-permissions-and-notifications.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Ask for a rating only after real engagement and at a natural pause, never at first launch, during onboarding or mid-task.",
+  "values": "engagement: a finished level or significant task, launch count or frequency, or features explored; at least a week or two between requests, asking again only after further engagement, which Apple frames as a consideration (Apple HIG); we hold in-product feedback surveys to the same timing",
+  "why": "People who have not yet formed an opinion rate lower, and a prompt that interrupts a task feels like a burden.",
+  "check": "Install fresh and complete onboarding and the first task: no rating prompt appears. Trigger it after a finished task, then confirm the code records the date and will not ask again within a week or before further engagement.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P072, P073): Adds timing for rating prompts, which the canon lacks; P073's interval is a value of P072's rule, so the two are written together.",
+  "evidence": "Apple HIG Ratings and reviews (https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews): \"Avoid asking for a rating on first launch or during onboarding\" and \"Consider allowing at least a week or two between requests\" Scope wording settled in a delegated review (2026-12-08): the part beyond the source is stated as the canon's own choice.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Ratings and reviews",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews"
+   }
+  ],
+  "source_pids": [
+   "P072",
+   "P073"
+  ]
+ },
+ {
+  "id": "UXF-134",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/flows-feedback-and-recovery.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Show details of the current selection in a non-modal inspector that updates as the selection changes.",
+  "values": "a floating panel or a pane in a split view (Apple HIG, macOS); simple adjustment controls such as sliders and steppers rather than typed input (Apple HIG); the document stays usable while it is open; repeated input-and-watch work goes in non-modal panels too (UXF-81)",
+  "why": "An inspector that follows the selection lets people check and adjust item after item without reopening anything.",
+  "check": "Open the inspector, then select a different item: its contents switch to the new item without closing, and the document behind stays usable.",
+  "unless": "Details that must stay fixed while the selection changes, such as an Info window, which go in a separate regular window.",
+  "change": "added",
+  "reason": "WP5 adoption (P160): Adds selection-following inspectors; UXF-81 covers find-and-replace panels only.",
+  "evidence": "Apple HIG Panels (https://developer.apple.com/design/human-interface-guidelines/panels): \"displays the details of the currently selected item, automatically updating its contents when the item changes\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Panels",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/panels"
+   }
+  ],
+  "source_pids": [
+   "P160"
+  ]
+ },
+ {
+  "id": "UXF-135",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/flows-feedback-and-recovery.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "In a booking flow, give a slot taken before confirmation its own state, and keep every other selection through it, Back and retry.",
+  "values": "states: loading, empty, disabled, stale slot, invalid details, payment failure, retry, reschedule, cancel, success; availability validated on the server; never claim a slot before the server confirms (INT-56); service, professional, location and time persist through errors and Back navigation; focus returns to the field to fix and the problem is announced (Meng To editorial-service-booking)",
+  "why": "Availability changes while people decide, and a lost slot that also wipes their choices makes them start again.",
+  "check": "Choose a slot, book it from a second session, then confirm in the first: a stale-slot message appears, the other selections stay, and Back and Retry keep them.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P257): No canon rule covers a booked slot taken by someone else before confirmation; UXF-86 handles record edits only.",
+  "evidence": "MengTo/Skills, agent-skills/web-design/editorial-service-booking/SKILL.md L56: \"Design loading, empty, disabled, stale slot, invalid details, payment failure, retry, reschedule, cancel, and success states.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P257"
+  ]
+ },
+ {
+  "id": "UXF-136",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/flows-feedback-and-recovery.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "When streamed work ends, leave any disclosure the reader opened or closed by hand as they left it; auto-collapse only untouched ones.",
+  "values": "open state = an explicit open prop, else the reader's last toggle, else whether the work is running; a running trace opens while it runs and closes when it ends (fluid-functionalism thinking-steps)",
+  "why": "Overriding a choice the reader just made moves content out from under them.",
+  "check": "Open a running trace's panel by hand and let the stream finish: it stays open. Close one by hand during a run: it stays closed. An untouched one collapses.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P365): No canon rule stops an automatic state change from overriding a reader's manual choice; UXF-14 only remembers choices.",
+  "evidence": "mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `thinking-steps` entry (ts:1643; craft.md line 801): \"a reader who opened or closed it by hand is never overridden when the stream ends\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P365"
+  ]
+ },
+ {
+  "id": "UXF-137",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/landing-and-pricing-pages.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "On a portfolio or studio site, move from the opening line straight into selected work, and explain the studio after it.",
+  "values": "order: one strong image with a concise positioning line; selected work, the first project directly below the hero; the studio's point of view; services as the handoff to contact; contact (Meng To editorial-portfolio-chapters; documentary-brutalist-agency uses the same order)",
+  "why": "The work is the proof, so the studio's own story lands once visitors have seen it.",
+  "check": "List the page's sections in order: selected work comes before any about, philosophy or team section.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P256): PRO-13 and PRO-91 give no section order for a portfolio; this sets work before the studio's own story.",
+  "evidence": "MengTo/Skills, agent-skills/web-design/editorial-portfolio-chapters/SKILL.md L8: \"Let the work establish desire before explaining the studio.\"; agent-skills/web-design/documentary-brutalist-agency/SKILL.md L13: \"Cut directly into selected work on black.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P256"
+  ]
+ },
+ {
+  "id": "UXF-138",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/landing-and-pricing-pages.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Beside a demo, waitlist or contact-sales form, say who receives the request, when to expect a reply and how the details are used.",
+  "values": "three facts beside the form: who receives the request, the expected response, how the data is used; say who the product is for and what happens after submission (Meng To operational-enterprise-ai); 'Talk to sales' with a clear promise of response time or a demo (Meng To pricing-page)",
+  "why": "People hesitate to send details into a form whose reader, reply and use of their data are unknown.",
+  "check": "Read the text in or beside each demo, waitlist and sales form: it names the recipient, a reply time and the data use.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P260): WRI-54 says what happens next only after sending; this puts recipient, reply time and data use beside the form.",
+  "evidence": "MengTo/Skills, agent-skills/web-design/operational-enterprise-ai/SKILL.md L56: \"Explain who receives the request, expected response, and data use.\"; agent-skills/web-design/pricing-page/SKILL.md L108: \"“Talk to sales” with a clear promise (response time, demo)\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P260"
+  ]
+ },
+ {
+  "id": "UXF-139",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/navigation-and-information-architecture.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "In an embedded web view where people may follow links to other pages, provide Back and Forward controls.",
+  "values": "web views keep back and forward history, but navigating it is off by default (Apple HIG); WKWebView: allowsBackForwardNavigationGestures, with goBack() and goForward() buttons disabled while canGoBack or canGoForward is false; Android WebView: canGoBack() and goBack(), with canGoForward() and goForward() for Forward (Android WebView reference); keep a web view for brief visits and never rebuild a browser in it (Apple HIG); installed web apps: UXF-76",
+  "why": "Without history controls, a person who follows a link inside the web view has no way back to where they started.",
+  "check": "Follow two links inside each web view: Back returns to the previous page, Forward goes ahead again, and each control disables at the end of the history.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P087): Adds the native counterpart of UXF-76 for apps that embed web views.",
+  "evidence": "Apple HIG Web views (https://developer.apple.com/design/human-interface-guidelines/web-views): \"If people are likely to use your web view to visit multiple pages, allow forward and back navigation, and provide corresponding controls\" Detail checked 2026-12-08 against first-party documentation (confirmed): Android Developers: WebView reference (https://developer.android.com/reference/android/webkit/WebView): \"Gets whether this WebView has a back history item.\"; Apple Developer Documentation: WKWebView (https://developer.apple.com/documentation/webkit/wkwebview): \"A Boolean value that indicates whether there is a valid back item in the back-forward list.\". Saved in wp5-cache/ownreading/.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Web views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/web-views"
+   }
+  ],
+  "source_pids": [
+   "P087"
+  ]
+ },
+ {
+  "id": "UXF-140",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/navigation-and-information-architecture.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Switch between a few panels of related content with visible tabs, not a select or pop-up menu.",
+  "values": "tabs take one click and show every choice, while a pop-up or select takes two and hides the choices (Apple HIG, macOS tab views); tab counts follow UXF-26; a select still suits choosing a value (INT-90)",
+  "why": "Tabs show every panel at once and switch in one click, while a menu hides them behind an extra click.",
+  "check": "Find each select, pop-up button or dropdown that swaps one panel for another: it holds more panels than UXF-26 allows as tabs, or it is replaced by a tab list.",
+  "unless": "Too many panels to show as tabs, where a select or a menu of views is acceptable.",
+  "change": "added",
+  "reason": "WP5 adoption (P111): Adds tabs over pop-ups for panel switching; INT-90's selects could otherwise be misread as fit for it.",
+  "evidence": "Apple HIG Tab views (https://developer.apple.com/design/human-interface-guidelines/tab-views): \"Avoid using a pop-up button to switch between tabs.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Tab views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/tab-views"
+   }
+  ],
+  "source_pids": [
+   "P111"
+  ]
+ },
+ {
+  "id": "UXF-141",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/navigation-and-information-architecture.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "List recent items by names people recognise, most recently opened first, with a command that clears the list.",
+  "values": "document and file names, never file paths; ordered by when each was last opened; a Clear Menu item in Open Recent (Apple HIG, macOS File menu); recent searches: UXF-35",
+  "why": "People look for a recent item by its name and by when they last used it, and paths or a shuffled order slow that search.",
+  "check": "Open three items in turn: the recent list shows their names without paths, the last one opened at the top, and Clear empties the list.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P130): Adds recent-items order, naming and a clear command; UXF-35 covers recent searches only.",
+  "evidence": "Apple HIG The menu bar (https://developer.apple.com/design/human-interface-guidelines/the-menu-bar): \"List the documents in the order people last opened them, with the most recently opened document first.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: The menu bar",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/the-menu-bar"
+   }
+  ],
+  "source_pids": [
+   "P130"
+  ]
+ },
+ {
+  "id": "UXF-142",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/navigation-and-information-architecture.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "On Apple platforms, put search at the bottom on iPhone when there is room, and at the toolbar's trailing end on iPad and Mac.",
+  "values": "iPhone: a field or button in a bottom toolbar, alone or beside other controls, that expands into a field above the keyboard, wherever search is a priority; iPad and Mac: the toolbar's trailing end, especially in split views that search several columns or show results in the detail view; search that filters the sidebar sits at the top of the sidebar; keep search consistent between iPad and Mac (Apple HIG Search fields, iOS placement revised June 2025); one app-wide search location (UXF-35)",
+  "why": "Bottom search stays easy to reach on a phone, and a trailing toolbar field lets people browse results while their selection stays visible.",
+  "check": "On iPhone, find search in a bottom toolbar unless bottom content must stay visible; on iPad and Mac, find it at the toolbar's trailing end or at the top of the sidebar it filters.",
+  "unless": "On iPhone, search goes at the top when content at the bottom of the screen must stay uncovered or there is no bottom toolbar.",
+  "change": "added",
+  "reason": "WP5 adoption (P143, P144): Adds Apple's search placement by device; UXF-35 stays as it is.",
+  "evidence": "Apple HIG Search fields (https://developer.apple.com/design/human-interface-guidelines/search-fields): \"Place search at the bottom if there’s room.\" and \"Put a search field at the trailing side of the toolbar for many common uses.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Search fields",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/search-fields"
+   }
+  ],
+  "source_pids": [
+   "P143",
+   "P144"
+  ]
+ },
+ {
+  "id": "UXF-143",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/navigation-and-information-architecture.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Let people choose which destinations a sidebar shows and the order they appear in.",
+  "values": "show, hide and reorder destinations (Apple HIG); reorder by drag with a menu or keyboard alternative (A11-50); the arrangement persists across sessions (UXF-14); the product never reorders or hides what the person has arranged, our extension of UXF-74 from tab bars; two hierarchy levels at most (UXF-80)",
+  "why": "A sidebar holds the areas a person uses most, and they know best which those are and in what order.",
+  "check": "Hide one sidebar item and move another to the top, once by drag and once by keyboard; reload, and both changes remain.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P145): Adds user-customisable sidebars, which no rule covers.",
+  "evidence": "Apple HIG Sidebars (https://developer.apple.com/design/human-interface-guidelines/sidebars): \"When possible, let people customize the contents of a sidebar.\" Scope wording settled in a delegated review (2026-12-08): the part beyond the source is stated as the canon's own choice.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Sidebars",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/sidebars"
+   }
+  ],
+  "source_pids": [
+   "P145"
+  ]
+ },
+ {
+  "id": "UXF-144",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/navigation-and-information-architecture.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Use page dots only for a flat, ordered sequence of up to about 10 peer pages.",
+  "values": "one dot per page in a fixed order, a solid dot for the current page, dots equally spaced (Apple HIG); more than about 10 peer pages: a grid or list people can open in any order; hierarchical or non-sequential pages: a sidebar or split view (Apple HIG); carousels keep previous and next buttons (A11-50)",
+  "why": "Dots promise one ordered row of equal pages, and more than about ten cannot be counted at a glance.",
+  "check": "Count the dots in each pager and carousel: ten or fewer, each standing for a page at the same level, in one fixed order.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P155, P157): Adds a page-indicator rule with Apple's limit of about 10 dots; the cap is a value of the same rule, so P155 and P157 are written together.",
+  "evidence": "Apple HIG Page controls (https://developer.apple.com/design/human-interface-guidelines/page-controls): \"Page controls don’t represent hierarchical or nonsequential page relationships.\" and \"More than about 10 dots are hard to count at a glance.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Page controls",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/page-controls"
+   }
+  ],
+  "source_pids": [
+   "P155",
+   "P157"
+  ]
+ },
+ {
+  "id": "UXF-145",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/navigation-and-information-architecture.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Open content in the current window or tab by default, and leave opening a new one to the person's explicit choice.",
+  "values": "offer Open in New Window in a context menu or the File menu (Apple HIG); on the web, links without target=\"_blank\", so Cmd/Ctrl-click and middle-click leave the choice to the person (Chrome Help, Safari User Guide, MDN); a link that must open a new tab says so in the link (A11-84, WRI-107)",
+  "why": "Windows opened unasked pile up as clutter and make the app harder to navigate.",
+  "check": "Activate each link and command that shows content: it opens in place unless the person chose a new window or tab; grep target=\"_blank\" and window.open and justify each one.",
+  "unless": "Content that helps people multitask or keep context, such as a compose window opened beside the message it answers.",
+  "change": "added",
+  "reason": "WP5 adoption (P176): Makes the current window the default; A11-84 and WRI-107 only announce new tabs.",
+  "evidence": "Apple HIG Windows (https://developer.apple.com/design/human-interface-guidelines/windows): \"Avoid opening new windows as default behavior unless it makes sense for your app.\" Detail checked 2026-12-08 against first-party documentation (partly): Chrome Help: Chrome keyboard shortcuts (https://support.google.com/chrome/answer/157179?hl=en): \"Open a link in new background tab Ctrl + Click a link\"; Safari User Guide (Mac): Use tabs for webpages (https://support.apple.com/guide/safari/use-tabs-for-webpages-sfri11576/mac): \"Command-click a link on a webpage or a Favorites icon.\"; MDN: Element auxclick event (https://developer.mozilla.org/en-US/docs/Web/API/Element/auxclick_event): \"For the vast majority of browsers that map middle click to opening a link in a new tab\"; MDN: Window.open(), Accessibility concerns (https://developer.mozilla.org/en-US/docs/Web/API/Window/open#accessibility_concerns): \"Users may use browser built-in features or extensions to choose whether to open a link in a new window\". Saved in wp5-cache/ownreading/.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Windows",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/windows"
+   }
+  ],
+  "source_pids": [
+   "P176"
+  ]
+ },
+ {
+  "id": "UXF-146",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/navigation-and-information-architecture.md",
+  "tier": "consider",
+  "basis": "opinion",
+  "text": "Keep a playing media player alive across in-app navigation instead of restarting it on each page change.",
+  "values": "Astro: <video transition:persist id=\"player\">; re-initialising on every navigation makes the video restart (UI UX Pro Max astro.csv row 30); in other routers, mount the player in a layout that survives route changes, such as a Next.js App Router layout, which keeps its state and does not rerender on navigation (Next.js docs)",
+  "why": "A restart on each page change loses the viewer's place in something they chose to play.",
+  "check": "Start a video or audio track, then follow three in-app links: playback continues from where it was, without restarting.",
+  "unless": "An inline clip that belongs to one page's content may stop when that page is left.",
+  "change": "added",
+  "reason": "WP5 adoption (P327): No canon rule keeps playback alive across in-app navigation.",
+  "evidence": "UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill, .claude/skills/ui-ux-pro-max/data/stacks/astro.csv, row 30): \"transition:persist for media players\"; the row's Code Bad column: \"Video restarts on navigation\" Detail checked 2026-12-08 against first-party documentation (confirmed): Next.js docs: Layouts and Pages (App Router) (https://nextjs.org/docs/app/getting-started/layouts-and-pages): \"On navigation, layouts preserve state, remain interactive, and do not rerender.\". Saved in wp5-cache/ownreading/.",
+  "evidence_links": [],
+  "source_pids": [
+   "P327"
+  ]
+ },
+ {
+  "id": "UXF-147",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/navigation-and-information-architecture.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Keep a paginated table on its page through edits, moves, deletes and undo; return to page 1 only for a new search, filter or sort.",
+  "values": "TanStack Table: autoResetPageIndex: false, since its default returns to page 1 whenever data is a new array; a new search, filter or sort starts from page 1; a page left with no rows steps back to the last page that has some (fluid-functionalism data-table)",
+  "why": "Jumping to page 1 after an edit on a later page throws people out of the place they were working.",
+  "check": "On page 2 or later, edit a cell, delete a row and undo: the table stays on that page. Delete every row of the last page: it steps back one page.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P349): No canon rule keeps a paginated table on its page through edits and deletes.",
+  "evidence": "mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `data-table` entry (ts:869; craft.md line 429): \"The page holds through data changes\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P349"
+  ]
+ },
+ {
+  "id": "UXF-148",
+  "topic": "ux",
+  "file": "skills/plumb/rules/ux/navigation-and-information-architecture.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "When active filters are out of sight in a collapsed filter row, mark the control that reopens it.",
+  "values": "a dot on the Filter button while filters apply out of sight; the button shows pressed while the filter row is open; no filter row while nothing is filtered (fluid-functionalism data-table); we also put the mark in the accessible name, such as 'Filters, 2 active'",
+  "why": "Rows hidden by a filter nobody can see read as missing data.",
+  "check": "Apply a filter and collapse the filter row: the Filter control shows a mark and its accessible name says filters are active.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P351): LAY-47 counts hidden content, not hidden active state; this marks collapsed active filters.",
+  "evidence": "mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `data-table` entry (ts:924; craft.md line 505): \"so they are never hidden unmarked\" Scope wording settled in a delegated review (2026-12-08): the part beyond the source is stated as the canon's own choice.",
+  "evidence_links": [],
+  "source_pids": [
+   "P351"
+  ]
+ }
+]

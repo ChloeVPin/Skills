@@ -1,0 +1,471 @@
+[
+ {
+  "id": "LAY-78",
+  "topic": "layout",
+  "tier": "consider",
+  "basis": "opinion",
+  "text": "Draw the hairlines of a cell grid with a 1px gap over a line-coloured parent.",
+  "values": "display: grid; gap: 1px; background: var(--line) on the parent; background: var(--surface) on each cell",
+  "why": "Borders on every cell double up where cells meet and leave uneven outer edges.",
+  "check": "Inspect the cell grid's CSS: the parent carries display: grid, gap: 1px and the line colour as background; each cell carries the surface colour. No cell may also set a border. Render and measure: gridlines are exactly 1px with even outer edges.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check verifies the stated construction and measures the rendered hairlines."
+ },
+ {
+  "id": "LAY-96",
+  "topic": "layout",
+  "tier": "should",
+  "basis": "std",
+  "text": "On native platforms use the system navigation containers and switch them by size class.",
+  "values": "iOS: tab bar for top-level sections, never for actions; five or fewer tabs so no More tab appears. Android: navigation bar with 3 to 5 destinations at compact width, navigation rail on larger windows, no bottom bar on large screens.",
+  "why": "System containers already handle insets, back behaviour and the change from phone to tablet.",
+  "check": "List top-level destinations and test each width class: iOS uses the tab bar for sections (never actions) with five or fewer tabs so no More tab appears; Android uses a navigation bar with 3 to 5 destinations at compact width, a rail on larger windows, and no bottom bar on large screens. Web apps are exempt and follow LAY-59.",
+  "unless": "Web apps, which follow LAY-59.",
+  "change": "corrected",
+  "reason": "should rule had no check; the check walks the size classes the rule names and its stated unless."
+ },
+ {
+  "id": "LAY-107",
+  "topic": "layout",
+  "tier": "should",
+  "basis": "std",
+  "text": "On Apple platforms, align a paragraph of three or more lines by its own language, and shorter text by the interface direction.",
+  "values": "Apple-platform guidance; on the web follow LAY-98 instead (dir=\"auto\" with text-align: start aligns every block by its first strong character). List items keep one alignment even when scripts mix.",
+  "why": "A left-to-right paragraph set flush right hides the start of every line.",
+  "check": "In an Apple-platform build, render an English paragraph inside an Arabic interface and check that it starts at the left.",
+  "unless": null,
+  "change": "corrected",
+  "changed_fields": [
+   "text",
+   "values",
+   "check"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 16): LAY-98 (W3C: dir=\"auto\" on all user-written text, one-line chat messages included) wins on the web; this rule's three-line split is Apple guidance and is scoped to Apple platforms. The old values cited LAY-98's mechanism, which cannot implement the split.",
+  "evidence": "Apple HIG Right to left (https://developer.apple.com/design/human-interface-guidelines/right-to-left) gives the three-line threshold; W3C Internationalization's guidance puts dir=\"auto\" on one-line chat messages (notes/wp1-batch-2.md, LAY-98 and LAY-107)."
+ },
+ {
+  "id": "LAY-34",
+  "topic": "layout",
+  "tier": "should",
+  "basis": "research",
+  "text": "Place each control beside the thing it changes.",
+  "values": "Buttons 8 to 12px from the field or card content they act on; popovers and menus anchored to their trigger, without covering it or content people need while the popover is open (Apple HIG); a search field that filters one list sits directly above that list and may stay pinned to the top toolbar while the list scrolls (Apple HIG, iOS)",
+  "why": "Nearness implies relationship, so a distant control needs a label to explain what proximity would have shown.",
+  "check": "For each control, measure the distance to its target and check no unrelated element sits between them; open each popover and confirm its trigger is still visible.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P142, P165): Adds two Apple placements: a popover leaves its trigger and needed content uncovered, and a list's filter field sits directly above that list, optionally pinned while it scrolls.",
+  "evidence": "Apple HIG Popovers (https://developer.apple.com/design/human-interface-guidelines/popovers): \"Ideally, a popover doesn’t cover the element that revealed it or any essential content people may need to see while using it.\"; Apple HIG Search fields (https://developer.apple.com/design/human-interface-guidelines/search-fields), iOS: \"When at the top, position an inline search field above the list it searches, and consider pinning it to the top toolbar when scrolling.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Popovers",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+   }
+  ],
+  "source_pids": [
+   "P142",
+   "P165"
+  ]
+ },
+ {
+  "id": "LAY-58",
+  "topic": "layout",
+  "tier": "must",
+  "basis": "consensus",
+  "text": "Recompose each pattern for narrow widths instead of scaling the wide layout down.",
+  "values": "Sidebar to icon rail to drawer; modal to full-screen sheet; popover content to a sheet at compact widths (Apple HIG, iOS and iPadOS: reserve popovers for wide views); card grid 4, 3, 2, 1 columns; tabs to a scrolling row; secondary content folded; content dialogs become bottom sheets below 600px while alerts stay centred; below 768px remove rotations and negative-margin overlaps; phone to tablet: list and detail side by side",
+  "why": "A shrunk desktop layout passes overflow checks while its text and targets become too small to use.",
+  "check": "At 375px check body text is 16px or more and targets 44px or more; grep for transform: scale on layout wrappers.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P171): Adds popovers to the list of recompositions: at compact widths their content moves into a sheet.",
+  "evidence": "Apple HIG Popovers (https://developer.apple.com/design/human-interface-guidelines/popovers): \"Avoid displaying popovers in compact views.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Popovers",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+   }
+  ],
+  "source_pids": [
+   "P171"
+  ]
+ },
+ {
+  "id": "LAY-86",
+  "topic": "layout",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Set a minimum and maximum size on every resizable pane and adapt the layout across that range.",
+  "values": "min-width and max-width (or min and max block size) on the pane; minimums large enough that the divider stays visible and easy to drag (Apple HIG, macOS split views)",
+  "why": "An unbounded pane can be dragged until its content or its neighbour collapses, and a pane that gets too small can make its divider seem to disappear.",
+  "check": "Drag each pane to both limits and confirm nothing clips or overlaps and the divider stays visible and draggable.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "basis",
+   "values",
+   "why",
+   "check"
+  ],
+  "reason": "WP5 adoption (P106): Re-cites the rule to Apple's Split views page as decided (basis practice to std, tier unchanged) and adds Apple's reason: minimums keep the divider visible.",
+  "evidence": "Apple HIG Split views (https://developer.apple.com/design/human-interface-guidelines/split-views): \"Set reasonable defaults for minimum and maximum pane sizes.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Split views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/split-views"
+   }
+  ],
+  "source_pids": [
+   "P106"
+  ]
+ },
+ {
+  "id": "LAY-95",
+  "topic": "layout",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Order toolbar items by priority and define which ones move into an overflow menu as width shrinks.",
+  "values": "Leading: back and title. Centre: common controls. Trailing: search and the primary action, always visible. Add a More item only when something is hidden. Group items by function and frequency of use, in at most three groups (Apple HIG).",
+  "why": "Without a stated priority, the items that drop first are whichever sit last in the markup.",
+  "check": "Narrow the toolbar step by step; the primary action never enters the overflow menu. Count the toolbar's groups: three or fewer.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P136): Adds Apple's grouping guidance: by function and frequency, at most three groups.",
+  "evidence": "Apple HIG Toolbars (https://developer.apple.com/design/human-interface-guidelines/toolbars): \"In general, aim for a maximum of three.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Toolbars",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars"
+   }
+  ],
+  "source_pids": [
+   "P136"
+  ]
+ },
+ {
+  "id": "LAY-113",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/hierarchy-and-composition.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "On Apple platforms, show your logo only where it gives essential context, and spend the space on information and controls instead.",
+  "values": "No logo repeated across screens or in persistent bars; no element whose only job is to show a brand asset; carry the brand through voice, a restrained accent colour and familiar components (Apple HIG Branding)",
+  "why": "People seldom need reminding which app they are using, and every logo takes room from content.",
+  "check": "Walk every screen and list where the logo appears; each instance has a stated reason of context, and none sits in a bar shown on every screen.",
+  "unless": "Web pages, where the header logo links home (UXF-16).",
+  "change": "added",
+  "reason": "WP5 adoption (P009): Adds Apple's limit on repeated logos, scoped to Apple platforms so UXF-16's linked header logo stands on the web.",
+  "evidence": "Apple HIG Branding (https://developer.apple.com/design/human-interface-guidelines/branding): \"Resist the temptation to display your logo throughout your app or game unless it’s essential for providing context.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Branding",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/branding"
+   }
+  ],
+  "source_pids": [
+   "P009"
+  ]
+ },
+ {
+  "id": "LAY-114",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/hierarchy-and-composition.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "In a column browser, keep the hierarchy's root level in the first column, and show details when the selected item has no children.",
+  "values": "One column per level; parents carry a disclosure triangle and selecting one opens its children in the next column; a selected leaf gets a final column with a preview and facts such as creation date, modification date, type and size (Finder)",
+  "why": "People can scroll back to the first column to start again from the top, and a leaf would otherwise end in an empty column.",
+  "check": "Navigate four levels deep, scroll back to the first column and confirm it lists the root; select an item with no children and confirm a details column appears.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P091): Adds the column-browser conventions, which the canon does not cover.",
+  "evidence": "Apple HIG Column views (https://developer.apple.com/design/human-interface-guidelines/column-views): \"Show the root level of your data hierarchy in the first column.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Column views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/column-views"
+   }
+  ],
+  "source_pids": [
+   "P091"
+  ]
+ },
+ {
+  "id": "LAY-115",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/layout-stability.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Scroll automatically only to bring a new selection, search match or insertion point into view, and only as far as needed.",
+  "values": "Cases: a found match or programmatic selection off screen; typing at an insertion point that has scrolled away; a drag-selection past the view's edge, scrolling in the pointer's direction; acting on a selection the user scrolled away from; el.scrollIntoView({ block: \"nearest\" }), skipped when part of the target is already visible; never block: \"start\" or \"center\" for these",
+  "why": "Scrolling further than needed throws away the context people use to keep their place.",
+  "check": "Find a match below the fold and select an off-screen item by keyboard: the view moves just far enough to show each, and nothing moves when the target is already partly visible.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P173): No rule limits programmatic scrolling; scrollIntoView with block nearest is the checkable form.",
+  "evidence": "Apple HIG Scroll views (https://developer.apple.com/design/human-interface-guidelines/scroll-views): \"automatically scroll the content only as much as necessary to help people retain context\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Scroll views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/scroll-views"
+   }
+  ],
+  "source_pids": [
+   "P173"
+  ]
+ },
+ {
+  "id": "LAY-116",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/layout-stability.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Anchor a dialog that filters a list by its top edge, so its search field stays still as results shrink or grow.",
+  "values": "top: 12dvh instead of vertical centring; command menu: top: max(12dvh, calc(50dvh - 220px)) with a height cap of min(440px, 76dvh), so a full list opens centred and the top edge holds as rows filter; LAY-63's max-height and inner scroll still apply",
+  "why": "A centred panel moves its input up and down as the results change, under the user's eyes and caret.",
+  "check": "Open the command menu and type until one result remains, then clear the query; the search field does not move.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P345): INT-54 is the principle; this names the fix for filtering dialogs.",
+  "evidence": "fluid-functionalism (mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `dialog` entry, ts:1080; craft.md line 596; `command-menu` entry, ts:1803, craft.md line 398): \"anchors the panel 12dvh from the top instead of centering\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P345"
+  ]
+ },
+ {
+  "id": "LAY-117",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/overflow-and-resilient-sizing.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Let people resize the columns of data tables and column browsers, within a minimum width per column.",
+  "values": "A drag handle on each header's trailing edge with cursor: col-resize; a minimum width per column (LAY-86); the handle is focusable and the arrow keys resize it too, since A11-50 needs a path without dragging; most useful where values vary in width or get clipped",
+  "why": "Values vary in width, and resizing lets people reveal clipped data or focus on the columns they need.",
+  "check": "Drag each column edge wider and narrower: clipped values become readable and no column shrinks past its minimum; focus a handle and resize it with the arrow keys.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P100): LAY-86 covers panes, not table columns; Apple's wording supports consider only.",
+  "evidence": "Apple HIG Lists and tables (https://developer.apple.com/design/human-interface-guidelines/lists-and-tables): \"People appreciate resizing columns to help them concentrate on different areas or reveal clipped data.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Lists and tables",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+   }
+  ],
+  "source_pids": [
+   "P100"
+  ]
+ },
+ {
+  "id": "LAY-118",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/overflow-and-resilient-sizing.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "On iOS and iPadOS, when a paged scroll view shows a page control, hide its scroll indicator on that axis.",
+  "values": "Horizontal pager with dots: showsHorizontalScrollIndicator = false (UIKit) or .scrollIndicators(.hidden, axes: .horizontal) (SwiftUI); the indicator on the other axis may stay; page controls go with page-by-page scrolling",
+  "why": "Dots and a scroll indicator on one axis show the same position twice and confuse people.",
+  "check": "Swipe through each pager on a device; only the page dots show position on that axis.",
+  "unless": "Web pages, where INT-69 decides, since hiding a scrollbar can take a control from mouse users.",
+  "change": "added",
+  "reason": "WP5 adoption (P175): Adds Apple's one-indicator-per-axis rule for pagers, scoped to iOS and iPadOS as Apple scopes it.",
+  "evidence": "Apple HIG Scroll views (https://developer.apple.com/design/human-interface-guidelines/scroll-views): \"If you show a page control with a scroll view, don’t show the scrolling indicator on the same axis\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Scroll views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/scroll-views"
+   }
+  ],
+  "source_pids": [
+   "P175"
+  ]
+ },
+ {
+  "id": "LAY-119",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/responsive-adaptation.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "When hiding toolbars and navigation so content can fill the screen, bring them back on a familiar gesture, and keep essential controls visible.",
+  "values": "Restore on a tap, a swipe down or the pointer reaching the top of the screen (Apple HIG); a key press or keyboard focus restores them too (A11-85); controls needed to navigate or finish the task never hide; full-screen media keeps playback controls visible or one action away",
+  "why": "Hidden chrome only helps if people can get it back without thinking, and a hidden essential control stalls the task.",
+  "check": "In each full-screen or reading view, tap, swipe down, move the pointer to the top and press Tab: each brings the bars back, and the controls needed to leave or finish never hide.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P042): No rule covers auto-hidden chrome; adds how it returns and what must never hide.",
+  "evidence": "Apple HIG Going full screen (https://developer.apple.com/design/human-interface-guidelines/going-full-screen): \"like tapping, swiping down, or moving the cursor to the top of the screen\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Going full screen",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/going-full-screen"
+   }
+  ],
+  "source_pids": [
+   "P042"
+  ]
+ },
+ {
+  "id": "LAY-120",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/responsive-adaptation.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Enter and leave full screen only when people ask, and never exit it automatically when a video or game ends.",
+  "values": "Exit by the person's own action: Esc, an exit button or the system command; no document.exitFullscreen() in an ended, game-over or visibilitychange handler, since switching away does not end full screen; macOS: enter with the window's full-screen button, the View menu item or Control-Command-F, with no custom menu of window modes; a game may add its own full-screen toggle",
+  "why": "People do not expect full screen to end on its own, and an automatic exit pulls them out of what they chose.",
+  "check": "Play a video to its end and finish a game round in full screen: the view stays full screen until the person exits. Grep for exitFullscreen calls outside click and key handlers.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P044): Not covered; an automatic exit from full screen is a checkable fault.",
+  "evidence": "Apple HIG Going full screen (https://developer.apple.com/design/human-interface-guidelines/going-full-screen): \"Let people choose when to exit full-screen mode.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Going full screen",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/going-full-screen"
+   }
+  ],
+  "source_pids": [
+   "P044"
+  ]
+ },
+ {
+  "id": "LAY-121",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/responsive-adaptation.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "When people can hide a pane, give two or more ways to restore it, such as a toolbar button and a keyboard shortcut.",
+  "values": "A toolbar button that stays visible while the pane is hidden; a menu command with a keyboard shortcut; panes worth hiding include navigators, inspectors and notes beside an editing area (Apple HIG: Keynote)",
+  "why": "A single toggle is easy to lose, and a pane people cannot find again is a feature they no longer have.",
+  "check": "Hide each pane, then restore it once with its button and once with its keyboard shortcut.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P107): MOT-92 animates a collapse but no rule says how a hidden pane comes back.",
+  "evidence": "Apple HIG Split views (https://developer.apple.com/design/human-interface-guidelines/split-views): \"Provide multiple ways to reveal hidden panes.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Split views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/split-views"
+   }
+  ],
+  "source_pids": [
+   "P107"
+  ]
+ },
+ {
+  "id": "LAY-122",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/responsive-adaptation.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "On iOS and iPadOS, hide the status bar only temporarily, as for full-screen media, and let one simple gesture such as a tap restore it.",
+  "values": "Hide it with the other chrome while people browse full-screen photos or video; a single tap shows it again (Photos); never hide it for the whole app",
+  "why": "Without the status bar people must leave the app to check the time or their connection.",
+  "check": "Open full-screen media and tap once: the status bar returns. Visit every other screen: the status bar shows on each.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P212): Adds Apple's limit on hiding the status bar, which no rule covers.",
+  "evidence": "Apple HIG Status bars (https://developer.apple.com/design/human-interface-guidelines/status-bars): \"Avoid permanently hiding the status bar.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Status bars",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/status-bars"
+   }
+  ],
+  "source_pids": [
+   "P212"
+  ]
+ },
+ {
+  "id": "LAY-123",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/responsive-adaptation.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "At narrow widths, remove interior guides, rules and ornaments before making type smaller.",
+  "values": "Order on a phone: drop interior rules and guide lines, stack each figure after its text, and only then reduce heading sizes; body text keeps its size (TYP-11).",
+  "why": "Decoration is the cheapest thing to lose, while smaller type costs legibility.",
+  "check": "At 320px, look for decorative lines still drawn between blocks whose type has been reduced; there should be none.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P247): Decided in the delegated review of must-rule maybes: a separate rule beside LAY-58, which stays unchanged.",
+  "evidence": "MengTo/Skills (https://github.com/MengTo/Skills), agent-skills/web-design/sylva-field-guide-layout/SKILL.md L12: \"On a phone, stack the figure after its text and collapse interior rules before reducing type.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P247"
+  ]
+ },
+ {
+  "id": "LAY-60",
+  "topic": "layout",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "On narrow screens, scroll dense lookup tables sideways in their own wrapper and stack comparison tables into cards.",
+  "values": "overflow-x: auto on a wrapper with a visible scroll cue; or rows as labelled cards; hide low-priority columns first; keep the row-naming column and the action column in view; give each table a flexible primary column, a minimum width and a stacked tier; when a table stacks into labelled cards, each cell's label comes from the markup (a data-label copied from its th and shown with attr(), or real text), never from words written in the stylesheet, which translation and content edits miss, and the header cells stay in the accessibility tree (A11-97); this is our rule, and Hallmark's arcade theme shows the failure, writing its column labels as CSS content strings and hiding thead with display: none",
+  "why": "Lookup needs columns kept intact, while comparing plans across a sideways scroll is impractical.",
+  "check": "At 375px confirm the table never widens the page and every value keeps a visible label. Change a column header in the markup: the stacked label follows. Read the stacked table with a screen reader: it is still announced as a table.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q128): LAY-60 asks for labelled cards without saying where the labels live.",
+  "evidence": "Hallmark, nutlope/hallmark `site/themes/arcade/style.css` L199 (commit 04977e1): \".sched tbody td:nth-of-type(1)::before { content: \"You came to play\"; }\"; L192 hides thead with display: none under 40rem.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q128"
+  ]
+ },
+ {
+  "id": "LAY-124",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/layout-stability.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "When a header hides on scroll, bring it back on screen whenever focus moves inside it.",
+  "values": "header:focus-within cancels the hiding transform, and the header also returns on any upward scroll; a link in a header moved off screen with a transform still takes focus (LAY-101, INT-11). The fix is ours; Meng To's scroll-worlds demo shows the failure: it hides its nav with translate3d(0,-101%,0) on downward scroll and has no :focus-within rule.",
+  "why": "A keyboard user who tabs back into a hidden header lands on a link they cannot see.",
+  "check": "Scroll down until the header hides, then Shift+Tab back into it: the header is on screen with a visible focus ring.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 third-round reading (Q107): No rule covers auto-hiding headers; LAY-101 and A11-33 cover bars that cover the focused element, not a bar that hides its own focused link.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/build-threejs-scroll-worlds/demo/index.html` L124 (commit 6f5ed48): \".nav.hide{ transform:translate3d(0,-101%,0); }\"; L4298 adds the class when scrolling down past 0.8 screens, and the file has no :focus-within rule.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q107"
+  ]
+ },
+ {
+  "id": "LAY-125",
+  "topic": "layout",
+  "file": "skills/plumb/rules/layout/overflow-and-resilient-sizing.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Let the document scroll: never set overflow: hidden on html or body of a page with content or controls, except while a modal is open.",
+  "values": "Size a full-screen hero with min-height: 100svh (LAY-61) and let the page carry on below it; html, body { height: 100%; overflow: hidden } clips whatever does not fit the viewport; lock page scroll only while a modal is open (INT-107). The fix is ours; Meng To's demos show only the failure: in add-mouse-driven-orbit the control panel sits below the fold at 390x664 and the body cannot scroll, and two sibling three.js demos lock html and body the same way.",
+  "why": "A locked root cuts off everything past the first screen, and short phones and zoomed windows are where that content ends up.",
+  "check": "Grep html and body rules for overflow: hidden outside a modal-open selector; at 390x664 and at 200% zoom, scroll to every control and every line of copy.",
+  "unless": "An app shell that fills the viewport and scrolls its own regions (LAY-61).",
+  "change": "added",
+  "reason": "WP5 third-round reading (Q101): No rule names a locked root as the cause of unreachable content; this adds the greppable cause as a should rule and leaves A11-52 and LAY-63 untouched.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/add-mouse-driven-orbit/demo/index.html` L11 (commit 6f5ed48): \"html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#3d4039}\"; under max-width 700px the hero is min-height 844px and the control panel sits at bottom 18px.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q101"
+  ]
+ }
+]
