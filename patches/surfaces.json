@@ -1,0 +1,508 @@
+[
+ {
+  "id": "SUR-28",
+  "topic": "surfaces",
+  "tier": "consider",
+  "basis": "consensus",
+  "text": "Soften the edge where content scrolls under sticky chrome with a mask fade.",
+  "values": "mask-image: linear-gradient(to bottom, transparent, black 15%); add -webkit-mask-image with the same value only where the project supports Chrome before 120 or Safari before 15.4 (mask-image is Baseline since December 2023); fade length 24px with matching padding at the faded end; ease the stops (.36 at 5px, .64 at 10px, .84 at 14px, .96 at 19px); fade an end only while more content lies beyond it",
+  "why": "A fade only at the overlap is lighter than a permanent divider, and browsers from before December 2023 need the prefixed property.",
+  "check": "grep every mask-image use: where the project's browser targets include Chrome before 120 or Safari before 15.4, each declares -webkit-mask-image beside it. The fade length matches the padding at the faded end, the stops follow the eased set (.36 at 5px, .64 at 10px, .84 at 14px, .96 at 19px), and each faded end has more content beyond it. Render with content scrolled under the chrome: no hard seam.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check tests both declared properties, the stated stop values, and the rendered fade. Freshness re-check (2026-12-08), delegated review: unprefixed mask-image is Baseline since December 2023 (Chrome 120, Firefox 53, Safari 15.4), so the prefixed copy is required only where a project still supports Chrome before 120 or Safari before 15.4; the text, values and check now say so.",
+  "changed_fields": [
+   "text",
+   "values",
+   "check"
+  ],
+  "evidence": "web-features 3.49.0, feature \"masks\": baseline \"high\", baseline_low_date 2023-12-07, support chrome 120, firefox 53, safari 15.4 (wp5-cache/baseline/web-features-data.json). Fetched 2026-12-08."
+ },
+ {
+  "id": "SUR-02",
+  "topic": "surfaces",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Use shadows to show elevation and borders to show structure.",
+  "values": "shadow: menus, popovers, dialogs, toasts, dragged items; border: inputs, dividers, table cells, selected states",
+  "why": "Each cue then carries one meaning, so a shadow always says this floats.",
+  "check": "List every element with box-shadow and every element with a border. Floating surfaces (menus, popovers, dialogs, toasts, dragged items) carry a shadow and no structural border; structural elements (inputs, dividers, table cells, selected states) carry a border and no shadow. An element carrying both cues is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check sorts each cue's uses into the two meanings the rule assigns."
+ },
+ {
+  "id": "SUR-53",
+  "topic": "surfaces",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Use round line caps on stroked icons.",
+  "values": "stroke-linecap: round; stroke-linejoin: round",
+  "why": "Butt caps look clipped at stroke ends.",
+  "check": "grep icon SVGs for stroke-linecap and stroke-linejoin: flag butt or square values. Round is the default; a set designed with square caps is recorded as the rule's stated exception.",
+  "unless": "A set designed with square caps.",
+  "change": "corrected",
+  "reason": "consider rule had no check; the check greps the two properties the rule names and honours its unless."
+ },
+ {
+  "id": "SUR-57",
+  "topic": "surfaces",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Avoid hand gestures, region-specific objects and religious or food symbols in icons for international products.",
+  "values": null,
+  "why": "Gestures can offend, and objects such as mailboxes look different by region.",
+  "check": "Inventory the icons in the international product and flag hand-gesture glyphs, region-specific objects (such as mailbox shapes that differ by country), and religious or food symbols. Each hit is replaced with a neutral equivalent and recorded.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check is the inventory scan the rule implies."
+ },
+ {
+  "id": "SUR-31",
+  "topic": "surfaces",
+  "tier": "consider",
+  "basis": "consensus",
+  "text": "Skip concentric maths when the gap exceeds about 24px or padding is deliberately uneven, and floor inner radii at 6px.",
+  "values": "gap > 24px: independent radii; inner radius >= 6px",
+  "why": "Layers far apart read as separate surfaces, and tiny computed radii look sharp by accident.",
+  "check": "For each nested radii pair, compute inner = outer minus the gap. Flag any computed inner radius below 6px, and any gap above 24px that still uses concentric maths instead of independent radii.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check applies the rule's two numbers: the 24px gap cutoff and the 6px floor."
+ },
+ {
+  "id": "SUR-35",
+  "topic": "surfaces",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Pick the radius family to fit the product's tone.",
+  "values": "sharp: fintech and developer tools; soft: default; round: consumer apps",
+  "why": "Sharp corners read precise and technical, and round ones read friendly.",
+  "check": "Confirm the project records one radius family (sharp, soft or round) matched to its tone, and that every radius token derives from it. Flag one-off radii outside the family.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check verifies the family exists and is applied without exceptions."
+ },
+ {
+  "id": "SUR-42",
+  "topic": "surfaces",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Fade to transparent with several colour stops along an easing curve.",
+  "values": null,
+  "why": "A plain two-stop fade to transparent shows a visible edge.",
+  "check": "grep gradients that fade to transparent: flag two-stop fades. Each fade carries several colour stops along an easing curve. Render side by side with a two-stop fade and confirm no visible edge remains.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check counts stops and tests the rendered edge the rule describes."
+ },
+ {
+  "id": "SUR-71",
+  "topic": "surfaces",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Build a progressive blur from stacked backdrop-filter layers, each masked to its own band.",
+  "values": "blur 0.5, 1, 2, 4, 8, 16, 32, 64px; each layer masked over overlapping 12.5% bands; pointer-events: none; z-index below modals",
+  "why": "A single blur ends in a hard line, while stacked bands fade the blur into the content.",
+  "check": "Inspect the blur component: stacked backdrop-filter layers stepping through the documented values (0.5, 1, 2, 4, 8, 16, 32, 64px), each masked to its own overlapping band of about 12.5%, pointer-events: none, z-index below modals. Render and confirm no hard blur line. Dense tools and low-power targets may use one solid bar instead.",
+  "unless": "Dense tools and low-power targets, where one solid bar is cheaper.",
+  "change": "corrected",
+  "reason": "consider rule had no check; the check verifies the stacking, bands and layering the rule specifies, plus its unless."
+ },
+ {
+  "id": "SUR-89",
+  "topic": "surfaces",
+  "tier": "should",
+  "basis": "std",
+  "text": "Choose a system material by its stated purpose, never by the colour it happens to show.",
+  "values": "Match the material or vibrancy style to its documented use; put system vibrant colours on top of it; Windows 11 (Microsoft Learn, Materials): Acrylic only on transient, light-dismiss surfaces such as flyouts and context menus, Smoke only to dim what lies beneath a modal dialog, and Mica, an opaque material tinted with the desktop colour that shows active and inactive window states, as the base layer behind the app's long-lived main window (Microsoft Learn, Mica material)",
+  "why": "System settings change how a material looks, so a choice made by eye breaks on another device or setting.",
+  "check": "Turn on Reduce Transparency and Increase Contrast and confirm the surface still reads correctly. On Windows, list each surface's backdrop: Acrylic appears only on flyouts, context menus and other light-dismiss surfaces, and Mica on the main window.",
+  "unless": "Web interfaces, which have no system materials.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P322): Adds Windows 11's material purposes, Acrylic for light-dismiss surfaces and Mica behind the main window, as an instance of choosing a material by its stated use.",
+  "evidence": "Microsoft Learn, Materials used in Windows apps (https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials), the page UI UX Pro Max cites in nextlevelbuilder/ui-ux-pro-max-skill `.claude/skills/ui-ux-pro-max/data/stacks/winui.csv` row 52: \"Acrylic is used only for transient, light-dismiss surfaces such as flyouts and context menus.\"; and \"Mica also indicates window focus with active and inactive states as a built in feature.\" Detail checked 2026-12-08 against first-party documentation (confirmed): Microsoft Learn: Mica material (https://learn.microsoft.com/en-us/windows/apps/design/style/mica): \"Mica is an opaque, dynamic material that incorporates theme and desktop wallpaper to paint the background of long-lived windows such as apps and settings.\". Saved in wp5-cache/ownreading/.",
+  "evidence_links": [],
+  "source_pids": [
+   "P322"
+  ]
+ },
+ {
+  "id": "SUR-72",
+  "topic": "surfaces",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Give the fixed or sticky element at each viewport edge its own opaque background-color.",
+  "values": "Sample point: edge centre, 4px inside; strip more than 10px deep; fallback is the body background; colour body only, not html and body differently",
+  "why": "An opaque background at each edge gives the browser one clear colour to show. Safari 26 on iOS appears to tint its status and address bars from the element at the centre of each edge, though Apple does not document it.",
+  "check": "Read the computed background-color of the fixed or sticky element at each viewport edge: it is set and fully opaque. Where a device with Safari 26 on iOS is to hand, compare the top and bottom browser bars with the header and footer colours; Apple does not document this tinting, so treat a mismatch as a prompt to look, not a failure.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "why",
+   "check"
+  ],
+  "reason": "Delegated review (2026-12-08): The check passed or failed on browser behaviour no first-party source describes: WebKit's Safari 26.0 feature post and Apple's Safari 26 release notes say nothing about tinting the bars from page content. The check now tests what the rule asks for, an opaque background on each edge element, and keeps the Safari comparison as an observation; the why says the tinting is observed, not documented.",
+  "evidence": "Searched 2026-12-08: Apple, Safari 26 Release Notes (developer.apple.com, saved as wp5-cache/round5/safari-26-release-notes.json) and WebKit, \"WebKit Features in Safari 26.0\" (https://webkit.org/blog/17333/webkit-features-in-safari-26-0/, saved as wp5-cache/round5/webkit-safari-26-0.html): neither describes the toolbar tinting. Decided in a delegated review.",
+  "evidence_links": [],
+  "source_pids": []
+ },
+ {
+  "id": "SUR-99",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/borders.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Consider alternating row backgrounds in wide tables with many columns, so the eye can follow a row across.",
+  "values": "most useful in wide multicolumn tables (Apple HIG, macOS); our web form: tbody tr:nth-child(even) on a background one tonal step from the table surface, in place of row dividers, following LAY-07's tint-before-line order; text on both row colours meets contrast (COL-24)",
+  "why": "Alternating tints help the eye keep its place in a row while reading across many columns.",
+  "check": "In the widest table, confirm alternate rows differ in background and text contrast holds on both colours; sort and filter the table, and the stripes still alternate across the visible rows.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P101): Adds a position on row striping, which the canon lacks; it fits LAY-07's tint-before-divider order.",
+  "evidence": "Apple HIG Lists and tables (https://developer.apple.com/design/human-interface-guidelines/lists-and-tables): \"Consider using alternating row colors in a multicolumn table.\" Scope wording settled in a delegated review (2026-12-08): the part beyond the source is stated as the canon's own choice.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Lists and tables",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+   }
+  ],
+  "source_pids": [
+   "P101"
+  ]
+ },
+ {
+  "id": "SUR-100",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/borders.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Divide resizable panes with a 1px line and a wider invisible drag area, and thicken the line only between heavily ruled content.",
+  "values": "painted divider 1px (Apple's macOS thin divider is 1pt); hit area at least 24px across, 44px on touch (INT-15), e.g. ::before { content: ''; position: absolute; inset: 0 -12px }; a thicker divider only where content with strong lines, such as table rows, sits on both sides and would hide a thin one (Apple HIG, macOS); pane limits keep the divider visible (LAY-86); arrow keys resize a focused divider (A11-50)",
+  "why": "A thin line leaves the most room for content, and the wide hit area keeps it easy to grab.",
+  "check": "Measure the divider: 1px painted and at least 24px of hit area; drag it, then move it with the arrow keys; beside ruled tables, confirm it is still visible.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P108): Adds the thin pane divider with the hit area INT-15 requires; LAY-07 sets 1px dividers but says nothing on resizable panes.",
+  "evidence": "Apple HIG Split views (https://developer.apple.com/design/human-interface-guidelines/split-views): \"The thin divider measures one point in width, giving you maximum space for content while remaining easy for people to use.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Split views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/split-views"
+   }
+  ],
+  "source_pids": [
+   "P108"
+  ]
+ },
+ {
+  "id": "SUR-101",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/icons.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Mark an unavailable item or action with the slash variant of its own icon, not a different glyph.",
+  "values": "SF Symbols defines slash variants beside outline, fill and enclosed ones, and they combine with outline or fill (Apple HIG); fill marks selection (SUR-50); web sets ship matching off glyphs, such as Material Symbols mic_off and Lucide bell-off (Google Fonts icon list, Lucide); expose the state to assistive technology too (A11-15)",
+  "why": "A slash over the familiar glyph keeps the item recognisable while showing it cannot be used.",
+  "check": "List icons that mark an unavailable state: each is the slash variant of the glyph used for the available state, never an unrelated icon.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P024): Adds the slash-variant convention for unavailable states, which no icon rule covers.",
+  "evidence": "Apple HIG SF Symbols (https://developer.apple.com/design/human-interface-guidelines/sf-symbols): \"you could use the slash variant of a symbol to show that an item or action is unavailable\" Detail checked 2026-12-08 against first-party documentation (confirmed): Google Fonts icon metadata (Material Symbols) (https://fonts.google.com/metadata/icons?key=material_symbols&incomplete=true): \"\"name\": \"mic_off\", \"version\": 399\"; Lucide: bell-off icon details (https://lucide.dev/icons/bell-off): \"bell-off icon details – Lucide\". Saved in wp5-cache/ownreading/.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: SF Symbols",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/sf-symbols"
+   }
+  ],
+  "source_pids": [
+   "P024"
+  ]
+ },
+ {
+  "id": "SUR-102",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/icons.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Point a disclosure triangle to the trailing side when collapsed and down when open, and a disclosure button down when collapsed and up when open.",
+  "values": "triangle at the leading edge of its label: pointing right when collapsed in left-to-right text, mirrored to point left in right-to-left (LAY-68, A11-11); label a triangle with what it reveals, such as Advanced Options; a disclosure button sits beside the control whose options it reveals, as in the macOS Save sheet (Apple HIG); the default marker of <details> follows the same convention (HTML Standard, CSS Counter Styles); aria-expanded on custom controls (A11-15)",
+  "why": "The glyph's direction tells people whether content is hidden or shown before they click.",
+  "check": "Toggle each disclosure control in left-to-right and right-to-left layouts: a collapsed triangle points toward the text and an open one down; a disclosure button points down, then up.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P092): Adds the direction convention for disclosure triangles and buttons, which no rule states.",
+  "evidence": "Apple HIG Disclosure controls (https://developer.apple.com/design/human-interface-guidelines/disclosure-controls): \"A disclosure triangle points inward from the leading edge when its content is hidden and down when its content is visible.\" Detail checked 2026-12-08 against first-party documentation (confirmed): CSS Counter Styles Level 3, 6.3 Symbolic (https://www.w3.org/TR/css-counter-styles-3/#disclosure-closed): \"the disclosure-closed style might use the characters U+25B8 BLACK RIGHT-POINTING SMALL TRIANGLE (▸) and U+25C2 BLACK LEFT-POINTING SMALL TRIANGLE (◂)\"; HTML Standard, 15.5.5 The details and summary elements (https://html.spec.whatwg.org/multipage/rendering.html#the-details-and-summary-elements). Saved in wp5-cache/ownreading/.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Disclosure controls",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/disclosure-controls"
+   }
+  ],
+  "source_pids": [
+   "P092"
+  ]
+ },
+ {
+  "id": "SUR-103",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/icons.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "On Apple platforms, show toolbar actions as standard system symbols without borders, and use a text label only where no symbol fits.",
+  "values": "text only for actions that symbols represent poorly, such as Edit; no borders or outlined-circle variants on toolbar symbols, because the toolbar group is already a visible container and the system draws hover and selection states; system symbols take the right colour and vibrancy automatically (Apple HIG); an accessibility label on every symbol (SUR-90); navigation icons keep their visible labels (UXF-28)",
+  "why": "Familiar system symbols are recognised faster than words in a crowded bar and pick up the system's colour and states.",
+  "check": "Inspect each toolbar item: it is a system symbol with no border or circle variant and has an accessibility label, and any text-only item names an action with no clear symbol.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P134, P135): Adds Apple's toolbar symbol style for actions, borderless and labelled; scoped to Apple platforms so UXF-28 still governs navigation icons.",
+  "evidence": "Apple HIG Toolbars (https://developer.apple.com/design/human-interface-guidelines/toolbars): \"Prefer simple, recognizable symbols for items instead of text\" and \"Prefer system-provided symbols without borders.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Toolbars",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars"
+   }
+  ],
+  "source_pids": [
+   "P134",
+   "P135"
+  ]
+ },
+ {
+  "id": "SUR-104",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/icons.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Draw a rating control as whole symbols at a fixed gap, never stretching or squeezing them to fill the width.",
+  "values": "the value rounds to whole symbols, with no partial ones; stars by default, and a custom symbol only when it plainly reads as a rating; in a ranked list, let people change a rating inline without a separate edit screen (Apple HIG, macOS rating indicator); the row mirrors in right-to-left (LAY-68)",
+  "why": "Symbols that spread or shrink with their container make the same rating look different from place to place.",
+  "check": "Render the control in its narrowest and widest containers: the gap between symbols is identical and no symbol is cut or partly filled.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P209): Adds a rule for rating controls, which the canon does not cover.",
+  "evidence": "Apple HIG Rating indicators (https://developer.apple.com/design/human-interface-guidelines/rating-indicators): \"Within a rating indicator, symbols are always the same distance apart and don’t expand or shrink to fit the component’s width.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Rating indicators",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/rating-indicators"
+   }
+  ],
+  "source_pids": [
+   "P209"
+  ]
+ },
+ {
+  "id": "SUR-105",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/images-and-media.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Keep words out of an app icon unless the brand depends on them, and never add labels such as Play, Watch or New.",
+  "values": "a first-letter mnemonic of the app name can aid recognition; the app name usually appears beside the icon, so spelling it inside is redundant; no words that tell people what to do (Watch, Play) and no context terms (New, For visionOS); text in an icon cannot be localised, does not reach accessibility features and is often too small to read (Apple HIG)",
+  "why": "Words in an icon are too small to read, cannot be translated and clutter the mark.",
+  "check": "View the icon at its smallest home-screen and settings sizes: any word in it is part of the brand mark, and none repeats the app name or tells people what to do.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P001): Adds an app-icon rule on text; SUR-91 covers interface icons only.",
+  "evidence": "Apple HIG App icons (https://developer.apple.com/design/human-interface-guidelines/app-icons): \"Include text only when it’s essential to your experience or brand.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: App icons",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/app-icons"
+   }
+  ],
+  "source_pids": [
+   "P001"
+  ]
+ },
+ {
+  "id": "SUR-106",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/images-and-media.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Build an app icon from one simple drawn idea on a plain or gradient ground, never a photo, screenshot or copied interface control.",
+  "values": "one core concept expressed in a minimal number of shapes; background a solid colour or a gradient, and the artwork need not fill the canvas; no photos, app screenshots or replicas of standard UI components (Apple HIG)",
+  "why": "Photos and screenshots lose their detail at small sizes and in other appearances, while a simple graphic stays recognisable.",
+  "check": "View the icon at its smallest size beside other app icons: it reads as one simple shape and contains no photo, screenshot or copy of a button or other control.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P002): Adds a rule on app-icon artwork, which the canon does not cover.",
+  "evidence": "Apple HIG App icons (https://developer.apple.com/design/human-interface-guidelines/app-icons): \"Prefer illustrations to photos and avoid replicating UI components.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: App icons",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/app-icons"
+   }
+  ],
+  "source_pids": [
+   "P002"
+  ]
+ },
+ {
+  "id": "SUR-107",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/images-and-media.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "On Apple platforms, ship app icon layers without baked-in highlights, shadows, bevels, blurs or glows, and let the system add them.",
+  "values": "the system applies dynamic specular highlights, shadows between layers, blur and other effects to each layer; custom effects are static and interfere with the system's; to apply an effect across several layers, group them in Icon Composer (Apple HIG)",
+  "why": "The system's effects are dynamic, while baked-in ones stay static and clash with them.",
+  "check": "Open the layered icon source: no layer carries a drop shadow, glow, bevel, blur or specular highlight; preview the icon in Icon Composer or on a device.",
+  "unless": "A custom effect used on purpose and tested on a device so it does not conflict with the system's own.",
+  "change": "added",
+  "reason": "WP5 adoption (P004): Adds Apple's rule that app icon layers leave lighting and depth effects to the system.",
+  "evidence": "Apple HIG App icons (https://developer.apple.com/design/human-interface-guidelines/app-icons): \"Let the system handle blurring and other visual effects.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: App icons",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/app-icons"
+   }
+  ],
+  "source_pids": [
+   "P004"
+  ]
+ },
+ {
+  "id": "SUR-108",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/images-and-media.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "On Apple platforms, keep an app icon's shapes the same in its dark, clear and tinted variants, and change only the colours.",
+  "values": "appearances: default, dark, clear and tinted (iOS, iPadOS, macOS); never swap elements in or out between variants; base the dark icon on the light one with complementary colours and no excessively bright images; colour backgrounds usually give dark icons the most contrast; the system generates any variant you do not supply (Apple HIG)",
+  "why": "People find an app by its shape, so a variant that changes elements is lost when they switch appearance.",
+  "check": "Place the default, dark, clear and tinted icons side by side: the same elements appear in each, and the dark one has no glaring bright areas.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P005): Adds Apple's appearance variants for app icons; COL-64 covers in-page images and logos, not app icons.",
+  "evidence": "Apple HIG App icons (https://developer.apple.com/design/human-interface-guidelines/app-icons): \"Keep your icon’s features consistent across appearances.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: App icons",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/app-icons"
+   }
+  ],
+  "source_pids": [
+   "P005"
+  ]
+ },
+ {
+  "id": "SUR-109",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/images-and-media.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Use one icon design on every platform the app ships on, and let each platform's mask set the outer shape.",
+  "values": "the same core artwork everywhere; Apple masks square layers to rounded rectangles on iOS, iPadOS and macOS, a landscape rectangle to a rounded rectangle on tvOS, and square layers to circles on visionOS and watchOS; keep primary content centred so masking cannot cut it (Apple HIG); Android maskable icons: SUR-93",
+  "why": "One design lets people find the app wherever it appears and stops them mistaking it for several apps.",
+  "check": "Line up the icons from every platform build and the web manifest: the artwork matches and only the outer shape differs.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P006): Adds one icon design across platforms; SUR-93 sets the mask safe zone but not consistency between platforms.",
+  "evidence": "Apple HIG App icons (https://developer.apple.com/design/human-interface-guidelines/app-icons): \"Provide a visually consistent icon design across all the platforms your app supports.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: App icons",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/app-icons"
+   }
+  ],
+  "source_pids": [
+   "P006"
+  ]
+ },
+ {
+  "id": "SUR-110",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/images-and-media.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Play video in the platform's own player, and model any custom player on that player's controls and behaviour.",
+  "values": "native apps: the system video player (AVKit on Apple platforms), which brings aspect-ratio modes and Picture in Picture; web: the browser's player through <video controls> (HTML Standard); a custom player keeps the system player's controls and the interactions people expect, such as Space to play and pause (Apple HIG, INT-114); a player that differs only slightly frustrates, because people cannot tell which habits still work (Apple HIG)",
+  "why": "People bring playback habits from the system player, and a near copy that breaks a few of them leaves them unsure which still work.",
+  "check": "Compare a custom player with the system one control by control and key by key: each control and shortcut the system offers is present and behaves the same.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P063): Adds a preference for the system video player; A11-24 requires controls but not native behaviour.",
+  "evidence": "Apple HIG Playing video (https://developer.apple.com/design/human-interface-guidelines/playing-video): \"If your app truly requires a custom video player, reference the behavior and interface of the system video player\" Detail checked 2026-12-08 against first-party documentation (confirmed): HTML Standard, 4.8.11.13 User interface (media elements, controls attribute) (https://html.spec.whatwg.org/multipage/media.html#attr-media-controls): \"it indicates that the author has not provided a scripted controller and would like the user agent to provide its own set of controls\". Saved in wp5-cache/ownreading/.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Playing video",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/playing-video"
+   }
+  ],
+  "source_pids": [
+   "P063"
+  ]
+ },
+ {
+  "id": "SUR-111",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/images-and-media.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Show video at its own aspect ratio: never stretch it, and never export it with letterbox or pillarbox bars inside the frame.",
+  "values": "Let the player add any bars. object-fit: contain where the whole frame must be seen; cover only where cropped edges are acceptable, such as a background loop. Apple's system player fits standard video (4:3, 16:9 and anything up to 2:1) and ultrawide video (above 2.40:1) with bars as needed, and fills wide video (2:1 through 2.40:1) with some edge cropping.",
+  "why": "Bars baked into the file make the picture smaller in full-screen and fit modes and break edge-to-edge views such as Picture in Picture.",
+  "check": "Open a frame of each video file and confirm there are no black bars in the pixels; confirm no video box is styled with object-fit: fill at a ratio other than the file's own.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P064): Decided in the delegated review of must-rule maybes: a separate rule beside SUR-60, which stays unchanged.",
+  "evidence": "Apple HIG Playing video (https://developer.apple.com/design/human-interface-guidelines/playing-video): \"Always display video content at its original aspect ratio.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Playing video",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/playing-video"
+   }
+  ],
+  "source_pids": [
+   "P064"
+  ]
+ },
+ {
+  "id": "SUR-56",
+  "topic": "surfaces",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Show third-party brands with their official marks, in equal boxes on one centre line.",
+  "values": "local SVG files; e.g. Simple Icons; 64x64 boxes in a logo row; no logo wall without real customers; black marks such as GitHub, Apple and X turn white on dark grounds; one colour treatment per logo set; size a landscape mark to about 70% of the tile width; a brand mark in a logo row is information, not decoration, so each takes the brand name as its accessible name (A11-17): alt on an img, or role=\"img\" with aria-label on an inline SVG or icon element; icon-set marks such as Simple Icons arrive with no name, as in Meng To's company-logos demo, whose five iconify-icon marks have none",
+  "why": "Redrawn or text-approximated logos are inaccurate and misrepresent the integration.",
+  "check": "Compare each brand mark with the official asset. Each mark in the row has the brand name as its name in the accessibility tree.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q115): SUR-56 points builders at icon sets that ship unnamed; adds that each mark carries the brand name, so a logo row is not treated as decoration.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/company-logos/demo/index.html` L259 (commit 6f5ed48): \"<iconify-icon icon=\"simple-icons:nasa\" class=\"text-glass-900\" width=\"64\" height=\"64\"></iconify-icon>\"; decoded copy of the demo page; the row's five marks carry no label.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q115"
+  ]
+ },
+ {
+  "id": "SUR-112",
+  "topic": "surfaces",
+  "file": "skills/plumb/rules/surfaces/shadows.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Never put box-shadow on an element that also carries clip-path; cast the shadow from an unclipped parent with filter: drop-shadow(), or clip a background child.",
+  "values": "clip-path removes everything the element paints outside the shape, including box-shadow, ring shadows (SUR-16) and the outline (INT-11); filter: drop-shadow() on an unclipped parent follows the clipped silhouette but has no spread, so a 1px ring needs its own layer behind the shape. The fix is ours; Meng To's beautiful-shadows demo shows the failure, setting its shadow presets on chamfered, clipped buttons, where none render.",
+  "why": "A shadow on a clipped element is cut away with everything else outside the shape, so the surface loses its depth and its edge.",
+  "check": "Grep for elements that carry both clip-path and box-shadow, inline styles and utility classes included; screenshot each and confirm the shadow shows.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 third-round reading (Q104): No rule covers box-shadow lost to clip-path or names drop-shadow() as the alternative; INT-11 covers only the clipped outline.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/beautiful-shadows/demo/index.html` L130 (commit 6f5ed48): \"shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)]\" style=\"clip-path: polygon(12px 0, 100% 0,\"; decoded copy of the demo page; six elements there pair these shadows with clip-path polygons.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q104"
+  ]
+ }
+]

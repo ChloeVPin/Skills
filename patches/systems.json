@@ -1,0 +1,71 @@
+[
+ {
+  "id": "SYS-108",
+  "topic": "systems",
+  "tier": "must",
+  "basis": "std",
+  "text": "Serve icons, the web manifest and startup images without authentication.",
+  "values": "curl -I with no cookies returns 200 and image/png; detect installed mode with matchMedia('(display-mode: standalone)'); iOS ignores manifest background_color, orientation and maskable icons, honours theme_color from Safari 15, and takes the label from short_name; a manifest that needs credentials requires crossorigin=\"use-credentials\" on its link",
+  "why": "The operating system fetches them without cookies, so a login redirect leaves a blank icon.",
+  "check": "Request each manifest icon URL with no cookies and expect 200 with an image content type.",
+  "unless": null,
+  "change": "corrected",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP1: one stale value. MDN browser-compat data lists the manifest theme_color member as supported on Safari iOS from 15, so 'iOS ignores theme_color' no longer holds. The other iOS claims match the same data (background_color and orientation unsupported; icons used only when purpose is any or unset, so maskable icons are ignored).",
+  "evidence": "MDN browser-compat-data, manifests/webapp/theme_color.json: safari_ios version_added \"15\" (https://raw.githubusercontent.com/mdn/browser-compat-data/main/manifests/webapp/theme_color.json, read 2026-12-08); background_color.json and orientation.json: safari false, safari_ios mirror; icons.json safari_ios note: \"Only used when no apple-touch-icon is present and either \\\"purpose\\\" is set to \\\"any\\\" or \\\"purpose\\\" is not specified.\""
+ },
+ {
+  "id": "SYS-88",
+  "topic": "systems",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Store the source value and derive everything else during render; store ids, never copies of objects.",
+  "values": "selectedId plus a lookup in place of selectedItem; interpolate scale and opacity from one state value such as pressed",
+  "why": "A stored copy goes stale the moment its source changes.",
+  "check": "Grep for effects that only set state from props or other state. Each becomes a derived value.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "tier",
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice and must drops to should, because practice cannot carry a must.",
+  "evidence": "Stated by react.dev (library documentation); the rule is framework-neutral and no standard states it (notes/wp1-batch-3.md)."
+ },
+ {
+  "id": "SYS-115",
+  "topic": "systems",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Use a component token only inside the component it is named for.",
+  "values": "A tooltip's max-width token styles the tooltip only; shared needs get a semantic token",
+  "why": "Carbon and Spectrum both scope component tokens to one component, so reuse elsewhere breaks when that component changes.",
+  "check": "Grep each component token name; every hit sits in its own component's files.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "Backed by two company design systems (IBM Carbon, Adobe Spectrum): two voices is practice, not consensus (notes/wp1-batch-3.md)."
+ },
+ {
+  "id": "SYS-121",
+  "topic": "systems",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Admit a new component only with evidence that several teams need it and that nothing existing covers it.",
+  "values": "Proposal: useful, unique. Before publishing: usable (researched with representative users, including disabled people), consistent, versatile (tested across browsers, devices and assistive technology)",
+  "why": "GOV.UK accepts proposals that are useful and unique, then publishes only what is usable, consistent and versatile.",
+  "check": "Each proposal links examples from more than one product and names the component it would duplicate, if any.",
+  "unless": null,
+  "change": "rebasised",
+  "changed_fields": [
+   "basis"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 14): basis std rests on a non-standard source, so it becomes practice.",
+  "evidence": "Backed by GOV.UK and USWDS governance, binding only on their own services: two voices (notes/wp1-batch-3.md)."
+ }
+]

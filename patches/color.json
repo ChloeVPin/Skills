@@ -1,0 +1,333 @@
+[
+ {
+  "id": "COL-34",
+  "topic": "color",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Use the OKLCH lightness gap as a first estimate, then confirm by calculation.",
+  "values": "background L > 0.85 needs foreground L < 0.45; background L < 0.25 needs foreground L > 0.75",
+  "why": "The gap predicts contrast quickly but does not replace a measurement.",
+  "check": "For each pair judged by the lightness-gap estimate, run the full contrast computation and record estimate beside measured ratio. The pass or fail comes from the computed ratio; the estimate is logged only as the first pass.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check enforces the rule's own two steps: estimate first, then confirm by calculation."
+ },
+ {
+  "id": "COL-79",
+  "topic": "color",
+  "tier": "consider",
+  "basis": "std",
+  "text": "For WCAG AAA or small text in custom colours, raise text contrast to 7:1 and large text to 4.5:1.",
+  "values": "7:1 normal text; 4.5:1 for 18pt or 14pt bold and larger; same exemptions as 1.4.3",
+  "why": "WCAG 1.4.6 (AAA) sets these ratios, and Apple HIG asks custom colour pairs to aim for 7:1 on small text.",
+  "check": "For projects targeting AAA, run the contrast audit at 1.4.6 thresholds: 7:1 for normal text and 4.5:1 for large text (18pt, 14pt bold and up). List every pair that passes AA but fails AAA; apply the same exemptions as 1.4.3.",
+  "unless": "Projects that target AA only.",
+  "change": "corrected",
+  "reason": "consider rule had no check; the check measures the rule's stated ratios and exemption scope."
+ },
+ {
+  "id": "COL-57",
+  "topic": "color",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Build dark themes as a full tonal system and confine vivid accents to signals.",
+  "values": "vivid accent on status dots, progress, active borders, focus and key labels only",
+  "why": "Black plus neon has no surface hierarchy, and an accent flooded across surfaces stops marking state.",
+  "check": "List the dark theme's surface tokens and their chroma: surfaces stay low-chroma neutrals. Count vivid-accent uses and verify each is one of the named signal roles (status dots, progress, active borders, focus, key labels); a vivid accent used as a surface fill is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check tests both halves: full tonal system for surfaces, vivid accents confined to signals."
+ },
+ {
+  "id": "COL-65",
+  "topic": "color",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Match the scheme to the data: sequential for ordered values, diverging around a midpoint, distinct hues for categories.",
+  "values": null,
+  "why": "A scheme that implies order or polarity the data lacks misleads the reader.",
+  "check": "For each chart, state the data shape (ordered values, values around a midpoint, or categories) and check the scheme matches: a sequential ramp for ordered data, a diverging scheme centred on the midpoint for polarity, distinct hues for categories. A scheme implying order or polarity the data lacks is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check compares each chart's encoding against the data's actual shape."
+ },
+ {
+  "id": "COL-66",
+  "topic": "color",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Use dedicated chart tokens: an ordered categorical set of at most eight hues, taken in order.",
+  "values": "max 8 categorical series; 3-step single-hue ramps for tiers; status tokens when a series is a status; chart roles: --chart-1 to --chart-3, --chart-neutral, --chart-target (limits only), --chart-axis, --chart-grid, --chart-text, --chart-surface; a single series takes the accent; reference series take the muted colour",
+  "why": "Chart colours need separation from each other that UI colours do not guarantee.",
+  "check": "grep chart code for hard-coded series colours: every series colour must come from the chart tokens or the ordered categorical set. Count distinct hues per chart and flag more than eight, or any set taken out of order. Single series uses the accent; reference series use the muted colour; limits use --chart-target only.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check counts hues against the rule's cap of eight and verifies token use and order."
+ },
+ {
+  "id": "COL-70",
+  "topic": "color",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Make gain, loss and other meaning-bearing colours per-locale tokens for global products.",
+  "values": "--color-gain, --color-loss set per locale Apple Stocks draws a rising price green in English and red in Chinese.",
+  "why": "Markets reverse conventions: Chinese financial interfaces show gains in red and losses in green.",
+  "check": "grep gain and loss indicators for hard-coded green or red: both must resolve through per-locale tokens (--color-gain, --color-loss). Render the product in each supported locale (including a market that reverses the convention, such as zh) and confirm the token values swap.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check verifies the tokens exist and actually resolve per locale, which is the rule's claim."
+ },
+ {
+  "id": "COL-48",
+  "topic": "color",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Add a hex fallback for oklch() only when the supported browser list predates it.",
+  "values": "@supports (color: oklch(0 0 0)) { ... } oklch() ships in Chrome 111, Firefox 113 and Safari 15.4.",
+  "why": "On a current baseline the fallback is dead code.",
+  "check": "grep stylesheets for hex fallbacks sitting beside oklch() values. Compare the project's declared browser list against oklch() support (Chrome 111, Firefox 113, Safari 15.4): if every target supports it, remove the fallback as dead code; if any target predates it, keep it.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check applies the rule's own condition: the fallback exists only when the supported list predates oklch()."
+ },
+ {
+  "id": "COL-91",
+  "topic": "color",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Test the palette on sRGB and P3 displays and in bright and dim surroundings.",
+  "values": "macOS: switch the display profile between Display P3 and sRGB in System Settings; check True Tone devices",
+  "why": "Apple HIG notes colours look darker and muted in bright light, brighter in the dark, and can clip on sRGB screens.",
+  "check": "Show the key screens on an sRGB display and a P3 display (or switch the display profile), in bright and dim ambient light. Record whether colours clip, look darker or muted, or shift; anything that only reads correctly in one condition is a failure.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check is the rendered-state test the rule describes: both gamuts, both lighting conditions."
+ },
+ {
+  "id": "COL-35",
+  "topic": "color",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Write new colour systems in oklch().",
+  "values": "oklch(L C H / alpha): L 0-1 or 0-100%; C from 0, about 0.4 in practice (100% equals 0.4); H 0-360, where red sits near 29, not 0. Support: Chrome 111, Firefox 113, Safari 15.4; Baseline since May 2023.",
+  "why": "Lightness is perceptually even and hue holds steady across lightness, so ramps and contrast fixes behave predictably.",
+  "check": "grep new and changed colour declarations for hsl(), hwb() or bare hex: a new colour system must be written in oklch(). Files predating the rule are exempt; record the exemption. Check H stays in degrees with red near 29 and C around 0.4 in practice.",
+  "unless": "An existing project with another notation.",
+  "change": "corrected",
+  "reason": "should rule had no check; the check greps for the notation the rule mandates and honours its stated unless."
+ },
+ {
+  "id": "COL-15",
+  "topic": "color",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Reserve extra hues for tags, charts and categories, and never add one as a one-off UI accent.",
+  "values": "a category hue goes in a label word, a chart line or the selected row, never as the fill of a section, card or header",
+  "why": "A screen that seems to need a new accent usually needs a different layout.",
+  "check": "List every hue in the UI with its role. Each extra hue (beyond the core roles) must appear only in a label word, a chart series or a selected row; a hit on a section, card or header fill is a failure. A screen needing a new accent gets a layout fix instead.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check audits hue roles against the rule's allowed placements."
+ },
+ {
+  "id": "COL-16",
+  "topic": "color",
+  "tier": "consider",
+  "basis": "consensus",
+  "text": "Write one sentence naming the colour strategy and the light or dark choice before picking values.",
+  "values": "strategies: restrained (neutrals + 1 accent), committed (one colour on 30-60%), full palette (3-4 roles), drenched; restrained means accent under about 5% of any viewport",
+  "why": "A stated strategy and use scene prevent the habit of scattered accents and dark-for-developers defaults.",
+  "check": "Open the design note or token README and confirm one sentence names the strategy (restrained, committed, full palette, drenched) and the light or dark choice. For 'restrained', measure accent coverage on a sample viewport: it stays under about 5%.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "consider rule had no check; the check tests the artefact the rule requires: the written strategy sentence, plus its measurable limit."
+ },
+ {
+  "id": "COL-88",
+  "topic": "color",
+  "tier": "must",
+  "basis": "std",
+  "text": "On Apple platforms, apply system colours through the API and use each dynamic colour only for its named purpose.",
+  "values": "Color.blue, UIColor.label, UIColor.separator; never paste the documented RGB values",
+  "why": "Apple HIG warns that documented values change between releases and that repurposed semantic colours break when the appearance changes.",
+  "check": "grep the platform code for hex or RGB literals; compare each against the documented system-colour values it may equal. Zero matches, or each match recorded as a non-semantic brand value. Then toggle appearance (light/dark, Increase Contrast): every semantic colour follows the API and changes with no code edit.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "must rule had no check; the check tests both halves of the rule: values are never pasted, and each dynamic colour is applied through the API for its named purpose."
+ },
+ {
+  "id": "COL-89",
+  "topic": "color",
+  "tier": "should",
+  "basis": "std",
+  "text": "On Liquid Glass, tint the background of one primary action and leave other bar controls monochrome.",
+  "values": "Tint the background, not the symbol or label, for a primary action; over colourful content keep toolbars and tab bars monochrome",
+  "why": "Apple HIG reserves colour on glass for emphasis and shows a toolbar of all-tinted buttons as incorrect.",
+  "check": "Render the toolbar or tab bar on a Liquid Glass platform: exactly one primary action may carry a tinted background, applied to the background and never to the symbol or label. Over colourful content, screenshot the bar and confirm it stays monochrome.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "should rule had no check; the check is the rendered-state test: one tinted action background, monochrome elsewhere."
+ },
+ {
+  "id": "COL-90",
+  "topic": "color",
+  "tier": "must",
+  "basis": "std",
+  "text": "On Material, generate the scheme from key colours and tonal palettes, and pair each container only with its own on-role.",
+  "values": "Five key colours, each a 13-tone palette; primary with onPrimary, primaryContainer with onPrimaryContainer, surface with onSurface or onSurfaceVariant",
+  "why": "Material tone values are chosen so matched roles meet contrast; mixing roles across pairs produces failing combinations.",
+  "check": "Read the theme source: the scheme must come from a key-colour generator over tonal palettes, not hand-picked hex. List every on-role use and verify pairing: primary with onPrimary, primaryContainer with onPrimaryContainer, surface with onSurface or onSurfaceVariant; no cross-pair. Render each pairing and measure its contrast.",
+  "unless": null,
+  "change": "corrected",
+  "reason": "must rule had no check; the check verifies scheme generation from key colours and that containers pair only with their own on-role, as the rule states."
+ },
+ {
+  "id": "COL-87",
+  "topic": "color",
+  "tier": "must",
+  "basis": "std",
+  "text": "On Apple platforms, give every custom colour light, dark and increased-contrast variants, even in a single-appearance app.",
+  "values": "Asset catalog Color Set with Any, Dark and High Contrast appearances; the increased-contrast variant must differ visibly",
+  "why": "Apple HIG requires colours to work in all three contexts, and Liquid Glass adapts between light and dark on its own.",
+  "check": "Turn on Increase Contrast in light and dark; every custom colour changes and text stays legible. Markup drawn over a PDF or photo keeps its colours when the appearance switches.",
+  "unless": "Ink and markup that people draw on top of existing content such as a PDF or a photo, which keep fixed colours in every appearance so the marks stay visible.",
+  "change": "corrected",
+  "changed_fields": [
+   "check",
+   "unless"
+  ],
+  "reason": "Decided 2026-12-08 in the delegated review of must-rule maybes (open-questions.md, 'Must-rule maybes'; proposals-triage.md P216). Ink drawn over a PDF or photo is content on fixed content, not interface colour, and Apple asks that it not adapt.",
+  "evidence": "Apple HIG Apple Pencil and Scribble (https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble): \"when people draw on top of existing content like a PDF or a photo, you want to prevent the dynamic adjustment of colors so that the markup remains sharp and visible.\""
+ },
+ {
+  "id": "COL-32",
+  "topic": "color",
+  "tier": "must",
+  "basis": "std",
+  "text": "Place text over photos or gradients only on a calm region, solid box or scrim, and measure the worst spot.",
+  "values": "scrim: black or ink at 30-55% opacity under light text, confined to the text area; under dark text over a live 3D scene, a gradient in the page colour between canvas and copy, densest on the side that holds the copy and running top-down when the copy stacks (Meng To's example: near 94% opacity at the edge, 86% at 28% width, 29% at 65%); measure at the lightest image point under light text and the darkest under dark text",
+  "why": "Contrast varies across an image, so one measurement does not describe it.",
+  "check": "Sample the lightest and darkest pixels under the text at every breakpoint and crop, and over a moving scene with the camera at both extremes.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P310): COL-32 described only an ink scrim under light text; adds Meng To's page-coloured scrim for dark type over a live scene and measuring across the scene's motion. Delegated review of must-rule refinements: soften; Mostly fine: the rule text already demands measuring the worst spot, so naming the darkest point under dark text and the camera extremes of a moving scene only spells that out, and the page-colour gradient is an added technique. But the 94/86/29% stops are one demo's values (the source calls them 'the example') and read as required numbers in a must rule's values; marked them as an example. Check kept as proposed.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/light-threejs-backgrounds/SKILL.md` L20: \"Put a paper-colored gradient between scene and copy.\"; \"The example starts near 94% opacity on the left, reaches 86% at 28% width\"; L28 \"Inspect the whole text box with the camera at both extremes\".",
+  "evidence_links": [],
+  "source_pids": [
+   "P310"
+  ]
+ },
+ {
+  "id": "COL-73",
+  "topic": "color",
+  "tier": "should",
+  "basis": "std",
+  "text": "On native platforms take colours from the system semantic roles before any raw value.",
+  "values": "iOS: label for primary text, secondaryLabel for subheadings and supplemental text, tertiaryLabel for text that describes an unavailable item or behaviour, quaternaryLabel for watermark text; systemBackground, secondarySystemBackground, separator, one tint colour on interactive elements only. macOS: labelColor, secondaryLabelColor, tertiaryLabelColor and quaternaryLabelColor in the same jobs. Android: Material roles primary, on-primary, surface, surface-variant, secondary-container, outline, error; Dynamic Color on Android 12+ with a static fallback scheme.",
+  "why": "System roles adapt to dark appearance, elevation, increased contrast and user dynamic colour without extra work.",
+  "check": "grep native UI code for hex literals and fixed RGB colours outside the brand asset definitions.",
+  "unless": "A brand colour is defined as a named asset with light, dark and increased-contrast variants.",
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P094): COL-73 listed two of Apple's four label colours; adds the other two and the job Apple gives each.",
+  "evidence": "Apple HIG Labels (https://developer.apple.com/design/human-interface-guidelines/labels): \"The system defines four label colors that vary in appearance to help you give text different levels of visual importance.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Labels",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/labels"
+   }
+  ],
+  "source_pids": [
+   "P094"
+  ]
+ },
+ {
+  "id": "COL-77",
+  "topic": "color",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Set accent-color so native checkboxes, radios, ranges and progress bars carry the brand accent.",
+  "values": ":root { accent-color: var(--accent) } Support: Chrome 93, Firefox 92, Safari 26.2; Safari 15.4 to 26.1 and Chrome for Android tint controls without keeping minimum contrast, so it is not Baseline (MDN browser-compat-data).",
+  "why": "Unstyled native controls render in the browser default blue beside a themed interface.",
+  "check": "Render a native checkbox and range input and compare their fill with the primary button.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "Freshness re-check (2026-12-08): Stale support line: MDN browser-compat-data now marks Safari 15.4 to 26.1 as partial (the control's minimum contrast is not kept) with full support from 26.2, and web-features no longer counts accent-color as Baseline.",
+  "evidence": "MDN browser-compat-data css/properties/accent-color.json: safari version_added \"26.2\"; 15.4 to 26.2 partial_implementation with the note \"Safari does not maintain minimum contrast for legibility of the control\"; Chrome for Android partial. web-features 3.49.0 accent-color: baseline false. Fetched 2026-12-08.",
+  "evidence_links": [],
+  "source_pids": []
+ },
+ {
+  "id": "COL-45",
+  "topic": "color",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Resolve color-mix() and relative-colour values to computed colours before checking contrast.",
+  "values": "color-mix(in oklab, var(--accent) 15%, white); oklch(from var(--x) calc(l - 0.1) c h); hover fill: color-mix(in oklch, var(--accent), var(--text) 10%), mixing toward the text colour, never toward black color-mix() is in Chrome 111, Firefox 113, Safari 16.2. CSS Color 5 now lets the colour space be left out and defaults to oklab, but that came in 2025, after those versions shipped requiring it, so always write the space. Relative colour syntax: Chrome 119 (oklch from 122), Firefox 128, Safari 18. Channel keywords resolve to numbers, so write calc(l - 0.1), never calc(l - 10%).",
+  "why": "Derived values pass or fail depending on their inputs, and chained derivations hide the result.",
+  "check": "Read getComputedStyle for each derived token in each theme and measure it.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "Freshness re-check (2026-12-08): The oklab default is a 2025 change to CSS Color 5 (Issue 10484), not part of color-mix() as first shipped, so the support line no longer ties it to the original versions.",
+  "evidence": "CSS Color Module Level 5 (https://www.w3.org/TR/css-color-5/), changes since March 2025: \"Default to oklab for color-mix(), allow color-interpolation-method to be omitted ( Issue 10484 )\"; serialization example: \"the color space is omitted because it is the default ( oklab )\". Fetched 2026-12-08.",
+  "evidence_links": [],
+  "source_pids": []
+ },
+ {
+  "id": "COL-92",
+  "topic": "color",
+  "file": "skills/plumb/rules/color/gamut-and-gradients.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Embed a colour profile in every bitmap image so its colours display as intended on each screen.",
+  "values": "sRGB for most images, since it renders accurately on most displays; Display P3 for wide-colour images (Apple HIG Color, Color management).",
+  "why": "The profile tells a device what the image's colour numbers mean; without it the same file can render with the wrong colours on another display.",
+  "check": "Inspect the images the build ships, not only the source files: exiftool -ICC_Profile:ProfileDescription reports a profile for each.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P011): The canon has no rule on tagging image assets, and an untagged image can render with wrong colours on another display, on the web as on Apple platforms.",
+  "evidence": "Apple HIG Images (https://developer.apple.com/design/human-interface-guidelines/images): \"Include a color profile with each image.\"; Apple HIG Color (https://developer.apple.com/design/human-interface-guidelines/color): \"The sRGB color space produces accurate colors on most displays.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Images",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/images"
+   }
+  ],
+  "source_pids": [
+   "P011"
+  ]
+ },
+ {
+  "id": "COL-83",
+  "topic": "color",
+  "tier": "should",
+  "basis": "std",
+  "text": "Keep the interface usable in forced-colors mode: use system colour keywords and replace shadow-only edges with borders.",
+  "values": "@media (forced-colors: active) { .button { border: 2px solid ButtonText } }; keywords: Canvas, CanvasText, ButtonText, LinkText, Highlight. Make small fixes only; do not build a separate design. forced-color-adjust: none only where colour is the content, such as a swatch. Forced colours also set a gradient background-image to none, so a border drawn as a gradient on a masked pseudo-element vanishes: under forced-colors: active give the card a real 1px border in CanvasText and hide the decorative ring and glow (Meng To's gradient-border-flashlight demo). A gradient border built on a transparent real border (SUR-29's recipe) keeps its edge.",
+  "why": "Forced colours override author colours and remove box-shadow and non-URL background images.",
+  "check": "Emulate forced-colors: active in devtools; every control keeps a visible edge, focus ring and state.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (Q126): COL-83 names shadow-only edges; adds the masked gradient ring, which forced colours also remove, and the demo's fallback for it.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/gradient-border-flashlight/demo/index.html` L21 (commit 6f5ed48): \"@media(forced-colors:active){.note{border:1px solid CanvasText}.note::before,.lamp{display:none}}\"; L12 draws the ring on .note::before with mask-composite: exclude.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q126"
+  ]
+ }
+]
