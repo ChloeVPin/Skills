@@ -1,0 +1,1505 @@
+[
+ {
+  "id": "INT-108",
+  "topic": "interaction",
+  "tier": "must",
+  "basis": "consensus",
+  "text": "Allow outside-click dismissal only when closing loses nothing; otherwise close through buttons and Escape, with a confirmation.",
+  "values": "closedby=\"any\" for empty or read-only overlays; closedby=\"closerequest\" plus a cancel handler for dirty ones; destructive confirmations ignore outside clicks; block all dismissal while a submit is pending; swipe-to-dismiss with unsaved changes asks first; closedby is not Baseline: Chrome and Edge 134, Firefox 141, Safari only from 27.3 (in beta since 7 December 2026; re-check when it ships); on touch, Firefox passes a backdrop tap with closedby=\"any\" through to what lies behind the dialog (Chrome did until 154), so keep a script fallback; without the attribute a showModal dialog behaves as closerequest",
+  "why": "One stray click outside a half-filled dialog must never destroy the work inside it.",
+  "check": "Type into a dialog form, then click the backdrop and press Escape; the text survives or a discard prompt appears.",
+  "unless": "Non-modal popovers, which close on outside click and keep the changes made.",
+  "change": "corrected",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 5): dated note, because Safari 27.3 Technology Preview adds closedby; the statement stays true for stable Safari 27.2 and below. Re-checked 2026-12-08: Safari 27.3 moved from Technology Preview to beta; MDN browser-compat-data notes that a backdrop tap passes through in Firefox.",
+  "evidence": "MDN browser-compat-data html/elements/dialog.json: closedby safari version_added \"27.3\" (https://raw.githubusercontent.com/mdn/browser-compat-data/main/html/elements/dialog.json, read 2026-12-08); caniuse: \"27.3 - TP: Supported\" (https://caniuse.com/mdn-html_elements_dialog_closedby). Apple, Safari 27.3 Beta Release Notes (https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes, released December 7, 2026): \"Added support for close watchers and the closedby attribute for dialog elements.\" MDN browser-compat-data html/elements/dialog.json, closedby: Firefox 141 note \"Touch events on the backdrop with closedby=\\\"any\\\" propagate to elements behind the dialog instead of being cancelled\"; Chrome 134 note \"Before Chrome 154\". Fetched 2026-12-08, saved in wp5-cache/round5/."
+ },
+ {
+  "id": "INT-10",
+  "topic": "interaction",
+  "tier": "must",
+  "basis": "std",
+  "text": "Mark the selected or current item with at least two cues, such as fill plus weight, or an indicator bar plus colour.",
+  "values": "Background fill + text colour + 2px border or indicator; aria-current=\"page\" or aria-selected=\"true\"; a popup trigger keeps its pressed look and aria-expanded=\"true\" while its menu is open; a list used for navigation keeps the selected row highlighted, while a list of options highlights the pressed row only briefly and then shows a checkmark on the chosen option; WCAG 1.4.1 (A) forbids colour as the only cue",
+  "why": "A colour-only difference fails for colour-blind users and is easily confused with hover or focus.",
+  "check": "View the navigation in greyscale and confirm the current item is still obvious; inspect for aria-current or aria-selected. In a list of options, confirm the chosen option shows a checkmark and exposes its state (INT-126).",
+  "unless": "A list of options, where a checkmark beside the chosen option is enough on its own, because it is a shape and not a colour.",
+  "change": "corrected",
+  "changed_fields": [
+   "values",
+   "check",
+   "unless"
+  ],
+  "reason": "Decided 2026-12-08 in the delegated review of must-rule maybes (open-questions.md, 'Must-rule maybes'; proposals-triage.md P097). INT-10 required two cues on every selected item, which forbade the standard option list that marks its choice with a checkmark alone. A checkmark is a shape, so it already meets WCAG 1.4.1.",
+  "evidence": "Apple HIG Lists and tables (https://developer.apple.com/design/human-interface-guidelines/lists-and-tables): \"a table that lists options often highlights a row only briefly before adding an image\" (the checkmark). WCAG 1.4.1 forbids colour as the only cue, which a checkmark is not."
+ },
+ {
+  "id": "INT-72",
+  "topic": "interaction",
+  "tier": "must",
+  "basis": "consensus",
+  "text": "Play sound only for meaningful events, and never on hover, typing, scrolling or keyboard navigation.",
+  "values": "Allowed: confirmation of a significant action, errors and warnings, notifications. Keep error sounds soft",
+  "why": "A sound repeated dozens of times a minute becomes noise and is why users distrust web audio.",
+  "check": "Grep sound calls inside mouseenter, keydown, input and scroll handlers.",
+  "unless": "Games, where input sounds are part of play. On Apple platforms, a custom input view that replaces the system keyboard: it plays the system key click, never a custom sound, so it follows the user's keyboard-sound setting.",
+  "change": "corrected",
+  "changed_fields": [
+   "unless"
+  ],
+  "reason": "Decided 2026-12-08 in the delegated review of must-rule maybes (open-questions.md, 'Must-rule maybes'; proposals-triage.md P196). Apple asks custom input views to play the system key click; without an exception INT-72 contradicted the platform owner there. The web is unaffected.",
+  "evidence": "Apple HIG Virtual keyboards (https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards): \"Play the standard keyboard sound while people type.\" and \"People can turn keyboard sounds off for all keyboard interactions in Settings > Sounds.\""
+ },
+ {
+  "id": "INT-16",
+  "topic": "interaction",
+  "tier": "must",
+  "basis": "std",
+  "text": "Keep extended hit areas from overlapping, and leave at least 8px between adjacent touch targets.",
+  "values": "8px / 8dp gap between targets; shrink the pseudo-element inset until neighbours just clear; for pointer input Apple pads each hit region by about 12pt beyond a bezelled control and about 24pt beyond the visible edges of a borderless one, which is padding around one control and not the gap between two (visible gaps are LAY-12's); WCAG 2.5.8 spacing exception: a target under 24px passes when a 24px circle centred on it touches no other target or circle, e.g. 20px buttons 4px apart",
+  "why": "Overlapping or touching targets send taps to the wrong control.",
+  "check": "Outline every hit area including pseudo-elements with a debug style and look for intersections.",
+  "unless": "Items in a continuous list or menu, which should touch with no gap at all. Buttons in a toolbar or button bar used with a pointer, whose hit regions should meet edge to edge without overlapping so the hover highlight never drops out between them; touch layouts keep the 8px gap.",
+  "change": "corrected",
+  "changed_fields": [
+   "values",
+   "unless"
+  ],
+  "reason": "Decided 2026-12-08 in the delegated review of must-rule maybes (open-questions.md, 'Must-rule maybes'; proposals-triage.md P221 and P222). Values: INT-16 stated Apple's 12 and 24 point figures as gaps between visible edges; Apple gives them as padding around one control's pointer hit region. Unless: Apple wants pointer bar buttons' hit regions to meet. The 8px touch gap and the no-overlap rule are unchanged.",
+  "evidence": "Apple HIG Pointing devices (https://developer.apple.com/design/human-interface-guidelines/pointing-devices): \"it works well to add about 12 points of padding around elements that include a bezel\"; its illustrations give 24 points of padding around a symbol and around a button without a bezel; \"Create contiguous hit regions for custom bar buttons\", because a gap lets the highlight shape briefly disappear as the pointer moves between buttons."
+ },
+ {
+  "id": "INT-23",
+  "topic": "interaction",
+  "tier": "must",
+  "basis": "std",
+  "text": "Never block or repurpose system gestures, and give each custom gesture one meaning across the whole product.",
+  "values": "Reserved: iOS left-edge back swipe, Android system back, pull-down for notifications, right-click context menu; right-click always opens a context menu: never disable it or bind another action to it; a custom context menu may replace the browser's only on an element that has its own actions, it also opens from Shift+F10 and the Menu key, and every item has a visible second path (INT-05, INT-25); text fields and everything else keep the browser's or system's menu; iOS also reserves three-finger swipe for undo and redo and shake for undo; Android predictive Back must always work",
+  "why": "System gestures win conflicts, and a swipe that archives in one view and deletes in another causes destructive mistakes.",
+  "check": "On a device, swipe from the left edge on every screen and confirm it goes back; list each custom gesture and its meaning per view. Right-click a text field and a plain area of the page: the browser's own menu opens.",
+  "unless": null,
+  "change": "corrected",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "Decided 2026-12-08 in the delegated review of must-rule maybes (open-questions.md, 'Must-rule maybes'; proposals-triage.md P346). INT-23 reserved the right-click menu while INT-05 assumed custom context menus exist. Reserved now means right-click always opens a context menu; a custom one is allowed only on elements with their own actions, with keyboard access and a visible second path, and text fields keep the system menu.",
+  "evidence": "Apple HIG Context menus (https://developer.apple.com/design/human-interface-guidelines/context-menus): \"Always make context menu items available in the main interface, too.\" Apple HIG Edit menus (https://developer.apple.com/design/human-interface-guidelines/edit-menus): \"Prefer the system-provided edit menu.\" Shift+F10 and the Menu key: fluid-functionalism craft.md, context-menu entry (practice; detail only)."
+ },
+ {
+  "id": "INT-100",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "research",
+  "text": "Show measured progress as real counts with Cancel, and never display an invented percentage.",
+  "values": "Spinner for 2-10s waits; \"Importing 3 of 50\" for known size; elapsed time for unknown length; weight each real step by its expected duration so a determinate bar advances evenly, never 90% in five seconds and the last 10% in five minutes (Apple HIG); Pause when cancelling would lose work; never switch from circular to bar mid-task; fail a request with no progress after 30s",
+  "why": "Fake progress stalls at 99% and destroys trust in every later indicator.",
+  "check": "Grep for timers that increment progress; throttle a long task and confirm the count tracks real work and the bar does not race ahead and then stall on the last step.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P201): INT-100 required real counts but not an even pace; Apple asks for one, and weighting real steps by their expected time gives it without inventing progress.",
+  "evidence": "Apple HIG Progress indicators (https://developer.apple.com/design/human-interface-guidelines/progress-indicators): \"Consider evening out the pace of advancement to help people feel confident about the time needed for the task to complete.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Progress indicators",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators"
+   }
+  ],
+  "source_pids": [
+   "P201"
+  ]
+ },
+ {
+  "id": "INT-101",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "std",
+  "text": "Name the action in every Undo, bind the standard shortcuts, and reveal what changed when the undone item is off screen.",
+  "values": "\"Undo Delete Row\"; Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z; scroll to and highlight the restored item; batch rapid changes to one property into one step, such as a burst of typing in one cell within 1s, so undo takes back the word, not the letter; bind the shortcuts on the region that owns the history, never the window, and leave text fields their own undo (fluid-functionalism); disable controls when nothing can be undone",
+  "why": "An unnamed undo makes people guess what will be reversed.",
+  "check": "Delete an item, scroll away, press Cmd/Ctrl+Z; the view scrolls to the restored item and highlights it. Type in a text field inside that region and press Cmd/Ctrl+Z: the field undoes its own typing.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P350): INT-101 already batched rapid changes; adds fluid-functionalism's one-second typing burst, undo bound to the region that changed, and native undo left to text fields.",
+  "evidence": "mickadesign/fluid-functionalism `lib/docs/prompt-entries.ts`, `data-table` entry (ts:969): \"A cell typed in a burst (same row and fields within 1s) merges into one step\"; \"on the table element itself, never the window, and skip fields so an editor keeps its own undo\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P350"
+  ]
+ },
+ {
+  "id": "INT-106",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Build blocking overlays on the native dialog element opened with showModal, and menus, tooltips and toasts on the popover attribute.",
+  "values": "dialog.showModal(), never the open attribute or show() for blocking dialogs; popover=\"auto\" for menus: opening one closes other auto popovers, and one click or tap on another trigger closes the open popover and opens the new one (Apple HIG); popover=\"hint\" for tooltips, which leaves auto popovers open and falls back to manual where unsupported; popover=\"manual\" for toasts; custom position: position: fixed; inset: 0; margin: auto",
+  "why": "The top layer gives focus containment, Escape, inert background and stacking for free, with no z-index contest.",
+  "check": "Grep for z-index values of 999 or more and hand-written focus traps; Tab inside an open dialog never reaches the page. With a popover open, click another popover's trigger once: the first closes and the second opens.",
+  "unless": "A project component library that already provides accessible dialogs and popovers.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P169): Custom popovers often spend the first click on closing; Apple asks that one click or tap switch from one popover to the next.",
+  "evidence": "Apple HIG Popovers (https://developer.apple.com/design/human-interface-guidelines/popovers): \"When possible, let people close one popover and open another with a single click or tap.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Popovers",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+   }
+  ],
+  "source_pids": [
+   "P169"
+  ]
+ },
+ {
+  "id": "INT-109",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "std",
+  "text": "Order dialog buttons by the platform convention, keep that order everywhere, and never make a destructive button the default.",
+  "values": "Apple: default button trailing, Cancel leading; stacked: default on top, Cancel at the bottom; action sheets: destructive choices first in the destructive style, Cancel at the bottom. Windows: primary leftmost, Cancel rightmost. Web: follow the platform most users are on. Initial focus on Cancel in destructive dialogs; no autofocus on Delete; sheets show Cancel or Back with Done, never all three",
+  "why": "A fixed order builds muscle memory, and Return must not confirm destruction by reflex.",
+  "check": "Open each destructive dialog and press Enter at once; nothing is deleted.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P153): INT-109 set no order for action sheets; Apple puts destructive choices at the top, where they are most noticeable, and Cancel at the bottom.",
+  "evidence": "Apple HIG Action sheets (https://developer.apple.com/design/human-interface-guidelines/action-sheets): \"place these buttons at the top of the action sheet where they tend to be most noticeable\"; \"Place the Cancel button at the bottom of the action sheet\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Action sheets",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/action-sheets"
+   }
+  ],
+  "source_pids": [
+   "P153"
+  ]
+ },
+ {
+  "id": "INT-11",
+  "topic": "interaction",
+  "tier": "must",
+  "basis": "std",
+  "text": "Keep a visible focus indicator on every focusable element, and replace any removed outline with a :focus-visible style.",
+  "values": ":focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }; no transition on the outline; ring contrast at least 3:1 against its background; outline follows border-radius and must not be clipped by a parent overflow, nor by clip-path on the focusable element itself, which clips its own outline: clip a background child or pseudo-element instead, or draw the ring on an unclipped wrapper (Meng To); WCAG 2.4.7 (AA) requires the visible indicator and 1.4.11 (AA) the 3:1 contrast",
+  "why": "Keyboard users lose their place the moment focus becomes invisible.",
+  "check": "Grep for outline: none or outline: 0 without a paired :focus-visible rule; tab through the page on white and on coloured backgrounds. Grep for clip-path on buttons, links and inputs; each needs its ring drawn outside the clipped shape.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P250): INT-11 named only parent overflow; clip-path on the focused element clips its own outline, so the ring never shows.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/corner-diagonals/SKILL.md` L197: \"Focus states remain visible around the clipped shape.\"; the recipe's own .cut-button puts clip-path on the focusable button with outline-offset: 3px, which hides that ring. Browser test (2026-12-08, wp5-cache/browser-test/clip.html): a button with clip-path: inset(0 round 8px) and outline-offset: 4px draws no outline; the same button without clip-path draws it.",
+  "evidence_links": [],
+  "source_pids": [
+   "P250"
+  ]
+ },
+ {
+  "id": "INT-110",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "std",
+  "text": "Reserve alerts for critical situations that need a decision, show one at a time, and never show one at launch.",
+  "values": "Information that can sit in context goes inline; transient confirmations use a toast or snackbar; never stack alerts; never put a warning in a popover, which people can miss or close by accident (Apple HIG): use an alert when it needs a decision and inline text when it does not; on Apple platforms, offer the choices raised by the user's own action, such as deleting or saving a draft on cancel, in an action sheet tied to that action, and keep alerts for unexpected problems (Apple HIG)",
+  "why": "Each needless alert teaches people to dismiss the next one unread.",
+  "check": "List every alert and modal confirmation; each must demand a decision the user cannot make inline. No warning appears in a popover.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P170, P151): INT-110 placed alerts and inline messages but never ruled out warnings in popovers, and did not separate choices that follow the user's own action from unexpected problems; Apple does both.",
+  "evidence": "Apple HIG Popovers (https://developer.apple.com/design/human-interface-guidelines/popovers): \"Avoid using a popover to show a warning.\"; Apple HIG Action sheets (https://developer.apple.com/design/human-interface-guidelines/action-sheets): \"Use an action sheet — not an alert — to offer choices related to an intentional action.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Popovers",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+   }
+  ],
+  "source_pids": [
+   "P170",
+   "P151"
+  ]
+ },
+ {
+  "id": "INT-114",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "std",
+  "text": "Keep platform-standard shortcuts for their standard commands, and define custom ones only for the most frequent actions.",
+  "values": "Cmd/Ctrl+Z, Shift+Cmd/Ctrl+Z, C, V, X, A, F, S, comma for settings; Space plays and pauses a media player (Apple HIG), only while the player has focus (A11-104); never derive a custom shortcut by adding a modifier to an unrelated standard one; list shortcuts in menus and keep unavailable ones visible but disabled; where the app has a menu bar, show them in the main and menu-bar menus and leave them out of context menus (Apple HIG), but an app with no menu bar may show them in context menus; Apple HIG modifier order of preference: Command first, Shift as a secondary, Option sparingly, avoid Control",
+  "why": "Repurposing Cmd+Z, Cmd+C or Cmd+F breaks habits people bring from every other application.",
+  "check": "Grep keydown handlers for standard combinations and confirm each performs the standard command. Focus a media player and press Space: playback toggles; with focus outside it, Space scrolls the page.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P065, P120): Adds Space for play and pause, limited to a focused player so it never takes over the page (A11-104), and Apple's main-menu placement for shortcuts, kept to apps that have a menu bar.",
+  "evidence": "Apple HIG Playing video (https://developer.apple.com/design/human-interface-guidelines/playing-video): \"people expect to press Space on a connected keyboard to play or pause media playback\"; Apple HIG Context menus (https://developer.apple.com/design/human-interface-guidelines/context-menus): \"Show keyboard shortcuts in your app’s main menus, not in context menus.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Playing video",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/playing-video"
+   }
+  ],
+  "source_pids": [
+   "P065",
+   "P120"
+  ]
+ },
+ {
+  "id": "INT-14",
+  "topic": "interaction",
+  "tier": "must",
+  "basis": "consensus",
+  "text": "Give destructive actions a danger colour and place them apart from the primary action.",
+  "values": "Danger colour token; at least 8px gap, or a separate group or menu section; Apple HIG: never give a destructive button the primary role; in context menus on iOS, iPadOS and visionOS Apple lists destructive items such as Delete or Remove last and marks them destructive, one way to form the separate section; GOV.UK: do not rely on red alone, and confirm before the destructive step",
+  "why": "Users must recognise risk before clicking, and distance prevents slips onto the wrong button.",
+  "check": "Find every delete, remove or reset control and confirm it uses the danger style and does not sit directly beside the primary button.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P122): INT-14 allowed a separate menu group but set no position; Apple lists destructive context-menu items last. Delegated review of must-rule refinements: soften; The rule text asks only for separation from the primary action; 'last in the menu' is a new position requirement, and Apple scopes it to iOS, iPadOS and visionOS context menus, which the patch dropped. Rewritten as one attributed way to meet the existing separate-menu-section option.",
+  "evidence": "Apple HIG Context menus (https://developer.apple.com/design/human-interface-guidelines/context-menus): \"list them at the end of the menu and identify them as destructive\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Context menus",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus"
+   }
+  ],
+  "source_pids": [
+   "P122"
+  ]
+ },
+ {
+  "id": "INT-45",
+  "topic": "interaction",
+  "tier": "must",
+  "basis": "consensus",
+  "text": "Warn before leaving a view with unsaved changes, autosave long forms, and never warn when nothing changed.",
+  "values": "beforeunload plus a router guard, both conditional on a dirty flag; persist drafts and the current step; no Reset or Clear-form button; no Save button on a page that autosaves. Apple HIG suggests keeping an unsaved-changes dot for manual save only, since under autosave it implies people must act; an \"Edited\" label is fine if it clears as soon as the save completes",
+  "why": "Silent loss of typed work is the most costly form failure, and needless prompts train users to dismiss them.",
+  "check": "Edit a field and navigate away: a prompt appears. Open and leave without editing: no prompt. Reload a long form: the draft returns.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P038): INT-45 dropped the Save button under autosave but not the unsaved-changes marker, which then implies people must act to keep their work. Delegated review of must-rule refinements: soften; The rule text covers leave warnings and autosave, not status markers; a pass/fail on when an unsaved marker may show is new, and the source is Apple's advice for macOS document windows. Kept as attributed guidance, which also removes the patch's contradiction ('none under autosave, or an Edited label').",
+  "evidence": "Apple HIG File management (https://developer.apple.com/design/human-interface-guidelines/file-management): \"When autosaving is on, showing a dot in these locations is confusing\"; \"be sure to remove this suffix as soon as autosave occurs or when people explicitly save their work\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: File management",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/file-management"
+   }
+  ],
+  "source_pids": [
+   "P038"
+  ]
+ },
+ {
+  "id": "INT-52",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Use a skeleton that matches the final layout for loading regions, and reserve spinners for buttons and small inline waits.",
+  "values": "Render the real component in a loading state; row count equals page size; text bars sit in a box with the full line-height; one indicator per region; 3-6 placeholder rows when the count is unknown; crossfade skeleton and content stacked in one grid cell; aria-hidden on the skeleton; the loading state covers only the region waiting for data, and navigation and other actions stay usable meanwhile (Apple HIG)",
+  "why": "A skeleton with the real geometry holds the space, so nothing jumps when content arrives.",
+  "check": "Record the transition from loading to loaded and compare frames; nothing outside the placeholders moves. A blank screen during load is a failure. While a region loads, use the navigation and another control: both respond.",
+  "unless": "Use a determinate progress bar when progress is measurable.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P046): INT-52 set one indicator per region but never said the rest of the screen stays usable while it loads.",
+  "evidence": "Apple HIG Loading (https://developer.apple.com/design/human-interface-guidelines/loading): \"Let people do other things in your app or game while they wait for content to load.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Loading",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/loading"
+   }
+  ],
+  "source_pids": [
+   "P046"
+  ]
+ },
+ {
+  "id": "INT-54",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "consensus",
+  "text": "Never let feedback or new content shift what the user is reading or about to click.",
+  "values": "Status text in reserved space or a fixed overlay; pending results at final size; new feed items behind a \"3 new posts\" pill; on prepend add the scrollHeight delta to scrollTop; animate a live insert only when the user is at the top; a chat log follows new output only while within about 24px of the end; or, as an alternative chat model, glide a sent message to the top of the view with about 16px of the previous message showing and let the reply grow beneath it without following, with a spacer below keeping that position reachable while the reply is short; wheel, touch, pointer-down or a scrolling key stops the glide where it is, and under reduced motion it jumps (fluid-functionalism)",
+  "why": "Content that moves after the user stops expecting it causes lost place and wrong clicks.",
+  "check": "Trigger \"Saved\" and \"Copied\" messages and incoming list updates while watching the surrounding elements; none move. Send a chat message and scroll while the reply streams: the view stops moving at once and stays where the reader left it.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P359): Adds, beside the 24px follow, a chat model in which streamed text holds still while it is read, and any scroll by the reader wins.",
+  "evidence": "mickadesign/fluid-functionalism `lib/docs/prompt-entries.ts`, `input-message` entry (ts:1298-1299): \"glides to the top of the view when it arrives, leaving `peek` (16px) of the previous message visible\"; \"the reader always wins\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P359"
+  ]
+ },
+ {
+  "id": "INT-67",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "research",
+  "text": "Use a modal only when the task needs interruption or protected focus, and always give it a visible exit and Escape.",
+  "values": "Prefer inline editing or a partial-height sheet; consider a full-screen modal for viewing media or for a complex multistep task such as marking up a document or editing a photo (Apple HIG); the modal contains everything needed to finish; a title on every modal; one path through any subviews, with no control inside that looks like or sits where the dismiss button does (Apple HIG); close one modal before presenting another (UXF-81), except an alert, which may appear above an open modal, never more than one at a time (Apple HIG); APG: Escape closes, and a visible close button in the Tab sequence is strongly recommended",
+  "why": "A modal hides context and adds dismissal work, so it must be justified by the task.",
+  "check": "For each dialog, check whether the task could be done inline; press Escape and find a visible close or cancel control. Inside each modal, no other button looks like or sits in the place of its close control, and no action opens a second modal except a single alert.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P055, P056, P057): Adds three Apple points: a full-screen modal for media and complex multistep edits, no control that could pass for the dismiss button, and one modal at a time with only a single alert allowed above it.",
+  "evidence": "Apple HIG Modality (https://developer.apple.com/design/human-interface-guidelines/modality): \"Let people dismiss a modal view before presenting another one.\"; \"avoid including buttons that people might mistake for the button that dismisses the modal view.\"; \"Consider using a full-screen modal style for in-depth content or a complex task.\"; \"you never want to display more than one alert at the same time\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Modality",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/modality"
+   }
+  ],
+  "source_pids": [
+   "P055",
+   "P056",
+   "P057"
+  ]
+ },
+ {
+  "id": "INT-87",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "practice",
+  "text": "On a zoomable canvas, zoom about the pointer or pinch centre, and zoom about the viewport centre for buttons and keys.",
+  "values": "translate = focus - (focus - oldTranslate) * newScale / oldScale; Ctrl/Meta+wheel and pinch zoom; Space+drag and middle-drag pan; provide a reset-view control; never arm Space-to-pan while a text field has focus; limit the scale to a minimum and a maximum that suit the content, e.g. never so far in that one character fills the screen (Apple HIG); these limits bind the canvas's own zoom, never page zoom (A11-51)",
+  "why": "A zoom that drifts away from the pointer makes people lose the thing they were looking at.",
+  "check": "Place the pointer over a landmark and zoom in and out; the landmark stays under the pointer. Zoom in and out past both ends; the scale stops at its limits.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P174): Adds Apple's minimum and maximum zoom scale, limited to the canvas's own zoom so page zoom stays untouched (A11-51).",
+  "evidence": "Apple HIG Scroll views (https://developer.apple.com/design/human-interface-guidelines/scroll-views): \"If you support zoom, set appropriate maximum and minimum scale values.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Scroll views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/scroll-views"
+   }
+  ],
+  "source_pids": [
+   "P174"
+  ]
+ },
+ {
+  "id": "INT-91",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Keep unavailable options and menu items in place, shown disabled, instead of removing them.",
+  "values": "aria-disabled=\"true\" on the item; a menu stays openable when every item is unavailable; APG: disabled menu items stay focusable and cannot be activated",
+  "why": "Items that vanish make people hunt for them and hide the fact that the option exists.",
+  "check": "Grep option lists for .filter on availability outside context menus and action sheets; open each menu in a state where items do not apply.",
+  "unless": "Items the user has no permission ever to see. Context menus and Apple action sheets, which leave out actions that cannot run now (macOS context menus may keep Cut, Copy and Paste dimmed); main and menu-bar menus still dim them (Apple HIG).",
+  "change": "refined",
+  "changed_fields": [
+   "check",
+   "unless"
+  ],
+  "reason": "WP5 adoption (P069, P118): Adds the exception Apple makes: context menus and action sheets show only what applies now, while main and menu-bar menus keep unavailable items dimmed.",
+  "evidence": "Apple HIG Context menus (https://developer.apple.com/design/human-interface-guidelines/context-menus): \"Hide unavailable menu items, don’t dim them.\"; Apple HIG Printing (https://developer.apple.com/design/human-interface-guidelines/printing): \"remove the Print action from the Action sheet in an iOS or iPadOS app\" (the same sentence dims Print in the macOS File menu)",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Context menus",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus"
+   }
+  ],
+  "source_pids": [
+   "P069",
+   "P118"
+  ]
+ },
+ {
+  "id": "INT-94",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Build file drop zones around a real, labelled file input, and react to drags only when they carry files.",
+  "values": "<input type=\"file\" accept=\"...\"> visually hidden, never display: none; e.dataTransfer.types.includes(\"Files\"); dropEffect = \"copy\"; ignore dragleave into children; test accept with upper-case extensions and wrong MIME types; MDN: hide the input with opacity: 0, since visibility: hidden and display: none remove it from assistive technology; accept is a hint, so validate on the server; tell the user which dropped files were refused and why, never discard them silently (Nuxt UI: listen to the reject event; its example names each refused file in an error toast); a selected image slot that supports copy and paste offers the standard Copy, Paste and Delete commands and shortcuts (Apple HIG image wells)",
+  "why": "A real input keeps keyboard, screen reader and mobile pickers working when drag and drop is unavailable.",
+  "check": "Tab to the drop zone and press Enter; the file picker opens. Drag selected text over it; no highlight appears. Drop a file of the wrong type; a message names the file and the reason. Select an image slot and press Cmd/Ctrl+V; the copied image fills it.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P181, P319): Adds reporting of refused drops (Nuxt UI docs) and the standard copy, paste and delete commands on image slots (Apple HIG).",
+  "evidence": "Apple HIG Image wells (https://developer.apple.com/design/human-interface-guidelines/image-wells): \"make sure the standard copy and paste menu items are available\"; Nuxt UI FileUpload docs (https://ui.nuxt.com/docs/components/file-upload), cited by UI UX Pro Max nextlevelbuilder/ui-ux-pro-max-skill .claude/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv row 82: \"Dropped files that do not match the accept prop are ignored. Listen to the reject event to display an error message.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Image wells",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/image-wells"
+   }
+  ],
+  "source_pids": [
+   "P181",
+   "P319"
+  ]
+ },
+ {
+  "id": "INT-130",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/feedback-loading-empty-and-error.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Let a task the person started, such as an upload, export or processing job, finish when they switch away or move to another view.",
+  "values": "Applies to tasks that need no further input; keep the request outside the view's lifecycle so an unmount or route change does not abort it; on return show the result or the current progress; Apple HIG names downloading assets and processing a video file and speaks of switching away from the app; carrying on across in-app navigation is the canon's web reading",
+  "why": "People expect work they started to carry on, and a task that stops when they look elsewhere has to be started again.",
+  "check": "Start a long upload or export, go to another view and switch tabs, then return; the task finished or still shows progress, and was not cancelled.",
+  "unless": "Tasks that need more input from the person before they can go on.",
+  "change": "added",
+  "reason": "WP5 adoption (P058): Adds that leaving a view or app must not cancel work the person started.",
+  "evidence": "Apple HIG Multitasking (https://developer.apple.com/design/human-interface-guidelines/multitasking): \"Finish user-initiated tasks in the background.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Multitasking",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/multitasking"
+   }
+  ],
+  "source_pids": [
+   "P058"
+  ]
+ },
+ {
+  "id": "INT-131",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/feedback-loading-empty-and-error.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Show the progress of each kind of operation in the same place every time.",
+  "values": "One location per kind of operation, kept across screens, e.g. uploads always in one tray or status area; a button's own submission on that button (INT-42); Apple HIG: a consistent location helps people find the status within and between apps",
+  "why": "People look for progress by habit, and an indicator that moves around must be searched for each time.",
+  "check": "Run the same long operation from two different screens; its progress appears in the same place both times.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P204): Adds a fixed location for progress indicators.",
+  "evidence": "Apple HIG Progress indicators (https://developer.apple.com/design/human-interface-guidelines/progress-indicators): \"Display a progress indicator in a consistent location.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Progress indicators",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators"
+   }
+  ],
+  "source_pids": [
+   "P204"
+  ]
+ },
+ {
+  "id": "INT-132",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/forms.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Ask for gender only when the product needs it, and then offer more than two options, including self-identify and decline to state.",
+  "values": "Needed for, e.g., health or legal reasons (Apple HIG); options such as nonbinary, self-identify (free text) and decline to state; optionally a field for the pronouns people want to be addressed by; when nothing needs the answer, remove the field (UXF-45)",
+  "why": "Most products never use a person's gender, and a two-option question excludes people who are neither or would rather not say.",
+  "check": "Find every gender field; name the need it serves, and confirm it offers more than two options, including self-identify and decline to state.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P015): Adds inclusive options and an optional pronouns field to the rare gender question that UXF-45 leaves standing.",
+  "evidence": "Apple HIG Inclusion (https://developer.apple.com/design/human-interface-guidelines/inclusion): \"Most apps and games don’t need to know a person’s gender, but if you require this information\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Inclusion",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/inclusion"
+   }
+  ],
+  "source_pids": [
+   "P015"
+  ]
+ },
+ {
+  "id": "INT-133",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/forms.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Offer passkeys in place of passwords where possible, and where passwords remain, back them with two-factor authentication.",
+  "values": "Passkeys (WebAuthn), with autocomplete=\"username webauthn\" on the username field for autofill; password sign-in requires a second factor; code fields accept paste and autofill (autocomplete=\"one-time-code\", INT-38, A11-54); on Apple platforms, Face ID, Optic ID or Touch ID protect an app people stay signed in to",
+  "why": "A password alone can be guessed, reused or phished; a passkey removes the shared secret, and a second factor stops a stolen password from being enough.",
+  "check": "Create an account and sign in with a passkey alone; then sign in with a password and confirm a second factor is required.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P022): Makes passkeys the preferred sign-in and pairs any remaining password with a second factor; A11-54 names passkeys only as an alternative.",
+  "evidence": "Apple HIG Privacy (https://developer.apple.com/design/human-interface-guidelines/privacy): \"Avoid relying solely on passwords for authentication.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Privacy",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/privacy"
+   }
+  ],
+  "source_pids": [
+   "P022"
+  ]
+ },
+ {
+  "id": "INT-134",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/forms.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Use a select for one of several mutually exclusive values, and a menu button for actions, multiple selection or submenus.",
+  "values": "Apple names them pop-up button (select) and pull-down button (menu button); a select shows the current choice once picked; menu button: aria-haspopup=\"menu\" (INT-124); never put an action in a select; changing a select never navigates or submits (INT-77)",
+  "why": "A list that looks like a value picker but runs commands surprises people, and a command menu cannot show a current choice.",
+  "check": "Read every select's options; each is a value, none runs a command such as Delete or Export, and none opens a submenu.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P125): Separates value pickers from command menus.",
+  "evidence": "Apple HIG Pop-up buttons (https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons): \"Use a pop-up button to present a flat list of mutually exclusive options or states.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Pop-up buttons",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons"
+   }
+  ],
+  "source_pids": [
+   "P125"
+  ]
+ },
+ {
+  "id": "INT-135",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/forms.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "In a token input, turn typed text into a token on comma and on Return, and give each token its own menu of actions.",
+  "values": "Comma converts by default, and Return is a useful second trigger (Apple HIG); each token selects and drags as one unit; its menu offers details and edits, e.g. Mail's recipient token: edit name, mark as VIP, show contact card; the menu also opens from the keyboard (INT-23)",
+  "why": "Tokens make each entry a distinct object that people can check, reorder and act on without editing raw text.",
+  "check": "Type an entry and a comma, then another and Return; each becomes one token that selects as a whole and opens its own menu.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P149): Adds token-input behaviour, which no rule covers.",
+  "evidence": "Apple HIG Token fields (https://developer.apple.com/design/human-interface-guidelines/token-fields): \"By default, text people enter turns into a token whenever they type a comma.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Token fields",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/token-fields"
+   }
+  ],
+  "source_pids": [
+   "P149"
+  ]
+ },
+ {
+  "id": "INT-136",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/forms.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Place a stepper beside the field that shows the value it changes, and make that field editable when values can vary widely.",
+  "values": "The stepper shows no value itself, so the field makes clear which value changes; name each button after it, e.g. aria-label=\"Increase copies\"; Apple HIG example: number of copies on a print screen; the editable field follows INT-117",
+  "why": "Steppers suit small changes, and reaching a distant value one click at a time is slow.",
+  "check": "For each stepper, find the value it changes right beside it; where the range is wide, type a value straight into that field.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P190): Pairs steppers with their value field; INT-117 allows spinners but never says this.",
+  "evidence": "Apple HIG Steppers (https://developer.apple.com/design/human-interface-guidelines/steppers): \"Consider pairing a stepper with a text field when large value changes are likely.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Steppers",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/steppers"
+   }
+  ],
+  "source_pids": [
+   "P190"
+  ]
+ },
+ {
+  "id": "INT-137",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/forms.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "On a desktop stepper with a large value range, let Shift-click change the value by a larger step.",
+  "values": "Shift-click: 10 times the default increment, for example. Apple HIG lists this for macOS only. Pair the stepper with a text field when large changes are likely.",
+  "why": "One step per click is too slow across a wide range.",
+  "check": "Shift-click each stepper that has a large range and confirm the value moves by the larger step.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P191): Decided in the delegated review of must-rule maybes: a separate rule beside INT-68, which stays unchanged.",
+  "evidence": "Apple HIG Steppers (https://developer.apple.com/design/human-interface-guidelines/steppers): \"For large value ranges, consider supporting Shift-click to change the value quickly.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Steppers",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/steppers"
+   }
+  ],
+  "source_pids": [
+   "P191"
+  ]
+ },
+ {
+  "id": "INT-138",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/forms.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "When a combobox closes without a pick, show the current selection in the field again and clear the typed query.",
+  "values": "Keep what the field shows apart from what filters: opening with a selection shows its label and lists every option until the user types; any close without a pick, such as Escape or an outside press, restores the label and empties the query",
+  "why": "Leftover query text makes the field claim a value that was never chosen.",
+  "check": "Pick an option, reopen, type a few letters and press Escape: the field shows the picked label, and reopening lists every option.",
+  "unless": "A combobox that accepts free text, where the typed text is the value.",
+  "change": "added",
+  "reason": "WP5 adoption (P343): No rule says what a combobox shows after closing without a pick.",
+  "evidence": "fluid-functionalism (mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `combobox` entry, ts:824; craft.md line 386): \"closing without a pick reverts the field to the selection and clears the query\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P343"
+  ]
+ },
+ {
+  "id": "INT-139",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/forms.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Let a multi-line field grow with its text from about three lines to about ten, then scroll inside it.",
+  "values": "field-sizing: content between three lines (76px, 64px compact) and ten (216px, 190px compact), set as min-height and max-height, then overflow-y: auto; browsers without field-sizing keep the minimum height and scroll",
+  "why": "A field that grows without limit lets a long paste push the rest of the form off screen.",
+  "check": "Paste 40 lines into each textarea: it stops growing at about ten lines and scrolls inside, and the submit button stays on screen.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P364): No rule sizes multi-line fields; bounded growth keeps the form on screen after a paste.",
+  "evidence": "fluid-functionalism (mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `textarea` entry, ts:1601; craft.md line 782): \"from three lines (76px, 64px compact) to ten (216px, 190px), then scrolls\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P364"
+  ]
+ },
+ {
+  "id": "INT-140",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/gestures-and-drag.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Bind gestures that can fire by accident, such as Apple Pencil double tap and squeeze, only to easily undone actions that do not modify content.",
+  "values": "Sourced cases: Apple Pencil double tap and Apple Pencil Pro squeeze (Apple HIG); suits switching tools or modes, or showing a colour picker or menu; never delete, clear or overwrite content; we apply the same limit to any gesture that can fire by accident",
+  "why": "People may not notice that an accidental gesture fired, so an action that changes content can lose work unseen.",
+  "check": "List every double-tap, squeeze and similar binding; none modifies or deletes content, and each action can be undone at once.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P213): Adds that accident-prone gestures never change content.",
+  "evidence": "Apple HIG Apple Pencil and Scribble (https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble): \"Avoid using the double-tap gesture to perform an action that modifies content.\"; Apple HIG Apple Pencil and Scribble (https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble): \"Define squeeze actions that are nondestructive and easy to undo.\" Scope wording settled in a delegated review (2026-12-08): the part beyond the source is stated as the canon's own choice.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Apple Pencil and Scribble",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble"
+   }
+  ],
+  "source_pids": [
+   "P213"
+  ]
+ },
+ {
+  "id": "INT-141",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/gestures-and-drag.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "On iPadOS, let Apple Pencil make a mark the moment it touches a drawing canvas, with no tool button or mode to choose first.",
+  "values": "No Draw button, tool pick or edit mode before the first stroke (Apple HIG); web: start the stroke on pointerdown when event.pointerType is \"pen\", with touch-action: none on the canvas (INT-28)",
+  "why": "A pen on the surface should work like a pencil on paper, and a required mode switch makes the first stroke fail.",
+  "check": "Open a canvas fresh and touch it with a pen; a mark appears at once, with no tap beforehand.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P215): Adds immediate marking for pen input on drawing canvases.",
+  "evidence": "Apple HIG Apple Pencil and Scribble (https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble): \"Let people make a mark the moment Apple Pencil touches the screen\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Apple Pencil and Scribble",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble"
+   }
+  ],
+  "source_pids": [
+   "P215"
+  ]
+ },
+ {
+  "id": "INT-142",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/gestures-and-drag.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "In grids and canvases that allow multiple selection, let a click and drag across items select them inside a visible rectangle.",
+  "values": "The rectangle runs from the press point to the pointer and encloses the selection as it grows; starting it on empty background, so a press on an item still drags that item, is ours; pair it with Shift-click and Cmd/Ctrl+A, since A11-50 needs a path without dragging; iPadOS custom views: UIBandSelectionInteraction",
+  "why": "A visible band shows which items a drag will select before the button is released.",
+  "check": "Drag from empty space across several items: a rectangle follows the pointer and the covered items become selected; then select the same items with Shift-click and with Cmd/Ctrl+A.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P227): Adds marquee selection for multi-select grids and canvases, paired with non-drag paths so A11-50 still holds.",
+  "evidence": "Apple HIG Pointing devices (https://developer.apple.com/design/human-interface-guidelines/pointing-devices): \"the pointer expands into a visible rectangle that encompasses the selection\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Pointing devices",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/pointing-devices"
+   }
+  ],
+  "source_pids": [
+   "P227"
+  ]
+ },
+ {
+  "id": "INT-143",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Present hierarchical rows as a tree table with expand and collapse controls in the first column only, and flat data as a plain table.",
+  "values": "Apple outline view: disclosure triangles on parent rows in the primary column, other columns for attributes such as size and date; web: role=\"treegrid\" with aria-level on rows and aria-expanded on parent rows; data with no hierarchy stays a plain table (A11-97)",
+  "why": "One column of disclosure controls shows the structure at a glance, and a tree imposed on flat data only adds clicks.",
+  "check": "Inspect each table: nested data uses a tree table whose toggles all sit in the first column, and no flat list carries expand controls.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P102): Adds when to use a tree table and where its toggles go.",
+  "evidence": "Apple HIG Lists and tables (https://developer.apple.com/design/human-interface-guidelines/lists-and-tables): \"Use an outline view instead of a table view to present hierarchical data.\"; Apple HIG Outline views (https://developer.apple.com/design/human-interface-guidelines/outline-views): \"Expose data hierarchy in the first column only.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Lists and tables",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+   }
+  ],
+  "source_pids": [
+   "P102"
+  ]
+ },
+ {
+  "id": "INT-144",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Let people expand a tree node and all its descendants in one action, such as Option- or Alt-click on its disclosure control.",
+  "values": "Plain click expands one level; Option-click expands every level below (Finder's outline view, Apple HIG); Alt-click is the canon's equivalent off macOS",
+  "why": "Opening a deep folder one level at a time costs a click per level.",
+  "check": "Option- or Alt-click a collapsed node's toggle; every level below it opens, while a plain click opens one level.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P103): Adds an expand-all-descendants action for trees.",
+  "evidence": "Apple HIG Outline views (https://developer.apple.com/design/human-interface-guidelines/outline-views): \"Option-clicking the disclosure triangle expands all of its subfolders\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Outline views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/outline-views"
+   }
+  ],
+  "source_pids": [
+   "P103"
+  ]
+ },
+ {
+  "id": "INT-145",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Make every control inside a tab panel act only on that panel's content, never on another tab's.",
+  "values": "Panels are mutually exclusive and self-contained (Apple HIG); a control that affects several tabs sits outside the tab view; applies to in-page tabs (role=\"tabpanel\")",
+  "why": "People see one panel at a time, so a change to a hidden panel goes unnoticed.",
+  "check": "Operate each control in each panel, then visit the other tabs; nothing in them changed.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P109): Adds that tab panels are self-contained; INT-125 covers only their keys.",
+  "evidence": "Apple HIG Tab views (https://developer.apple.com/design/human-interface-guidelines/tab-views): \"Make sure the controls within a pane affect content only in the same pane.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Tab views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/tab-views"
+   }
+  ],
+  "source_pids": [
+   "P109"
+  ]
+ },
+ {
+  "id": "INT-146",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Fill a context menu with the commands most likely needed for the selected item, and leave advanced or rare commands to the main interface.",
+  "values": "Keep the item count small, since a long context menu is hard to scan and scroll; Mail example: a message's menu offers reply and move, not editing content, managing mailboxes or filtering (Apple HIG); every item also has a path in the main interface (INT-05)",
+  "why": "A context menu is a shortcut to the task at hand, and rare commands in it slow down the common ones.",
+  "check": "Open each context menu and mark every item people rarely use on that object; none should be there.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P116): Adds what belongs in a context menu; UXF-80 limits only its depth.",
+  "evidence": "Apple HIG Context menus (https://developer.apple.com/design/human-interface-guidelines/context-menus): \"Prioritize relevancy when choosing items to include in a context menu.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Context menus",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus"
+   }
+  ],
+  "source_pids": [
+   "P116"
+  ]
+ },
+ {
+  "id": "INT-147",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "If one kind of item has a context menu, give every item of that kind one, wherever it appears in the product.",
+  "values": "The same object type in a list, a grid, search results or a detail view gets the same menu; custom menus only on elements with their own actions, also opened by Shift+F10 and the Menu key (INT-23)",
+  "why": "When a menu appears in some places but not others, people cannot tell where to use it and assume something is broken.",
+  "check": "Right-click and long-press each object type in every view where it appears; the menu opens in all of them or in none.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P117): Adds consistency of context-menu support across the product.",
+  "evidence": "Apple HIG Context menus (https://developer.apple.com/design/human-interface-guidelines/context-menus): \"Support context menus consistently throughout your app.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Context menus",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus"
+   }
+  ],
+  "source_pids": [
+   "P117"
+  ]
+ },
+ {
+  "id": "INT-148",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Use separators to split a context menu into no more than about three groups.",
+  "values": "About three groups at most (Apple HIG); one submenu level at most (UXF-80)",
+  "why": "Separators speed scanning, but past about three groups the breaks themselves become clutter.",
+  "check": "Count the separator-divided groups in each context menu; flag any with more than three.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P121): Adds a group cap for context menus, which UXF-13 does not set.",
+  "evidence": "Apple HIG Context menus (https://developer.apple.com/design/human-interface-guidelines/context-menus): \"In general, you don’t want more than about three groups in a context menu.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Context menus",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus"
+   }
+  ],
+  "source_pids": [
+   "P121"
+  ]
+ },
+ {
+  "id": "INT-149",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "On Apple platforms, keep the menu bar's standard menus in the system order, and give each menu a short, preferably one-word title.",
+  "values": "Order of the menus present: app name, File, Edit, Format, View, app-specific menus, Window, Help; macOS adds the Apple menu at the leading end and menu bar extras at the trailing end; the iPad menu bar uses the same order; a title of more than one word uses title-style capitals (WRI-08's Apple case)",
+  "why": "People find commands by habit in the standard menus, and short titles stay readable when menu bar space shrinks.",
+  "check": "Read the menu bar from the leading edge and compare it with the order above; no standard menu is renamed or moved, and each title is one word or in title-style capitals.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P126, P127): Adds the standard menu-bar order and short menu titles; no menu-bar rule exists.",
+  "evidence": "Apple HIG The menu bar (https://developer.apple.com/design/human-interface-guidelines/the-menu-bar): \"Support the default system-defined menus and their ordering.\"; Apple HIG The menu bar (https://developer.apple.com/design/human-interface-guidelines/the-menu-bar): \"Prefer short, one-word menu titles.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: The menu bar",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/the-menu-bar"
+   }
+  ],
+  "source_pids": [
+   "P126",
+   "P127"
+  ]
+ },
+ {
+  "id": "INT-150",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "On Apple platforms, list every command in the menu bar, including commands also offered in toolbars, context menus or elsewhere.",
+  "values": "Custom commands go in app-specific menus between View and Window; include infrequent and advanced commands; menu-bar commands can carry keyboard shortcuts and are reachable with Full Keyboard Access (Apple HIG)",
+  "why": "The menu bar is where people search for commands, and one left out there is hard for everyone to find.",
+  "check": "List every toolbar button, context-menu item and gesture action; find each in a menu-bar menu.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P128): Makes the menu bar the complete home for commands that INT-05 requires a second path for.",
+  "evidence": "Apple HIG The menu bar (https://developer.apple.com/design/human-interface-guidelines/the-menu-bar): \"Even when commands are available elsewhere in your app, it’s important to list them in the menu bar.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: The menu bar",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/the-menu-bar"
+   }
+  ],
+  "source_pids": [
+   "P128"
+  ]
+ },
+ {
+  "id": "INT-151",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Give an action sheet few enough choices that it never scrolls.",
+  "values": "Every choice and Cancel fit on the smallest supported screen; each added button takes more time and effort to choose from, and scrolling invites accidental taps (Apple HIG, iOS and iPadOS)",
+  "why": "A scrolling sheet hides some choices, and scrolling through buttons makes accidental taps likely.",
+  "check": "Open each action sheet on the smallest supported phone; every choice and Cancel show without scrolling.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P154): Adds a length limit for action sheets.",
+  "evidence": "Apple HIG Action sheets (https://developer.apple.com/design/human-interface-guidelines/action-sheets): \"Avoid letting an action sheet scroll.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Action sheets",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/action-sheets"
+   }
+  ],
+  "source_pids": [
+   "P154"
+  ]
+ },
+ {
+  "id": "INT-152",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Keep a popover to a few facts or a couple of related actions, sized to its content.",
+  "values": "A calendar event popover changes the date or time or moves the event to another calendar (Apple HIG); size it to its content and the arrow that points to its source; work that needs more room or several steps goes in a sheet, panel or page",
+  "why": "A popover disappears once people act in it, so anything beyond a quick related task gets cramped or lost.",
+  "check": "Open each popover and list its tasks; flag any with unrelated tasks, multi-step flows or empty space beyond its content.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P164): Adds a scope and size limit for popovers.",
+  "evidence": "Apple HIG Popovers (https://developer.apple.com/design/human-interface-guidelines/popovers): \"Use a popover to expose a small amount of information or functionality.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Popovers",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+   }
+  ],
+  "source_pids": [
+   "P164"
+  ]
+ },
+ {
+  "id": "INT-153",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "On Apple platforms, add Close, Cancel or Done to a popover only when it clarifies exiting with or without saving.",
+  "values": "Otherwise the popover closes on a click or tap outside it or on choosing an item; only an explicit Cancel discards work (Apple HIG); not a web rule: a visible close control on a web popover still helps touch and screen reader users",
+  "why": "A popover already closes by outside tap or selection, so a button that adds no meaning is clutter.",
+  "check": "In the native app, list popovers with Close, Cancel or Done; each separates saving from discarding or gives needed guidance.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P166): Adds when a native popover needs its own close buttons.",
+  "evidence": "Apple HIG Popovers (https://developer.apple.com/design/human-interface-guidelines/popovers): \"Use a Close button for confirmation and guidance only.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Popovers",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+   }
+  ],
+  "source_pids": [
+   "P166"
+  ]
+ },
+ {
+  "id": "INT-154",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Keep a popover that allows several selections open until it is dismissed, and close one on selection only when it offers a single choice.",
+  "values": "Single choice: close on selection and return focus to the trigger (INT-64); multiple choice: stay open after each pick, and close on Escape, an outside click or tap, or an explicit Done",
+  "why": "A multi-select popover that closes after the first pick makes people reopen it for every item.",
+  "check": "In a multi-select popover, pick two options in a row; it stays open. In a single-choice popover, pick one; it closes.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P167): Adds when a popover closes on selection.",
+  "evidence": "Apple HIG Popovers (https://developer.apple.com/design/human-interface-guidelines/popovers): \"If multiple selections are possible, make sure the popover remains open until people explicitly dismiss it\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Popovers",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+   }
+  ],
+  "source_pids": [
+   "P167"
+  ]
+ },
+ {
+  "id": "INT-155",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Show one popover at a time, never open a popover from inside another, and let nothing but an alert appear above a popover.",
+  "values": "Close the open popover before showing the next; popover=\"auto\" closes unrelated auto popovers but keeps one opened from inside another open, so do not nest them; a dialog opened from a popover closes the popover first, unless it is an alert",
+  "why": "Stacked popovers clutter the screen and leave people unsure which one they are working in.",
+  "check": "From inside each popover, trigger every control that opens another surface; the popover closes first, unless the new surface is an alert or its own menu or tooltip.",
+  "unless": "A menu or tooltip opened from a control inside the popover, which belongs to it.",
+  "change": "added",
+  "reason": "WP5 adoption (P168): Adds a ban on popover cascades and on views over popovers; INT-106 and UXF-81 limit only modals.",
+  "evidence": "Apple HIG Popovers (https://developer.apple.com/design/human-interface-guidelines/popovers): \"Never show a cascade or hierarchy of popovers, in which one emerges from another.\"; Apple HIG Popovers (https://developer.apple.com/design/human-interface-guidelines/popovers): \"Make sure nothing displays on top of a popover, except for an alert.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Popovers",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+   }
+  ],
+  "source_pids": [
+   "P168"
+  ]
+ },
+ {
+  "id": "INT-156",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "When content scrolls a page at a time, carry the last line or row of each page over to the top of the next.",
+  "values": "Page size = view height (or width) minus the overlap unit: a line of text, a row of glyphs or part of a picture (Apple HIG); applies to custom Page Up and Page Down handlers, next-page buttons and paged scrollers",
+  "why": "With no overlap, the last line seen disappears and people must search for where they left off.",
+  "check": "Note the last fully visible line and page forward once; that line is still visible at the top.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P172): Adds an overlap unit for page-by-page scrolling.",
+  "evidence": "Apple HIG Scroll views (https://developer.apple.com/design/human-interface-guidelines/scroll-views): \"To help maintain context during page-by-page scrolling, you can define a unit of overlap\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Scroll views",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/scroll-views"
+   }
+  ],
+  "source_pids": [
+   "P172"
+  ]
+ },
+ {
+  "id": "INT-157",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Apply a slider's effect live while it moves, so people see the result before they let go.",
+  "values": "Update on the input event, not only on change; Dock's Size slider rescales the icons as it moves (Apple HIG); send saves or requests on change; set values directly with no tween while dragging (MOT-07)",
+  "why": "Seeing the result while dragging lets people stop at the right value instead of guessing and retrying.",
+  "check": "Drag each slider slowly; the effect it controls updates before release.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P187): Adds live feedback while a slider moves.",
+  "evidence": "Apple HIG Sliders (https://developer.apple.com/design/human-interface-guidelines/sliders): \"Consider giving live feedback as the value of a slider changes.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Sliders",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/sliders"
+   }
+  ],
+  "source_pids": [
+   "P187"
+  ]
+ },
+ {
+  "id": "INT-158",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Label a slider's minimum and maximum, add intermediate tick labels only when needed, as on nonlinear scales, and show the thumb's value on hover and focus.",
+  "values": "Minimum and maximum labels are often enough (Apple HIG, macOS); periodic labels on a nonlinear scale such as Energy Saver's; labels are numbers or words; a tooltip shows the thumb's value on pointer hover and also opens on focus (INT-111)",
+  "why": "End labels give the scale, labels on every tick crowd the control, and without a readout the current value is guesswork.",
+  "check": "Hover and focus each slider's thumb; its value appears. A linear slider labels its ends, with other labels only where needed.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P189): Adds slider tick labelling and a value readout; VIS-44 covers chart axes only.",
+  "evidence": "Apple HIG Sliders (https://developer.apple.com/design/human-interface-guidelines/sliders): \"In many cases, labeling only the minimum and maximum values is sufficient.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Sliders",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/sliders"
+   }
+  ],
+  "source_pids": [
+   "P189"
+  ]
+ },
+ {
+  "id": "INT-159",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "opinion",
+  "text": "Drive a command's button, menu item and shortcut from one enabled state, so a shortcut never runs where its button is unavailable.",
+  "values": "Build buttons, menu items and key bindings from one command record holding its enabled state and required permission; the key handler checks that state before running; never hide or disable a button while its shortcut stays live; a disabled command's menu item stays visible and disabled (INT-91, INT-114)",
+  "why": "A shortcut that still works where its button is hidden or disabled bypasses whatever rule disabled it.",
+  "check": "Put the app in each state where a command is unavailable and press its shortcut: nothing runs, and its button and menu item both show disabled.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P317): INT-114 keeps unavailable shortcuts visible in menus but no rule says the key handler shares the button's enabled state.",
+  "evidence": "UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill, .claude/skills/ui-ux-pro-max/data/stacks/javafx.csv, row 61): \"Menus toolbars and shortcuts should reflect the same permission model\"; the row's Don't column: \"Hide buttons in one place and leave shortcuts enabled\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P317"
+  ]
+ },
+ {
+  "id": "INT-160",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Show key-cap hints only where a hardware keyboard is likely, and keep every tappable control on all devices.",
+  "values": "Hints such as ← and → beside Back and Skip sit inside @media (pointer: fine) and are hidden otherwise; detect with INT-04's media queries, never a user-agent check; an arrow that is itself a button to tap is a tap affordance, not a hint, and stays everywhere",
+  "why": "A key cap on a phone points at keys that do not exist and takes room from the controls.",
+  "check": "In a touch emulator the key-cap hints are gone and every tappable arrow and button remains; with a mouse the hints show.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P335): Applies INT-04's input media queries to keyboard hints, which no rule covers.",
+  "evidence": "fluid-functionalism (mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `ask-user-questions` entry, ts:368; craft.md line 205): \"Footer Back/Skip show ←/→ icons as keyboard hints on desktop only\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P335"
+  ]
+ },
+ {
+  "id": "INT-161",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "In a two-step pick such as a date range, commit only the finished pick, and let Escape mid-pick restore the previous value.",
+  "values": "The first pick starts the range and the second sets the end, on either side of the start; only complete ranges reach the change handler; the first Escape mid-pick restores the earlier range and keeps the popover open, and the next Escape closes it; closing mid-pick drops the half-made range",
+  "why": "A half-made range is not a value, and Escape should undo the pick in progress before it closes the picker.",
+  "check": "Open a range picker that holds a range, pick a new start and press Escape: the old range returns and the picker stays open; press Escape again: it closes with the value unchanged.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P338): Defines what Escape does part-way through a two-step pick, which INT-64 and INT-108 leave open.",
+  "evidence": "fluid-functionalism (mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `date-picker` entry, ts:1028; craft.md line 579; also `calendar` entry, ts:565, craft.md line 287): \"Escape mid-pick restores the previous range and keeps the popover open; the next Escape closes it.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P338"
+  ]
+ },
+ {
+  "id": "INT-162",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Wrap circular values such as hue past their ends instead of clamping them.",
+  "values": "Hue 0-360: 361 becomes 1 and -1 becomes 359, while exactly 360 stays; the same for typed entry, arrow nudges and scrubbing; used for HSL hue and OKLCH H; bounded channels such as lightness and alpha still clamp",
+  "why": "A hue scale has no end, so clamping at 360 stops people stepping across red to the hues beside it.",
+  "check": "Type 361 into the hue field and press Down at 0; the values become 1 and 359.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P341): INT-68 assumes bounded values; this covers circular ones.",
+  "evidence": "fluid-functionalism (mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `color-picker` entry, ts:791; craft.md line 375): \"Hue-like fields wrap modulo instead of clamping\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P341"
+  ]
+ },
+ {
+  "id": "INT-163",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "While a menu or select list is open, stop the page beneath reacting to hover, and let a press outside only close it.",
+  "values": "A clear position: fixed; inset: 0 layer one z-step below the popup takes the pointer, and a press on it closes the popup and reaches nothing else; the trigger keeps its pressed look and aria-expanded=\"true\" (INT-10); a field that stays live under its popup, such as a combobox input, is cut out of the layer; applies to dropdown and context menus, selects, comboboxes and date and colour pickers",
+  "why": "One press outside should close the menu, not also act on whatever sat under the pointer.",
+  "check": "Open each menu and select list and move the pointer over buttons and rows behind it: none shows hover; click one: only the popup closes, and the button's action does not run.",
+  "unless": "Menus opened by hover, which close when the pointer leaves them.",
+  "change": "added",
+  "reason": "WP5 adoption (P347): Scoped to menus and select lists; INT-108's exception for non-modal popovers is untouched.",
+  "evidence": "fluid-functionalism (mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `dropdown` entry, ts:1121; craft.md line 610): \"a clear fixed layer one z-step under the popup, takes the pointer, and a press on it is a press outside\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P347"
+  ]
+ },
+ {
+  "id": "INT-164",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "In a message composer, let Up recall earlier messages only while the caret sits on the first line, and restore the draft past the newest.",
+  "values": "Plain ArrowUp on the first line steps back and plain ArrowDown on the last line steps forward; elsewhere the arrows move the caret; stash the draft on entering history and restore it when walking past the newest entry; any real typing leaves history mode",
+  "why": "Without the line check Up can never move the caret in a multi-line draft, and without the stash the draft is lost.",
+  "check": "Type two lines, put the caret on the second and press Up: the caret moves; press Up again: the previous message appears; press Down past the newest: the draft returns.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P360): Adds the first-line gate and draft restore to message history recall, which INT-63 does not cover.",
+  "evidence": "fluid-functionalism (mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `input-message` entry, ts:1293; craft.md line 678): \"History recall is readline-style: plain ArrowUp only when the caret is on the first line\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P360"
+  ]
+ },
+ {
+  "id": "INT-165",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/keyboard-menus-and-overlays.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Open every tooltip in a group of neighbouring controls on one shared side, such as all below a toolbar.",
+  "values": "One side for the whole toolbar, column or grid; when one bubble flips for lack of room, its neighbours open on that side too until the page scrolls or resizes; if two neighbours still land on opposite sides, swap them with a fade, never a glide (MOT-94's shared tooltip)",
+  "why": "A bubble that jumps sides between neighbours makes the eye hunt, and a shared bubble gliding between sides crosses the buttons.",
+  "check": "Hover along each toolbar, including one near a viewport edge; every tooltip in the row opens on the same side.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P367): INT-111 and MOT-94 say how tooltips behave but not that a group shares one side.",
+  "evidence": "fluid-functionalism (mickadesign/fluid-functionalism, lib/docs/prompt-entries.ts, `tooltip` entry, ts:1686; craft.md line 814): \"Every bubble of a group sits on the same side of its trigger, always\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P367"
+  ]
+ },
+ {
+  "id": "INT-166",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/sound.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Let only one audio source play at a time: when a video or sound starts, pause or mute any other that is playing.",
+  "values": "Listen for the play event on each audio and video element and pause the others; background music or game audio falls silent when the person unmutes a video; Apple HIG example: game music mixing with a video unmuted in Picture in Picture",
+  "why": "Two sources playing over each other are unpleasant to hear, and people must hunt for the one to stop.",
+  "check": "Start one audio or video player, then another, with any background audio on; only the last one started is heard.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P066): Adds a ban on mixed audio from two sources, which INT-70 and INT-115 do not cover.",
+  "evidence": "Apple HIG Playing video (https://developer.apple.com/design/human-interface-guidelines/playing-video): \"Avoid allowing audio from different sources to mix as viewers switch between modes.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Playing video",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/playing-video"
+   }
+  ],
+  "source_pids": [
+   "P066"
+  ]
+ },
+ {
+  "id": "INT-167",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/states-and-affordance.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Put Share in an easy place such as the toolbar, and once content is shared, show beside it who it is shared with.",
+  "values": "Show the indicator as soon as sharing starts; it opens a list of the collaborators and a way to manage access (Apple HIG Collaboration button, placed next to Share)",
+  "why": "People forget that others can see or change shared content unless the view keeps reminding them who is in it.",
+  "check": "Share an item with a second account; an indicator appears beside Share at once, and opening it lists who has access.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P032): Adds a visible sharing status on shared content, which no rule covers.",
+  "evidence": "Apple HIG Collaboration and sharing (https://developer.apple.com/design/human-interface-guidelines/collaboration-and-sharing): \"reminds people that the content is shared and identifies who’s sharing it\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Collaboration and sharing",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/collaboration-and-sharing"
+   }
+  ],
+  "source_pids": [
+   "P032"
+  ]
+ },
+ {
+  "id": "INT-168",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/states-and-affordance.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Keep instructional text off the pointer, and make each control clear enough to use without a cursor-side hint.",
+  "values": "No \"Click to…\" or \"Drag to…\" label following the cursor; a pointer annotation may show live values, such as X and Y over a graph or the width and height of an image being resized (Apple HIG); guidance people need sits in the interface, where touch users see it too",
+  "why": "Instructions on the pointer make an interface seem complicated and never reach people using touch.",
+  "check": "Move a mouse over every canvas, handle and control: no label attached to the cursor gives instructions, and each task is still clear on a touch screen.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P223): Adds Apple's advice against pointer-attached instructions; no rule covers cursor-side hints.",
+  "evidence": "Apple HIG Pointing devices (https://developer.apple.com/design/human-interface-guidelines/pointing-devices): \"Avoid displaying instructional text with a pointer.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Pointing devices",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/pointing-devices"
+   }
+  ],
+  "source_pids": [
+   "P223"
+  ]
+ },
+ {
+  "id": "INT-169",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/states-and-affordance.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Match the cursor to what a click or drag will do at that spot, using the standard cursor for each action.",
+  "values": "pointer on links (Apple: pointing hand); grab at rest and grabbing while dragging content (open and closed hand, INT-83); col-resize on a vertical divider and row-resize on a horizontal one; ew-resize, ns-resize, nwse-resize or nesw-resize on resizable edges and corners, and the one-way e-, w-, n- or s-resize once an edge reaches its minimum or maximum; crosshair for precise rectangular selection; text over selectable text; zoom-in and zoom-out on a magnifiable canvas; copy or alias while a drop will copy or link; not-allowed or no-drop where a drop is refused (INT-82)",
+  "why": "A standard cursor tells people what a click or drag will do before they try it.",
+  "check": "Hover each link, draggable item, divider, resizable edge and selection canvas and read getComputedStyle(el).cursor; each matches the action available there.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P225): Extends the canon's grab and not-allowed cursors to Apple's full set: resize cursors on dividers and edges, crosshair, text and zoom.",
+  "evidence": "Apple HIG Pointing devices (https://developer.apple.com/design/human-interface-guidelines/pointing-devices): \"standard pointer styles, which your app can use to communicate the interactive state of an interface element\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Pointing devices",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/pointing-devices"
+   }
+  ],
+  "source_pids": [
+   "P225"
+  ]
+ },
+ {
+  "id": "INT-170",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/states-and-affordance.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "In canvas and WebGL scenes, show a pointer cursor over objects that respond to a click, since nothing in the DOM marks them.",
+  "values": "canvas.style.cursor = \"pointer\" when the raycast hits a clickable object and \"auto\" when it misses, updated in the same frame loop; set it on the canvas element rather than document.body (PRF-75); raycast only the clickable objects (PRF-87); the real controls still exist in the DOM (A11-92)",
+  "why": "A drawn object gives a mouse user no other hint that it can be clicked.",
+  "check": "Move the mouse over each clickable object and over empty parts of the scene; the cursor switches between pointer and the default.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P329): Adds cursor feedback for clickable objects in canvas and WebGL scenes, which have no DOM affordance.",
+  "evidence": "UI UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill, .claude/skills/ui-ux-pro-max/data/stacks/threejs.csv, row 29): \"Without cursor feedback users cannot discover that 3D objects are interactive.\"; MDN cursor (https://developer.mozilla.org/en-US/docs/Web/CSS/cursor) states the general purpose: the cursor should inform users of the mouse operations available at the current location",
+  "evidence_links": [],
+  "source_pids": [
+   "P329"
+  ]
+ },
+ {
+  "id": "INT-171",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/targets-and-touch.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Never add a side index to a list whose rows end in controls such as disclosure chevrons, since both sit on the trailing edge.",
+  "values": "Index: the alphabet stacked down the trailing side, for jumping to sections; trailing row controls: disclosure chevrons and other accessories; Apple HIG states it for iOS, iPadOS and visionOS lists; move the controls or drop the index",
+  "why": "With both on the same edge, people trying to use one keep activating the other.",
+  "check": "In each list with a side index, look at the row ends; none carries a chevron or other control under the index.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P099): Adds a conflict check between a list index and trailing row controls.",
+  "evidence": "Apple HIG Lists and tables (https://developer.apple.com/design/human-interface-guidelines/lists-and-tables): \"Avoid adding an index to a table that displays controls — like disclosure indicators — in the trailing ends of its rows.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Lists and tables",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+   }
+  ],
+  "source_pids": [
+   "P099"
+  ]
+ },
+ {
+  "id": "INT-69",
+  "topic": "interaction",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Show that a scroll container has more content with a fade, a visible scrollbar, or a partly visible next item.",
+  "values": "mask-image fade on the scroll edge; or size carousel items so the next one is cut off; we never put scrollbar-width: none or ::-webkit-scrollbar { display: none } on html, body, a universal selector or the main content scroller, because the page's scrollbar is the reader's position indicator and drag handle (PRO-82 tests scrollbar drag); hide a scrollbar only on a secondary strip, such as a carousel, that keeps another overflow cue and a keyboard or button way to scroll; Meng To's demos do the opposite: company-logos hides every scrollbar with a universal selector, and horizontal-scroll-scenes hides the document's",
+  "why": "A clean edge that happens to align with a row gives no hint that more exists.",
+  "check": "At each breakpoint, look at every scroll container at rest; something signals overflow. Grep scrollbar-width: none and ::-webkit-scrollbar { display: none }: none applies to the root, a universal selector or the main content scroller.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q114): Adds, as our own position, that the page's and main scroller's scrollbars are never hidden; INT-69's cue and PRO-82's drag test already assume them.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/company-logos/demo/index.html` L89 (commit 6f5ed48): \"* { -ms-overflow-style: none; scrollbar-width: none; }\"; decoded copy of the demo page; `horizontal-scroll-scenes/demo.html` L31 sets html{scrollbar-width:none}. The source does the opposite of the rule.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q114"
+  ]
+ },
+ {
+  "id": "INT-03",
+  "topic": "interaction",
+  "tier": "must",
+  "basis": "consensus",
+  "text": "Wrap hover styles and hover-triggered motion in a media query for hover-capable fine pointers.",
+  "values": "@media (hover: hover) and (pointer: fine) { .card:hover { ... } }; Tailwind v3: future.hoverOnlyWhenSupported: true (v4 gates hover by default). Meng To's practice: its pointer-following scripts (six, among them reveal-ink-on-hover, light-threejs-backgrounds and pollen-pointer-trail) also return early from pointermove when event.pointerType is \"touch\". The reason is ours: hover and pointer media queries describe only the primary pointer, so on a laptop with a touch screen the query passes and a finger would drive the effect; with the filter, mouse and pen keep it and a finger only scrolls.",
+  "why": "A tap on a touch screen fires hover and leaves the style stuck until the next tap elsewhere.",
+  "check": "Grep for :hover outside an @media (hover: hover) block; in a touch emulator, tap a control and confirm no hover style remains.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (Q208): Adds Meng To's per-event touch filter for hybrid devices as attributed guidance; the must rule's requirement and check are unchanged.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/reveal-ink-on-hover/demo/index.html` L31 (commit 6f5ed48): \"hand.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')place(e)});\"; the same filter is in `light-threejs-backgrounds/demo/assets/city.js` L182, `relight-windblown-portraits/demo/assets/main.js` L36, `pollen-pointer-trail/demo/index.html` L132, `scroll-scrubbed-object-handoff/references/coin-light.js` L94 and `engraving.js` L92.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q208"
+  ]
+ },
+ {
+  "id": "INT-172",
+  "topic": "interaction",
+  "file": "skills/plumb/rules/interaction/forms.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "When a native input is hidden behind a custom display, show its value and its keyboard focus on what is visible.",
+  "values": "An input at opacity: 0 or visually hidden still holds the value and takes focus; update the visible display on every input and change event, and draw the focus ring on the visible box with :focus-within or :has(input:focus-visible) (A11-112 does this for choice cards, INT-94 for file inputs). The fix is ours; the Neuform demo pages in Meng To's recipes show the failure: a transparent date input sits over a label that keeps reading \"Select Date\" after a date is picked and shows no focus ring, and a second page hides checkboxes the same way.",
+  "why": "The hidden input holds the real state, so a display that ignores it shows a stale value and no focus, and the person cannot tell what they picked or where they are.",
+  "check": "Tab to the control: a ring shows on the visible box. Pick a value: the display shows it.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 third-round reading (Q119): INT-11 already requires the ring; no rule says the visible display must carry a hidden input's value, and A11-112 covers only checkbox and radio cards.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/dither-laser-dark-mode/demo/index.html` L174 (commit 6f5ed48): \"<input type=\"date\" class=\"absolute inset-0 opacity-0 cursor-pointer w-full h-full\">\"; decoded copy of the demo page; the span above it reads \"Select Date\" and no script updates it.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q119"
+  ]
+ }
+]

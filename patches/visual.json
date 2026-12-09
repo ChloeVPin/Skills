@@ -1,0 +1,686 @@
+[
+ {
+  "id": "VIS-64",
+  "topic": "visual",
+  "tier": "should",
+  "basis": "std",
+  "text": "Ship looping animation as a muted inline video, never as an animated GIF.",
+  "values": "<video autoplay loop muted playsinline> with a WebM source first and an MP4 source second; a video counts for LCP by its poster or its first frame, whichever paints first",
+  "why": "Video codecs cut the file by most of its size: web.dev's sample 3.7 MB GIF became a 551 KB MP4 and a 341 KB WebM.",
+  "check": "Search the build for .gif files over about 100 KB; since Lighthouse 13 they are flagged under the Improve image delivery insight (formerly the 'Use video formats for animated content' audit).",
+  "unless": "Tiny loops of a few frames where a video element costs more than it saves.",
+  "change": "corrected",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP1/WP7: stale value. The claim came from a 2018 web.dev article; web.dev's current LCP definition (updated 4 September 2025) counts video elements by poster load time or first-frame presentation time. The check named the same retired Lighthouse audit; only its tool reference changes.",
+  "evidence": "web.dev, Largest Contentful Paint (https://web.dev/articles/lcp, \"Last updated: September 4, 2025\", read 2026-12-08): \"<video> elements (the poster image load time or first frame presentation time for videos is used—whichever is earlier)\" Lighthouse docs, Use video formats for animated content (https://developer.chrome.com/docs/lighthouse/performance/efficient-animated-content, read 2026-12-08): \"Warning: This audit has moved into the Improve image delivery insight as of Lighthouse 13.\""
+ },
+ {
+  "id": "VIS-21",
+  "topic": "visual",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Pause every animated effect when it is offscreen or the tab is hidden, and show a static frame of decorative effects under reduced motion.",
+  "values": "IntersectionObserver to start and stop requestAnimationFrame; document visibilitychange to pause video, audio, timers and workers (most browsers already pause requestAnimationFrame in background tabs); matchMedia('(prefers-reduced-motion: reduce)') renders one authored still. Render secondary passes at reduced size: reflections about 768x432, volumetrics at half resolution; Meng To's city background (light-threejs-backgrounds) renders its volumetric light at no more than 30% scale and 0.35 megapixels, then upsamples it with weights taken from depth so shafts do not bleed over edges. Clamp each frame's delta to 1/30s (dt = Math.min(dt, 1/30), as in PRF-52 and MOT-81) so a resumed tab does not jump. A loop capped at 30fps sums the clamped deltas and draws once the sum is within about 1ms of 1/30s, advancing by the sum (PRF-52); Meng To's capped loops leave the same slack, a 0.8ms tolerance in painted-product-showcase and a 32ms threshold in light-threejs-backgrounds. Spinners, progress and press feedback keep moving under reduced motion (A11-58).",
+  "why": "An unseen loop drains battery, and motion some users cannot tolerate must be optional.",
+  "check": "Scroll the effect out of view and confirm in the Performance panel that rAF callbacks stop; enable reduced motion and confirm decorative effects hold still while spinners and progress still move.",
+  "unless": null,
+  "change": "corrected",
+  "changed_fields": [
+   "text",
+   "values",
+   "check"
+  ],
+  "reason": "Owner decisions 2026-12-08 (open-questions.md items 20 and 22). Item 20: the canon clamped the same resume step at 64ms here and 1/30s in PRF-52 and MOT-81; the owner chose 1/30s everywhere. Item 22: \"every animated effect\" under reduced motion contradicted A11-58 (must), which keeps spinners, progress and press feedback; the reduced-motion clause now covers decorative effects only. WP5 third-round reading (Q205, Q213): The 1/30s clamp now applies to each frame's delta and a 30fps cap sums clamped deltas, as PRF-52 does, and Meng To's volumetric budget (30% scale, 0.35 megapixels, depth-weighted upsampling) is added as attributed detail.",
+  "evidence": "Internal consistency with PRF-52 and MOT-81 (both dt clamped to 1/30s) and A11-58 (Apple HIG Accessibility; WCAG 2.2 Understanding 2.3.3, whose scope is motion animation triggered by interaction, not essential status indicators). No external source sets 64ms; VIS-21 is practice. Meng To, MengTo/Skills `agent-skills/web-design/painted-product-showcase/references/water.js` L164 (commit 6f5ed48): \"if (!last || now - last >= 1000 / 30 - 0.8) {\"; `light-threejs-backgrounds/demo/assets/city.js` L160 skips any frame less than 32ms after the last; `light-threejs-backgrounds/demo/assets/district-light.js` L193: \"const fogScale=Math.min(.30,Math.sqrt(350000/(w*h)));\", with L133: \"Depth weighting prevents a bright shaft from leaking across a nearby parapet.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "Q205",
+   "Q213"
+  ]
+ },
+ {
+  "id": "VIS-26",
+  "topic": "visual",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Compute every frame of a scroll or timeline effect from one normalised progress value, with no timer chains.",
+  "values": "p = clamp((viewportH - sectionTop) / (viewportH + sectionH), 0, 1); stage beats with overlapping smoothstep(a, b, p) windows; seed any noise with a fixed value; rebuild the camera from a saved base pose each frame. Render film output frame by frame at fixed time steps and seed grain by frame number. Read any displayed number from the same model that moves the parts. Take p from a scroll timeline, never from a scroll event listener (PRF-48): animation-timeline: view() for CSS effects; for canvas or WebGL, read a ViewTimeline's currentTime once per animation frame (a percentage that matches the formula above but runs past 0-100 outside the section, so divide by 100 and clamp; Baseline newly available, October 2026), or where that is missing, read the section's position once per frame only while an IntersectionObserver reports it on screen. Where per-frame reads run only for elements an IntersectionObserver reports on screen, write the end value when one leaves, 1 if it left by the top and 0 if by the bottom, so a fast scroll cannot leave it half done (Meng To's scroll-scrubbed-object-handoff).",
+  "why": "A pure function of progress can reverse, seek, loop and freeze for screenshots; chained timers cannot.",
+  "check": "grep setTimeout and setInterval in effect code; scrub scroll backward and confirm the effect reverses exactly. Fling the page past the effect in both directions: every element rests at 0 or 1.",
+  "unless": null,
+  "change": "corrected",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "Owner decision 2026-12-08 (open-questions.md item 23): VIS-26 derived p from section position without saying how, which read as the polled scroll position PRF-48 forbids. The clause names the scroll-timeline routes and the bounded per-frame read that PRF-48 now allows for canvas. WP5 third-round reading (Q224): VIS-26 lets per-frame reads stop when an element leaves the screen; adds writing its end value as it leaves, so none is stranded mid-effect.",
+  "evidence": "web-features 3.49.0 (the dataset behind MDN Baseline): feature scroll-driven-animations, baseline low 2026-10-27, includes api.ViewTimeline and api.ScrollTimeline (Chrome 115, Firefox 159, Safari 26). MDN addEventListener and animation-timeline pages (already in evidence for PRF-48). Browser test 2026-12-08 (Chrome 156, a 400px section in a 768px viewport): new ViewTimeline({subject}).currentTime equalled the formula times 100 at five positions inside the range (5.82, 40.07, 65.75, 82.88, 100.00) and read -62.67 and 108.56 outside it. Meng To, MengTo/Skills `agent-skills/web-design/scroll-scrubbed-object-handoff/references/engraving.js` L49 (commit 6f5ed48): \"e.target.style.setProperty(\"--type-progress\",e.boundingClientRect.top<0?\"1\":\"0\");\"; L44-53 keep per-frame reads to headings the observer reports visible (rootMargin 14%).",
+  "evidence_links": [],
+  "source_pids": [
+   "Q224"
+  ]
+ },
+ {
+  "id": "VIS-45",
+  "topic": "visual",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Limit a chart to three hues plus a grey Other, and make gridlines the quietest marks on it.",
+  "values": "Primary series 2px in the first colour; comparison series thinner and neutral grey. Contrast order: gridlines, then axis, then text, then data. 3 to 5 solid 1px gridlines. No dot on every point, no bar borders, no shadows; mark only today, the latest value and crossings. Separate adjacent colour segments in a stacked bar or area with a thin gap in the ground colour, not a border (Apple HIG asks for separators between contiguous areas of colour; the gap is the canon's reading). Ground under a chart: plain fade or still low-contrast grain.",
+  "why": "Readers hold only a few colour meanings at once, and loud scaffolding competes with the data.",
+  "check": "Count distinct hues in the rendered chart; inspect gridline stroke against label and series colours; adjacent stacked segments show a gap between their colours.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P083): VIS-45 bans bar borders but said nothing on separating stacked segments; Apple asks for separation between contiguous areas of colour, written here as a gap so it does not reintroduce borders.",
+  "evidence": "Apple HIG Charts (https://developer.apple.com/design/human-interface-guidelines/charts): \"Aid comprehension by adding visual separation between contiguous areas of color.\" and \"in a bar chart that stacks marks in a single row or column ... adding separators between the marks can help people distinguish individual ones.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Charts",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/charts"
+   }
+  ],
+  "source_pids": [
+   "P083"
+  ]
+ },
+ {
+  "id": "VIS-19",
+  "topic": "visual",
+  "tier": "consider",
+  "basis": "consensus",
+  "text": "Apply grain, dither and halftone only to backdrops and low-priority fills, never over text or controls.",
+  "values": "Ordered dither: 4x4 Bayer matrix, cells 5 to 10px. Keep the texture layer below content with pointer-events: none. One texture family per page, generated once as a static tile, never animated. Opacity: at most 0.08 page-wide, 0.15 on one card. Grid dots or plus marks: one band at 12 to 18% ink. Visible grain: feTurbulence fractalNoise baseFrequency 0.85 with an feColorMatrix alpha row of \"0 0 0 9 -4\". Build from CSS or a data-URI SVG, with no image request. Behind a UI fragment use a soft field, never a grid, dot or dither pattern. A full-viewport flash or tint layer sits directly above the effect canvas and below text and controls, never over the type (Meng To); A11-62 still limits abrupt brightness jumps.",
+  "why": "Texture adds material to an empty ground and adds noise to anything that must be read.",
+  "check": "Inspect stacking order: no texture or flash layer above text; contrast of text over the textured ground still meets 4.5:1.",
+  "unless": "The subject is non-technical (see VIS-02); then use flat grounds.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P304): Extends VIS-19's below-content placement to full-viewport flash and tint layers, which wash out type when stacked over it; the recipe's 0.15 to 0.18 opacity preset is left out.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/threejs-weather/SKILL.md` L99: \"And the **DOM flash belongs under the type, not over it**: a full-screen white overlay above your typography washes the page out, so put it directly above the canvas\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P304"
+  ]
+ },
+ {
+  "id": "VIS-22",
+  "topic": "visual",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Draw particles from a fixed recycled pool with a per-frame emission cap, and fade them at the volume boundary.",
+  "values": "Emit per distance travelled (about one grain per 7 to 12px of pointer path, remainder carried over), cap 14 emissions per frame. Restart a pointer trail's path on pointerleave, re-entry, resize or a long gap so it never draws a bridge between distant points, and fade each mark to zero in about 0.5 to 1.2 seconds. Fade: 1.0 - smoothstep(inner, outer, d) with inner < outer. Wrap depth with positive modulo. Set an ambient count from the container's area, never from viewport width alone, then clamp it for small screens and low-power devices, for example count = authored x clamp(sqrt(W x H / (1440 x 900)), 0.5, 1.3) (falling-leaves, sized from its root). Give each repeated item a stable phase, speed (+-20%) and size from a seeded function; never call a random function per frame. Pointer-trail labels: drop after at least 45ms and 14px of travel, at most 22 live. Express particle scatter, size, launch speed and drift as fractions of the field's shorter side, so one setting looks the same on a phone and a laptop; only the emission spacing stays in CSS pixels (Meng To's pointer-trail-emitter).",
+  "why": "A fixed pool bounds memory and frame time; boundary fades hide the recycle pop.",
+  "check": "grep for setInterval emitters and arrays that only push; grep smoothstep( calls and confirm the first edge is the smaller one; leave the element and re-enter far away: no trail segment joins the two points. Resize the field from 390px to 1440px wide: the cloud keeps its proportions.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P296, P297): VIS-22 had no trail path reset or mark lifetime (P296), and its width-only density cap over- or under-fills tall and short sections (P297); the sqrt-area formula is P307's, merged into P297. WP5 third-round reading (Q218): VIS-22 scales count by area and leaves sizes absolute; adds Meng To's sizing from the field's shorter side.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/ambient-section-particles/SKILL.md` L36: \"Scale density by container area, then clamp it for mobile and low-power devices. Do not derive count from viewport width alone.\"; MengTo/Skills `agent-skills/web-design/pollen-pointer-trail/SKILL.md` L10: \"Reset the previous point on pointerleave, re-entry, resize or a long gap so crossing the page never draws a bridge.\" and L12 \"fade to zero in about 0.5–1.2 seconds\"; MengTo/Skills `agent-skills/web-design/falling-leaves/SKILL.md` L83: \"const k = clamp(Math.sqrt((W * H) / (1440 * 900)), .5, 1.3);\" Meng To, MengTo/Skills `agent-skills/web-design/pointer-trail-emitter/demo/index.html` L495 (commit 6f5ed48): \"const spread = () => (P.scatter / 100) * Math.min(H, W * 1.1) * .75;\"; L493: \"Scatter is a fraction of the field it hangs on, never an absolute.\"; L506 and L509 scale launch speed and mote size by Math.min(H, W), and P.step (L489) keeps the 14px emission spacing.",
+  "evidence_links": [],
+  "source_pids": [
+   "P296",
+   "P297",
+   "Q218"
+  ]
+ },
+ {
+  "id": "VIS-25",
+  "topic": "visual",
+  "tier": "must",
+  "basis": "consensus",
+  "text": "Measure DOM rectangles after layout and font load before feeding positions to a shader, connector or cutout registration.",
+  "values": "await document.fonts.ready; getBoundingClientRect() in CSS pixels; re-measure in a ResizeObserver; pass as uniforms (for example uniform vec4 rects[4]). Size a canvas backing store from ResizeObserver devicePixelContentBoxSize (box: \"device-pixel-content-box\"); fall back to Math.round(clientWidth * devicePixelRatio). Resize at the start of the frame, never inside the observer callback. Measure glyph ink boxes with measureText actualBoundingBox from the loaded font. Build and size only on the first ResizeObserver entry with a non-zero size: a root measured at 0 x 0 before first layout leaves the canvas at 0 x 0 or spawns every particle at the origin (Meng To). Meng To's practice for moving parts: getBoundingClientRect includes transforms, so scroll-scrubbed-object-handoff saves each part's translate, rotate and scale, sets them to none (or to a reference pose), reads the rectangles and restores the values in the same task, before the next paint.",
+  "why": "Guessed coordinates drift at other viewport sizes and after web fonts swap in.",
+  "check": "Resize the window and change zoom, including 125% zoom and 2x pixel density: effects and connector ends stay attached to their elements. For hairline connectors, Meng To's tolerance is half a CSS pixel from the edge each end marks.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P253, P308): Adds a zero-size build guard (P308) and gives the check a measurable tolerance and named test conditions (P253); neither changes what the must rule requires. Delegated review of must-rule refinements: soften; The zero-size guard is a technique for the rule text's 'measure after layout', and naming 125% zoom and 2x density only specifies the existing 'change zoom' test; both kept. The half-CSS-pixel tolerance is a new hard threshold taken from one hairline-connector recipe and would fail shader effects the rule also covers, so it is now a stated reference tolerance for hairline connectors, not the pass line. WP5 third-round reading (Q223): Adds how to measure parts that are themselves animated, as Meng To's guidance; the must rule's requirement and check are unchanged.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/falling-leaves/SKILL.md` L119: \"Guard the build against a zero viewport. Controls that wire up by running once reach the builder before first layout and otherwise spawn the whole field stacked at the origin.\"; L118 \"A page laid out later leaves the canvas 0×0 forever\"; MengTo/Skills `agent-skills/web-design/align-diagonal-guides/SKILL.md` L22: \"Compare each endpoint to the center of its rail within half a CSS pixel. Check at 125% zoom and 2× pixel density\" Meng To, MengTo/Skills `agent-skills/web-design/scroll-scrubbed-object-handoff/references/handoff.js` L97 (commit 6f5ed48): \"pouch.style.translate=pouch.style.scale=pouch.style.rotate=\"none\";\"; L96 saves the animated values, L100 turns the wrist to its receive pose for one read, and L106 restores them in the same function.",
+  "evidence_links": [],
+  "source_pids": [
+   "P253",
+   "P308",
+   "Q223"
+  ]
+ },
+ {
+  "id": "VIS-53",
+  "topic": "visual",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Author effects for a light page as ink on paper from the start; blend light-only canvases with screen on dark themes.",
+  "values": "Dark: mix-blend-mode: screen with premultiplied colour, alpha = largest channel. Light: normal blending; build from unfaded tones and fade the finished premultiplied result once. Give a glow on white a ground or surround to light. Drive ambient level from the page's resolved theme: the nearest ancestor theme attribute or class, else prefers-color-scheme, updated live when either changes (a MutationObserver on the attribute, a change listener on the media query), so a manual toggle (SYS-19) reaches the effect.",
+  "why": "A glow designed for black turns into a grey smudge when it is inverted or faded onto white.",
+  "check": "Screenshot the effect in both colour schemes, including with the page's theme toggle set against the OS; neither may show a grey box or a washed-out core.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P286): VIS-53 drove effects from prefers-color-scheme alone, which ignores a manual theme toggle and contradicts SYS-19's explicit override.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/liquid-metal-border/SKILL.md` L23: \"Check whether the project has a manual theme toggle. Use that state instead of `theme=\"auto\"` when it does not follow the OS.\"; thinking-orbs L138-140: \"`auto` first checks an ancestor `data-theme=\"dark|light\"` attribute or `dark` / `light` class\", then follows `prefers-color-scheme`; \"Theme changes update live.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P286"
+  ]
+ },
+ {
+  "id": "VIS-66",
+  "topic": "visual",
+  "tier": "should",
+  "basis": "std",
+  "text": "Handle webglcontextlost, and release a context you no longer need with WEBGL_lose_context.",
+  "values": "canvas.addEventListener('webglcontextlost', showFallback); gl.getExtension('WEBGL_lose_context').loseContext() on teardown; add no unload handler for it. A context in a worker (Meng To, measured): post a message so the worker loses the context on its own thread, and call worker.terminate() only on visibilitychange to hidden or on pagehide; terminating while the page was on screen held the main thread 55 to 240ms. Restore (Meng To's painted-product-showcase, light-threejs-backgrounds and relight-windblown-portraits): also listen for webglcontextrestored; every program, texture, render target and baked map of the old context is gone, so recreate them all, re-baking shadow maps and reflection probes, then restart the loop, and keep PRF-56's still in place until the first good frame. The context comes back only if the lost handler called preventDefault (PRF-56).",
+  "why": "A context can be lost when the GPU runs out of memory, and an unreleased context holds that memory until collection.",
+  "check": "Call loseContext() from the console: the fallback appears and no error loop starts. For a worker context, record a trace through the hand-off: no long main-thread task from terminate(). Then call restoreContext() on the same extension: the effect comes back and no error loop starts.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 adoption (P282): Adds a measured timing caveat to VIS-66's teardown: a worker's context is released inside the worker, and terminate() waits for the page to be hidden. WP5 third-round reading (Q206): VIS-66 and PRF-56 handle context loss only; adds the restore path Meng To's three WebGL recipes implement.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/fire-paper-loader/SKILL.md` L48: \"**Do not `worker.terminate()` while the page is on screen.** It held the main thread 55-240 ms at any time. Post `free` (lose the GL context in the worker, on the worker's thread) and terminate only on `visibilitychange` hidden or `pagehide`.\" Meng To, MengTo/Skills `agent-skills/web-design/painted-product-showcase/references/water.js` L200 (commit 6f5ed48): \"canvas.addEventListener(\"webglcontextrestored\", () => {\"; L190-203 drop the renderer and show the photograph on loss and rebuild it on restore; `light-threejs-backgrounds/demo/assets/city.js` L193 refreshes shadow maps and the reflection probe on restore; `relight-windblown-portraits/demo/assets/main.js` L80 restarts its loop.",
+  "evidence_links": [],
+  "source_pids": [
+   "P282",
+   "Q206"
+  ]
+ },
+ {
+  "id": "VIS-73",
+  "topic": "visual",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Move heavy canvas rendering to a worker with OffscreenCanvas when it competes with input on the main thread.",
+  "values": "const off = canvas.transferControlToOffscreen(); worker.postMessage({ canvas: off }, [off]); requestAnimationFrame works inside the worker; Baseline since March 2023. A loader that must keep moving while the page build blocks the main thread (Meng To, measured): create the canvas, transfer it and start the worker from a script in <head>, because a worker can start and get its WebGL context only while the main thread is free; if Worker, OffscreenCanvas or transferControlToOffscreen is missing or the worker fails, draw on the main thread with the same code. Longest gap between frames: 450ms on the main thread, 9ms in the worker.",
+  "why": "A transferred canvas renders off the main thread, so scripting and scrolling stay responsive.",
+  "check": "Record a trace while the effect runs: draw calls appear on the worker thread.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 adoption (P281): VIS-73 said nothing on when to start the worker; a worker started after the page build cannot get its context while the main thread is busy.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/fire-paper-loader/SKILL.md` L16: \"A worker can start and create its WebGL context only while the main thread is free, which is during stylesheet loading in `<head>` and not again until the page is parsed.\"; L20 fallback to the main thread; L65 \"the longest gap between fire frames was 450 ms. In the worker, on the same page, 9 ms.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P281"
+  ]
+ },
+ {
+  "id": "VIS-76",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/3d-scenes.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Spawn and recycle 3D particles in a volume carried ahead of the camera along its line of sight, not in a band centred on it.",
+  "values": "Meng To falling-leaves: centre a disc AHEAD units down the camera's forward vector with y zeroed (camera.getWorldDirection), spread points with r = sqrt(random) x SPREAD, spawn above the camera, and keep a far wrap well outside the fog as a backstop. On-screen density goes as count / band area: halving the recycle radius quadruples it at the same count, so tighten the band before raising the count. On a 36 degree camera, a camera-centred band put barely a dozen of a couple of hundred leaves in frame. Stars: confine them to the elevation band the camera can reach (threejs-landscape).",
+  "why": "A volume centred on the camera spends most of its particles behind and beside the view, so the count pays for particles nobody sees.",
+  "check": "Count particles inside the camera frustum over a few seconds (Frustum.containsPoint): most of the pool is in frame, and none pops into view at the far wrap.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P306): VIS-22 fixes the pool and its wrap but not where the pool sits relative to the camera.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/falling-leaves/SKILL.md` L61: \"**In 3-D**, recycle *ahead of the camera*, not around it. A band centred on the camera spends nearly all its volume behind and beside the frustum\"; L75 \"Tighten the band before raising the count\"; threejs-landscape L120 \"Confine to the elevation band your camera clamp actually allows.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P306"
+  ]
+ },
+ {
+  "id": "VIS-77",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/canvas-shader-and-particle-effects.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Keep a pointer effect's last client coordinates and recompute its local position after scroll and resize, even while the pointer stays still.",
+  "values": "Store clientX and clientY from each pointer event. On scroll, a passive listener only marks the position stale and schedules one frame, never driving the motion (PRF-48); a ResizeObserver does the same. In that frame convert the stored point again with getBoundingClientRect, reading every rect before writing styles (PRF-45). Convert in the element's local space when a parent rotates or scales it. Page coordinates drift after scroll.",
+  "why": "No pointer event fires when the page moves under a still pointer, so a position computed at the last move ends up away from the cursor.",
+  "check": "Hover the effect, then scroll with the wheel and resize the window without moving the pointer: the spotlight or glow stays under the cursor.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P289): VIS-25 re-measures on resize only; scrolling under a still pointer left pointer effects detached from the cursor.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/gradient-border-flashlight/SKILL.md` L28: \"Keep the latest client coordinates\" (L18) and \"Recompute after scrolling or resizing under a stationary pointer.\"; reveal-hover-effect L133 \"page coordinates will drift after scroll\"; reveal-ink-on-hover L14 \"Convert coordinates in the artwork's local space if a parent rotates or scales it.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P289"
+  ]
+ },
+ {
+  "id": "VIS-78",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/canvas-shader-and-particle-effects.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Clear a pointer-following effect on pointerleave, pointercancel and window blur, and start it under the pointer on entry, never sweeping in.",
+  "values": "Listen for pointerleave and pointercancel on the element and blur on window, each easing the effect back to nothing (reveal-hover-effect: radius eases to 0); page-wide effects also clear when the pointer leaves the document. On entry, when the effect is fully collapsed, set the rendered position straight to the pointer so it starts under the cursor, not from the centre. Treat a first pointermove with no pointerenter as an entry, since a page can load under a still pointer. Drags: INT-32. 3D poses: VIS-30.",
+  "why": "An effect left lit after the pointer has gone marks a spot nobody is pointing at, and one that sweeps in from the centre lags the cursor.",
+  "check": "Hover, then switch apps, flick the pointer off the element and reload with the pointer resting on it: no spotlight remains after leave or blur, and on entry the effect appears under the cursor.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P290): VIS-30 covers 3D poses and INT-32 covers drags; stale 2D spotlights after leave or blur were uncovered.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/reveal-hover-effect/SKILL.md` L16: \"Collapse the mask on pointer exit; never leave a stale spotlight behind.\"; quick checks L314-315: \"The reveal begins under the pointer rather than sweeping in from the component center.\" and \"The first pointer movement reveals correctly when the page loads under a stationary cursor.\"; gradient-border-flashlight L28: \"Clear on blur, document exit or pointer cancellation.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "P290"
+  ]
+ },
+ {
+  "id": "VIS-79",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/canvas-shader-and-particle-effects.md",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Map pointer input for an image effect to the part of the image actually shown once fitted and cropped, not to the element's box.",
+  "values": "Derive pointer UV from the drawn image rectangle, top-left origin for canvas, Y inverted once for WebGL (Meng To create-photo-grid-ripples; relight-windblown-portraits maps pointer coordinates to the displayed image). In CSS, cover scales by the larger of the two size ratios and crops, contain by the smaller and letterboxes, and object-position sets the offset (CSS Images 3, MDN).",
+  "why": "A cropped or letterboxed image does not fill its element, so element-box coordinates put the effect off the feature under the pointer.",
+  "check": "Give the image object-fit: cover in a box of a different aspect ratio and point at a recognisable feature near an edge: the effect centres on that feature.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P291): VIS-25 measures element rectangles; nothing mapped pointer input to the displayed content box of a cropped image.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/create-photo-grid-ripples/SKILL.md` L12: \"Measure the visible image rectangle after object-fit and cropping. Derive pointer UV from that rectangle.\"; relight-windblown-portraits L27: \"Map pointer coordinates to the displayed image, flip Y once\" Detail checked 2026-12-08 against first-party documentation (confirmed): CSS Images Module Level 3: object-fit, object-position, cover and contain constraints (https://www.w3.org/TR/css-images-3/#the-object-fit): \"A cover constraint is resolved by setting the concrete object size to the smallest rectangle that has the object's natural aspect ratio\"; MDN: object-fit (https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/object-fit): \"If the object's aspect ratio does not match the aspect ratio of its box, then the object will be clipped to fit.\". Saved in wp5-cache/ownreading/.",
+  "evidence_links": [],
+  "source_pids": [
+   "P291"
+  ]
+ },
+ {
+  "id": "VIS-80",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/canvas-shader-and-particle-effects.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Scale fixed pixel point sizes by the drawing buffer's pixel ratio exactly once, and check them on a 2x display.",
+  "values": "Meng To threejs-landscape: scale PointsMaterial.size by devicePixelRatio or stars vanish on retina (sizeAttenuation: false). In three.js r180 the renderer already multiplies PointsMaterial.size by the value given to renderer.setPixelRatio(), so multiply by hand only when you size the drawing buffer yourself (VIS-25) and leave the renderer's ratio at 1; use the ratio actually applied after any cap (PRF-58), not raw devicePixelRatio. Raw WebGL gl_PointSize is in drawing-buffer pixels.",
+  "why": "Point sizes count drawing-buffer pixels, so a size tuned at 1x draws at half its CSS size on a 2x screen, or double if scaled twice.",
+  "check": "Open the scene at device pixel ratio 1 and 2 (DevTools device emulation): points keep the same CSS size; grep for the ratio factor on point sizes and confirm it is applied once.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P301): VIS-25 and PRF-58 size only the canvas; pixel-unit point sizes shrink on high-density screens, and three.js already scales them when setPixelRatio is used.",
+  "evidence": "MengTo/Skills `agent-skills/web-design/threejs-landscape/SKILL.md` L122: \"Scale `PointsMaterial.size` by `devicePixelRatio` or they vanish on retina.\"; L150 \"Check on a retina display. Stars and thin geometry are where DPR bugs show first.\" three.js r180 src/renderers/webgl/WebGLMaterials.js (https://github.com/mrdoob/three.js/blob/r180/src/renderers/webgl/WebGLMaterials.js), refreshUniformsPoints: uniforms.size.value = material.size * pixelRatio (read 2026-12-08, saved in wp5-cache/threejs/src-r180/).",
+  "evidence_links": [],
+  "source_pids": [
+   "P301"
+  ]
+ },
+ {
+  "id": "VIS-81",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/data-graphics.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Teach people to read an unfamiliar chart form the first time they meet it, for example by introducing its parts one at a time.",
+  "values": "Prefer common chart types first (VIS-40). Apple Activity: when a Watch pairs with iPhone, the rings are introduced one at a time, each animated and tied to its metric (move, exercise, stand). Our addition: under reduced motion, show the same sequence as labelled still steps.",
+  "why": "People read familiar chart types on sight, but a new encoding means nothing until someone shows what each part stands for.",
+  "check": "Show the chart to someone who has not seen it: after the introduction they can say what each part encodes; the introduction also works with reduced motion on.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P029): VIS-40 steers toward familiar forms but nothing said how to introduce a novel one.",
+  "evidence": "Apple HIG Charting data (https://developer.apple.com/design/human-interface-guidelines/charting-data): \"If you need to create a chart that presents data in a novel way, help people learn how to interpret the chart.\" and \"Activity introduces the Activity rings by animating them individually\" Scope wording settled in a delegated review (2026-12-08): the part beyond the source is stated as the canon's own choice.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Charting data",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/charting-data"
+   }
+  ],
+  "source_pids": [
+   "P029"
+  ]
+ },
+ {
+  "id": "VIS-82",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/data-graphics.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Give every chart of one dataset, such as a preview and its expanded view, one chart type and the same colours, marks, annotations and layout.",
+  "values": "Apple Health Trends: each small trend chart and the full view it opens share style, colours, marks and annotations. Charts with a similar purpose also share type and style; change type or style only to highlight a meaningful difference between charts. Series colours across charts: COL-67.",
+  "why": "A matching style tells people the data is the same and lets them carry what they learned from one chart to the next.",
+  "check": "Open each chart preview and its expanded view side by side: same chart type, series colours, mark shapes, annotation style and axis placement.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P031): COL-67 keeps series colours consistent; chart type, marks, annotations and layout across views of one dataset were not covered.",
+  "evidence": "Apple HIG Charting data (https://developer.apple.com/design/human-interface-guidelines/charting-data): \"it’s important to use one chart type and consistent colors, annotations, layouts, and descriptive text to signal that the dataset remains the same\"; also \"Consider using different chart types and styles when you need to highlight meaningful differences between charts.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Charting data",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/charting-data"
+   }
+  ],
+  "source_pids": [
+   "P031"
+  ]
+ },
+ {
+  "id": "VIS-83",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/data-graphics.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "Show a chart's key values and main message without interaction, and keep scrubbing, tapping and hovering for extra detail.",
+  "values": "Apple Stocks: the line for the chosen period is on screen at rest; dragging a vertical indicator through it adds the value at a chosen time. Hover-only content is already barred by INT-05; the one-sentence summary and data table come from A11-22.",
+  "why": "Anything shown only on interaction is missed by people who never think to scrub, hover or tap.",
+  "check": "Load each chart and touch nothing: the headline value, period and main trend are readable; scrubbing or hovering only adds point values.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P078): INT-05 covers hover only; Apple requires a chart's critical information at rest whatever the interaction.",
+  "evidence": "Apple HIG Charts (https://developer.apple.com/design/human-interface-guidelines/charts): \"Let people interact with the data when it makes sense, but don’t require interaction to reveal critical information.\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Charts",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/charts"
+   }
+  ],
+  "source_pids": [
+   "P078"
+  ]
+ },
+ {
+  "id": "VIS-84",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/data-graphics.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "When chart marks are too small to target, make the whole plot area the hit target and let people scrub across it to read values.",
+  "values": "Apple HIG: marks too small for a finger or pointer make a chart hard to use with reduced motor control and uncomfortable for everyone. On the web: handle pointer events on the plot rectangle and snap to the nearest data point by x; set touch-action: pan-y on the plot so horizontal drags reach the handlers and vertical page scrolling still works (Pointer Events). Keyboard access: A11-81. Target sizes: INT-15.",
+  "why": "Marks a few pixels wide are hard to hit with a finger or an unsteady pointer, while the plot area is large.",
+  "check": "Emulate touch and drag across the plot between marks: the readout follows the nearest point; with a mouse, a pointer anywhere in the plot shows the nearest value.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P079): A11-81 covers keyboard scrubbing; the pointer target for small chart marks was not covered.",
+  "evidence": "Apple HIG Charts (https://developer.apple.com/design/human-interface-guidelines/charts): \"Sometimes, chart marks are too small to target with a finger or a pointer\"; \"consider expanding the hit target to include the entire plot area, letting people scrub across the area to reveal various values\" Detail checked 2026-12-08 against first-party documentation (confirmed): Pointer Events Level 3: The touch-action CSS property (https://www.w3.org/TR/pointerevents3/#the-touch-action-css-property): \"use pan-y to ensure it receives pointer events for any horizontal pan operations without interfering with vertical panning of the document\". Saved in wp5-cache/ownreading/.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Charts",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/charts"
+   }
+  ],
+  "source_pids": [
+   "P079"
+  ]
+ },
+ {
+  "id": "VIS-85",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/data-graphics.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Align a chart's leading edge with the content around it, and keep axis and grid-line labels from sticking out past that edge.",
+  "values": "Apple HIG: align the chart's leading edge with the leading edge of other views; put the label of each vertical grid line on its trailing side; consider moving the y-axis to the trailing side so its tick labels do not protrude; anchor a label that seems to float with a tick to its grid line. Trailing is the right in left-to-right layouts and the left in right-to-left ones.",
+  "why": "Labels that stick out past the column break the shared edge every other element keeps (LAY-14).",
+  "check": "Draw a vertical guide at the leading edge of the heading above the chart: the plot and its first labels start on it, with nothing beyond it on the leading side.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P082): LAY-14 aligns elements to shared edges but said nothing about chart labels that protrude; Apple names trailing grid-line and y-axis labels as the way to keep the edge.",
+  "evidence": "Apple HIG Charts (https://developer.apple.com/design/human-interface-guidelines/charts): \"it often works well to align the leading edge of a chart with the leading edge of other views in a screen\"; \"display the label for each vertical grid line on its trailing side\"; \"consider shifting the Y axis to the trailing side of the chart so that its tick labels don’t protrude past the chart’s leading edge\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Charts",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/charts"
+   }
+  ],
+  "source_pids": [
+   "P082"
+  ]
+ },
+ {
+  "id": "VIS-86",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/data-graphics.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Use a segmented capacity meter only when the range is small, filling whole segments, and a continuous bar for large ranges.",
+  "values": "Apple HIG, macOS level indicators: the discrete style is a row of equal rectangular segments, one per unit of capacity, each filled completely, never partly; the continuous style is a translucent track filled by a solid bar; a large range makes discrete segments too small to be useful. We apply this to web meters as well.",
+  "why": "Segments help people count a few units, but across a large range they shrink until they are too small to be useful.",
+  "check": "For each segmented meter, compare the segment count with the range: one segment per unit, only whole segments filled, and segments still visibly separate at the narrowest layout; otherwise it should be a continuous bar.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P199): The canon had no capacity-meter rule; Apple ties the segmented or continuous choice to the size of the range.",
+  "evidence": "Apple HIG Gauges (https://developer.apple.com/design/human-interface-guidelines/gauges): macOS section: \"Consider using the continuous style for large ranges.\" and \"A large value range can make the segments of a discrete capacity indicator too small to be useful.\" Scope wording settled in a delegated review (2026-12-08): the part beyond the source is stated as the canon's own choice.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Gauges",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/gauges"
+   }
+  ],
+  "source_pids": [
+   "P199"
+  ]
+ },
+ {
+  "id": "VIS-87",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/data-graphics.md",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Change a meter's fill colour when its value reaches a significant level, such as very low or very high, and state the level in text.",
+  "values": "Apple HIG, macOS capacity indicators: green by default; change the whole fill, or use a tiered sequence of colours, at levels such as very low, very high or just past the middle. HTML <meter> with low, high and optimum splits the range into optimum, suboptimal and even-less-good regions, and the browser may colour the bar by region (HTML Standard, MDN). The colour is never the only cue (A11-43), and a status colour keeps its one meaning (COL-07).",
+  "why": "A colour change at a threshold draws attention to the part of the range that needs action.",
+  "check": "Set each meter to a value in every region: the fill changes at the defined thresholds, and a visible label or value states the level without relying on colour.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 adoption (P200): Nothing covered threshold colours on meters; Apple names the levels, and A11-43 supplies the non-colour cue.",
+  "evidence": "Apple HIG Gauges (https://developer.apple.com/design/human-interface-guidelines/gauges): macOS section: \"Consider changing the fill color to inform people about significant parts of the range.\" and \"you can change the fill color when the current value reaches certain levels, such as very low, very high, or just past the middle\" Detail checked 2026-12-08 against first-party documentation (confirmed): MDN: <meter> element (https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meter): \"The browser may color the meter's bar differently depending on whether the value is less than or equal to the optimum value.\"; HTML Standard: The meter element (https://html.spec.whatwg.org/multipage/form-elements.html#the-meter-element). Saved in wp5-cache/ownreading/.",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Gauges",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/gauges"
+   }
+  ],
+  "source_pids": [
+   "P200"
+  ]
+ },
+ {
+  "id": "VIS-88",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/imagery-and-illustration.md",
+  "tier": "should",
+  "basis": "std",
+  "text": "When copy or images depict people, show a range of ages, bodies, abilities and backgrounds, and never assign roles by stereotype.",
+  "values": "Apple HIG examples: a fitness app shows moves by people of different racial backgrounds, body types, ages and physical capabilities; never only male doctors, only female nurses, or heroes and villains that follow racial or gender stereotypes; include people with disabilities; prefer settings, homes and objects familiar to most people over shows of affluence; never assume a family is a woman, a man and their biological children. Applies to illustrations, avatars, sample people and choices among the client's real photographs; never stage or generate people to fill the range (VIS-08, VIS-12).",
+  "why": "People who see others like themselves in a product feel less excluded and more likely to benefit from it.",
+  "check": "List every person shown in illustrations, avatars, sample data and photographs: ages, bodies, skin tones and visible abilities vary, and no occupation or role is shown by only one gender or race.",
+  "unless": "Images of a real client's own staff, customers or events show the people actually there (VIS-08).",
+  "change": "added",
+  "reason": "WP5 adoption (P017): The canon had no rule on whom imagery depicts; Apple gives concrete range and anti-stereotype examples, limited here so it never licenses staged or generated people.",
+  "evidence": "Apple HIG Inclusion (https://developer.apple.com/design/human-interface-guidelines/inclusion): \"As you create copy and images that represent people, portray a range of human characteristics and activities.\" and \"If you need to depict occupations or behaviors, avoid stereotypical representations\"",
+  "evidence_links": [
+   {
+    "title": "Apple Human Interface Guidelines: Inclusion",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/inclusion"
+   }
+  ],
+  "source_pids": [
+   "P017"
+  ]
+ },
+ {
+  "id": "VIS-24",
+  "topic": "visual",
+  "tier": "should",
+  "basis": "practice",
+  "text": "Keep the semantic element in the DOM beneath any canvas effect, and give each canvas one job.",
+  "values": "Render the existing <img> through one shader canvas layered above it; overlay gets aria-hidden=\"true\" and pointer-events: none; keep the original mesh or element for picking. The SVG or DOM layer must read completely alone. Stack back SVG, effect canvas, front SVG in one positioned stage with a shared viewBox, since a canvas cannot be depth-tested against SVG. When the canvas redraws an image that carries meaning, hide the original with opacity: 0 or leave it under the canvas; visibility: hidden and display: none remove it and its alt text from the accessibility tree (INT-94 notes the same for file inputs); if the image must go, the canvas takes role=\"img\" and the name (A11-92). Meng To's photo-grid demo shows the failure: it sets visibility: hidden on its img once ready while both canvases are aria-hidden.",
+  "why": "The original element supplies accessibility, the fallback and the hit target when the shader fails.",
+  "check": "Force WebGL context creation to fail: the image, text and controls must remain visible and usable. After the effect starts, the image's name is still in the accessibility tree.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q118): VIS-24 keeps the semantic element in the DOM but did not say how it may be hidden.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/create-photo-grid-ripples/demo/index.html` L28 (commit 6f5ed48): \"figure.ready img{visibility:hidden}\"; L47 gives the img its alt and marks both canvases aria-hidden=\"true\".",
+  "evidence_links": [],
+  "source_pids": [
+   "Q118"
+  ]
+ },
+ {
+  "id": "VIS-70",
+  "topic": "visual",
+  "tier": "should",
+  "basis": "std",
+  "text": "Declare shader precision explicitly, with a mediump fallback where fragment highp is missing.",
+  "values": "#ifdef GL_FRAGMENT_PRECISION_HIGH / precision highp float; / #else / precision mediump float; / #endif; highp for integers passed between shaders; highp sampler2D for float textures on iOS; never test #ifdef GL_ES, which is always true. The GL_FRAGMENT_PRECISION_HIGH fallback is for WebGL1 (GLSL ES 1.00) shaders, where fragment highp float is optional (MDN). In a WebGL2 shader (#version 300 es), highp floats are IEEE 754 single precision in both stages, so precision highp float; alone is correct; it must still be declared, because the GLSL ES 3.00 fragment language has no default float precision. Meng To's WebGL2 shaders (painted-product-showcase, paper-cinder-transition) declare highp with no fallback.",
+  "why": "Fragment highp is optional in WebGL 1, and precision mistakes work on desktop but fail on Android and iOS.",
+  "check": "Run the shader on a real Android and iOS device; grep shaders for GL_ES.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (Q207): Scopes the mediump fallback to WebGL1 and says a WebGL2 fragment shader declares highp directly but must still declare it.",
+  "evidence": "Khronos, The OpenGL ES Shading Language 3.00 (https://registry.khronos.org/OpenGL/specs/es/3.0/GLSL_ES_Specification_3.00.pdf), section 4.5.4: \"The fragment language has no default precision qualifier for floating point types.\"; section 4.5.1: \"highp floating point values are stored in IEEE 754 single precision floating point format.\" MDN, WebGL best practices (https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices): \"In WebGL 1, \"highp float\" support is optional in fragment shaders\". Meng To, MengTo/Skills `agent-skills/web-design/painted-product-showcase/references/water.js` L12 (commit 6f5ed48): \"precision highp float;\"; L11 opens the shader with #version 300 es; `paper-cinder-transition/demo.html` L375 does the same.",
+  "evidence_links": [
+   {
+    "title": "The OpenGL ES Shading Language, version 3.00",
+    "url": "https://registry.khronos.org/OpenGL/specs/es/3.0/GLSL_ES_Specification_3.00.pdf"
+   }
+  ],
+  "source_pids": [
+   "Q207"
+  ]
+ },
+ {
+  "id": "VIS-37",
+  "topic": "visual",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Build an in-page product demo on a fixed-size stage scaled by one CSS factor, in 3 to 5 steps.",
+  "values": "Stage 1200x750; --k: calc(containerWidth / 1200); transform: scale(var(--k)); steps of 4 to 8s each; view = f(t); capture video frame by frame at 2x. A recorded clip shows one claim in 4 to 10s, silent and loopable: open on about 500ms of stillness, leave 400 to 700ms after each action, settle 180ms on hover before a click, type at about 70ms per character, end on a hold matching the first frame. Viewport 1280x800, padding 48px, output 3840px wide. Clicks (Meng To's html-demo contract): the pointer lands on its target 0.3 to 0.6s before the click, the press holds about 0.16s, and what the click causes starts 0.05 to 0.15s after the press begins, never before it (MOT-43); the 180ms hover settle stays the minimum lead.",
+  "why": "A fixed stage keeps every position exact at any width and makes frames repeatable for capture.",
+  "check": "Resize the container: internal layout never reflows, only scales; calling the view with the same t twice gives the same pixels.",
+  "unless": "The demo is the live product embedded and interactive.",
+  "change": "refined",
+  "changed_fields": [
+   "values"
+  ],
+  "reason": "WP5 third-round reading (Q211): VIS-37 gives a hover settle but no press or cause timing; adds the html-demo contract's landing lead, press length and cause offset.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/html-demo/references/contract.md` L76 (commit 6f5ed48): \"What the click causes starts 0.05–0.15 s after `AT`, never before it.\"; L75: \"Land the pointer 0.3–0.6 s before `AT`.\"; L54 gives held() a default press length of 0.16s.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q211"
+  ]
+ },
+ {
+  "id": "VIS-67",
+  "topic": "visual",
+  "tier": "should",
+  "basis": "std",
+  "text": "Cap the drawing buffer's total pixel count instead of rendering at full device pixel ratio.",
+  "values": "three.js manual example cap: 3840 x 2160 pixels in total, scaling width and height by sqrt(cap / pixels); heavy scenes may render at 1x; a smaller back buffer with constant CSS size trades sharpness for speed. Meng To's shaders that redraw a photograph also cap the drawing buffer's longest edge near the photograph's own size (2048 device pixels for relight-windblown-portraits' square portrait, 2400 for painted-product-showcase's 2496px-wide harbour painting), since pixels past the source add no detail; light-threejs-backgrounds also caps its scale at renderer.capabilities.maxTextureSize divided by the longest edge.",
+  "why": "A 3x display has nine device pixels per CSS pixel, so full-ratio rendering costs nine times the fill work.",
+  "check": "Log canvas.width * canvas.height on a 3x phone and a 4K monitor; both stay under the cap. For a shader that redraws a photograph, the canvas's longest edge in device pixels is no larger than the photograph's.",
+  "unless": null,
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q214): VIS-67 caps total pixels only; adds Meng To's longest-edge cap at the source image's resolution.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/relight-windblown-portraits/demo/assets/main.js` L65 (commit 6f5ed48): \"scale=Math.min(2,devicePixelRatio,2048/size);\"; `painted-product-showcase/references/water.js` L113: \"const dpr = Math.min(devicePixelRatio, 1.5, 2400 / Math.max(w, h));\" over a 2496 x 1664 painting embedded in the demo; `light-threejs-backgrounds/demo/assets/render-size.js` L2 divides maxTextureSize by the longest edge.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q214"
+  ]
+ },
+ {
+  "id": "VIS-72",
+  "topic": "visual",
+  "tier": "consider",
+  "basis": "std",
+  "text": "Set alpha: false on an opaque 2D canvas, and keep the default alpha on a WebGL canvas.",
+  "values": "canvas.getContext('2d', { alpha: false }); in WebGL write alpha 1.0 from the shader; prefer RGBA8 textures over RGB8; a decorative effect's WebGL context asks for powerPreference: 'low-power', so a background does not wake a discrete GPU, and a full-screen 2D shader turns off what it does not use: antialias: false, depth: false, stencil: false (Meng To's painted-product-showcase water; light-threejs-backgrounds also asks for 'low-power')",
+  "why": "An opaque 2D context skips blending with the page, while alpha: false on WebGL can be expensive on some platforms.",
+  "check": "grep getContext calls and compare the alpha option with the context type. For each decorative canvas, read the powerPreference, antialias, depth and stencil options passed to getContext.",
+  "unless": "The 2D canvas must show the page through it.",
+  "change": "refined",
+  "changed_fields": [
+   "values",
+   "check"
+  ],
+  "reason": "WP5 third-round reading (Q216): VIS-72 covers only the alpha option; adds Meng To's low-power request and unused-buffer opt-outs for decorative contexts.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/painted-product-showcase/references/water.js` L50 (commit 6f5ed48): \"powerPreference: \"low-power\",\"; L44-51 create the webgl2 context with antialias, depth and stencil false; `light-threejs-backgrounds/demo/assets/city.js` L134 passes powerPreference:'low-power' to its WebGLRenderer.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q216"
+  ]
+ },
+ {
+  "id": "VIS-89",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/3d-scenes.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "In a multi-chapter 3D scroll page, load chapter assets ahead in the scroll direction, and keep the chapter just left loaded until scrolling back is safe.",
+  "values": "Meng To: from the exact scroll progress, keep the nearest chapter and the next one or two in the current direction loaded; never unload the only asset needed to redraw the state just above the current seam; hiding a group does not free its GPU memory, so dispose (PRF-61) what is out of range.",
+  "why": "A chapter loaded only on arrival shows up empty, and unloading the one just left breaks a quick scroll back.",
+  "check": "On a throttled connection, scroll forward through every seam and straight back: no chapter shows missing geometry or textures.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 third-round reading (Q111): PRF-16 and PRF-57 cover intent prefetch and lazy contexts, not direction-aware chapter loading in one long 3D scene.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/build-threejs-scroll-worlds/references/realtime-architecture.md` L331 (commit 6f5ed48): \"Keep the previous chapter resident until the transition is complete and reverse scroll is safe.\"; L322: \"Use a prefetch window based on exact progress and scroll direction\"; L342: \"Turning a group invisible does not free its GPU memory.\"",
+  "evidence_links": [],
+  "source_pids": [
+   "Q111"
+  ]
+ },
+ {
+  "id": "VIS-90",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/canvas-shader-and-particle-effects.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "When an effect changes only part of its canvas, confine each draw to that region with a scissor rectangle or a smaller viewport.",
+  "values": "gl.enable(gl.SCISSOR_TEST); gl.scissor(x, y, width, height) over the changing region, or a smaller gl.viewport(); recompute the rectangle on resize (Meng To's painted-product-showcase ripples only the water below the painted horizon and scissors each draw to that band, its height recomputed on resize).",
+  "why": "A full-canvas draw runs the fragment shader on pixels that never change, and discarding them inside the shader still costs a shader run for each.",
+  "check": "Read the scissor rectangle or viewport set before each draw call and compare it with the area that changes on screen.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 third-round reading (Q215): No rule confines shading to the part of a canvas that changes; adds the scissor or viewport limit.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/painted-product-showcase/references/water.js` L136 (commit 6f5ed48): \"gl.scissor(0, 0, canvas.width, scissorHeight);\"; L125-128 recompute scissorHeight from the horizon on resize, and L135 enables the scissor test before each draw.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q215"
+  ]
+ },
+ {
+  "id": "VIS-91",
+  "topic": "visual",
+  "file": "skills/plumb/rules/visual/canvas-shader-and-particle-effects.md",
+  "tier": "consider",
+  "basis": "practice",
+  "text": "Size motion-blur streaks from a fixed shutter time, and draw none when no time has passed.",
+  "values": "Streak length = velocity x shutter, with the shutter a constant near 36 to 38ms (Meng To's render-depth-snow: 0.036s; project-scan-ui: 0.038s), never the distance moved since the last frame, which changes with refresh rate; shutter = 0 when dt is 0, so a paused frame and the reduced-motion still (A11-59) show no smear.",
+  "why": "Blur sized from per-frame travel shrinks at 120Hz and grows at low frame rates, and streaks on a still frame show motion that is not there.",
+  "check": "Compare streak length at 60Hz and 120Hz; pause, or turn on reduced motion, and confirm the still has no streaks.",
+  "unless": null,
+  "change": "added",
+  "reason": "WP5 third-round reading (Q220): No rule covers motion blur across refresh rates or in stills; adds a fixed shutter that drops to zero with dt.",
+  "evidence": "Meng To, MengTo/Skills `agent-skills/web-design/render-depth-snow/assets/snow.mjs` L113 (commit 6f5ed48): \"flakeUniforms.shutter.value=dt>0?.036:0;\"; L49 sizes each streak as length(velocity)*shutter; `project-scan-ui/assets/scan.mjs` L72-74 spread blur over .038/dt frames, at most 4, and return zero when dt is not positive.",
+  "evidence_links": [],
+  "source_pids": [
+   "Q220"
+  ]
+ }
+]
