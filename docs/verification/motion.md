@@ -128,3 +128,10 @@ References added: MOT-69, MOT-88, MOT-131, MOT-132.
 - **MOT-124**: WCAG 2.2.2 applies when the content is shown beside other content.
 
 References added: MOT-52, MOT-85.
+
+## Third check, 23 December 2026
+
+- **MOT-47**: a Motion spring set with duration ignores velocity, so it is named as the exception.
+- **MOT-50**: the default is such a spring, so the values say what to use after a gesture or an interruption.
+
+References added: MOT-47, MOT-50.

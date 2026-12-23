@@ -107,3 +107,8 @@ The level and basis did not change unless listed above.
 - **PRO-85**: without -E the first search found nothing.
 
 References added: PRO-45, PRO-53, PRO-81, PRO-126, PRO-138.
+
+## Third check, 23 December 2026
+
+- **PRO-01**: "at least three" tokens or components had no source.
+- **PRO-81**: no Apple page was found for insets of 44px and 34px, so the numbers were cut.

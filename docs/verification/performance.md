@@ -101,3 +101,9 @@ References added: PRF-38, PRF-48, PRF-53, PRF-93, PRF-97.
 - **PRF-71**: a fade can remove the element from LCP or delay it. The check now reads the ancestors too, at first paint. "Content photographs" had no source.
 
 References added: PRF-07, PRF-56.
+
+## Third check, 23 December 2026
+
+- **PRF-56**: a software renderer still created a context with the flag set, so "to refuse software rendering" was cut.
+
+References added: PRF-20.

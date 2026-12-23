@@ -108,3 +108,8 @@ References added: SUR-57, SUR-72.
 - **SUR-60**: object-fit and a load-failure fallback are in neither cited source, so the rule is now `should` and `practice`. alt exists on img only, so the rule says "a text alternative".
 
 References added: SUR-44.
+
+## Third check, 23 December 2026
+
+- **SUR-31**: the floor for inner radii was 6px here and 2px in SUR-30. 2px has two vetted voices, so both now say 2px.
+- **SUR-60**: cover crops diagrams and screenshots, so contain is named for pictures that must be seen whole.

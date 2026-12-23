@@ -111,3 +111,14 @@ Added: LAY-115, LAY-116, LAY-121, LAY-124, LAY-125.
 - **LAY-93**: the limits on bar height (a quarter, 64px, 480px) are one practitioner's and not WCAG's.
 
 References added: LAY-02, LAY-03, LAY-04, LAY-26, LAY-37, LAY-43, LAY-48, LAY-53, LAY-93.
+
+## Third check, 23 December 2026
+
+- **LAY-20**: 50ch, to agree with TYP-16.
+- **LAY-22**: "centre only single-glyph columns" was one voice. PatternFly backs actions in the last column and NN/g the identifying column first.
+- **LAY-48**: web.dev is not a standard and four practitioners hold the rule, so the basis is now `consensus`.
+- **LAY-49**: the same, on three practitioners.
+- **LAY-54**: user-scalable=0 blocks zoom as well, so the check looks for it.
+- **LAY-63**: of two maximum heights, the one that scrolled the action row off screen was cut.
+
+References added: LAY-22.

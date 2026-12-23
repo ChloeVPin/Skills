@@ -151,3 +151,21 @@ References added: A11-15.
 - **A11-105**: the exception exists for a changed value and never for focus alone.
 
 References added: A11-02, A11-03, A11-06, A11-07, A11-08, A11-09, A11-12, A11-13, A11-17, A11-19, A11-22, A11-23, A11-24, A11-26, A11-27, A11-28, A11-30, A11-32, A11-33, A11-34, A11-36, A11-38, A11-40, A11-43, A11-50, A11-51, A11-53, A11-60, A11-61, A11-66, A11-78, A11-92, A11-93, A11-97, A11-98, A11-99, A11-100, A11-101, A11-102.
+
+## Third check, 23 December 2026
+
+- **A11-01**: HTML allows an a without href as a placeholder for a link.
+- **A11-02**: submitting a search form changes the URL, yet its control is a button. The rule now asks what the control is for.
+- **A11-06**: a working skip link may leave the focus on the page body, so the check looks at where the next Tab lands.
+- **A11-08**: WCAG's exception for names, technical terms and borrowed words was missing.
+- **A11-17**: an interactive chart cannot take role="img", so the check leaves it out.
+- **A11-28**: a click can focus an element with tabindex="-1" too.
+- **A11-32**: 2.4.13 exempts a browser default ring only while its background colour is unmodified too.
+- **A11-36**: two limits in WCAG 1.4.13 were missing: input errors, and information that is no longer valid.
+- **A11-53**: viewport units are relative too and do not follow the user's font size, so the values name rem and em.
+- **A11-60**: the GSAP example never ran for people without the reduced-motion preference. It now covers both cases.
+- **A11-93**: contentDescription = null suits any decoration, and the iPhone rotor moves through headings and does not list them.
+- **A11-101**: images of text do scale, only worse.
+- **A11-104**: a shortcut that works only while its component has focus passes WCAG, so the check accepts it.
+
+References added: A11-01, A11-93, A11-101.

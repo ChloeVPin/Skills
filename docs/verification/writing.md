@@ -119,3 +119,8 @@ References added: WRI-08.
 - **WRI-80**: dateStyle: 'medium' prints numeric dates in several locales, which breaks the rule.
 
 References added: WRI-12, WRI-22, WRI-25, WRI-37, WRI-43.
+
+## Third check, 23 December 2026
+
+
+References added: WRI-43.

@@ -122,3 +122,9 @@ References added: TYP-61.
 - **TYP-96**: the check asked for 200% zoom and a 32px default size together, which is 400%. They are now two separate tests.
 
 References added: TYP-13, TYP-15, TYP-16, TYP-63, TYP-96.
+
+## Third check, 23 December 2026
+
+- **TYP-13**: the check failed 14px text in a table cell, which the values allow.
+- **TYP-16**: 55ch became 50ch. In ten faces 43 of 533 lines at 55ch ran past 75 characters, against 1 of 595 at 50ch. The ranges for captions and phones had no source and went under the rule's own floor of 45.
+- **TYP-92**: Apple asks for as much useful text as at the largest standard size, not for no truncation at all.

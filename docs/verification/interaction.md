@@ -153,3 +153,13 @@ References added: INT-23, INT-28, INT-94.
 - **INT-127**: a summary element has no aria-expanded, so the check also accepts open on details.
 
 References added: INT-05, INT-18, INT-37, INT-39, INT-71, INT-78.
+
+## Third check, 23 December 2026
+
+- **INT-07**: a transparent outline at rest turns solid in forced colours, and an outline reserves no space, so it left the values.
+- **INT-18**: WCAG's test accepts a maximum-scale of 2 or more, so the check only fails values below 2. It also looks for user-scalable=0.
+- **INT-32**: lostpointercapture also follows a normal release, so the old wording cancelled ordinary taps.
+- **INT-35**: "not reliably announced" was cut, as in A11-19.
+- **INT-43**: no standard puts the message below the field, and GOV.UK puts it above the input. The rule now says next to it.
+
+References added: INT-18, INT-32.

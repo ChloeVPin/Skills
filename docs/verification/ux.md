@@ -123,3 +123,8 @@ Added: UXF-125, UXF-133, UXF-140, UXF-144, UXF-145, UXF-147, UXF-148.
 - **UXF-101**: Apple bans marketing from Time Sensitive and does not ask for passive. The check now also catches a message that is not about now or the next hour.
 
 References added: UXF-22, UXF-24, UXF-29, UXF-30, UXF-39, UXF-48, UXF-88.
+
+## Third check, 23 December 2026
+
+- **UXF-30**: WCAG covers navigation that is repeated across pages, so the check compares only that.
+- **UXF-88**: WCAG also exempts real-time events and essential limits from the extension.

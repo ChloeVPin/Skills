@@ -83,3 +83,7 @@ Status of the token format, as verified: Design Tokens Specification 2025.10 is 
 - **SYS-107**: hidden data can be true, and the cost is lost rich results. The check no longer fails ids, types and ISO dates.
 
 References added: SYS-23, SYS-78, SYS-105.
+
+## Third check, 23 December 2026
+
+- **SYS-57**: the check now looks for every word the values list.

@@ -85,3 +85,11 @@ References added: VIS-64.
 - **VIS-69**: WebGL 1 has its own extension for float targets.
 
 References added: VIS-69.
+
+## Third check, 23 December 2026
+
+- **VIS-52**: a lost context does not make creation fail, and "usually a blank box" had no source.
+- **VIS-61**: WCAG has a second exemption, so "exempt only when" became "exempt when".
+- **VIS-62**: the reason now matches PRF-70: an image named only in CSS or JavaScript is found later.
+
+References added: VIS-62.
