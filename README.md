@@ -1,4 +1,4 @@
-<img src="assets/plumb.svg" alt="A plumb line" width="64">
+<img src="assets/plumb.svg" alt="A plumb line" height="64">
 
 # Skills
 
