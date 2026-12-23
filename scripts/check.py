@@ -103,6 +103,11 @@ tiers = [len(re.findall(r"(?m)^\| .+\]\(https://github\.com/", part)) - part.cou
          for part in re.split(r"(?m)^## ", read(ROOT / "docs/sources.md")) if part.startswith("Tier ")]
 stated(how, rf"Of the {number}, {number} are tier A, {number} tier B and {number} tier C", sum(tiers), *tiers)
 
+hosts = collections.Counter(re.sub(r"^www\.", "", host) for host in re.findall(r"\]\(https?://([^/)]+)", read(evidence)))
+for host, count in re.findall(r"(?m)^- ([\w.-]+): (\d+) references$", read(ROOT / "docs/sources.md")):
+    if int(count) != hosts[host]:
+        problem(ROOT / "docs/sources.md", f"states {count} references to {host}, counted {hosts[host]}")
+
 # Copies in floor.md
 floor = parse(SKILL / "floor.md")
 for rule in floor:
