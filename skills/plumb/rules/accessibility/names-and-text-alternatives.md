@@ -8,7 +8,7 @@ Every control, image and data graphic needs words that a screen reader can speak
 - **A11-17** `must` `std` Hide decorative icons and SVGs with aria-hidden, and give meaningful standalone graphics role img plus a label.
   values: WCAG 1.1.1 (A). <svg aria-hidden="true">; <svg role="img" aria-label="Verified account">; illustrations built from HTML take role="img" and aria-label on the wrapper.
   why: Decorative graphics add noise when announced, and meaningful ones can say nothing useful without a name.
-  check: Every inline svg has either aria-hidden="true" or role="img" with a label; none has neither.
+  check: Every inline svg without interactive parts has either aria-hidden="true" or role="img" with a label; none has neither.
 - **A11-18** `must` `std` Include the visible label text in the accessible name, and prefer visible text or aria-labelledby over aria-label.
   values: WCAG 2.5.3 (A). Name precedence: aria-labelledby, then aria-label, then native label or content, then title. Start the name with the visible label so voice commands match.
   why: Voice control users speak the words they see, and a different hidden name makes the command fail.
@@ -66,7 +66,7 @@ Every control, image and data graphic needs words that a screen reader can speak
   check: Hide the canvas with display: none: every heading, sentence and navigation control is still present and usable.
 - **A11-101** `must` `std` Render text as real text, never as an image of text.
   values: WCAG 1.4.5 (AA). Style headings, banners and buttons with web fonts and CSS.
-  why: Real text scales, reflows, takes user colours and translates, and an image of text does none of these.
+  why: Real text scales better than an image of text, and it reflows, takes user colours and translates.
   check: Find img, svg and background images that contain words; each is a logo or meets another exception below.
   unless: Logos, text inside a picture with other significant content such as a screenshot, graph or diagram, and text whose exact presentation is essential or user-customisable.
 - **A11-102** `must` `std` Provide audio description for prerecorded video and captions for live video that has audio.

@@ -19,7 +19,7 @@ Latin defaults and fixed sizes break in other scripts and under user text settin
 - **TYP-92** `must` `std` At large text sizes, stack inline items under the text, cut text columns, let labels wrap and scale meaningful icons.
   values: SwiftUI: ViewThatFits or a switch on dynamicTypeSize.isAccessibilitySize; web: test at 200% text zoom
   why: At large sizes, inline items and container edges can crowd text and make it truncate or overlap.
-  check: At the largest accessibility size no label is truncated, no row scrolls sideways and icons grew with the text.
+  check: At the largest accessibility size labels show as much useful text as at the largest standard size, no row scrolls sideways and icons grew with the text.
 - **TYP-93** `must` `std` On Android, map all text to Material type roles in sp units.
   values: Five roles (Display, Headline, Title, Body, Label), each in large, medium and small; MaterialTheme.typography.bodyMedium M3 defaults, size/line height in sp: display 57/64, 45/52, 36/44; headline 32/40, 28/36, 24/32; title 22/28, 16/24, 14/20; body 16/24, 14/20, 12/16; label 14/20, 12/16, 11/16.
   why: sp follows the user font-size setting; dp and px text ignores it.

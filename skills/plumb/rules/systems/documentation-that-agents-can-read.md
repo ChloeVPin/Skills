@@ -24,7 +24,7 @@ An agent builds from what it can load and paste, so the system's answers live in
 - **SYS-57** `must` `consensus` Write each agent rule as a yes-or-no condition, a number, a pattern or an explicit list.
   values: Lint agent files for: appropriate, expected, if needed, use your judgment, looks fine, prefer, try
   why: Vague wording can be satisfied by almost any output.
-  check: rg -n -i -w -e appropriate -e 'if needed' -e 'use your judgment' -e 'looks fine' over agent files returns nothing.
+  check: rg -n -i -w -e appropriate -e expected -e 'if needed' -e 'use your judgment' -e 'looks fine' -e prefer -e try over agent files returns nothing.
   unless: Graded keywords such as MUST, SHOULD and MAY are fine when the condition itself is checkable.
 - **SYS-58** `should` `practice` Write rules for a class of components, neither for one instance nor as a universal ban.
   why: Instance rules protect one component, and universal rules break legitimate cases.

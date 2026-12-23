@@ -4,7 +4,7 @@ Decide who the work is for and what it should look like before any code exists.
 - **PRO-01** `must` `consensus` Read the project's tokens, components, design docs and stack before proposing any visual change.
   values: Look in: tailwind.config theme, :root custom properties, components/ and ui/ folders, DESIGN.md, AGENTS.md, CONTRIBUTING.md, Storybook. If docs and files disagree, trust the files and report the drift. For the package manager read the packageManager field, then the root lockfile, then the README. Never flag a value that sits on the project's own scale.
   why: A direction that ignores the existing system creates a second system that competes with it.
-  check: The plan names at least three existing tokens or components it will reuse, by exact name.
+  check: The plan names the existing tokens or components it will reuse, by exact name.
   unless: The project has no UI yet.
 - **PRO-02** `must` `consensus` Write down who uses the surface, the one task they must finish, and what success looks like.
   values: Three lines: person and situation, the verb they must complete, the observable sign that it worked.

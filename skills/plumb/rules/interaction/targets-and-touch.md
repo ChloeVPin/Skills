@@ -18,7 +18,7 @@ Size and space targets for fingers, and stop the browser fighting touch input.
 - **INT-18** `must` `consensus` Set input, textarea and select text to at least 16px on touch devices, and never disable page zoom.
   values: input, textarea, select { font-size: 16px }, or the same inside @media (pointer: coarse); WCAG 1.4.4 (AA) requires text to resize to 200%, which a zoom lock blocks
   why: iOS Safari zooms the page when a smaller field takes focus and does not zoom back out.
-  check: Read the computed font-size of every form control at a mobile viewport; grep the viewport meta tag for maximum-scale or user-scalable=no.
+  check: Read the computed font-size of every form control at a mobile viewport; grep the viewport meta tag for maximum-scale below 2, user-scalable=no or user-scalable=0.
 - **INT-19** `should` `consensus` Apply touch-action: manipulation to buttons, links and other tappable elements.
   values: a, button, [role="button"], input, label, select, summary { touch-action: manipulation }; manipulation equals pan-x pan-y pinch-zoom: it removes double-tap zoom and keeps pinch zoom
   why: It tells the browser the element never needs double-tap zoom, which removes the tap delay.

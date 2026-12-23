@@ -2,7 +2,7 @@
 Canvas, WebGL, video and big datasets need explicit limits and a fallback.
 
 - **PRF-56** `must` `consensus` Give every canvas or WebGL effect a still fallback for load, failure, context loss and reduced motion.
-  values: Show a poster image first and swap in the canvas once it draws; listen for webglcontextlost; replace the canvas with the poster under prefers-reduced-motion. In the webglcontextlost handler call preventDefault, stop the loop and show the still. Create the context with failIfMajorPerformanceCaveat: true to refuse software rendering.
+  values: Show a poster image first and swap in the canvas once it draws; listen for webglcontextlost; replace the canvas with the poster under prefers-reduced-motion. In the webglcontextlost handler call preventDefault, stop the loop and show the still. Only where the effect needs high performance, create the context with failIfMajorPerformanceCaveat: true, so that creation can fail instead of running slowly.
   why: Shaders fail on some devices, and the page must still read correctly without them.
   check: Disable WebGL in browser flags and reload: the poster shows and no content is missing.
 - **PRF-57** `should` `practice` Initialise WebGL contexts and WASM modules only when their container nears the viewport.

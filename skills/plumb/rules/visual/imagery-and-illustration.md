@@ -63,7 +63,7 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
   check: Composite the asset over #fff and #000 and inspect edges at 8x zoom.
 - **VIS-62** `should` `std` Put the hero image in the HTML as an img with fetchpriority="high", and never lazy-load it.
   values: LCP target: 2.5s or less at the 75th percentile; images set by CSS background, JavaScript or data-src are not discoverable and need <link rel="preload" as="image" fetchpriority="high">; use fetchpriority="high" on one or two images at most
-  why: The preload scanner finds only images in the markup, and lazy loading always delays the largest paint.
+  why: The preload scanner reads only the markup, so an image named only in CSS or JavaScript is found later, and lazy loading always delays the largest paint.
   check: View source for the hero img: src or srcset present, fetchpriority="high", no loading="lazy".
 - **VIS-63** `should` `std` Serve photographs as AVIF or WebP with a fallback, icons and diagrams as SVG, and screenshots as lossless PNG or WebP.
   values: <picture> with two or three <source type> entries and a final <img> carrying width, height and alt; PNG as the transparent fallback, JPEG as the photo fallback

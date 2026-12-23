@@ -33,7 +33,7 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   why: A hard stop feels like a frozen interface, while resistance shows the limit and that input is still being read.
   check: Drag a sheet beyond its fully open position; it moves a little and returns on release.
   unless: Snap rows that must never rest between points can use near-zero elasticity (0.05).
-- **INT-32** `must` `consensus` Clear drag and pressed state on pointercancel, lostpointercapture and window blur, and discard the pending activation.
+- **INT-32** `must` `consensus` Clear drag and pressed state on pointercancel, lostpointercapture and window blur, and discard the pending activation unless pointerup came first.
   values: Listen for pointerup, pointercancel, lostpointercapture, blur; each resets state; also reset on visibilitychange; release listeners, observers, timers and frames on teardown
   why: Stuck drag state breaks the next gesture.
   check: Grep each pointerdown handler for matching pointercancel and lostpointercapture handlers; start a drag, switch apps, return, and drag again.

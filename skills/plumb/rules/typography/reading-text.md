@@ -4,7 +4,7 @@ Size, measure and leading decide whether paragraphs get read.
 - **TYP-13** `must` `research` Set reading text at 1rem (16px) or larger, in rem units.
   values: Body 1rem; dense product UI text (controls, menus, table cells) may use 0.875rem Set no px font-size on the root element. Brand-page body may run 16 to 20px. Menu rows, descriptions and facts on public pages: 16px/24px. WCAG sets no minimum font size; 1.4.4 (AA) only requires that text resizes to 200% without loss. Reference points: USWDS body at least 16px; GOV.UK body 19px; Butterick 15 to 25px.
   why: USWDS asks for at least 16px for most text, and rem honors the browser font-size setting.
-  check: Computed font-size of p is 16px or more at default settings; set the browser default to 20px and confirm text grows. grep html { font-size: ...px }.
+  check: Computed font-size of p outside controls, menus and table cells is 16px or more at default settings; set the browser default to 20px and confirm text grows. grep html { font-size: ...px }.
 - **TYP-14** `should` `consensus` Set no text below 12px, and keep captions and metadata at 12 to 13px.
   values: Floor 12px; caption 13px. Native apps follow the platform minimum: iOS 11pt, macOS 10pt, visionOS and watchOS 12pt, tvOS 23pt; Material label small is 11sp.
   why: Below 12px legibility collapses for many readers, and shrinking text to fit more reads as a wireframe.
@@ -14,7 +14,7 @@ Size, measure and leading decide whether paragraphs get read.
   why: iOS Safari zooms the page when a focused input has smaller text.
   check: Focus each input, select and textarea in iOS Safari; the page must not zoom. grep maximum-scale=1 and user-scalable=no in the viewport meta; neither is an acceptable fix.
 - **TYP-16** `must` `research` Cap prose at 45 to 75 characters per line, aiming for about 65.
-  values: max-width: 45ch to 55ch on the text container; 55ch can run a few characters past 75. UI body 45-65 characters; captions 40-60; phones 35-60. Quick test: a full line holds two to three lowercase alphabets. Safe container: max-width: min(55ch, 90vw). A lead paragraph takes about 40ch.
+  values: max-width: 45ch to 50ch on the text container. UI body 45-65 characters. Quick test: a full line holds two to three lowercase alphabets. Safe container: max-width: min(50ch, 90vw). A lead paragraph takes about 40ch.
   why: Long lines make the eye lose its place on the return sweep, and very short lines chop the rhythm.
   check: Count characters in a full rendered line of real copy at each breakpoint; recount when the face or size changes.
   unless: Tables and code blocks may run wider.

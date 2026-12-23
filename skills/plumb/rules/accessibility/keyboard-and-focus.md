@@ -11,7 +11,7 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   why: Hover is unreliable on touch screens and a keyboard does not trigger it, so hover-only content can be unreachable there.
   check: grep for :hover rules that change display, opacity or visibility and confirm a matching focus rule exists.
 - **A11-28** `must` `std` Use only tabindex 0 and -1; never a positive value.
-  values: WCAG 2.4.3 (A). tabindex="0" joins the tab order; tabindex="-1" allows script focus only.
+  values: WCAG 2.4.3 (A). tabindex="0" joins the tab order; tabindex="-1" takes focus from script or a click, not from Tab.
   why: Positive tabindex pulls elements out of document order and breaks the focus sequence for the whole page.
   check: grep -iE "tabindex=[\"'{]?[1-9]" returns nothing.
 - **A11-29** `should` `std` Make each composite widget one Tab stop and move within it with arrow keys through roving tabindex.
@@ -28,7 +28,7 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   check: Inspect :focus-visible computed style: outline-style solid, outline-width >= 2px; no transition on outline. For rows that show focus as a highlight, the focused fill differs from the unfocused row by 3:1 or more and from the selected fill. Emulate forced-colors: active and Tab to each field: a ring shows.
   unless: Text fields may show a border colour change plus a soft 3px ring, and items inside a list, listbox, menu or grid a full-row highlight at 3:1 against the unfocused row and distinct from selection, provided an outline remains in forced colours.
 - **A11-32** `must` `std` Give the focus indicator at least 3:1 contrast against the colour beside it: the background for a ring outside the control, the fill for a ring inside it.
-  values: WCAG 1.4.11 (AA): 3:1 against adjacent colours. 2.4.13 (AAA): 3:1 change between the focused and unfocused states. A two-colour ring drawn outside the control works on any one solid background when its two colours have at least 9:1 contrast with each other. Use a brand colour only after checking it at 3:1 on every background. A browser default ring that the author has not modified is exempt from both criteria but must stay visible.
+  values: WCAG 1.4.11 (AA): 3:1 against adjacent colours. 2.4.13 (AAA): 3:1 change between the focused and unfocused states. A two-colour ring drawn outside the control works on any one solid background when its two colours have at least 9:1 contrast with each other. Use a brand colour only after checking it at 3:1 on every background. A browser default ring that the author has not modified is exempt from 1.4.11, and from 2.4.13 only while its background colour is unmodified too, but must stay visible.
   why: A ring that matches the button fill or the page background is present in code and invisible in use.
   check: Measure an outside ring against the page surface and an inside ring against the control fill, in light and dark themes.
 - **A11-33** `must` `std` Keep the focused element clear of sticky headers, footers and banners.
@@ -45,7 +45,7 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   why: A route change without a page load is silent, and focus stays on a link that may no longer exist.
   check: Activate an in-app link, then read document.activeElement: it sits inside the new view. Activate a link into a pinned scene with Enter: the destination scene is complete and document.activeElement is its heading.
 - **A11-36** `must` `std` Keep tooltips free of interactive content, and make any hover or focus popup dismissible, hoverable and persistent.
-  values: WCAG 1.4.13 (AA). Escape dismisses without moving focus; the pointer can move onto the popup; it stays until dismissed or the trigger loses hover and focus.
+  values: WCAG 1.4.13 (AA). Escape dismisses without moving focus (not required for an input error); the pointer can move onto the popup; it stays until dismissed, the trigger loses hover and focus, or its information is no longer valid.
   why: Controls inside a hover tooltip cannot be reached by keyboard, and popups that vanish early defeat magnifier users.
   check: Hover a tooltip trigger, move the pointer onto the tooltip, then press Escape.
 - **A11-37** `should` `practice` Use the disabled attribute for unavailable controls, and aria-disabled only when the control must stay focusable.
@@ -76,7 +76,7 @@ Everything a pointer can do must be reachable, visible and predictable from the 
 - **A11-104** `must` `std` Let users turn off or remap any shortcut that uses a single letter, number or symbol key.
   values: WCAG 2.1.4 (A). One of: a setting to turn the shortcut off, a setting to remap it to include Ctrl or Alt, or a shortcut active only while its component has focus.
   why: Keyboard users and some speech input users trigger single-key shortcuts by accident.
-  check: grep keydown handlers that test a bare key with no modifier outside a text field; confirm a setting disables or remaps each.
+  check: grep keydown handlers that test a bare key with no modifier outside a text field; confirm a setting disables or remaps each, or that it works only while its component has focus.
 - **A11-105** `must` `std` Never change context when a control receives focus or its value changes; wait for an explicit action.
   values: WCAG 3.2.1 (A), 3.2.2 (A). No navigation, form submit, new window or focus move on focus or on change. A select that navigates needs a Go button, or a warning before the control.
   why: A page that navigates or submits as a user tabs or arrows through options takes control away from them.

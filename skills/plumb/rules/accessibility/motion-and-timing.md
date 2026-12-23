@@ -15,7 +15,7 @@ Movement must be optional, stoppable and never the only way content appears.
   why: Content that waits on an entrance animation stays invisible when the animation never runs.
   check: Disable JavaScript and reload, then emulate reduced motion: all text and images are visible at rest.
 - **A11-60** `must` `consensus` Guard script-driven animation and view transitions separately, because a reduced-motion rule on * does not reach them.
-  values: matchMedia('(prefers-reduced-motion: reduce)').matches; @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important } } GSAP: gsap.matchMedia().add({ reduceMotion: "(prefers-reduced-motion: reduce)" }, ctx => …).
+  values: matchMedia('(prefers-reduced-motion: reduce)').matches; @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important } } GSAP: gsap.matchMedia().add({ motionOK: "(prefers-reduced-motion: no-preference)", reduceMotion: "(prefers-reduced-motion: reduce)" }, ctx => …).
   why: Script animations and view transitions keep moving unless each has its own guard.
   check: grep each animation library for a global reduced-motion setting or a branch at each call site, and each startViewTransition for a branch or a ::view-transition rule in a reduced-motion query.
 - **A11-61** `must` `std` Give content that moves, blinks or scrolls for over 5 seconds, and anything that auto-updates, a visible pause control.

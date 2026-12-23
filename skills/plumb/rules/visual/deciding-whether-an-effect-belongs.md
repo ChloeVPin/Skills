@@ -32,6 +32,6 @@ Start by asking what the effect does for the reader, then cut whatever has no an
   why: These symbols carry harm whatever the decorative intent.
   check: Review radiating-ray, eagle, rune and cross motifs against known flags and insignia before shipping.
 - **VIS-61** `must` `std` Never let any content flash more than three times in one second.
-  values: A general flash is a pair of opposing luminance changes of 10% or more where the darker state is below 0.80; saturated red flashes count separately. Exempt only when the flashing area stays under 25% of any 10 degree visual field; that field is about 341 x 256 CSS px
+  values: A general flash is a pair of opposing luminance changes of 10% or more where the darker state is below 0.80; saturated red flashes count separately. Exempt when the flashing area stays under 25% of any 10 degree visual field; that field is about 341 x 256 CSS px
   why: WCAG 2.3.1 (Level A) sets this limit because faster flashing can trigger seizures.
   check: Step through strobes, glitch effects and fast cuts frame by frame and count pairs of opposing luminance changes per second.

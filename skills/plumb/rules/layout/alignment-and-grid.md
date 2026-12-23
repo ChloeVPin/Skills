@@ -31,7 +31,7 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   why: Crossing an edge by a few pixels, or bleeding to one side only, reads as overflow.
   check: Look for elements whose box crosses the wrapper edge by under 24px or on one side only.
 - **LAY-20** `should` `research` Cap running text at 55 to 75 characters per line and give tables and charts the full width.
-  values: max-width: 55ch on text blocks; about 6 or 7 of 12 columns; tables span all 12
+  values: max-width: 50ch on text blocks; about 6 or 7 of 12 columns; tables span all 12
   why: Prose needs a short measure to be readable, while data needs width to be compared.
   check: Count characters in a full line of body text at desktop width; inspect max-width on paragraph containers.
 - **LAY-21** `should` `practice` Give every row of a list the same column template, with an empty track for missing content.
@@ -39,7 +39,7 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   why: Fixed tracks keep columns lined up across rows even when one row lacks an icon, badge or value.
   check: Remove an optional cell from one row and confirm the other cells keep their x positions.
 - **LAY-22** `must` `research` Right-align numbers in tabular figures, start-align text, and give each header its column's alignment.
-  values: td.num, th.num { text-align: right; font-variant-numeric: tabular-nums }, in right-to-left pages too; centre only single-glyph columns; identifying column first, actions last
+  values: td.num, th.num { text-align: right; font-variant-numeric: tabular-nums }, in right-to-left pages too; identifying column first, actions last
   why: Numbers aligned on the right edge compare by magnitude, and a header must sit over the values it names.
   check: Inspect text-align on numeric cells and their headers; fail centred headers over right-aligned values.
 - **LAY-23** `consider` `consensus` Correct optical alignment after geometric alignment, by one or two pixels at most.

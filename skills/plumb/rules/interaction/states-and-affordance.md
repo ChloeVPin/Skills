@@ -28,7 +28,7 @@ Every control must show what it is, what state it is in, and that it heard the u
   check: Grep pressable components for an :active style; press and hold a button and confirm it changes before release.
   unless: Under prefers-reduced-motion use a colour or opacity change in place of scale.
 - **INT-07** `must` `consensus` Express hover and press with colour, opacity, shadow or transform only, so no state changes the element's layout size or moves its neighbours.
-  values: Allowed: background-color, color, opacity, box-shadow, transform. Avoid on :hover/:active: width, height, padding, margin, border-width, font-weight; keep border-width constant and reserve a transparent outline at rest: .input { border: 1px solid; outline: 2px solid transparent }
+  values: Allowed: background-color, color, opacity, box-shadow, transform. Avoid on :hover/:active: width, height, padding, margin, border-width, font-weight; keep border-width constant
   why: A state that changes layout bounds makes the target jitter under the pointer and causes mis-clicks.
   check: Grep :hover and :active rules for size, padding, margin, border-width or font-weight changes; hover a control and watch siblings for movement.
 - **INT-08** `should` `consensus` On hover, shift a filled control one step within its own colour ramp, never to grey.

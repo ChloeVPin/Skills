@@ -7,7 +7,7 @@ The two `must` rules from each topic that the most independent vetted practition
   why: The best leading shrinks as type grows, and unitless values scale with font size.
   check: grep line-height values in px; divide computed line-height by font-size for each role.
 - **TYP-16** `must` `research` Cap prose at 45 to 75 characters per line, aiming for about 65.
-  values: max-width: 45ch to 55ch on the text container; 55ch can run a few characters past 75. UI body 45-65 characters; captions 40-60; phones 35-60. Quick test: a full line holds two to three lowercase alphabets. Safe container: max-width: min(55ch, 90vw). A lead paragraph takes about 40ch.
+  values: max-width: 45ch to 50ch on the text container. UI body 45-65 characters. Quick test: a full line holds two to three lowercase alphabets. Safe container: max-width: min(50ch, 90vw). A lead paragraph takes about 40ch.
   why: Long lines make the eye lose its place on the return sweep, and very short lines chop the rhythm.
   check: Count characters in a full rendered line of real copy at each breakpoint; recount when the face or size changes.
   unless: Tables and code blocks may run wider.
@@ -50,7 +50,7 @@ The two `must` rules from each topic that the most independent vetted practition
   why: Small targets cause missed taps, and extending the hit area keeps the visual design unchanged.
   check: Measure getBoundingClientRect of each control including pseudo-elements; flag anything under 24px. Under 44px inside @media (pointer: coarse), report A11-49 instead.
   unless: Links inside a sentence of body text, and native controls the browser sizes, both exempt under WCAG 2.5.8.
-- **INT-43** `must` `std` Show each error as text below its field, linked with aria-describedby and aria-invalid, and focus the first invalid field after failed submit.
+- **INT-43** `must` `std` Show each error as text next to its field, linked with aria-describedby and aria-invalid, and focus the first invalid field after failed submit.
   values: aria-invalid="true" aria-describedby="email-error"; reserve one line of height for the message; add a linked summary at the top when several fields fail; with three or more errors focus a summary whose links repeat the inline messages word for word, and prefix the page title with "Error: "; WCAG 3.3.1 (A) requires the field in error to be identified and described in text
   why: Users land where the fix is needed, and screen readers announce the problem together with the field.
   check: Submit an invalid form: focus moves to the first bad field, or to the summary with three or more errors; each bad field has aria-invalid; and the inline messages do not move the submit button.

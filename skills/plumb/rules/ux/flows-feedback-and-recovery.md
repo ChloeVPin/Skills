@@ -75,7 +75,7 @@ Every action gets an answer, every state has an exit and every flow has an end.
   values: 'Session ends in 60s' with Stay Signed In; at least 20 s to respond; after sign-in, return to the same route with fields intact WCAG 2.2.1 (A): the user can extend at least ten times, or turn off or adjust the limit beforehand; limits over 20 hours are exempt. Keeping input after sign-in is 2.2.5 (AAA).
   why: WCAG 2.2.1 requires adjustable timing, and an unannounced sign-out discards work in progress.
   check: Shorten the session lifetime in a test build. Expect the warning, a one-click extension, and restored input after a forced re-login.
-  unless: Sessions with no time limit.
+  unless: Sessions with no time limit. A limit that is essential or part of a real-time event needs no extension.
 - **UXF-89** `should` `practice` When a process waits on the user, show its Approve and Reject actions in place of a spinner.
   why: A spinner says wait while the system is in fact waiting on the person looking at it.
   check: Put a workflow in each pending state. Any state that needs user input shows its action buttons and no progress indicator.

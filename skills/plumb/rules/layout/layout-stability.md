@@ -1,11 +1,11 @@
 # Layout: Layout stability
 Nothing on the page should move unless the user moved it.
 
-- **LAY-48** `must` `std` Reserve the box for every image, video, iframe and embed before it loads.
+- **LAY-48** `must` `consensus` Reserve the box for every image, video, iframe and embed before it loads.
   values: width and height attributes, or aspect-ratio: 16 / 9 on a wrapper; size the avatar wrapper so the fallback fills the same box; fixed aspect-ratio on canvas and shader mounts; width and height attributes on inline SVG
   why: Media with no reserved size starts at zero or 300x150 and pushes content when it arrives.
   check: Throttle the network and reload; Cumulative Layout Shift from media must be 0.
-- **LAY-49** `must` `std` Reserve space for content that arrives late, or place it where it pushes nothing.
+- **LAY-49** `must` `consensus` Reserve space for content that arrives late, or place it where it pushes nothing.
   values: min-height on the slot; skeleton lines in the final line box; cookie and announcement bars rendered on the server or as fixed overlays
   why: Banners, ads and data-dependent blocks inserted after load shove the page down under the reader.
   check: Record a slow load and step through frames; no element below an async block may change position.

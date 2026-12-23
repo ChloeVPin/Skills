@@ -4,7 +4,7 @@ Each width gets its own composition, built from the narrowest upward and driven 
 - **LAY-54** `must` `std` Set the viewport meta tag to device width at scale 1 and never disable zoom.
   values: <meta name="viewport" content="width=device-width, initial-scale=1">; never user-scalable=no; leave maximum-scale unset (WCAG needs 2x, 5x is best practice)
   why: Without it phones render a desktop-width page, and blocking zoom fails WCAG 1.4.4 for low-vision users.
-  check: Grep the head for user-scalable=no and maximum-scale=1; both fail.
+  check: Grep the head for user-scalable=no, user-scalable=0 and maximum-scale=1; all fail.
 - **LAY-55** `should` `research` Write the narrow single-column layout first and add complexity with min-width queries.
   values: Base styles at 320 to 375px; @media (min-width: 48rem) or (width >= 48rem)
   why: Starting narrow forces content priority, and additive queries are simpler than overrides that undo a desktop layout.
@@ -39,7 +39,7 @@ Each width gets its own composition, built from the narrowest upward and driven 
   why: Notches, rounded corners and the home indicator cover controls, and the insets are zero unless the meta tag opts in.
   check: Grep for position: fixed and sticky bars with no env(safe-area-inset-*); test in a notched-device simulator in both orientations. Confirm the layout is still correct when every inset is 0px.
 - **LAY-63** `must` `consensus` Keep critical actions where zoom, scrolling and the on-screen keyboard cannot hide them.
-  values: Dialog: max-height: 100dvh, scrolling body, action row outside the scroll area; dvh ignores the on-screen keyboard by default, so lift the action row as in LAY-90; phones: primary actions in the lower half; max-height: calc(100dvh - 2rem) with overflow-y: auto; width: min(90vw, 600px); test at 320px height
+  values: Dialog: max-height: 100dvh, scrolling body, action row outside the scroll area; dvh ignores the on-screen keyboard by default, so lift the action row as in LAY-90; phones: primary actions in the lower half; width: min(90vw, 600px); test at 320px height
   why: A submit button below the fold of a tall modal or under the keyboard cannot be reached.
   check: At 375x667 with 200% zoom and the keyboard open, confirm the primary action is visible and tappable.
 - **LAY-64** `must` `std` Branch layout on available width, never on device type or orientation name.

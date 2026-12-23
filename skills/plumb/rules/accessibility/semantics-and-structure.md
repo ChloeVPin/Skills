@@ -4,8 +4,8 @@ Correct elements, order and document metadata give assistive technology the same
 - **A11-01** `must` `std` Use the native element that matches the behaviour: button for actions, a with href for navigation, native inputs inside a form.
   values: WCAG 4.1.2 (A), 2.1.1 (A). <button type="button">, <a href>, <details>/<summary>, <dialog> or popover, <select>, <input>
   why: Native elements bring role, focus, keyboard activation and form behaviour that a styled div lacks.
-  check: grep for onClick on div/span, role="button", and <a> without href; each hit needs a native replacement, or a custom widget that passes A11-03.
-- **A11-02** `must` `std` Mark up a control that changes the URL as a link and one that changes the page in place as a button.
+  check: grep for onClick on div/span, role="button", and <a> without href; each hit needs a native replacement, or a custom widget that passes A11-03. An <a> without href may stay only as a placeholder for a link, such as the current page in a nav.
+- **A11-02** `must` `std` Mark up a control that points to a resource, on this page or another, as a link and one that triggers an action as a button.
   values: WCAG 4.1.2 (A).
   why: Links support open-in-new-tab and middle-click.
   check: grep for buttons whose handler only navigates, and anchors with href="#" or javascript: URLs.
@@ -26,7 +26,7 @@ Correct elements, order and document metadata give assistive technology the same
 - **A11-06** `must` `std` Make a skip link the first focusable element whenever navigation or other chrome precedes the main content.
   values: WCAG 2.4.1 (A) requires a way to bypass blocks repeated across pages. A skip link (technique G1) is one sufficient technique; landmarks (ARIA11) and headings (H69) are others. <a class="skip-link" href="#main">Skip to content</a>; visually hidden until focused, then shown above the fixed header without shifting layout.
   why: Keyboard users otherwise tab through the whole header on every page load.
-  check: Load the page and press Tab once: a visible skip link appears, and Enter moves focus into main.
+  check: Load the page and press Tab once: a visible skip link appears, and after Enter the next Tab lands in main, not in the header.
   unless: Main content is already the first thing in the DOM.
 - **A11-07** `must` `std` Keep DOM order identical to visual reading order and never reorder content with order, row-reverse or grid placement.
   values: WCAG 1.3.2 (A), 2.4.3 (A)
@@ -36,6 +36,7 @@ Correct elements, order and document metadata give assistive technology the same
   values: WCAG 3.1.1 (A), 3.1.2 (AA). <html lang="en">; <span lang="fr">
   why: Screen readers pick pronunciation rules from lang, and hyphenation and quotes depend on it too.
   check: document.documentElement.lang is non-empty and matches the visible language.
+  unless: Proper names, technical terms, words of indeterminate language, and words that have become part of the surrounding language.
 - **A11-09** `must` `std` Set direction with the dir attribute and wrap user-supplied or mixed-direction values in bdi.
   values: WCAG 1.3.2 (A). <html lang="ar" dir="rtl">; <bdi>{username}</bdi>. Never reorder digits by hand.
   why: A lang attribute alone never changes direction, and unisolated mixed text scrambles numbers and punctuation.
@@ -80,9 +81,9 @@ Correct elements, order and document metadata give assistive technology the same
   why: These elements carry meaning to assistive technology and translators that a generic span does not.
   check: grep for keyboard shortcuts and key-value lists rendered as span or div.
 - **A11-93** `must` `std` On native platforms give tappable views the button trait or role and section titles the header trait.
-  values: SwiftUI: .accessibilityAddTraits(.isButton), .isHeader. UIKit: insert traits by union, since assignment wipes existing ones. Compose: Modifier.clickable(role = Role.Button), semantics { heading() }; contentDescription = null only for decoration beside visible text.
+  values: SwiftUI: .accessibilityAddTraits(.isButton), .isHeader. UIKit: insert traits by union, since assignment wipes existing ones. Compose: Modifier.clickable(role = Role.Button), semantics { heading() }; contentDescription = null only for decoration.
   why: Traits drive how VoiceOver and TalkBack announce an element and let users jump by heading.
-  check: Open the VoiceOver rotor or TalkBack reading controls on Headings: every section title is listed.
+  check: Set the VoiceOver rotor or TalkBack reading controls to Headings and move through them: every section title is reached.
 - **A11-97** `must` `std` Mark data tables with th for header cells, and add scope when a table has both row and column headers.
   values: WCAG 1.3.1 (A). <th scope="col">, <th scope="row">, <caption> in most situations; id and headers attributes for headers that cannot be associated by row or column.
   why: Screen readers speak the matching header with each cell only when headers are marked up and associated.

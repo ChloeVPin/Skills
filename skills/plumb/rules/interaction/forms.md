@@ -3,7 +3,7 @@ Help people enter data once, in their own format, and never lose it.
 
 - **INT-35** `must` `std` Give every input a visible, programmatically linked label, and never use the placeholder as the label.
   values: <label for="email">Email</label><input id="email">; placeholder holds an example only; no floating labels: the label stays above the field; checkbox, radio and switch labels sit beside the control; wrap groups in fieldset with legend
-  why: Placeholders vanish on the first keystroke, usually fail contrast, and are not reliably announced.
+  why: Placeholders vanish on the first keystroke and usually fail contrast.
   check: Query all input, select and textarea elements; each has a label with matching for, a wrapping label, or aria-labelledby.
   unless: A lone search field may use a visually hidden label with a search icon.
 - **INT-36** `should` `research` Stack each field as label, then format hint, then input, then error text, in a single column.
@@ -38,7 +38,7 @@ Help people enter data once, in their own format, and never lose it.
   values: aria-disabled="true" and aria-busy="true" plus a handler guard; send an idempotency key; stack idle and busy content in one grid cell or keep the label mounted at opacity 0; spinner 16px, one lap per second; optional progressive label such as "Checking out…"; GOV.UK: also reject duplicate submissions on the server, since a script guard fails without JavaScript
   why: This prevents duplicate writes, tells assistive technology which button is busy, and stops the layout from shifting.
   check: Click submit 10 times fast and confirm one request is sent; measure the button width before and during loading.
-- **INT-43** `must` `std` Show each error as text below its field, linked with aria-describedby and aria-invalid, and focus the first invalid field after failed submit.
+- **INT-43** `must` `std` Show each error as text next to its field, linked with aria-describedby and aria-invalid, and focus the first invalid field after failed submit.
   values: aria-invalid="true" aria-describedby="email-error"; reserve one line of height for the message; add a linked summary at the top when several fields fail; with three or more errors focus a summary whose links repeat the inline messages word for word, and prefix the page title with "Error: "; WCAG 3.3.1 (A) requires the field in error to be identified and described in text
   why: Users land where the fix is needed, and screen readers announce the problem together with the field.
   check: Submit an invalid form: focus moves to the first bad field, or to the summary with three or more errors; each bad field has aria-invalid; and the inline messages do not move the submit button.

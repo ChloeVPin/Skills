@@ -37,7 +37,7 @@ Structure follows what users do, and navigation always shows where they are.
 - **UXF-30** `must` `std` Keep navigation in the same place and order on every screen.
   values: utility items (account, notifications, settings, help) grouped apart, typically top right on desktop WCAG 3.2.3 (AA): navigation repeated across pages keeps the same relative order.
   why: Stable placement lets users reach for navigation without looking for it.
-  check: Compare nav DOM order and position across five routes including one deep page. They must match.
+  check: Compare the DOM order and position of each repeated nav across five routes including one deep page. They must match.
   unless: Focused flows such as checkout may strip navigation down to a way back.
 - **UXF-31** `should` `consensus` Keep primary content within three levels of hierarchy and show breadcrumbs at three or more levels.
   values: max 3 levels; breadcrumbs from depth 3; URL pattern /section/subsection/item-slug; last crumb is plain text with aria-current="page"; crumbs show hierarchy, never history; when the trail is wider than its container, fold the middle crumbs, from the second on, into one ellipsis button whose accessible name counts them, and which opens them as a menu; the first crumb, the parent link and the current page stay, and a folded crumb returns as soon as it fits (fluid-functionalism breadcrumb; Apple's path control likewise hides the names between the first and last items); on phones show only the parent

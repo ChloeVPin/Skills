@@ -11,7 +11,7 @@ Every image renders, is framed on purpose and keeps a clean edge.
   why: A failed image shows as a broken box.
   check: Request every image URL and expect 200; grep src="" and placeholder hosts.
 - **SUR-60** `should` `practice` Give every media element an aspect ratio, object-fit, a text alternative and a load-failure fallback.
-  values: aspect-ratio or width and height attributes; object-fit: cover; avatars fall back to initials on error; initials on a colour hashed from the record id
+  values: aspect-ratio or width and height attributes; object-fit: contain where the whole picture must be seen, cover where cropped edges are acceptable; avatars fall back to initials on error; initials on a colour hashed from the record id
   why: Unspecified media causes layout shift, distortion and inaccessible content.
   check: Block image requests and reload; layout holds and fallbacks appear. Feed each slot a 4000x200 image, a 200x4000 image, a 3 second delay and a 404.
 - **SUR-61** `should` `practice` Check each crop at the widest and narrowest placement and keep the subject inside a safe area.

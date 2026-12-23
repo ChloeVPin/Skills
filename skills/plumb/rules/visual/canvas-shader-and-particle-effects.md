@@ -43,7 +43,7 @@ Run the cheapest renderer that fits, stop it when unseen, and keep the real page
   check: Inspect each canvas: computed position is not fixed, height is at most one viewport, and no paragraph text overlaps a focal effect.
 - **VIS-52** `must` `consensus` Ship a non-WebGL fallback that keeps the element recognisable, and make it forceable for testing.
   values: Fallback is a required input of the component, with a force flag. Mark the stage when GL runs so CSS hides the fallback art: .stage[data-gl] .fallback { display: none }. Guard every call when context creation returns null. The fallback poster matches the live frame. Listen for webglcontextlost and show the fallback when it fires.
-  why: Context creation fails on blocked GPUs, old devices and lost contexts, and an untested fallback is usually a blank box.
+  why: Context creation fails on blocked GPUs and old devices, and a running context can be lost.
   check: Force the fallback, or make getContext return null, and screenshot: the element must still read as itself.
 - **VIS-53** `should` `practice` Author effects for a light page as ink on paper from the start; blend light-only canvases with screen on dark themes.
   values: Dark: mix-blend-mode: screen with premultiplied colour, alpha = largest channel. Light: normal blending; build from unfaded tones and fade the finished premultiplied result once. Give a glow on white a ground or surround to light. Drive ambient level from the page's resolved theme: the nearest ancestor theme attribute or class, else prefers-color-scheme, updated live when either changes (a MutationObserver on the attribute, a change listener on the media query), so a manual toggle (SYS-19) reaches the effect.
