@@ -107,3 +107,19 @@ Added: UXF-125, UXF-133, UXF-140, UXF-144, UXF-145, UXF-147, UXF-148.
 - **UXF-75, UXF-106**: the checks failed cases the rules allow.
 - **UXF-91**: Apple's line on resuming video is about playback the person has just started, not about a relaunch.
 - **UXF-94, UXF-95, UXF-97, UXF-98**: the FTC's staff report is cited in place of the press release. UXF-94 cites GDPR Art. 7(3) for withdrawing consent.
+
+## Two-checker pass, 23 December 2026
+
+- **UXF-06**: neither source asks for the first viewport, and a ban on scrolling fails every long form.
+- **UXF-16**: the reason now follows NN/g: a broken habit makes people learn something new.
+- **UXF-22**: only one practitioner was found, but NN/g's studies carry the rule, so the basis is now `research`.
+- **UXF-29**: aria-current="true" may mark the section when the page has no link of its own, and the check skips routes that no navigation lists.
+- **UXF-30**: separate components for navigation levels are in no source.
+- **UXF-37**: the check forced four conditions and expected five renders. The partial one was missing.
+- **UXF-48**: a step the product cannot run without may stay required.
+- **UXF-51**: creating the first item fits first use only, and a cleared list may go without an action.
+- **UXF-74**: Apple keeps tab badges for critical information and asks for one word "whenever possible".
+- **UXF-88**: keeping input after a new sign-in is WCAG 2.2.5, Level AAA, and the values now say so.
+- **UXF-101**: Apple bans marketing from Time Sensitive and does not ask for passive. The check now also catches a message that is not about now or the next hour.
+
+References added: UXF-22, UXF-24, UXF-29, UXF-30, UXF-39, UXF-48, UXF-88.

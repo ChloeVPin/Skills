@@ -90,3 +90,14 @@ The level and basis did not change unless listed above.
 - **PRF-81**: Apple's talk speaks of iOS, so the rule now does too.
 
 References added: PRF-38, PRF-48, PRF-53, PRF-93, PRF-97.
+
+## Two-checker pass, 23 December 2026
+
+- **PRF-07**: no source ties repeated input to 100ms. It follows from showing no sign at all.
+- **PRF-20**: content the user asked for may push the page.
+- **PRF-41**: the limits on backdrop-filter and grain had no source.
+- **PRF-45**: "never read layout every frame" contradicts the cited page, which reads at the start of a frame.
+- **PRF-70**: a CSS background that is preloaded in the HTML is found early, so the ban became a condition.
+- **PRF-71**: a fade can remove the element from LCP or delay it. The check now reads the ancestors too, at first paint. "Content photographs" had no source.
+
+References added: PRF-07, PRF-56.

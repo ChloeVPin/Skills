@@ -93,3 +93,18 @@ Added: SUR-100, SUR-102, SUR-111.
 - **SUR-69**: the thumb's opacity values were removed, because they are too faint to see.
 
 References added: SUR-57, SUR-72.
+
+## Two-checker pass, 23 December 2026
+
+- **SUR-01**: one voice has the whole rule, so it is now `should` and `practice`.
+- **SUR-04**: the page cited for "three or four" tokens shows six.
+- **SUR-06**: the written order contradicted the numbers beside it. The numbers stay.
+- **SUR-22**: WCAG 1.4.11 asks for 3:1 only where the edge identifies the control, and says nothing of dividers or table cells.
+- **SUR-30**: the exception for large or uneven gaps (SUR-31) and for floored radii was missing.
+- **SUR-32**: "three steps plus full" was cut, since the cited page lists five sizes.
+- **SUR-43**: Apple allows a mix of custom and system icons, so the basis is now `consensus`. "Never a web icon set" was one voice.
+- **SUR-44**: three voices ban emoji, one bans Unicode symbols and none bans HTML entities, so only emoji stay. SUR-43 still covers a text arrow used as an icon.
+- **SUR-59**: "the most visible defect a page can have" had no source.
+- **SUR-60**: object-fit and a load-failure fallback are in neither cited source, so the rule is now `should` and `practice`. alt exists on img only, so the rule says "a text alternative".
+
+References added: SUR-44.

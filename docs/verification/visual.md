@@ -72,3 +72,16 @@ Added: VIS-78, VIS-82, VIS-83.
 - **VIS-64**: `std` to `practice`, as PRF-35, because web.dev advice is not a standard.
 
 References added: VIS-64.
+
+## Two-checker pass, 23 December 2026
+
+- **VIS-05**: "one target box and three labels" was in no source. The reason now covers both links and readable text.
+- **VIS-12**: two voices back each half, so the rule is now `should` and `practice`. The 1600px floor had no source.
+- **VIS-32**: "nothing under 11px" contradicted the 12px floor of TYP-14.
+- **VIS-39**: the check failed a correct chart with negative values. It now looks at where the bars start.
+- **VIS-52**: no standard asks for a recognisable fallback, but three practitioners do, so the basis is now `consensus`.
+- **VIS-61**: a flash is a pair of opposing changes, so the check counts pairs.
+- **VIS-65**: the 10s and 30s throttling figures describe a later stage, since inactive tabs slow timers from the start.
+- **VIS-69**: WebGL 1 has its own extension for float targets.
+
+References added: VIS-69.

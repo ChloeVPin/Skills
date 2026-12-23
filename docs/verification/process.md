@@ -90,3 +90,20 @@ The level and basis did not change unless listed above.
 ### Notes
 
 - PRO-134 to PRO-136 are about writing agent skills, not interface design. Their `std` rests on one platform owner's documentation.
+
+## Two-checker pass, 23 December 2026
+
+- **PRO-01**: two orders for finding the package manager contradicted each other. The fuller one stays.
+- **PRO-24**: the ban on previews built from styled divs contradicted VIS-32, which allows a redraw of a real screen. The matching quick tell went too.
+- **PRO-34**: WCAG covers only some of the items, so the basis is now `consensus`. Three of the searches did not run as written. Failure F54 was the wrong one.
+- **PRO-36**: one voice, so the rule is now `should` and `practice`.
+- **PRO-43**: "most defects" was never measured.
+- **PRO-47**: the placeholder-art item had no source, and "within 3 seconds" contradicted UXF-04.
+- **PRO-69**: the old command printed the process but not its folder.
+- **PRO-70**: every blank page captured weighed more than 1,600 bytes, so the 700-byte test caught none.
+- **PRO-79**: "first and most often" had no source and does not fit loading or empty states.
+- **PRO-81**: window.innerWidth grows with the overflow on emulated phones, so the check uses clientWidth. WCAG 1.3.4 also covers orientation.
+- **PRO-84**: GOV.UK backs the general point and one practitioner the list, so the rule is now `should` and `practice`. The search no longer matches key={item.id}.
+- **PRO-85**: without -E the first search found nothing.
+
+References added: PRO-45, PRO-53, PRO-81, PRO-126, PRO-138.

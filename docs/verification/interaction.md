@@ -133,3 +133,23 @@ Added: INT-130, INT-132, INT-133, INT-134, INT-138, INT-145, INT-151, INT-154, I
 - **INT-100**: Apple asks for an even pace, not for a way to weight the steps.
 
 References added: INT-23, INT-28, INT-94.
+
+## Two-checker pass, 23 December 2026
+
+- **INT-01**: "the most common gap in shipped UI" had no source.
+- **INT-07**: a transform changes what is painted and not the layout size, so the rule now says layout size.
+- **INT-25**: a gesture that is essential, such as a signature, is exempt under WCAG 2.5.1 and 2.5.7.
+- **INT-29**: the exceptions for boundaries (INT-31) and a locked axis (INT-26) were missing.
+- **INT-32**: the browser releases capture itself, and a reset on pointer count contradicted INT-27. "Only on real devices" had no source.
+- **INT-42**: visibility: hidden leaves the button without a name, so it left the values.
+- **INT-43**: the check failed the rule's own error summary. It now accepts the summary and holds only the inline messages still.
+- **INT-58**: 140ms for the release was in no source.
+- **INT-64**: after a click on another control, focus stays there.
+- **INT-68**: APG does not mention typed entry and marks Page Up and Page Down as optional.
+- **INT-71**: Apple's guidance backs the visible counterpart, so the basis is now `std`. "On the same frame" is not in it.
+- **INT-75**: a ramp without an anchor does not always click, so the reason now says what the anchor does.
+- **INT-89**: HTML allows several submit buttons in one form.
+- **INT-111**: only self-closing content fails WCAG 1.4.13, and "never reaches touch users" was too strong.
+- **INT-127**: a summary element has no aria-expanded, so the check also accepts open on details.
+
+References added: INT-05, INT-18, INT-37, INT-39, INT-71, INT-78.

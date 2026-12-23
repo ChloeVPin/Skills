@@ -69,3 +69,17 @@ Status of the token format, as verified: Design Tokens Specification 2025.10 is 
 ## Fact check, 22 December 2026
 
 - **SYS-10, SYS-12, SYS-73, SYS-110 to SYS-114**: the references pointed at a preview draft that says not to use it. They now point at the final report of 28 October 2025.
+
+## Two-checker pass, 23 December 2026
+
+- **SYS-03**: the check failed ordinals such as $layer-01. It still fails raw values.
+- **SYS-13**: one author asks for the comment, so the rule is now `should` and `practice`. The line before is allowed too.
+- **SYS-14**: a document may leave out primitives, so the two lists need not be equal.
+- **SYS-23**: WCAG 1.4.11 covers what identifies a control or its state, not every boundary.
+- **SYS-44**: an ignored file is not always a generated one.
+- **SYS-67**: a stand-in contradicted "stop, never improvise".
+- **SYS-78**: later copies break when the first is hidden. Removing the first does no harm to identical copies.
+- **SYS-105**: a robots tag is optional, so the check no longer asks for one.
+- **SYS-107**: hidden data can be true, and the cost is lost rich results. The check no longer fails ids, types and ISO dates.
+
+References added: SYS-23, SYS-78, SYS-105.

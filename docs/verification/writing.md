@@ -107,3 +107,15 @@ Added: WRI-117, WRI-121, WRI-122.
 - **WRI-49**: the FTC's staff report is cited in place of the press release.
 
 References added: WRI-08.
+
+## Two-checker pass, 23 December 2026
+
+- **WRI-01**: "one destination, one label" goes against WCAG 3.2.4's own example. Shared wording for repeated buttons is now advice.
+- **WRI-12**: Apple asks for a verb and short titles, not a verb and object each time. The rule is now `should`, and its check no longer fails Continue. WRI-43 takes its place in the floor.
+- **WRI-25**: "fear of lost work is the first question" had no source.
+- **WRI-27**: a finished list needs no action, and "one button" was unproven.
+- **WRI-43**: the FTC rule bans fake indicators of influence, not all bought counts.
+- **WRI-75**: tooltips fail keyboard users only when they open on mouse hover alone.
+- **WRI-80**: dateStyle: 'medium' prints numeric dates in several locales, which breaks the rule.
+
+References added: WRI-12, WRI-22, WRI-25, WRI-37, WRI-43.

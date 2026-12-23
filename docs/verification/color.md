@@ -101,3 +101,14 @@ The level and basis did not change unless listed above.
 - **COL-35**: the check asked for a chroma that lies near the top of the range, so it was removed.
 
 References added: COL-45, COL-76, COL-77.
+
+## Two-checker pass, 23 December 2026
+
+- **COL-05**: the check allowed one filled button per card while the rule allows one per view. Apple allows up to two in native apps, which is now the exception.
+- **COL-07**: the 15 degree limit is one person's working value, so it left this `consensus` rule.
+- **COL-18**: "usually fails contrast" had no source, and the check failed white ink, which the values allow.
+- **COL-25**: "themes fail most often in hover, disabled and selected states" and "must stay visible" had no source.
+- **COL-28**: "(Radix 9)" was cut. White on that step measures 3.26:1 for blue, 3.91:1 for red and 3.16:1 for green.
+- **COL-46**: clipping can flatten steps, and does not always.
+
+References added: COL-68, COL-72.

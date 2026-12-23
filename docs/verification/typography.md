@@ -105,3 +105,20 @@ Added: TYP-111.
 - **TYP-68**: the alignment line was Apple's advice for Apple platforms, which LAY-107 holds.
 
 References added: TYP-61.
+
+## Two-checker pass, 23 December 2026
+
+- **TYP-01**: "more than 6 distinct sizes is a defect" was cut. No source has the number, and Apple's own default scale has more than 6 sizes.
+- **TYP-13**: "fails many readers" had no source. Page zoom scales px text too, so only the browser font-size setting is a reason for rem.
+- **TYP-15**: the 640px breakpoint was cut. WebKit's source tests no such width, so 14px text on a wide landscape phone still zooms.
+- **TYP-16**: 65ch was cut to 55ch. In Chrome at 16px a 65ch line holds 77 to 89 characters in seven common faces.
+- **TYP-25**: only two voices give -0.04em, so the rule is now `should` and `practice`.
+- **TYP-31**: "more so on low-density screens" had no source.
+- **TYP-44**: the 480ms count animation was cut, since no source has it.
+- **TYP-53**: alt text is read aloud, so the reason now names the reader's own size, colour and typeface. The check no longer passes an image of text that has alt text, nor fails a product screenshot.
+- **TYP-63**: document.fonts.check() returns true for a font that was never declared, so it left the check.
+- **TYP-69**: "nothing critical under 12pt" contradicts Apple's table, which gives 11pt as the iOS minimum.
+- **TYP-92**: "truncates every label" was more than Apple says. The reason now follows Apple's wording.
+- **TYP-96**: the check asked for 200% zoom and a 32px default size together, which is 400%. They are now two separate tests.
+
+References added: TYP-13, TYP-15, TYP-16, TYP-63, TYP-96.

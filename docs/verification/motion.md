@@ -109,3 +109,22 @@ The level and basis did not change unless listed above.
 - **MOT-131**: the sentence on MaterialFade was wrong and was removed.
 
 References added: MOT-69, MOT-88, MOT-131, MOT-132.
+
+## Two-checker pass, 23 December 2026
+
+- **MOT-01**: "teaches them to ignore movement" had no source, and the last check step deleted correct animations. The same words left the principles in `rules/motion.md`.
+- **MOT-11**: no research sets 300ms, but three practitioners do, so the basis is now `consensus`. The 400ms click sentence had no source.
+- **MOT-19**: the check now skips the linear() function, which MOT-121 asks for.
+- **MOT-22**: the second list of start scales contradicted the first and was cut.
+- **MOT-24**: a computed transform-origin is in px, so a test for 50% 50% could never fail.
+- **MOT-32**: a delayed animation is invisible with either form, so only a failed one is the reason.
+- **MOT-47**: an interrupted CSS transition restarts its easing curve, so the rule asks for velocity only with a spring.
+- **MOT-51**: the exceptions for boundaries and for a locked axis were missing.
+- **MOT-65**: the 700ms timeout was in no source.
+- **MOT-71**: document.getAnimations() does not list requestAnimationFrame loops, so the check says where to look for them.
+- **MOT-85**: the new view is live, so late content also appears during the morph.
+- **MOT-117**: "from reading at all" went further than WCAG 2.2.2.
+- **MOT-123**: a flash is a pair of opposing changes, so the check counts pairs.
+- **MOT-124**: WCAG 2.2.2 applies when the content is shown beside other content.
+
+References added: MOT-52, MOT-85.

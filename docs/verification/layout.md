@@ -89,3 +89,25 @@ The level and basis did not change unless listed above.
 - **LAY-34**: the search-field advice is on Apple's Search fields page, now cited.
 
 Added: LAY-115, LAY-116, LAY-121, LAY-124, LAY-125.
+
+## Two-checker pass, 23 December 2026
+
+- **LAY-02**: two voices give the 2x ratio and the cited page gives none, so the rule is now `should` and `practice`. LAY-01 takes its place in the floor.
+- **LAY-03**: the check passed a heading with less space above than below. It now fails that.
+- **LAY-04**: "at least double" and the hint gap had no source.
+- **LAY-06**: "identical size" is contested and the field order contradicts GOV.UK, so the rule is now `should` and `practice`, without that order.
+- **LAY-08**: the rule said 12px, its check 8px. 8px has three voices, so the rule now says 8px.
+- **LAY-15**: "at least 8px" came from one person. The rule now bans offsets of 1 to 3px and leaves deliberate ones alone.
+- **LAY-20**: 65ch became 55ch, to agree with TYP-16.
+- **LAY-22**: numbers are right-aligned, as GOV.UK says. End alignment breaks the units in right-to-left pages. "Dates end-aligned" had no source.
+- **LAY-26**: the reason now follows GOV.UK, and native Apple apps may use two prominent buttons.
+- **LAY-37**: the check measured the container, which keeps its width while the child bursts out. It now measures the child.
+- **LAY-40**: the clamp and ellipsis recipes lacked properties they do not work without.
+- **LAY-43**: position: fixed and a bare dialog were clipped in a test, so they left the values. A portal stays.
+- **LAY-49**: a sticky banner that arrives late moves the page by its own height, so it left the values.
+- **LAY-53**: a sticky bar already takes its own space, so page content needs an offset only under a fixed one.
+- **LAY-54**: viewport-fit=cover belongs with safe-area insets, which LAY-62 covers. Alone it puts content under the notch.
+- **LAY-63**: dvh ignores the on-screen keyboard by default, so the action row also needs LAY-90.
+- **LAY-93**: the limits on bar height (a quarter, 64px, 480px) are one practitioner's and not WCAG's.
+
+References added: LAY-02, LAY-03, LAY-04, LAY-26, LAY-37, LAY-43, LAY-48, LAY-53, LAY-93.

@@ -114,3 +114,40 @@ Added: A11-112, A11-113, A11-115, A11-118.
 - **A11-42**: a claim about every contrast tool had no source and was removed.
 
 References added: A11-15.
+
+## Two-checker pass, 23 December 2026
+
+- **A11-01**: the check failed custom widgets that A11-03 allows.
+- **A11-02**: "appearance is free" is the opposite of what the APG says. "Screen readers announce where each control leads" had no source.
+- **A11-03**: only modal dialogs need focus containment. Outside click and scroll lock are not in the APG. datalist was cut because of a screen reader fault MDN names.
+- **A11-06**: technique ARIA11 contradicts "only the link serves sighted keyboard users".
+- **A11-13**: the old selector missed an element that carries aria-hidden itself. The ACT rule behind it maps to 4.1.2 only.
+- **A11-17**: both engines tested read the text inside an unnamed svg, so it is not always skipped.
+- **A11-19**: "often not announced" rested on a page that dates itself.
+- **A11-22**: both engines tested expose svg text, so only canvas hides everything. The label goes on a figure element, since a plain div cannot be named.
+- **A11-24**: captions in the picture also pass, and a labelled media alternative needs no captions.
+- **A11-26**: input that depends on the path of the movement is exempt from the keyboard rule, though not from the focus trap ban.
+- **A11-27**: hover is unreliable on touch screens, which is not the same as absent.
+- **A11-28**: the old pattern caught two of five ways to write a positive tabindex. The new one catches all five.
+- **A11-32**: an outer ring need not contrast with the control. currentColor as a safe default was cut, because it gives a white ring on a white page for a button with white text.
+- **A11-34**: "after the frame paints" and the scroll lock were unproven. In a native dialog Tab may leave for the browser, so the check only asks that it never reaches the page behind.
+- **A11-38**: WCAG's own exceptions were missing, and "unreadable" was too strong.
+- **A11-43**: forced colours mode replaces colours with the user's palette, so colour is not absent there.
+- **A11-48**: circles that touch pass, so the values say overlap.
+- **A11-50**: essential gestures are exempt, and "all switch users" had no source.
+- **A11-51**: the old pattern missed maximum-scale=5. "Their only way to read small text" was false.
+- **A11-57**: motion that is essential or follows the user's gesture is exempt, and "triggers" became "can trigger".
+- **A11-60**: a media query does reach view transitions when it names their pseudo-elements. The check now accepts one global setting per library.
+- **A11-61**: "stop loops off screen" is MOT-71's advice. The reason now follows WCAG 2.2.2.
+- **A11-76**: Apple has a setting that dims flashing lights, so "no user setting protects against it" was false. A flash is a pair of changes.
+- **A11-78**: the check now asks for the tabindex, role and name that the rule asks for, and the example without them is gone.
+- **A11-97**: WAI asks for scope only when a table has both row and column headers, and does not require a caption in every case.
+- **A11-98**: role="radiogroup" is the ARIA pattern for radio buttons, so the check accepts it.
+- **A11-99**: WCAG 3.2.4 asks for consistent names and says they need not be identical.
+- **A11-100**: "cannot spell a search term" had no source.
+- **A11-101**: WCAG's exception for pictures with other significant content was missing.
+- **A11-102**: neither criterion has the media alternative exception. No description is needed when the soundtrack already says it all. Browsers do not support the descriptions track.
+- **A11-104**: only some speech software turns speech into key presses.
+- **A11-105**: the exception exists for a changed value and never for focus alone.
+
+References added: A11-02, A11-03, A11-06, A11-07, A11-08, A11-09, A11-12, A11-13, A11-17, A11-19, A11-22, A11-23, A11-24, A11-26, A11-27, A11-28, A11-30, A11-32, A11-33, A11-34, A11-36, A11-38, A11-40, A11-43, A11-50, A11-51, A11-53, A11-60, A11-61, A11-66, A11-78, A11-92, A11-93, A11-97, A11-98, A11-99, A11-100, A11-101, A11-102.
