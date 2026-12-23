@@ -3,7 +3,7 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
 
 - **PRF-07** `must` `research` Acknowledge every input within 100ms with a pressed state, a local result or a progress sign.
   values: 100ms. Apply :active or the pressed style on pointerdown, independent of when the request completes.
-  why: Past 100ms users stop feeling that they caused the change and start repeating the input.
+  why: Past 100ms users stop feeling that they caused the change, and with no sign at all they may repeat the input.
   check: Record at 60fps and count frames between input and first visual change: 6 frames or fewer.
 - **PRF-08** `should` `research` Deliver the result of an action within 400ms, or update the interface optimistically and reconcile later.
   values: 0 to 100ms feels instant; 100 to 300ms fast; 400ms to 1s needs an indicator; over 1s needs progress; past 10s attention leaves the task, so show percent-done and a way to cancel. The limit covers waiting, and deliberate motion is separate.

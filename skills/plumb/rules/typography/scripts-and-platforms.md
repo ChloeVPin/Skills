@@ -13,12 +13,12 @@ Latin defaults and fixed sizes break in other scripts and under user text settin
   why: Hyphenation and alignment both depend on the declared language and direction.
   check: html has lang; right-to-left content has dir='rtl' or dir='auto'; grep text-align: left and replace with start.
 - **TYP-69** `must` `std` On native platforms use system text styles and keep font scaling on.
-  values: Apple body runs about 14pt to 53pt across settings; base 14-16pt; nothing critical under 12pt; SwiftUI .font(.body) and @ScaledMetric; UIKit preferredFont(forTextStyle:) iOS default ramp, size/leading in pt: Large Title 34/41, Title1 28/34, Title2 22/28, Title3 20/25, Headline 17/22 semibold, Body 17/22, Callout 16/21, Subhead 15/20, Footnote 13/18, Caption1 12/16, Caption2 11/13. Default and minimum by platform: iOS and iPadOS 17 and 11pt; macOS 13 and 10pt; tvOS 29 and 23pt; visionOS 17 and 12pt; watchOS 16 and 12pt.
+  values: Apple body runs about 14pt to 53pt across settings; SwiftUI .font(.body) and @ScaledMetric; UIKit preferredFont(forTextStyle:) iOS default ramp, size/leading in pt: Large Title 34/41, Title1 28/34, Title2 22/28, Title3 20/25, Headline 17/22 semibold, Body 17/22, Callout 16/21, Subhead 15/20, Footnote 13/18, Caption1 12/16, Caption2 11/13. Default and minimum by platform: iOS and iPadOS 17 and 11pt; macOS 13 and 10pt; tvOS 29 and 23pt; visionOS 17 and 12pt; watchOS 16 and 12pt.
   why: User text settings range widely, and fixed sizes break at the extremes.
   check: Set the largest accessibility text size; every screen stays readable and scrollable with no clipped text.
 - **TYP-92** `must` `std` At large text sizes, stack inline items under the text, cut text columns, let labels wrap and scale meaningful icons.
   values: SwiftUI: ViewThatFits or a switch on dynamicTypeSize.isAccessibilitySize; web: test at 200% text zoom
-  why: A layout that keeps its small-text arrangement at accessibility sizes truncates every label.
+  why: At large sizes, inline items and container edges can crowd text and make it truncate or overlap.
   check: At the largest accessibility size no label is truncated, no row scrolls sideways and icons grew with the text.
 - **TYP-93** `must` `std` On Android, map all text to Material type roles in sp units.
   values: Five roles (Display, Headline, Title, Body, Label), each in large, medium and small; MaterialTheme.typography.bodyMedium M3 defaults, size/line height in sp: display 57/64, 45/52, 36/44; headline 32/40, 28/36, 24/32; title 22/28, 16/24, 14/20; body 16/24, 14/20, 12/16; label 14/20, 12/16, 11/16.

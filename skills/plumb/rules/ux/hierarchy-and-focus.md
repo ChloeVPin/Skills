@@ -23,9 +23,9 @@ Decide what each screen is for, then make that the most visible thing on it.
   values: order: 1 position and grouping, 2 size and weight, 3 contrast and colour, 4 space, 5 chrome
   why: Layout and type carry hierarchy with less noise than boxes, pills, eyebrows and badges.
   check: For each border, card, eyebrow or badge, name the true property of the content it encodes. Remove those with no answer.
-- **UXF-06** `must` `research` Place what users need in order to act in the first viewport, never in tooltips, collapsed panels or faint text.
+- **UXF-06** `must` `research` Keep the facts users need in order to act visible on the page, never in tooltips, collapsed panels or faint text.
   why: Hidden or low-contrast content is missed by touch users, keyboard users and anyone who does not explore.
-  check: List the facts needed to complete the primary task. Confirm each renders without hover, click or scroll at 375px and 1280px wide.
+  check: List the facts needed to complete the primary task. Confirm each renders without hover or click at 375px and 1280px wide.
 - **UXF-07** `should` `consensus` Set hierarchy with realistic, uneven content: long and short titles, missing fields, and zero, one and many records.
   values: test set: longest plausible title, one-word title, missing image, missing optional field, near-identical names, 0 / 1 / 1,000 records; a missing optional field drops its line and shows no dash
   why: Layouts tuned on tidy placeholder text break as soon as real data arrives.

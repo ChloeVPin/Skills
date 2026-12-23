@@ -26,7 +26,7 @@ Working memory is small, so reduce what users must weigh, recall and format.
   check: Paste differently formatted phone numbers, dates and card numbers into each field. All valid values must be accepted.
 - **UXF-16** `must` `research` Use standard patterns for frequent and high-stakes interactions, and keep novelty to rare, low-stakes moments.
   values: logo top-left links home; magnifier means search; X closes; cart leads to checkout; labelled links in navigation
-  why: Users arrive with habits from other products, and each broken habit costs errors where they matter most.
+  why: Users arrive with habits from other products, and each broken habit makes them learn something new where it matters most.
   check: List each custom control on sign-in, checkout, navigation and forms, and state why the standard one fails.
   unless: Depart when the convention fails the use case, a stronger domain convention exists, or testing shows the new pattern performs better.
 - **UXF-17** `should` `research` Make elements that do the same job look and behave the same on every screen.

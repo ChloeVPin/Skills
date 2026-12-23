@@ -1,7 +1,7 @@
 # Surfaces: Depth model
 Decide how the product shows layers before styling any edge.
 
-- **SUR-01** `must` `consensus` Choose one depth strategy for the product and apply it everywhere: borders only, subtle shadows, layered shadows or tonal steps.
+- **SUR-01** `should` `practice` Choose one depth strategy for the product and apply it everywhere: borders only, subtle shadows, layered shadows or tonal steps.
   values: borders only for dense technical tools; subtle shadows for approachable apps; layered shadows for dimensional brand work
   why: Mixing strategies case by case makes components look like they come from different systems.
   check: List distinct box-shadow and border treatments on one screen; they follow one scheme.
@@ -14,7 +14,7 @@ Decide how the product shows layers before styling any edge.
   why: A shadow on every resting card adds noise and leaves nothing to mark real overlays.
   check: Grep box-shadow on static cards and list rows.
   unless: A product whose chosen strategy is layered shadows.
-- **SUR-04** `must` `consensus` Define elevation as three or four named shadow tokens and never hand-write box-shadow in a component.
+- **SUR-04** `must` `consensus` Define elevation as named shadow tokens and never hand-write box-shadow in a component.
   values: --shadow-1: 0 1px 2px rgba(0,0,0,.05) card; --shadow-2: 0 2px 8px rgba(0,0,0,.08) dropdown; --shadow-3: 0 8px 24px rgba(0,0,0,.12) dialog
   why: Shadow size communicates height, so it has to come from one scale.
   check: Grep component styles for box-shadow values that are not var(--shadow-*).
@@ -23,7 +23,7 @@ Decide how the product shows layers before styling any edge.
   why: An overlay at its parent's level blends in and the layering is lost.
   check: Open each overlay and compare its token level to its trigger's surface.
 - **SUR-06** `must` `consensus` Take every z-index from one fixed layer scale.
-  values: order: navigation < inline dialogs < popovers < modals < toasts < tooltips; e.g. base 1, raised 10, dropdown 100, sticky 200, modal 400, toast 500, tooltip 600; isolation: isolate on a component root keeps its inner layers local
+  values: e.g. base 1, raised 10, dropdown 100, sticky 200, modal 400, toast 500, tooltip 600; isolation: isolate on a component root keeps its inner layers local
   why: Ad hoc values cause overlays to render under other content.
   check: Grep z-index for raw numbers; flag 999 and above.
 - **SUR-07** `should` `consensus` Pick the lightest container that works: spacing first, then a tint, then a border, then a raised card.

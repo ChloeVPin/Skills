@@ -3,8 +3,9 @@ Text and controls must stay legible for low vision, colour blindness and user co
 
 - **A11-38** `must` `std` Give text at least 4.5:1 contrast against its background, and large text at least 3:1.
   values: WCAG 1.4.3 (AA): 4.5:1 and 3:1. 1.4.6 (AAA): 7:1 and 4.5:1. Muted, secondary, caption and footnote text are held to the same ratio. Never round a measured ratio up: 4.47:1 fails 4.5:1.
-  why: Low-contrast text is unreadable for people with low vision and for anyone in bright light.
+  why: People with low vision often have difficulty reading text that does not contrast with its background, and good contrast keeps text readable in sunlight and glare.
   check: Run an automated contrast audit, then measure the lightest grey text token against each surface it appears on.
+  unless: Text in an inactive control, pure decoration, invisible text, text inside a picture with significant other visual content, or a logo.
 - **A11-39** `must` `std` Treat text as large only from 24px regular or 18.66px bold.
   values: WCAG 1.4.3 (AA) large scale: 18pt = 24 CSS px; 14pt bold = 18.67 CSS px, which WCAG rounds to about 18.5. WCAG gives bold no numeric weight; treat it as 700.
   why: The 3:1 allowance exists for 18pt and 14pt bold type, and applying it to smaller text fails conformance.
@@ -23,7 +24,7 @@ Text and controls must stay legible for low vision, colour blindness and user co
   check: For each text token list every background token it can sit on and compute each ratio. Stop a scroll-scrubbed reveal halfway and measure the dimmest unrevealed word. For blended text, sample the rendered text and its ground in the lightest and darkest regions it crosses.
 - **A11-43** `must` `std` Never signal meaning by colour or motion alone; add text, an icon, a shape, a pattern or an underline.
   values: WCAG 1.4.1 (A). Status: icon plus label. Errors: icon plus message. Charts: direct labels, shapes or patterns, and no red/green-only pairs. Chart second encodings: solid, dashed and dotted lines for series; patterns or outlines for bars; marker shapes for scatter; printed values in heatmap cells; signed values and arrows for change. Toggles differ by fill, shape or an inner mark. A moving glow is never the only loading or selection cue.
-  why: About one man in twelve of Northern European descent has a red-green deficiency, and colour is absent in greyscale and forced colours.
+  why: About one man in twelve of Northern European descent has a red-green deficiency, and colour is absent in greyscale and replaced by the user's palette in forced colours mode.
   check: View the page in greyscale: every status, error, selection and chart series is still distinguishable.
 - **A11-44** `should` `std` Underline links inside body text, or give them 3:1 contrast against surrounding text plus a non-colour cue on hover and focus.
   values: WCAG 1.4.1 (A), technique G183: 3:1 between link and surrounding text is sufficient. The current G183 text does not require the hover and focus cue; we keep it as a default. The link colour still needs 4.5:1 against the background under 1.4.3 (AA).

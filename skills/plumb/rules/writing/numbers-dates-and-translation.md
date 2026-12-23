@@ -33,7 +33,7 @@ Let the platform format values, and write strings that survive other languages.
   why: Strings reviewed in isolation hide truncation, inconsistency and missing context.
   check: Walk the whole path with a 40-character name, a count of 0 and a count of 1,000,000.
 - **WRI-80** `must` `research` Write dates so day and month cannot be confused: spell the month or use ISO order.
-  values: '3 August 2026', '03-Aug-2026' or 2026-08-03; Intl.DateTimeFormat(locale, { dateStyle: 'medium' }) W3C: where readers may differ, use the month name and a 4-digit year, or ISO 8601.
+  values: '3 August 2026', '03-Aug-2026' or 2026-08-03; Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }). W3C: where readers may differ, use the month name and a 4-digit year, or ISO 8601.
   why: 03/08/2026 is March in one country and August in another.
   check: Search rendered text for \d{1,2}/\d{1,2}/\d{2,4}.
   unless: A numeric date that Intl formats for the reader's own known locale.

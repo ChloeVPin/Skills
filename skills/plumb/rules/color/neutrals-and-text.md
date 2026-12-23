@@ -7,8 +7,8 @@ Greys do most of the work, so keep them consistent and readable.
   check: Convert every neutral to OKLCH; hue is constant and chroma stays within one band.
 - **COL-18** `must` `consensus` On a coloured surface, tint secondary text, borders and shadows toward that surface's hue.
   values: a lighter or darker step of the surface hue, or the foreground colour at a measured lower contrast; never the neutral muted token on a coloured field; use the field's own ink at full strength, or about 70% if it still passes
-  why: Neutral grey on colour looks dirty and usually fails contrast.
-  check: Inspect text on tinted panels: its hue matches the panel, never chroma 0.
+  why: Neutral grey on colour looks dirty.
+  check: Inspect secondary text on tinted panels: it takes the panel's hue or the panel's own ink, never the neutral muted token.
 - **COL-19** `should` `practice` Set body copy in the primary text colour and keep muted tiers for labels and metadata.
   why: Greying paragraphs to separate them from headings costs readability.
   check: Computed color of p and li equals the primary text token.

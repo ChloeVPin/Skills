@@ -4,7 +4,7 @@ Charts are evidence, so the encoding must be honest and readable without a looku
 - **VIS-39** `must` `consensus` Start bar lengths at zero and put peer bars on one scale.
   values: Bars at most 24px thick with 2 to 4px gaps. Derive the value domain from the data plus every reference line, with headroom. Label any truncated axis on the chart, for example "axis starts at 94%".
   why: Length encodes the value, so a cropped axis exaggerates small differences.
-  check: Inspect the value axis minimum of every bar chart: it is 0, or the chart carries a visible range-view label.
+  check: Inspect every bar chart: the bars start at 0 on the value axis.
   unless: A clearly marked range view answers the question better; then use dots or lines, not bars.
 - **VIS-40** `should` `consensus` Label chart series directly, state units, period and comparator beside values, and chart only when it beats a table or sentence.
   values: Table for precise lookup, sentence for one conclusion, chart for a relationship. Comparison: bars. Trend: line. Part-to-whole: stacked bar. Distribution: histogram. Relationship: scatter. Small screens: fewer points or a table. Capacity: one value is a stat tile; a line needs four or more points and at most about six series; pie or donut at most five slices with gaps above 5%; vertical bars under 20 categories, horizontal for 20 to 50, a table beyond. Name series at line ends when the widest name plus 8px fits in a quarter of the width, else in a legend row with reserved height.

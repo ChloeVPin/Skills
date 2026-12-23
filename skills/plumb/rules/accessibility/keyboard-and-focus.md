@@ -5,14 +5,15 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   values: WCAG 2.1.1 (A), 2.1.2 (A). Tab moves between widgets; arrows move inside composite widgets; Enter and Space activate buttons; Enter follows links; Escape closes the most recently opened overlay; Home and End jump in tabs and lists.
   why: Keyboard, switch and voice users depend on the same key conventions across every site.
   check: Unplug the mouse and complete each core flow; note any control you cannot reach, operate or leave.
+  unless: Freehand drawing and other functions that depend on the path of the movement need no keyboard path, but they still must not trap focus.
 - **A11-27** `must` `std` Give hover-revealed content and actions a focus trigger and a touch trigger.
   values: WCAG 2.1.1 (A). Pair :hover with :focus-visible or :focus-within; on touch, show the actions by default or behind a tap.
-  why: Hover does not exist on touch screens or keyboards, so hover-only content is unreachable there.
+  why: Hover is unreliable on touch screens and a keyboard does not trigger it, so hover-only content can be unreachable there.
   check: grep for :hover rules that change display, opacity or visibility and confirm a matching focus rule exists.
 - **A11-28** `must` `std` Use only tabindex 0 and -1; never a positive value.
   values: WCAG 2.4.3 (A). tabindex="0" joins the tab order; tabindex="-1" allows script focus only.
   why: Positive tabindex pulls elements out of document order and breaks the focus sequence for the whole page.
-  check: grep -E 'tabindex="[1-9]|tabIndex=\{[1-9]' returns nothing.
+  check: grep -iE "tabindex=[\"'{]?[1-9]" returns nothing.
 - **A11-29** `should` `std` Make each composite widget one Tab stop and move within it with arrow keys through roving tabindex.
   values: Active item tabindex="0", the others -1. Combobox: focus stays in the input and aria-activedescendant points at the active option. Tabs: role tablist / tab / tabpanel, with panels kept in the DOM. Home and End jump to the first and last item, lists support typeahead, and handled arrow keys call preventDefault. Re-entering the widget lands on the selected or last-focused item.
   why: A toolbar or tab list with a Tab stop per item makes keyboard users press Tab dozens of times.
@@ -26,18 +27,18 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   why: A thick offset outline stays visible on any fill and survives forced-colours mode, where box-shadows disappear.
   check: Inspect :focus-visible computed style: outline-style solid, outline-width >= 2px; no transition on outline. For rows that show focus as a highlight, the focused fill differs from the unfocused row by 3:1 or more and from the selected fill. Emulate forced-colors: active and Tab to each field: a ring shows.
   unless: Text fields may show a border colour change plus a soft 3px ring, and items inside a list, listbox, menu or grid a full-row highlight at 3:1 against the unfocused row and distinct from selection, provided an outline remains in forced colours.
-- **A11-32** `must` `std` Give the focus indicator at least 3:1 contrast against every colour it sits next to.
-  values: WCAG 1.4.11 (AA): 3:1 against adjacent colours. 2.4.13 (AAA): 3:1 change between the focused and unfocused states. A two-tone ring handles mixed surfaces: outline in the ring colour over a 2px gap in the page colour. outline: 2px solid currentColor is a safe default; use a brand colour only after checking it at 3:1 on every background. A browser default ring that the author has not modified is exempt from both criteria but must stay visible.
+- **A11-32** `must` `std` Give the focus indicator at least 3:1 contrast against the colour beside it: the background for a ring outside the control, the fill for a ring inside it.
+  values: WCAG 1.4.11 (AA): 3:1 against adjacent colours. 2.4.13 (AAA): 3:1 change between the focused and unfocused states. A two-colour ring drawn outside the control works on any one solid background when its two colours have at least 9:1 contrast with each other. Use a brand colour only after checking it at 3:1 on every background. A browser default ring that the author has not modified is exempt from both criteria but must stay visible.
   why: A ring that matches the button fill or the page background is present in code and invisible in use.
-  check: Measure the ring colour against the control fill and against the page surface in light and dark themes.
+  check: Measure an outside ring against the page surface and an inside ring against the control fill, in light and dark themes.
 - **A11-33** `must` `std` Keep the focused element clear of sticky headers, footers and banners.
   values: WCAG 2.4.11 (AA): the focused element must not be entirely hidden by author-created content. html { scroll-padding-block-start: <header height>; scroll-padding-block-end: <footer height> } or scroll-margin on targets; use one mechanism. 2.4.12 (AAA) asks that no part of the focused element is hidden. Example: scroll-margin-top: 80px; scroll-margin-bottom: 60px, matched to the bar heights. Toasts and cookie banners count as obscuring chrome.
   why: Focus that scrolls under fixed chrome is hidden, so the user loses their place.
   check: Tab backwards up a long page with the sticky header present: every focused control is fully visible.
 - **A11-34** `must` `std` Open modals with showModal or make the rest of the page inert, move focus inside, and return it on close.
-  values: WCAG 2.4.3 (A), 2.1.2 (A). <dialog> + showModal(); custom: role="dialog" aria-modal="true" aria-labelledby, inert on the background. Escape and a visible cancel close it. Destructive confirmations start focus on the safest action. Initial focus goes to an explicitly marked element, else the first focusable, else the container, set after the frame paints. Opening must not scroll the page behind. Native: accessibilityViewIsModal on iOS, with the two-finger scrub mapped to dismiss.
+  values: WCAG 2.4.3 (A), 2.1.2 (A). <dialog> + showModal(); custom: role="dialog" aria-modal="true" aria-labelledby, inert on the background. Escape and a visible cancel close it. Destructive confirmations start focus on the safest action. Initial focus goes to an explicitly marked element, else the first focusable, else the container. Native: accessibilityViewIsModal on iOS, with the two-finger scrub mapped to dismiss.
   why: Focus that escapes behind a modal leaves keyboard and screen reader users operating a page they cannot see.
-  check: Open the dialog: Tab cycles inside it, Escape closes it, and document.activeElement is the trigger afterwards.
+  check: Open the dialog: Tab never reaches the page behind it, Escape closes it, and document.activeElement is the trigger afterwards.
   unless: Non-modal disclosures, menus and popovers do not trap focus.
 - **A11-35** `should` `practice` After client-side navigation, move focus to the new view's h1 or main element.
   values: tabindex="-1" on the h1 or main, then .focus(). Restore scroll position on back and forward; scroll to top on new navigation. In-page links into a pinned scroll scene (Meng To's scroll-scrubbed-object-handoff): the link scrolls to the position where that scene is fully shown; after a keyboard activation (the click event's detail is 0), focus moves to the destination heading (tabindex="-1") with focus({ preventScroll: true }) once scroll progress has settled (past 0.96 in the source); in the stacked layout the anchor sits at the final scene's own offset.
@@ -52,9 +53,9 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   why: Native disabled removes the control from the tab order, which hides the reason it is unavailable.
   check: grep for elements carrying both disabled and aria-disabled; test that aria-disabled buttons ignore clicks and Enter.
 - **A11-78** `must` `std` Make a scrolling region with no focusable content keyboard-scrollable by giving it tabindex 0, a role and a name.
-  values: WCAG 2.1.1 (A). <div tabindex="0" role="region" aria-label="Install command">; <pre tabindex="0">
+  values: WCAG 2.1.1 (A). <div tabindex="0" role="region" aria-label="Install command">
   why: Without a focus stop, keyboard users cannot scroll an overflowing code block or table.
-  check: For each element with overflow auto or scroll and scrollWidth above clientWidth, confirm it or a descendant takes focus.
+  check: For each element with overflow auto or scroll and scrollWidth above clientWidth, confirm it has tabindex 0, a role and a name, or a descendant takes focus.
   unless: The region already contains a focusable element.
 - **A11-79** `must` `std` Let Escape then Tab leave any editor that captures Tab for indentation, and say so near the editor.
   values: WCAG 2.1.2 (A). Visible hint: "Press Esc then Tab to leave the editor."
@@ -74,13 +75,13 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   check: Swipe or Tab through each compound component and count stops against its interactive parts.
 - **A11-104** `must` `std` Let users turn off or remap any shortcut that uses a single letter, number or symbol key.
   values: WCAG 2.1.4 (A). One of: a setting to turn the shortcut off, a setting to remap it to include Ctrl or Alt, or a shortcut active only while its component has focus.
-  why: Speech input users trigger single-key shortcuts by accident while they dictate.
+  why: Keyboard users and some speech input users trigger single-key shortcuts by accident.
   check: grep keydown handlers that test a bare key with no modifier outside a text field; confirm a setting disables or remaps each.
 - **A11-105** `must` `std` Never change context when a control receives focus or its value changes; wait for an explicit action.
   values: WCAG 3.2.1 (A), 3.2.2 (A). No navigation, form submit, new window or focus move on focus or on change. A select that navigates needs a Go button, or a warning before the control.
   why: A page that navigates or submits as a user tabs or arrows through options takes control away from them.
   check: grep onfocus, onchange and onblur handlers for location changes, submit() and focus() calls.
-  unless: The user was told about the behaviour before reaching the control.
+  unless: The change follows a new value, never focus alone, and the user was told about it before using the control.
 - **A11-112** `consider` `practice` When a whole card selects a checkbox or radio, draw the keyboard focus ring around the card, not the small control inside.
   values: Micka Touillaud's fluid-functionalism does this so the focus mark matches the target. label.card:has(input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px }, and the input inside draws no ring of its own. The card's ring meets A11-31 and A11-32.
   why: The ring should mark the whole area that a click or Space acts on, and a ring on the small box misstates it.

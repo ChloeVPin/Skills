@@ -2,7 +2,7 @@
 Small settings that separate finished text from default text.
 
 - **TYP-44** `must` `consensus` Apply tabular numerals to numbers that update in place or align in columns.
-  values: font-variant-numeric: tabular-nums Numeric table columns: font-variant-numeric: tabular-nums lining-nums, right-aligned. A large value jump animates as one count (about 480ms), never per-digit rolling.
+  values: font-variant-numeric: tabular-nums Numeric table columns: font-variant-numeric: tabular-nums lining-nums, right-aligned.
   why: Proportional digits make columns ragged and make changing values jitter.
   check: Counters, timers, prices and numeric table cells compute tabular-nums; animate a counter and watch for width change.
   unless: Phone numbers, version numbers and figures in prose stay proportional.
@@ -38,8 +38,8 @@ Small settings that separate finished text from default text.
   check: grep background-clip: text.
 - **TYP-53** `must` `std` Keep every word as live text, and build drop caps, outlines and shadows in CSS.
   values: ::first-letter, initial-letter, -webkit-text-stroke, text-shadow WCAG 1.4.5 (AA) exempts logotypes and essential presentations. initial-letter: Chrome 110, Safari with -webkit- prefix, no Firefox; keep a ::first-letter fallback.
-  why: Text inside images cannot be selected, translated, scaled or read by assistive technology.
-  check: No img or svg shows words that are missing from its alt text or the DOM.
+  why: Readers who need another font size, colour, typeface or line spacing cannot change text inside an image.
+  check: No img, and no svg with outlined text, shows words, apart from logotypes, essential presentations and pictures with significant other visual content.
 - **TYP-54** `consider` `consensus` Trim text boxes to cap height and baseline to center labels in buttons and badges, as an enhancement.
   values: text-box: trim-both cap alphabetic on a display: block span inside the control (Chrome 133, Safari 18.2, Firefox 154; Baseline newly available in 2026). Trim the flex item, never the flex container. Fallback: balance top and bottom padding by eye.
   why: Fonts reserve space above and below glyphs, so labels sit low in tight containers.

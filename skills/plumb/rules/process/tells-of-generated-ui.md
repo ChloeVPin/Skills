@@ -30,7 +30,7 @@ The visible patterns that mark a page as machine-made, each with its fix.
   check: A first viewport whose largest element is a number above a label under 14px, followed by a three or four stat row.
   unless: The brief supplies sourced figures and the number is the page's main claim.
 - **PRO-24** `must` `consensus` Never ship invented numbers, testimonials, customer logos, awards, product screenshots or a made-up logo mark.
-  values: Tell: uptime and user counts with no source, quotes from unnamed people, a fake dashboard in browser chrome, a letter in a coloured square as the logo. Use the real mark or a plain text wordmark. Never build a product preview from styled divs: use a real screenshot, a real component, or nothing. If a logo cannot be sourced, stop and ask. With no photographs, say so and supply a shot list.
+  values: Tell: uptime and user counts with no source, quotes from unnamed people, a fake dashboard in browser chrome, a letter in a coloured square as the logo. Use the real mark or a plain text wordmark. If a logo cannot be sourced, stop and ask. With no photographs, say so and supply a shot list.
   why: Fabricated proof is deceptive and the first thing a client must hunt down and remove.
   check: Trace every figure, quote, logo and screenshot to the brief or a source. List untraceable ones in the report as stand-ins to replace.
   unless: Clearly labelled sample data inside a preview route.
@@ -73,15 +73,15 @@ The visible patterns that mark a page as machine-made, each with its fix.
   values: Squint test: filter: blur(6px) on the page, or a 200px-wide thumbnail. Text-mask test: with words blurred, grouping and emphasis still read. Thumbnail: 480px wide for 3 seconds on desktop, 180px for a phone shot. The blurred page should reduce to two or three masses of clearly different size. Delete the hero picture mentally; if the screen says the same thing, the picture is too weak.
   why: Flat hierarchy, where every block weighs the same, is the highest-ranked compositional tell.
   check: In the blurred render, the primary element and the section breaks remain visible and nothing else competes.
-- **PRO-34** `must` `std` Replace hard-coded colours, div click handlers and transition: all with tokens, native elements and named properties.
-  values: Also flag: linear timing on interactive motion, list keys that remount, outline removed with no replacement, images without dimensions, inputs without labels, icon buttons without an accessible name, zoom disabled. WCAG 2.2 backs the access items: a click-only div fails 2.1.1 (A, F54), a removed focus outline fails 2.4.7 (AA, F78), disabled zoom blocks the 200% resize WCAG requires. Tokens and transition: all are practice.
+- **PRO-34** `must` `consensus` Replace hard-coded colours, div click handlers and transition: all with tokens, native elements and named properties.
+  values: Also flag: linear timing on interactive motion, list keys that remount, outline removed with no replacement, images without dimensions, inputs without labels, icon buttons without an accessible name, zoom disabled. WCAG 2.2 backs the access items: a click-only div fails 2.1.1 (A), a removed focus outline fails 2.4.7 (AA, F78), disabled zoom blocks the 200% resize WCAG requires. Tokens and transition: all are practice.
   why: These code defaults break theming, keyboard access and animation performance.
-  check: grep "#[0-9a-fA-F]{3,8}|rgb\(" in components; grep "<div[^>]*onClick"; grep "transition: *all|transition-all"; grep "user-scalable=no|outline: *none".
+  check: grep -E "#[0-9a-fA-F]{3,8}|rgb\(" in components; grep "<div[^>]*onClick"; grep -E "transition: *all|transition-all"; grep -E "user-scalable=no|outline: *none".
 - **PRO-35** `should` `opinion` Restyle stock library components in the page's own vocabulary once a direction is committed.
   why: One default-styled control inside an authored page exposes the template under it.
   check: Compare computed radius, font, border and focus style of every control with the direction note.
   unless: The project's design system defines the control (see PRO-09).
-- **PRO-36** `must` `consensus` Keep process narration and direction notes out of everything delivered to the browser.
+- **PRO-36** `should` `practice` Keep process narration and direction notes out of everything delivered to the browser.
   values: Covers visible copy, HTML comments, hidden DOM, data attributes, serialized props and metadata.
   why: Rationale left in markup leaks working notes to users and to anyone viewing source.
   check: grep the built output for "THESIS", "design note", "we chose" and for comments that explain design rationale.

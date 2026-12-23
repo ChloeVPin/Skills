@@ -65,8 +65,8 @@ The mechanics that keep motion accessible, cheap to run and verified in motion i
 - **MOT-123** `must` `std` Never let any content flash more than three times in any one-second period.
   values: General flash: a pair of opposing luminance changes of 10% or more where the darker state is below 0.80 relative luminance. Flashes covering under 25% of a 10-degree field (about 341 x 256px on a 1024 x 768 screen) are exempt. Blinking faster than 3 times a second counts as flashing.
   why: WCAG 2.3.1 sets this Level A limit because faster flashing can trigger seizures.
-  check: Step through strobes, error blinks, hard colour cuts and video frame by frame; count luminance reversals in each second.
-- **MOT-124** `must` `std` Give auto-updating content that starts by itself a control to pause, hide or slow its updates.
+  check: Step through strobes, error blinks, hard colour cuts and video frame by frame; count pairs of opposing luminance changes in each second.
+- **MOT-124** `must` `std` Give auto-updating content that starts by itself beside other content a control to pause, hide or slow its updates.
   values: Live tickers, feeds, rotating headlines, auto-refreshing counts and timers. The control pauses, stops, hides or sets update frequency.
   why: WCAG 2.2.2 requires this at Level A, with no five-second allowance for auto-updating content.
   check: List every region that changes without input; each has a reachable control that stops or slows it.

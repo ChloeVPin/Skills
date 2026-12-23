@@ -35,13 +35,13 @@ Help people enter data once, in their own format, and never lose it.
   check: Grep for disabled={!isValid} or similar; load the empty form and confirm the submit button is focusable and reports errors on click.
   unless: A destructive confirmation whose label states its one requirement, such as typing the object name.
 - **INT-42** `must` `consensus` While a submission runs, ignore repeat activations, keep the label visible beside a spinner, and hold the button width.
-  values: aria-disabled="true" and aria-busy="true" plus a handler guard; send an idempotency key; if the label must hide, use visibility: hidden under an overlaid spinner; stack idle and busy content in one grid cell or keep the label mounted at opacity 0; spinner 16px, one lap per second; optional progressive label such as "Checking out…"; GOV.UK: also reject duplicate submissions on the server, since a script guard fails without JavaScript
+  values: aria-disabled="true" and aria-busy="true" plus a handler guard; send an idempotency key; stack idle and busy content in one grid cell or keep the label mounted at opacity 0; spinner 16px, one lap per second; optional progressive label such as "Checking out…"; GOV.UK: also reject duplicate submissions on the server, since a script guard fails without JavaScript
   why: This prevents duplicate writes, tells assistive technology which button is busy, and stops the layout from shifting.
   check: Click submit 10 times fast and confirm one request is sent; measure the button width before and during loading.
 - **INT-43** `must` `std` Show each error as text below its field, linked with aria-describedby and aria-invalid, and focus the first invalid field after failed submit.
   values: aria-invalid="true" aria-describedby="email-error"; reserve one line of height for the message; add a linked summary at the top when several fields fail; with three or more errors focus a summary whose links repeat the inline messages word for word, and prefix the page title with "Error: "; WCAG 3.3.1 (A) requires the field in error to be identified and described in text
   why: Users land where the fix is needed, and screen readers announce the problem together with the field.
-  check: Submit an invalid form: focus moves to the first bad field, each bad field has aria-invalid, and the submit button does not move.
+  check: Submit an invalid form: focus moves to the first bad field, or to the summary with three or more errors; each bad field has aria-invalid; and the inline messages do not move the submit button.
 - **INT-44** `must` `research` Keep every entered value when a submission or request fails.
   values: Also keep values when dependent options reload.
   why: Clearing a form on failure punishes the user for a system problem.
@@ -66,7 +66,7 @@ Help people enter data once, in their own format, and never lose it.
   why: A switch implies an instant state change, so one that waits for Save breaks its own metaphor.
   check: Flip each switch and reload without pressing anything else; the new state persists.
 - **INT-89** `must` `std` Give every button inside a form an explicit type, with type="button" on any that does not submit.
-  values: <button type="button">; exactly one type="submit" per form; a button associated with a form defaults to type="submit"
+  values: <button type="button">; a button associated with a form defaults to type="submit"
   why: A button without a type defaults to submit, so an "Add row" or "Show password" click sends the form.
   check: Query "form button:not([type])"; expect zero matches.
 - **INT-90** `should` `research` Pick the choice control by option count: radios for up to four, a select for five to ten, a searchable combobox beyond.

@@ -3,7 +3,7 @@ Every control must show what it is, what state it is in, and that it heard the u
 
 - **INT-01** `must` `consensus` Give every interactive component default, hover, focus-visible, active and disabled states, plus loading and error states when it triggers async work.
   values: default, :hover, :focus-visible, :active, :disabled / [aria-disabled], [aria-busy], [aria-invalid]
-  why: Missing states are the most common gap in shipped UI and leave users without a signal of what the control is doing.
+  why: Missing states leave users without a signal of what the control is doing.
   check: For each component, grep its styles for :hover, :focus-visible, :active and disabled selectors; render each state in a story or test page.
   unless: Static, non-interactive elements.
 - **INT-02** `consider` `opinion` Resolve overlapping states in one fixed order: disabled, then loading, then active, then focus, then hover, then default.
@@ -27,7 +27,7 @@ Every control must show what it is, what state it is in, and that it heard the u
   why: Feedback that waits for release reads as lag even when the action itself is instant.
   check: Grep pressable components for an :active style; press and hold a button and confirm it changes before release.
   unless: Under prefers-reduced-motion use a colour or opacity change in place of scale.
-- **INT-07** `must` `consensus` Express hover and press with colour, opacity, shadow or transform only, so no state changes the element size or moves its neighbours.
+- **INT-07** `must` `consensus` Express hover and press with colour, opacity, shadow or transform only, so no state changes the element's layout size or moves its neighbours.
   values: Allowed: background-color, color, opacity, box-shadow, transform. Avoid on :hover/:active: width, height, padding, margin, border-width, font-weight; keep border-width constant and reserve a transparent outline at rest: .input { border: 1px solid; outline: 2px solid transparent }
   why: A state that changes layout bounds makes the target jitter under the pointer and causes mis-clicks.
   check: Grep :hover and :active rules for size, padding, margin, border-width or font-weight changes; hover a control and watch siblings for movement.

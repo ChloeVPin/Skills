@@ -24,10 +24,10 @@ Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,4
 
 | Basis | Rests on | Rules |
 | --- | --- | --- |
-| `std` | A specification or the platform owner's guideline | 403 |
-| `research` | Published usability research or a recognised reference text | 145 |
-| `consensus` | Three or more independent vetted practitioners | 459 |
-| `practice` | One or two vetted practitioners, or platform advice that is not a standard | 415 |
+| `std` | A specification or the platform owner's guideline | 400 |
+| `research` | Published usability research or a recognised reference text | 143 |
+| `consensus` | Three or more independent vetted practitioners | 455 |
+| `practice` | One or two vetted practitioners, or platform advice that is not a standard | 424 |
 | `opinion` | Taste, or unverified sources only | 70 |
 
 Only `std`, `research` and `consensus` rules can be `must`.

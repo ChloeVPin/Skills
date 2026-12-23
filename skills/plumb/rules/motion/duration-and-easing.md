@@ -1,8 +1,8 @@
 # Motion: Duration and easing
 A small fixed set of durations and curves, chosen by what the element does and how large it is.
 
-- **MOT-11** `must` `research` Finish every user-triggered UI transition within 300ms.
-  values: Default band 150-250ms. Over budget: cut to 200-250ms on the same curve. Feedback on press, hover and toggle: 200ms or less. Click responses over about 400ms read as lag.
+- **MOT-11** `must` `consensus` Finish every user-triggered UI transition within 300ms.
+  values: Default band 150-250ms. Over budget: cut to 200-250ms on the same curve. Feedback on press, hover and toggle: 200ms or less.
   why: Past 300ms the interface feels like it is waiting on itself instead of on the user.
   check: Grep durations: any value above 300ms (0.3s) on a product-UI element needs one of the listed exemptions.
   unless: Drawers and sheets that cross a large part of the screen (350-500ms), toasts (400ms), shared-element morphs (300-500ms), and marketing or first-run sequences.
@@ -39,7 +39,7 @@ A small fixed set of durations and curves, chosen by what the element does and h
 - **MOT-19** `must` `consensus` Use linear easing only for things that represent time or constant motion.
   values: Allowed: progress bars, spinners, scrubbing, hold-to-confirm fills, scroll-linked values, marquees. A scroll-scrubbed tween itself is always linear (GSAP ease: "none"); any smoothing belongs to the scrub (0.8-1.4s catch-up), never to the tween.
   why: Linear movement on a triggered element looks mechanical because real objects speed up and slow down.
-  check: Grep for linear in transition and animation declarations; each hit must be on the allowed list.
+  check: Grep for the linear keyword, not the linear() function, in transition and animation declarations; each hit must be on the allowed list.
 - **MOT-20** `should` `consensus` Give parts that move as one object the same duration and curve.
   values: Modal and backdrop; tooltip and arrow; drawer and its inner resize. Nested exits: child finishes within the parent's exit (parent 200ms, child 150ms).
   why: Parts on different timings separate visually and the surface reads as two objects.

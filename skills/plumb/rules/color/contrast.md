@@ -15,8 +15,8 @@ Measure every pair where it actually renders.
   why: Measuring against the page when text sits on a card or mixed colour gives the wrong number.
   check: Read computed colours from the rendered page; composite any alpha before measuring.
 - **COL-25** `must` `std` Check every semantic foreground and background pair in every theme and every state.
-  values: states: rest, hover, active, focus, selected, disabled, error; dark-theme pass also covers images, charts, shadows, focus rings, visited links and the flash of the wrong theme at load WCAG 1.4.3 covers text in hover and focus states; disabled controls are exempt but must stay visible.
-  why: Themes fail most often in hover, disabled and selected states that nobody looked at.
+  values: states: rest, hover, active, focus, selected, disabled, error; dark-theme pass also covers images, charts, shadows, focus rings, visited links and the flash of the wrong theme at load WCAG 1.4.3 covers text in hover and focus states; disabled controls are exempt.
+  why: WCAG 1.4.3 also covers hover and focus text, and Apple asks for sufficient contrast in all appearances.
   check: Generate a pair-by-state matrix per theme and measure each cell.
 - **COL-26** `should` `practice` Fix a failing pair by changing lightness only, holding hue and chroma.
   values: failing oklch(0.65 0.2 250) on oklch(0.75 0.05 250); fixed oklch(0.35 0.2 250)
@@ -27,7 +27,7 @@ Measure every pair where it actually renders.
   why: Fixed lightness thresholds miss, because the crossover depends on the metric and the hue.
   check: Compute both ratios in code and pick the higher passing one.
 - **COL-28** `must` `std` Verify button labels against their fill at 4.5:1, and use dark text on light fills such as yellow.
-  values: solid fills on the 600 step (Radix 9); green and amber can still fail at 600; fail any label within 5% lightness and 0.05 chroma of its fill
+  values: solid fills on the 600 step; green and amber can still fail at 600; fail any label within 5% lightness and 0.05 chroma of its fill
   why: White on a mid-tone brand fill often fails; white on #3b82f6 measures 3.68:1.
   check: Measure label against fill for every solid button variant.
 - **COL-29** `should` `practice` Keep the brand colour exact and move fills to a darker ramp step when white text fails on it.

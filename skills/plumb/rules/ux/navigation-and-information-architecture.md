@@ -1,7 +1,7 @@
 # UX: Navigation and information architecture
 Structure follows what users do, and navigation always shows where they are.
 
-- **UXF-22** `must` `consensus` Organise structure around user tasks and their sequence, never around the company's departments.
+- **UXF-22** `must` `research` Organise structure around user tasks and their sequence, never around the company's departments.
   why: Users look for what they want to do, and they do not know how the organisation is divided.
   check: Rank user tasks by frequency and confirm the top three are reachable from the first level of navigation.
 - **UXF-23** `should` `practice` Write the site map, navigation tiers, per-view content priority and critical flows before any visual design.
@@ -31,10 +31,10 @@ Structure follows what users do, and navigation always shows where they are.
   check: Find nav items whose only child is an svg or img. Each needs visible text, or a tooltip plus aria-label as the minimum.
   unless: A collapsed icon rail on desktop may rely on tooltips if the expanded state shows labels.
 - **UXF-29** `must` `research` Mark the current location in navigation on every screen.
-  values: aria-current="page" plus a visible active style that does not rely on colour alone
+  values: aria-current="page" on the link to the page itself, or aria-current="true" on the link to its section when the page has no link of its own, plus a visible active style that does not rely on colour alone
   why: Users need to know where they are before deciding where to go next.
-  check: On each route, query [aria-current="page"] and expect exactly one match per nav, visibly distinct.
-- **UXF-30** `must` `std` Keep navigation in the same place and order on every screen, with global, local and utility levels in separate components.
+  check: On each route that the main navigation lists or groups under a section, query [aria-current] in it and expect exactly one match, visibly distinct.
+- **UXF-30** `must` `std` Keep navigation in the same place and order on every screen.
   values: utility items (account, notifications, settings, help) grouped apart, typically top right on desktop WCAG 3.2.3 (AA): navigation repeated across pages keeps the same relative order.
   why: Stable placement lets users reach for navigation without looking for it.
   check: Compare nav DOM order and position across five routes including one deep page. They must match.
@@ -62,8 +62,8 @@ Structure follows what users do, and navigation always shows where they are.
   check: Check search is present at 375px wide. Search a nonsense string and confirm the page offers a next step.
   unless: Search does not replace clear structure. Fix the navigation as well.
 - **UXF-74** `must` `std` Keep tab bars fixed: never add, remove, reorder, hide or disable a tab, and explain unavailable content inside it.
-  values: icon and one-word title on every tab; badge a tab only for an unread count
-  why: People learn tabs by position, so a tab that vanishes or greys out breaks their map of the app.
+  values: icon and title on every tab, one word whenever possible; badge a tab only for critical new or updated information
+  why: A tab that vanishes or greys out makes the app appear unstable and unpredictable.
   check: Render the tab bar signed out, with empty data and with a restricted role. The same tabs appear in the same order, none disabled.
   unless: Customisation the user chooses, which Apple HIG supports on iPad. The rule comes from native tab bars.
 - **UXF-75** `should` `std` Use tab bars for navigation only, segmented controls to switch or filter the current view, and toolbars for actions.

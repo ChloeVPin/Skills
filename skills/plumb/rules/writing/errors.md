@@ -15,7 +15,7 @@ An error message decides whether the user recovers or leaves.
   why: Blame and forced cheer add frustration, and a code is a diagnosis the user cannot act on.
   check: Search error strings for 'Oops', '!', blame phrasing (user-directed fault) and bare error codes inside the message. Each failure is a violation; a support code may appear only after the message, in its own small-text slot.
 - **WRI-25** `must` `research` Tell the user what happened to their work, and keep everything they entered.
-  why: Fear of lost work is the first question after any failure.
+  why: Kept entries let people see what went wrong, edit their answer and avoid typing it again.
   check: Trigger each error; form fields still hold the entered values.
 - **WRI-26** `should` `research` Show each error beside the field or control that caused it.
   values: GOV.UK adds an error summary at the top of the page that repeats each message.

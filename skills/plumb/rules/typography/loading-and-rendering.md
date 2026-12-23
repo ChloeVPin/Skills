@@ -16,7 +16,7 @@ A font that loads late, shifts the layout or silently fails undoes every other c
 - **TYP-63** `must` `consensus` Verify in the rendered page that the intended font loaded.
   values: Automation: CDP CSS.getPlatformFontsForNode returns the face that painted each node.
   why: A failed font request silently turns the whole design into its fallback.
-  check: document.fonts.check('1em "Family Name"') returns true; the DevTools Rendered Fonts panel names the intended family. Verify before judging any screenshot; the first name in font-family proves nothing.
+  check: The DevTools Rendered Fonts panel names the intended family. Verify before judging any screenshot; the first name in font-family proves nothing.
 - **TYP-64** `consider` `consensus` Choose a variable font when using several weights or custom axes, and static files for one or two weights.
   values: CSS font-weight accepts any number from 1 to 1000, such as 450 or 550; a variable font renders the part of that range its wght axis covers.
   why: A variable file is not automatically smaller, but it removes weight-swap jumps and allows in-between weights.

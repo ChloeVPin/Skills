@@ -2,7 +2,7 @@
 Marketing and first-run surfaces may spend more on motion, within a fixed budget and with content that survives without it.
 
 - **MOT-65** `must` `consensus` Make every page complete and readable in its first frame with no script or animation running.
-  values: Hide to-be-revealed content only under a class that script sets (html.js [data-reveal]). Safety timeout 700ms, then show. The pre-hide rule must be synchronous CSS scoped to the script class and to prefers-reduced-motion: no-preference, so content never shows and then replays.
+  values: Hide to-be-revealed content only under a class that script sets (html.js [data-reveal]). After a safety timeout, show it anyway. The pre-hide rule must be synchronous CSS scoped to the script class and to prefers-reduced-motion: no-preference, so content never shows and then replays.
   why: Content hidden until a script reveals it stays hidden when the script fails, loads late or never fires.
   check: Load with JavaScript disabled and with animations disabled; scroll the full page and screenshot. No text or media at opacity 0.
 - **MOT-66** `should` `consensus` Give a marketing page one authored motion moment, two on a long page, and leave the rest still.
@@ -29,7 +29,7 @@ Marketing and first-run surfaces may spend more on motion, within a fixed budget
 - **MOT-71** `must` `consensus` Stop looping and continuous animations when off screen, when the tab is hidden and on unmount.
   values: IntersectionObserver to pause; visibilitychange to pause; kill or revert on teardown. Never let two systems animate the same property of one element.
   why: A loop nobody can see still costs battery and main-thread time, and leaked timelines pile up across navigations.
-  check: Scroll the loop out of view and check the performance panel for continuing frames; navigate away and back, then count running animations with document.getAnimations().
+  check: Scroll the loop out of view and check the performance panel for continuing frames; navigate away and back, then count running animations with document.getAnimations(), which does not list requestAnimationFrame loops: check those in the performance panel.
 - **MOT-72** `consider` `consensus` Open a looping demo on a finished frame, hold the payoff about 2 seconds, and hide the reset.
   values: Loop 10-16s in 3-5 beats (card-sized loops 2.5-4s). Payoff hold ~2s; nothing still for more than 3s; next cycle starts within ~1s. Reset while hidden or by a visible cause such as undo. Poster frame: the payoff beat. Re-animate only the last step each cycle (under 0.8s). Review by watching 10-15s of uninterrupted repetition at real size and checking the wrap.
   why: A demo must read as a still for anyone who glances at it, and a visible rewind breaks the story.
@@ -86,6 +86,6 @@ Marketing and first-run surfaces may spend more on motion, within a fixed budget
   check: Render the frames at t = 0 and t = loop length and diff them; they must be identical. Grep the render path for Math.random.
 - **MOT-117** `must` `std` Give anything that moves on its own for more than 5 seconds beside other content a visible pause control.
   values: Carousels and marquees also stop on hover and focus. The control is a real button, outside the moving track. Pausing only while hovered or focused does not count as the mechanism. Motion started by hover, focus or scrolling into view counts as starting automatically.
-  why: WCAG 2.2.2 requires it at Level A, and continuous motion beside text prevents some users from reading at all.
+  why: WCAG 2.2.2 requires a way to pause, stop or hide it at Level A, so that it does not distract people using the page.
   check: Time each autonomous animation; anything over 5s needs a reachable pause button that stops it in place.
   unless: Motion essential to the activity, and a loader that is the only content on screen.

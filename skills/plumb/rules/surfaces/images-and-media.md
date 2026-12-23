@@ -8,9 +8,9 @@ Every image renders, is framed on purpose and keeps a clean edge.
   unless: Transparent artwork such as logos and illustrations.
 - **SUR-59** `must` `consensus` Ship no image with an empty, placeholder or unverified src.
   values: use supplied assets as delivered, stored in the project; no temporary asset URLs; record source and licence for found images
-  why: A failed image shows as a broken box, the most visible defect a page can have.
+  why: A failed image shows as a broken box.
   check: Request every image URL and expect 200; grep src="" and placeholder hosts.
-- **SUR-60** `must` `std` Give every media element an aspect ratio, object-fit, alt text and a load-failure fallback.
+- **SUR-60** `should` `practice` Give every media element an aspect ratio, object-fit, a text alternative and a load-failure fallback.
   values: aspect-ratio or width and height attributes; object-fit: cover; avatars fall back to initials on error; initials on a colour hashed from the record id
   why: Unspecified media causes layout shift, distortion and inaccessible content.
   check: Block image requests and reload; layout holds and fallbacks appear. Feed each slot a 4000x200 image, a 200x4000 image, a 3 second delay and a 404.

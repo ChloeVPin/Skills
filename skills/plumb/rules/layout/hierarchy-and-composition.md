@@ -3,8 +3,9 @@ A layout succeeds when the eye lands on the main thing first and can find the re
 
 - **LAY-26** `must` `research` Give each view one focal element and one primary action, and make everything else visibly quieter.
   values: One filled button per view; other actions outlined, ghost or text
-  why: Emphasis works only by contrast, so two highlighted things cancel each other.
+  why: A second main action reduces the impact of both and makes it harder to know what to do next.
   check: Count filled primary buttons and highlighted cards per view; more than one of either fails.
+  unless: Native Apple apps, where Apple allows up to two prominent buttons per view.
 - **LAY-27** `should` `practice` Blur a screenshot and confirm the primary element, the secondary element and the groups still stand out in order.
   values: filter: blur(8px) on the page root, or squint at arm's length
   why: Hierarchy that depends on reading the words is no visual hierarchy.

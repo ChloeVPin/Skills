@@ -34,7 +34,7 @@ Consequential choices stay honest, symmetric and reversible, and every interrupt
 - **UXF-101** `must` `std` Give each notification an honest urgency level, and reserve time-sensitive delivery for events now or within an hour.
   values: passive: read at leisure; active: the default; time-sensitive: breaks through focus modes, now or within 1 hour; critical: health and safety only, needs an entitlement; marketing never uses time-sensitive and needs explicit opt-in
   why: Inflated urgency trains people to mute every notification from the product.
-  check: List notification types with their level. Any promotional or digest message above passive fails.
+  check: List notification types with their level. Any time-sensitive message that is promotional, or not about something happening now or within an hour, fails.
 - **UXF-102** `should` `std` Use a badge only for an unread count, clear it when the items are opened, and keep another route to the content.
   why: Other numbers on a badge erode its meaning, and people can switch badges off.
   check: Open all unread items and confirm the badge clears. Confirm the same items are reachable with badges disabled.

@@ -3,8 +3,8 @@ Most motion decisions are made before any value is chosen: whether this element 
 
 - **MOT-01** `must` `research` State the job of each animation from a fixed list before building it, and delete any animation that has no job.
   values: Valid jobs: acknowledge an input, show a state change, keep spatial continuity, direct attention to one thing, explain (onboarding, marketing). Decoration qualifies only on rare moments. Motion never carries information alone: the end state must also read from static appearance.
-  why: Motion without a job costs the user time on every viewing and teaches them to ignore movement.
-  check: List every transition, animation and motion-library call in the diff; each needs a one-line purpose. Then hide each one in turn: if no information is lost, remove it.
+  why: Motion without a job costs the user time on every viewing.
+  check: List every transition, animation and motion-library call in the diff; each needs a one-line purpose.
 - **MOT-02** `must` `consensus` Set the amount of motion by how often the user triggers the element, and give actions used 100+ times a day none.
   values: 100+/day (shortcuts, command palette, typing, list navigation): none. Tens/day (hover, row state): colour or opacity only, <= 150ms. Occasional (modal, drawer, toast): standard recipes. Rare or first-run (onboarding, success): expressive motion allowed. Bands: above 100/day none; 10-100/day functional motion only; under 10/day may add one expressive touch. A constantly seen animation is removed, never just shortened.
   why: An animation that pleases once becomes a delay on the hundredth repeat.

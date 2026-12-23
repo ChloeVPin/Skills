@@ -6,26 +6,26 @@ Spacing is the first grouping tool, so every value comes from one scale and ever
   why: Off-scale values such as 13px or 17px add up to visible inconsistency and make spacing choices impossible to repeat.
   check: Grep margin, padding, gap and inset declarations for px values outside the scale; grep utility classes for arbitrary values such as p-[13px].
   unless: Optical corrections of 1 to 2px (see LAY-23) and hairline borders.
-- **LAY-02** `must` `research` Make the gap between groups at least twice the gap inside a group.
+- **LAY-02** `should` `practice` Make the gap between groups at least twice the gap inside a group.
   values: 8px inside a group, 16 to 24px between groups, 32 to 48px between sections
   why: Readers judge relatedness by the ratio of distances, so equal gaps hide the structure.
   check: In the rendered page, measure the gap inside a group and the gap to the next group; the ratio must be 2 or more.
 - **LAY-03** `must` `research` Give every heading more space above it than below it.
-  values: Example: margin-top 48px, margin-bottom 16px; the space above is at least twice the space below; heading to its lead line 16 to 24px
+  values: Example: margin-top 48px, margin-bottom 16px; heading to its lead line 16 to 24px
   why: A heading with equal space on both sides floats between sections and attaches to neither.
-  check: Compare computed margin-top and margin-bottom of each h2 to h4, including the gap contributed by the parent. Fail a heading whose space above is under 0.75 times the space below.
+  check: Compare computed margin-top and margin-bottom of each h2 to h4, including the gap contributed by the parent. Fail a heading whose space above is not larger than the space below.
   unless: The first heading in a container, which needs no top margin.
 - **LAY-04** `must` `research` Place each label closer to its own field than to the previous field.
-  values: label to input 4 to 8px; input to hint 2 to 4px; field to next field 16 to 24px
+  values: label to input 4 to 8px; field to next field 16 to 24px
   why: With equal gaps a reader cannot tell which field a label describes.
-  check: Measure label-to-input and input-to-next-label distances in a rendered form; the second must be at least double the first.
+  check: Measure label-to-input and input-to-next-label distances in a rendered form; the second must be larger.
 - **LAY-05** `should` `consensus` Vary section spacing by how closely the sections relate, using two or three steps of the scale.
   values: Example: 32px between related blocks, 64px between sections, 96px before a change of subject. Marketing pages at 1440px: 96 to 176px, 64px where the background changes
   why: One padding value on every section gives all content the same weight and reads as a template.
   check: List the vertical padding of every top-level section; flag the page if all values are identical.
   unless: Lists of true peers, which keep identical spacing (LAY-06).
-- **LAY-06** `must` `consensus` Give repeated items identical size, padding, gap and internal order.
-  values: Cards: media, title, description, action. Fields: label, input, hint, error.
+- **LAY-06** `should` `practice` Give repeated items identical size, padding, gap and internal order.
+  values: Cards: media, title, description, action.
   why: Any variation between peers is read as a difference in meaning or as a mistake.
   check: Compare computed padding and gap across all instances of one card or row component; all must match.
 - **LAY-07** `should` `consensus` Group with space first, a background tint second and a divider line last.
@@ -33,10 +33,10 @@ Spacing is the first grouping tool, so every value comes from one scale and ever
   why: Space groups content at no visual cost, while each line or box adds weight the reader must parse.
   check: Count border and hr elements between siblings; for each, test whether a larger gap alone keeps the grouping clear.
   unless: Dense tables and lists where extra space would cost too many rows.
-- **LAY-08** `must` `consensus` Keep text at least 12px from the edge of any card, panel, row or window.
-  values: 12px minimum, under 8px is a defect; card padding 16 to 24px; list row padding 12px, 8px when dense
+- **LAY-08** `must` `consensus` Keep text at least 8px from the edge of any card, panel, row or window.
+  values: card padding 16 to 24px; list row padding 12px, 8px when dense
   why: Words that touch a boundary look clipped and are harder to read.
-  check: Inspect computed padding of every bordered or filled container that holds text; fail anything under 8px.
+  check: Inspect computed padding of every card, panel, row and window that holds text; fail anything under 8px.
 - **LAY-09** `should` `practice` Use the same padding on all four sides of a container.
   values: Measure to the visible edge of the content, such as an avatar or button, instead of to its text
   why: Unequal insets with no cause read as a miss, most often a cramped bottom edge under a comfortable top.

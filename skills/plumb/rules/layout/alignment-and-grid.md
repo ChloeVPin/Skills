@@ -6,8 +6,8 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   why: An element that lines up with nothing reads as a mistake even when it is mathematically centred.
   check: Draw vertical guides at each distinct left edge in a screenshot; a column should produce one or two guides.
   unless: A deliberate break that marks a new section or level, made with a full indent step.
-- **LAY-15** `must` `consensus` Align two neighbouring edges exactly or separate them by at least 8px.
-  values: 0px or 8px and more; 1 to 3px offsets are defects
+- **LAY-15** `must` `consensus` Align two neighbouring edges exactly or separate them clearly, never by 1 to 3px.
+  values: 1 to 3px offsets are defects
   why: Edges that sit 1 to 3px apart look like a failed attempt at alignment.
   check: Compare bounding-box x and y positions of adjacent elements; flag differences of 1 to 3px. Measure in the rendered page at device scale factor 2; do not reason from the CSS.
   unless: Intended optical corrections (LAY-23).
@@ -31,17 +31,17 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   why: Crossing an edge by a few pixels, or bleeding to one side only, reads as overflow.
   check: Look for elements whose box crosses the wrapper edge by under 24px or on one side only.
 - **LAY-20** `should` `research` Cap running text at 55 to 75 characters per line and give tables and charts the full width.
-  values: max-width: 65ch on text blocks; about 6 or 7 of 12 columns; tables span all 12
+  values: max-width: 55ch on text blocks; about 6 or 7 of 12 columns; tables span all 12
   why: Prose needs a short measure to be readable, while data needs width to be compared.
   check: Count characters in a full line of body text at desktop width; inspect max-width on paragraph containers.
 - **LAY-21** `should` `practice` Give every row of a list the same column template, with an empty track for missing content.
   values: grid-template-columns: 32px minmax(0, 1fr) 80px 24px on every row, or subgrid; status dots hang in the gutter
   why: Fixed tracks keep columns lined up across rows even when one row lacks an icon, badge or value.
   check: Remove an optional cell from one row and confirm the other cells keep their x positions.
-- **LAY-22** `must` `research` End-align numbers in tabular figures, start-align text, and give each header its column's alignment.
-  values: td.num, th.num { text-align: end; font-variant-numeric: tabular-nums }; dates end-aligned; centre only single-glyph columns; identifying column first, actions last; numeric inputs end-aligned
-  why: Numbers aligned on the end edge compare by magnitude, and a header must sit over the values it names.
-  check: Inspect text-align on numeric cells and their headers; fail centred headers over end-aligned values.
+- **LAY-22** `must` `research` Right-align numbers in tabular figures, start-align text, and give each header its column's alignment.
+  values: td.num, th.num { text-align: right; font-variant-numeric: tabular-nums }, in right-to-left pages too; centre only single-glyph columns; identifying column first, actions last
+  why: Numbers aligned on the right edge compare by magnitude, and a header must sit over the values it names.
+  check: Inspect text-align on numeric cells and their headers; fail centred headers over right-aligned values.
 - **LAY-23** `consider` `consensus` Correct optical alignment after geometric alignment, by one or two pixels at most.
   values: Icon side of a text button: 2px less padding (16px and 14px). Play triangle: 2px toward its point. Tracked text: remove trailing letter-spacing.; Centre an icon on its label's cap height, not the line box.
   why: Icons and triangles carry less visual mass than their boxes, so strict box alignment can look off.

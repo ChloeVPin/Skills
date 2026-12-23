@@ -2,7 +2,7 @@
 Depict the real product, simplified to the story, inside chrome with true proportions.
 
 - **VIS-32** `must` `consensus` Show dashboards, code windows and device mockups only when they depict real product behaviour consistent with the current UI.
-  values: Show product UI in a card as live HTML at true size, cropped by the panel edge: 13px text, 12px meta, nothing under 11px. Each fragment shows what the product works on, such as a diff for code review or an invoice for invoicing.
+  values: Show product UI in a card as live HTML at true size, cropped by the panel edge: 13px text, 12px meta. Each fragment shows what the product works on, such as a diff for code review or an invoice for invoicing.
   why: An invented screen is fake proof, and viewers judge the product by it.
   check: Match every depicted screen to an existing route or feature; labels, layout and data types agree with the shipped UI.
 - **VIS-33** `should` `practice` In a product illustration keep 3 to 7 real strings on the story, and draw the rest as varied-width placeholder bars.

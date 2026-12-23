@@ -41,14 +41,14 @@ Send fewer bytes, in the right order, to the device that asked.
   why: A single import from a large index file can pull hundreds of unused modules into the bundle.
   check: Inspect the bundle analyser for whole icon or component libraries in a route chunk.
   unless: The bundler is confirmed to tree-shake the package.
-- **PRF-70** `must` `std` Put the LCP image in the initial HTML as an img element; never a CSS background or script-inserted image.
+- **PRF-70** `must` `std` Put the LCP image in the initial HTML as an img element; preload it there if it must be a CSS background.
   values: <img src="/hero.webp" fetchpriority="high" width="…" height="…">. Add <link rel="preload" as="image" imagesrcset imagesizes> only when a trace still shows late discovery.
-  why: The preload scanner finds only images in the markup, so anything else waits for CSS or JavaScript.
-  check: View source, with no script run: the LCP image URL appears in an img tag.
-- **PRF-71** `must` `std` Keep the LCP element and content photographs out of opacity-0 entrance animations.
-  values: The hero image and main headline render visible in the first paint. Animate secondary elements instead.
-  why: An element at opacity 0 is not an LCP candidate, so a fade-in delays the metric and leaves empty frames.
-  check: Screenshot the first paint at 390, 768, 1024 and 1440px: the hero image and headline are present in each.
+  why: The preload scanner reads only the markup, so an image named only in CSS or JavaScript is found later.
+  check: View source, with no script run: the LCP image URL appears in an img tag or a preload link.
+- **PRF-71** `must` `std` Keep the LCP element out of opacity-0 entrance animations.
+  values: The hero image and main headline start at full opacity. Animate secondary elements instead.
+  why: An element at opacity 0 is not an LCP candidate, so a fade-in leaves empty frames and can delay the metric or hide the element from it.
+  check: At first paint, read the computed opacity of the hero image, the headline and their ancestors at 390, 768, 1024 and 1440px: 1 in each.
 - **PRF-80** `should` `practice` Replace heavy third-party embeds with a static facade and load the real widget on first interaction.
   values: Video: thumbnail plus play button, swapped for the iframe on click. Chat: a button that loads the widget. Show a loading state at once on that first click.
   why: A video or chat embed can cost more script than the rest of the page for a widget most visitors never use.

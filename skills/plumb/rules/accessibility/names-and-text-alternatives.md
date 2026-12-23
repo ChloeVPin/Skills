@@ -7,7 +7,7 @@ Every control, image and data graphic needs words that a screen reader can speak
   check: For each button or link with no text node, read the computed name in the browser accessibility pane; it must be non-empty.
 - **A11-17** `must` `std` Hide decorative icons and SVGs with aria-hidden, and give meaningful standalone graphics role img plus a label.
   values: WCAG 1.1.1 (A). <svg aria-hidden="true">; <svg role="img" aria-label="Verified account">; illustrations built from HTML take role="img" and aria-label on the wrapper.
-  why: Decorative graphics add noise when announced, and meaningful ones are skipped unless they carry a name.
+  why: Decorative graphics add noise when announced, and meaningful ones can say nothing useful without a name.
   check: Every inline svg has either aria-hidden="true" or role="img" with a label; none has neither.
 - **A11-18** `must` `std` Include the visible label text in the accessible name, and prefer visible text or aria-labelledby over aria-label.
   values: WCAG 2.5.3 (A). Name precedence: aria-labelledby, then aria-label, then native label or content, then title. Start the name with the visible label so voice commands match.
@@ -15,7 +15,7 @@ Every control, image and data graphic needs words that a screen reader can speak
   check: For each control with aria-label, confirm the label string contains the visible text.
 - **A11-19** `must` `std` Give every form field a visible label bound to the control; never use the placeholder as the label.
   values: WCAG 1.3.1 (A), 3.3.2 (A), 4.1.2 (A). <label for="email">Email</label><input id="email">
-  why: Placeholders vanish on input and are often not announced, which leaves the field unidentified.
+  why: Placeholders vanish on input, which leaves the field unidentified.
   check: Each input, select and textarea has a label with matching for/id, or sits inside its label; clicking the label focuses the field.
   unless: A single obvious field such as a search box may use a visually hidden label next to a labelled submit button.
 - **A11-20** `must` `std` Write alt text by purpose: empty for decoration, the meaning for information, the action for linked or button images.
@@ -27,8 +27,8 @@ Every control, image and data graphic needs words that a screen reader can speak
   why: display: none, visibility: hidden and zero size all remove the text from the accessibility tree.
   check: grep the utility class: it uses clip or clip-path with 1px size, and no display: none.
 - **A11-22** `must` `std` Pair every chart with a data table or text alternative and a one-sentence summary of what it shows.
-  values: WCAG 1.1.1 (A). A visible or disclosed table with th scope; word clouds, treemaps and 3D plots are supplements to the table. For an SVG chart: aria-hidden on the svg, a label on the wrapper, and a table that is visible, toggled or visually hidden, never display: none.
-  why: A chart drawn in SVG or canvas is opaque to screen readers and to anyone who cannot parse the encoding.
+  values: WCAG 1.1.1 (A). A visible or disclosed table with th scope; word clouds, treemaps and 3D plots are supplements to the table. For an SVG chart: aria-hidden on the svg, a label on a figure element around it, and a table that is visible, toggled or visually hidden, never display: none.
+  why: A chart holds more than a short label can convey, a canvas exposes none of it to screen readers, and many people find complex images difficult to understand.
   check: Each chart has an adjacent table, details element or linked data view, plus a sentence stating the takeaway.
 - **A11-23** `must` `std` Make interactive charts and maps operable by keyboard, with focusable data points or markers and visible focus.
   values: WCAG 2.1.1 (A). Maps: named region, arrow keys pan, + and - zoom, focusable markers, a text list of features.
@@ -38,7 +38,8 @@ Every control, image and data graphic needs words that a screen reader can speak
 - **A11-24** `must` `std` Caption prerecorded video, provide transcripts for audio, always render controls, and never autoplay sound.
   values: WCAG 1.2.1 (A), 1.2.2 (A), 1.4.2 (A). 1.4.2 (A) applies to audio that plays automatically for more than 3 seconds and asks for a pause, stop or separate volume control; we ban autoplaying sound outright. <video controls><track kind="captions" srclang="en" src="…"></video>; give every meaningful sound cue a visible equivalent.
   why: Deaf users need the words, and unexpected audio drowns out a screen reader.
-  check: Every video with speech has a track of kind captions; grep for autoplay without muted.
+  check: Every video with speech has a track of kind captions or captions in the picture; grep for autoplay without muted.
+  unless: Media that is a clearly labelled alternative for text already on the page needs no captions or transcript.
 - **A11-25** `should` `practice` When splitting text into spans for animation, keep one unsplit accessible copy of the text and hide the fragments.
   values: aria-label with the full string on the parent only when its role takes a name, such as a heading, link or button; on p, div or span, whose roles take none (A11-14), put the full string in a visually hidden copy (A11-21) beside the fragments instead; aria-hidden="true" on each fragment only while that unsplit copy exists. Never split links or inline markup, and keep the text visible without JavaScript. Build the spans by walking text nodes with a TreeWalker; never rewrite innerHTML. Skip script, style and form controls. When text is split into word spans, leave the space between words as a text node; margin or padding never stands in for it, or copied text and find-in-page run the words together (the Neuform demo pages in Meng To's recipes give each word span a right margin in place of the space).
   why: Screen readers announce each span separately, so split headlines are read letter by letter.
@@ -66,13 +67,13 @@ Every control, image and data graphic needs words that a screen reader can speak
 - **A11-101** `must` `std` Render text as real text, never as an image of text.
   values: WCAG 1.4.5 (AA). Style headings, banners and buttons with web fonts and CSS.
   why: Real text scales, reflows, takes user colours and translates, and an image of text does none of these.
-  check: Find img, svg and background images that contain words; each is a logo or has an essential presentation.
-  unless: Logos, and text whose exact presentation is essential or user-customisable.
+  check: Find img, svg and background images that contain words; each is a logo or meets another exception below.
+  unless: Logos, text inside a picture with other significant content such as a screenshot, graph or diagram, and text whose exact presentation is essential or user-customisable.
 - **A11-102** `must` `std` Provide audio description for prerecorded video and captions for live video that has audio.
-  values: WCAG 1.2.5 (AA), 1.2.4 (AA). <track kind="descriptions"> or a described version of the video; live captions through the streaming service.
+  values: WCAG 1.2.5 (AA), 1.2.4 (AA). A described version of the video; live captions through the streaming service.
   why: Blind users miss what is only shown, and deaf users miss what is only said, in live streams as much as recordings.
   check: Play each video with eyes closed, then muted; note any information lost either way.
-  unless: The video is a clearly labelled media alternative for text.
+  unless: No description is needed when the soundtrack already conveys everything important in the picture.
 - **A11-103** `must` `std` Write instructions that name the control, never only its shape, colour, size, position or sound.
   values: WCAG 1.3.3 (A). "Select Continue", never "press the green button on the right" or "wait for the beep".
   why: A reference such as the round button on the right means nothing to a screen reader user or on a reflowed layout.

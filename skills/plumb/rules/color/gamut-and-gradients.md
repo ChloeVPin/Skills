@@ -3,7 +3,7 @@ Keep colours inside what the screen can show, and blend them in a perceptual spa
 
 - **COL-46** `must` `std` Reduce chroma, holding lightness and hue, when a colour falls outside the target gamut.
   values: oklch(0.7 0.35 150) to oklch(0.7 0.19 150); sRGB max C at L 0.5: purple about 0.29, red-orange 0.20, cyan 0.09. CSS Color 4 gamut mapping does the same: constant lightness and hue, reduced chroma in OKLCH.
-  why: Browsers clip out-of-gamut colours, which flattens neighbouring steps into one rendered colour.
+  why: Browsers clip out-of-gamut colours, which can shift the hue and flatten neighbouring steps into one rendered colour.
   check: Test each token with a library inGamut('srgb') call.
 - **COL-47** `should` `practice` Declare the sRGB colour first and the wide-gamut version inside a color-gamut media query.
   values: .accent{color:oklch(0.7 0.19 150)} @media (color-gamut:p3){.accent{color:oklch(0.7 0.26 150)}}; check P3 gradients and near-identical P3 colours on an sRGB display. color-gamut is Baseline since February 2023.

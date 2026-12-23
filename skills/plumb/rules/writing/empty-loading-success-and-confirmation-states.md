@@ -1,10 +1,11 @@
 # Writing: Empty, loading, success and confirmation states
 Each state gets its own short, parallel wording.
 
-- **WRI-27** `must` `std` Write an empty state as what belongs here plus the first action, with one button.
+- **WRI-27** `must` `std` Write an empty state as what belongs here plus the first action, with a button or link for it.
   values: An empty state holds a next step, never information the user needs later.
-  why: A bare 'No data' looks broken and leaves the user without a way forward.
+  why: An unexplained empty screen leaves people wondering whether it is still loading or failed, and without a way forward.
   check: Render every list with zero items; the text names the object and one action is present.
+  unless: The list is empty because the work is done.
 - **WRI-28** `should` `practice` For a filtered or search empty state, name the query and offer a way out.
   why: The user must see that the filter caused the emptiness and how to undo it.
   check: Render a filtered or search empty state with a query that matches nothing: the empty state names the active query or filter and offers a way out (clear the filter, broaden, or a suggested result). An empty state that explains neither is a failure.

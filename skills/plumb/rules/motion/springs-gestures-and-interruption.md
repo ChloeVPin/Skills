@@ -4,8 +4,8 @@ Motion the user drives directly must follow the hand, keep its velocity and chan
 - **MOT-46** `must` `std` Never block input while an animation runs; every user-triggered animation must accept a new input mid-flight.
   why: Users act faster than animations finish, and a UI that ignores them during a transition feels broken.
   check: Click open then close within 100ms; press Escape mid-entrance; grab a closing sheet. Each input takes effect immediately.
-- **MOT-47** `must` `consensus` On interruption, start the new animation from the element's current on-screen value and velocity.
-  values: CSS transitions retarget from the current value but restart at zero velocity; springs retarget and keep velocity. With WAAPI or manual tweens, read the computed transform first and stop running animations before starting the next. A drag that starts mid-animation cancels the running animation and starts from the on-screen position.
+- **MOT-47** `must` `consensus` On interruption, start the new animation from the element's current on-screen value and, with a spring, its velocity.
+  values: CSS transitions retarget from the current value but restart their easing curve, so velocity is not carried over; springs retarget and keep velocity. With WAAPI or manual tweens, read the computed transform first and stop running animations before starting the next. A drag that starts mid-animation cancels the running animation and starts from the on-screen position.
   why: Restarting from the logical start or end state produces a visible jump.
   check: Reverse a toggle, accordion and drawer at the midpoint at 0.1x; position must be continuous across the reversal frame. Trigger twice within 100ms: no jump and no queued replay.
 - **MOT-48** `must` `std` Set final state in code directly, and never rely on an animation-end event for correctness.
@@ -25,6 +25,7 @@ Motion the user drives directly must follow the hand, keep its velocity and chan
   values: During drag: transition: none; position = pointer - grabOffset. Lifted state: scale 1.03, deeper shadow, applied on press. Smooth only decorative pointer-follow values; functional values such as drag position are never smoothed.
   why: Any smoothing or lag during the drag breaks the sense that the user is holding the object.
   check: Drag fast in small circles at 0.25x; the same point of the element stays under the pointer on every frame.
+  unless: Past a boundary, where MOT-54 adds resistance, and across the axis a drag locks (INT-26).
 - **MOT-52** `must` `consensus` Pass the pointer's release velocity into the settling spring.
   values: animate(el, { x: 0 }, { type: "spring", velocity: releaseVelocity }). APIs that want relative velocity: v / (target - current).
   why: Without the handoff the element stops for a frame at release and then starts again at a different speed.

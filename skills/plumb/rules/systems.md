@@ -13,7 +13,7 @@ Sections. Open only the ones the task touches.
 
 | File | Covers | Rules | Must |
 |---|---|---|---|
-| `rules/systems/token-structure.md` | Token structure: Tokens are the contract between design and code, so their layers, names and source must be unambiguous. | 36 | 14 |
+| `rules/systems/token-structure.md` | Token structure: Tokens are the contract between design and code, so their layers, names and source must be unambiguous. | 36 | 13 |
 | `rules/systems/theming.md` | Theming: A theme is a remapping of semantic tokens, applied before paint and checked in every mode. | 11 | 3 |
 | `rules/systems/components.md` | Components: Components carry the system's decisions, so there is one of each, with a small typed surface. | 26 | 2 |
 | `rules/systems/changing-the-system.md` | Changing the system: A shared component has many consumers, so each change states its type, proves it and leaves a path forward. | 10 | 1 |

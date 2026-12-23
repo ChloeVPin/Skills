@@ -2,8 +2,8 @@
 How surfaces appear, disappear and change size, with one recipe per surface type.
 
 - **MOT-22** `must` `consensus` Never start an entrance from scale(0); start from scale 0.95-0.98 with opacity 0.
-  values: Tooltip, dropdown, popover: from 0.95-0.97. Modal, panel: from 0.96-0.98, exit to 0.98-0.99. Icons are the exception (MOT-38). By surface: modal 0.96, dropdown 0.97, tooltip 0.98; exits end at 0.99.
-  why: Nothing in the physical world grows from a point, and a large scale range makes the surface lunge at the user.
+  values: Tooltip, dropdown, popover: from 0.95-0.97. Modal, panel: from 0.96-0.98, exit to 0.98-0.99. Icons are the exception (MOT-38).
+  why: A large scale range makes the surface lunge at the user.
   check: Grep for scale(0), scale: 0, scale-0 and scale values below 0.9 in initial, from and @starting-style states.
 - **MOT-23** `should` `consensus` Pair entrance opacity with a small scale or translate so the surface arrives from somewhere.
   values: scale from 0.95-0.98, or translate 8px toward the resting position, plus opacity 0 to 1.
@@ -13,7 +13,7 @@ How surfaces appear, disappear and change size, with one recipe per surface type
 - **MOT-24** `must` `consensus` Set transform-origin on popovers, dropdowns, menus and tooltips to the trigger; keep modals centred.
   values: transform-origin: var(--transform-origin) (Base UI); var(--radix-popover-content-transform-origin) and siblings (Radix). Manual: top left for a dropdown under a left-aligned button. Modals: center. Derive origin and slide direction from the resolved side after collision flipping, not the requested side.
   why: Scaling from the centre makes an anchored popup appear to grow out of empty space instead of its trigger.
-  check: Inspect computed transform-origin on each open popup; it must not be 50% 50%. Force a flip to the opposite side and confirm the origin follows. Force the popup to flip at a viewport edge; origin and slide direction must flip with it.
+  check: Inspect computed transform-origin on each open popup; it must not be half the width and half the height (the computed value is in px). Force a flip to the opposite side and confirm the origin follows. Force the popup to flip at a viewport edge; origin and slide direction must flip with it.
 - **MOT-25** `should` `consensus` Move elements only far enough to show direction: 4-16px for UI, the element's own size for edge sheets.
   values: Text swap 4px. Menus and tooltips 6-8px. Popovers and cards 8-16px. Section entrances 12-24px. Sheets, drawers, toasts: translateY(100%) or translateX(100%), never a pixel guess. Treat any UI travel above about 40px as sluggish and pull it toward 8px. Hover lift above 20px looks flimsy.
   why: Long travel takes attention and time without adding information about where the element came from.
@@ -46,7 +46,7 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   check: Grep @keyframes used by toasts, toggles, drawers, menus and accordions; toggle each rapidly and watch for a jump to the start.
 - **MOT-32** `must` `consensus` Put an entrance keyframe's hidden state in the from keyframe with fill-mode both, never in the base rule.
   values: @keyframes fade-in { from { opacity: 0 } } .item { animation: fade-in 300ms ease-out both; animation-delay: var(--delay, 0ms) }
-  why: If the hidden state lives in the base rule, a failed or delayed animation leaves the element invisible.
+  why: If the hidden state lives in the base rule, a failed animation leaves the element invisible.
   check: Grep base rules for opacity: 0 or visibility: hidden paired with animation; disable animations in devtools and confirm content shows.
 - **MOT-33** `consider` `std` Use @starting-style for mount entrances and transition-behavior: allow-discrete for elements toggled from display: none.
   values: @starting-style { opacity: 0; transform: scale(0.96) } transition-property: opacity, transform, display, overlay; transition-behavior: allow-discrete. Fallback: set a data-mounted attribute after first paint. Nest @starting-style inside the open selector, or place it after that rule if top-level. Put allow-discrete on display and overlay inside the transition shorthand, or declare transition-behavior after the shorthand. Support: @starting-style is Baseline since August 2024; MDN lists transition-behavior as limited availability; overlay shipped in Chrome 117.
@@ -93,7 +93,7 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   check: Grep startViewTransition; each call site must be a route change or a one-shot layout change, never a toggle or drag handler.
 - **MOT-85** `must` `consensus` Fetch data and decode images before starting a view transition or shared-element morph.
   values: await img.decode() and data, then startViewTransition. Prefetch the destination route. Chromium skips navigation transitions that take over 4s. Late content gets its own reveal.
-  why: The new snapshot is captured at commit, so late content pops in after the morph or cancels it.
+  why: The new view is live, so late content pops in during or after the morph.
   check: Throttle the network to slow 3G and run the transition; the destination element must be present in the first new frame.
 - **MOT-86** `should` `practice` Set pointer-events: none on ::view-transition, and move focus to the new content after the transition finishes.
   values: ::view-transition { pointer-events: none } await transition.finished; then focus the new heading or region. Keep the transition short.

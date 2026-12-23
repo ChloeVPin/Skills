@@ -6,10 +6,10 @@ Floating surfaces and shortcuts must behave the same for keyboard, pointer and t
   why: Otherwise typing triggers actions, and Ctrl+K also fires a plain K shortcut.
   check: Type the shortcut letters into a text field and confirm nothing fires; press Ctrl+K and confirm the K action does not run.
 - **INT-64** `must` `std` Return focus to the trigger when a menu, popover or dialog closes.
-  values: Store document.activeElement on open; call trigger.focus() on close by selection, Escape or outside click; record the focus target for Escape, Cancel, success, failure and a removed opener; Escape closes only the top layer
+  values: Store document.activeElement on open; call trigger.focus() on close by selection or Escape; record the focus target for Escape, Cancel, success, failure and a removed opener; Escape closes only the top layer
   why: Keyboard users otherwise restart from the top of the page.
   check: Open each overlay from the keyboard, press Escape, and read document.activeElement; it is the trigger.
-  unless: When the trigger was removed, focus the nearest logical element.
+  unless: When the trigger was removed, focus the nearest logical element. When an outside click moved focus to another control, leave it there.
 - **INT-65** `should` `consensus` Delay the first tooltip, then open neighbouring tooltips at once with no animation while one is already showing.
   values: First open delay 300-500ms; zero delay and 0ms transition while warm; put transition-delay on the :hover rule only; warm window about 350ms; no delay on keyboard focus; close a trigger's tooltip while its menu is open
   why: The first delay prevents accidental tooltips, and after that it only slows someone scanning a toolbar.
@@ -22,10 +22,10 @@ Floating surfaces and shortcuts must behave the same for keyboard, pointer and t
   values: Prefer inline editing or a partial-height sheet; consider a full-screen modal for viewing media or for a complex multistep task such as marking up a document or editing a photo (Apple HIG); the modal contains everything needed to finish; a title on every modal; one path through any subviews, with no control inside that looks like or sits where the dismiss button does (Apple HIG); close one modal before presenting another (UXF-81), except an alert, which may appear above an open modal, never more than one at a time (Apple HIG); APG: Escape closes, and a visible close button in the Tab sequence is strongly recommended
   why: A modal hides context and adds dismissal work, so it must be justified by the task.
   check: For each dialog, check whether the task could be done inline; press Escape and find a visible close or cancel control. Inside each modal, no other button looks like or sits in the place of its close control, and no action opens a second modal except a single alert.
-- **INT-68** `must` `std` Make sliders fully keyboard operable and let the value be typed exactly.
-  values: Arrow: one step; Home/End: bounds; Page Up/Down: a larger step, optional in APG (ten steps is our default); Shift+Arrow for ten steps is a common extra outside APG; typed entry: Enter commits, Escape cancels; set aria-valuenow, aria-valuemin and aria-valuemax
-  why: Dragging finds a region, while keys and typing land a precise value and serve users who cannot drag.
-  check: Focus each slider and press Arrow, Page Up, Home and End; the value and aria-valuenow change each time.
+- **INT-68** `must` `std` Make sliders fully keyboard operable.
+  values: Arrow: one step; Home/End: bounds; Page Up/Down: a larger step, optional in APG (ten steps is our default); Shift+Arrow for ten steps is a common extra outside APG; optional typed entry: Enter commits, Escape cancels; set aria-valuenow, aria-valuemin and aria-valuemax
+  why: Dragging finds a region, while keys land a precise value and serve users who cannot drag.
+  check: Focus each slider and press Arrow, Home and End; the value and aria-valuenow change each time.
   unless: Native input type="range" already handles the keys.
 - **INT-69** `should` `practice` Show that a scroll container has more content with a fade, a visible scrollbar, or a partly visible next item.
   values: mask-image fade on the scroll edge; or size carousel items so the next one is cut off; we never put scrollbar-width: none or ::-webkit-scrollbar { display: none } on html, body, a universal selector or the main content scroller, because the page's scrollbar is the reader's position indicator and drag handle (PRO-82 tests scrollbar drag); hide a scrollbar only on a secondary strip, such as a carousel, that keeps another overflow cue and a keyboard or button way to scroll; Meng To's demos do the opposite: company-logos hides every scrollbar with a universal selector, and horizontal-scroll-scenes hides the document's
@@ -55,7 +55,7 @@ Floating surfaces and shortcuts must behave the same for keyboard, pointer and t
   check: List every alert and modal confirmation; each must demand a decision the user cannot make inline. No warning appears in a popover.
 - **INT-111** `must` `std` Limit tooltips to a short, non-interactive label that also opens on focus, stays open while hovered, and closes on Escape.
   values: role="tooltip" with aria-describedby, omitted when it repeats aria-label; no auto-close timer; no links or buttons inside, use a popover; never the only copy of needed information; WCAG 1.4.13 (AA): dismissible without moving pointer or focus, hoverable, and persistent
-  why: Hover-only, self-closing or essential tooltip content fails WCAG 1.4.13 and never reaches touch users.
+  why: Self-closing tooltip content fails WCAG 1.4.13, and hover-only content does not normally reach touch users.
   check: Tab to each tooltip trigger and confirm it opens; move the pointer onto the bubble and confirm it stays; press Escape.
   unless: Full text of a truncated value may appear in a tooltip, since the value is also in the cell.
 - **INT-112** `should` `std` Place initial focus on purpose when an overlay opens: a menu's first item or search field, a long dialog's heading.
@@ -87,7 +87,7 @@ Floating surfaces and shortcuts must behave the same for keyboard, pointer and t
 - **INT-127** `must` `std` Build every show-and-hide section on a button with aria-expanded that toggles on Enter and Space.
   values: <button aria-expanded="false" aria-controls="panel">; set true while the content shows; or the native details and summary elements
   why: A real button is focusable, announces its state and responds to both keys with no extra script.
-  check: Tab to each expander, press Enter and Space; the panel toggles and aria-expanded flips.
+  check: Tab to each expander, press Enter and Space; the panel toggles and aria-expanded, or open on a details element, flips.
 - **INT-128** `should` `std` Open popovers from a button with popovertarget, so the browser handles toggling, Escape, focus return and aria-expanded.
   values: <button popovertarget="menu">; popovertargetaction="show|hide|toggle" (default toggle); the popover follows the button in Tab order; showPopover({ source }) sets focus order but not the ARIA relationship
   why: The declarative link gives correct keyboard and screen reader behaviour that script-opened popovers must rebuild by hand.

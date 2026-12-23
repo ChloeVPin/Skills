@@ -62,7 +62,7 @@ An agent builds from what it can load and paste, so the system's answers live in
   why: A guidance file at the library's own repository root never reaches an agent working in a consuming project.
   check: Unpack the published package and confirm the guidance file and doc comments are present.
 - **SYS-67** `must` `consensus` Tell agents what to do when the system has no answer: record the gap and stop, never improvise.
-  values: A gaps file or issue label; a catalogue entry with status missing and a linked issue; mark the unknown as TBD, or build a declared stand-in from existing parts; never invent a token name
+  values: A gaps file or issue label; a catalogue entry with status missing and a linked issue; mark the unknown as TBD; never invent a token name
   why: Most systems say what to use and leave the missing case open, which is where agents invent.
   check: The root agent file contains the gap instruction and names where gaps are logged.
 - **SYS-68** `consider` `practice` State in DESIGN.md which source wins when two rules conflict.

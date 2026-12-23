@@ -9,6 +9,7 @@ Content must arrive at its final size and position, so nothing moves under the u
   values: CLS <= 0.1. min-height or aspect-ratio: 16 / 9 on the container; late banners overlay or take a pre-reserved slot. Size ad and embed placeholders to a realistic minimum for the final content, and check them with long translations and at narrow widths.
   why: Late content that pushes the page down causes misclicks and lost reading position.
   check: Record a throttled load and watch for jumps; read layout-shift entries from a PerformanceObserver.
+  unless: The user's own action inserts the content, such as pressing Refresh, and the shift comes right after it.
 - **PRF-21** `should` `practice` Fix layout shift by making the final size known up front; never hide, fade or delay content to mask it.
   values: Reserved space, explicit dimensions, matched fallback font metrics, tabular numbers, same-size skeletons.
   why: Masking keeps the shift, adds waiting, and often leaves the metric unchanged.

@@ -42,7 +42,7 @@ Tell the truth about what is happening, where the user is looking, without movin
   check: List every confirm dialog and check whether the action could be undone instead.
   unless: Payments, sends and permanent deletion keep a confirmation.
 - **INT-58** `must` `research` In a confirmation for an irreversible action, state exactly what will be lost and label the button with the action.
-  values: "Delete 5 files"; for accounts, workspaces and repositories require typing the object name to enable the button; use role="alertdialog"; hold-to-confirm: a fill advances during the hold and retracts in about 140ms on early release
+  values: "Delete 5 files"; for accounts, workspaces and repositories require typing the object name to enable the button; use role="alertdialog"; hold-to-confirm: a fill advances during the hold and retracts on early release
   why: A vague prompt gets approved without reading, and a specific one makes the cost visible.
   check: Grep for "Are you sure" and for confirm buttons labelled OK or Yes.
 - **INT-59** `must` `consensus` Keep errors, and toasts that carry an action, visible until dismissed; auto-dismiss only plain confirmations, after at least 5 seconds.

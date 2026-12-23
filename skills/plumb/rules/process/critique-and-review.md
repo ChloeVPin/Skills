@@ -17,7 +17,7 @@ How to examine work, what a finding must contain, and how to reach a verdict.
   unless: No browser is available: ask for screenshots, or label every finding as source only.
 - **PRO-43** `must` `consensus` Capture each key view at phone, tablet and desktop widths, in every reachable state and theme.
   values: 375, 768 and 1280 wide, plus 320 for overflow and one width either side of each breakpoint the change touches. States: hover, keyboard focus, active, disabled, open overlays, loading, empty, error, success, long content. Reach focus with Tab, hover with a real pointer, themes through the app's own switch. Test 1px below each project breakpoint. Use the same window size on every run.
-  why: Most defects live in states and widths the author never looked at.
+  why: Defects live in states and widths the author never looked at.
   check: The capture folder holds a file per page, state and viewport, named so (page-state-width.png).
 - **PRO-44** `should` `consensus` Look at the whole screen first, then review in a fixed order with function ahead of polish.
   values: Order: task and accessibility, layout, copy, typography, colour, surface polish, motion. Read at two scales: whole screen for what catches the eye, actual size for wraps and alignment.
@@ -32,7 +32,7 @@ How to examine work, what a finding must contain, and how to reach a verdict.
   why: A shared scale lets findings from different domains be compared and decides what ships.
   check: Every finding carries exactly one of P0 to P3.
 - **PRO-47** `must` `consensus` Rate a fixed list of symptoms as P1 or higher on sight and never drop them for a finding cap.
-  values: No accessible name; no visible focus; pointer-only path; motion ignoring reduced-motion; clipping at 320px or 200% zoom; failing text contrast; colour-only meaning; destructive action without confirm or undo; truncation with no route to the full value; error without recovery; semantic colour used against its meaning. Also: real text unreadable at target size; a hero that still looks like placeholder art; no identifiable primary action within 3 seconds. WCAG 2.2 A or AA covers names (4.1.2), keyboard (2.1.1), focus (2.4.7), reflow at 320px (1.4.10), 200% text (1.4.4), contrast (1.4.3) and colour-only meaning (1.4.1). Reduced-motion support is 2.3.3 at AAA, rated P1 here by house policy. The last three items are judgement calls.
+  values: No accessible name; no visible focus; pointer-only path; motion ignoring reduced-motion; clipping at 320px or 200% zoom; failing text contrast; colour-only meaning; destructive action without confirm or undo; truncation with no route to the full value; error without recovery; semantic colour used against its meaning. Also: real text unreadable at target size; no identifiable primary action. WCAG 2.2 A or AA covers names (4.1.2), keyboard (2.1.1), focus (2.4.7), reflow at 320px (1.4.10), 200% text (1.4.4), contrast (1.4.3) and colour-only meaning (1.4.1). Reduced-motion support is 2.3.3 at AAA, rated P1 here by house policy. The last two items are judgement calls.
   why: These failures block real users whatever the rest of the page looks like.
   check: Each listed symptom found in scope appears in the report at P0 or P1.
 - **PRO-48** `must` `consensus` Sort each issue as bug, intent mismatch or taste, and never mark taste as blocking.

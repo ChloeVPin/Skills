@@ -22,7 +22,7 @@ A shared component has many consumers, so each change states its type, proves it
   why: Removing something without a path strands consumers and leads them to fork.
   check: Every @deprecated tag names a replacement and a removal version.
 - **SYS-44** `must` `consensus` Edit the source and rerun the generator; never edit generated files by hand.
-  values: CI: run the generator, then git diff --exit-code on its output; a pre-edit hook that refuses generated paths; a file is generated if it has a do-not-edit header, sits in generated/, dist/ or build/, is gitignored, or is written by a package script; generators sort output and add a generated-by header so a second run gives no diff
+  values: CI: run the generator, then git diff --exit-code on its output; a pre-edit hook that refuses generated paths; a file is generated if it has a do-not-edit header, sits in generated/, dist/ or build/, or is written by a package script; generators sort output and add a generated-by header so a second run gives no diff
   why: Hand edits vanish at the next regeneration, and stale output misleads everyone who searches it.
   check: Run the generator locally; the working tree must stay clean.
 - **SYS-45** `should` `practice` Read an existing design system file before regenerating it, and never overwrite it without the owner's approval.

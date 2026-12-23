@@ -94,7 +94,7 @@ Visible or searchable signs of careless work, by topic. Use for a first pass, th
 - A spinner that flashes for a few frames, or one centred in an empty page
 - Animated GIFs, and script tags in head with no defer or async
 - Content that jumps when fonts, images or banners arrive on a throttled load
-- A hero that is a CSS background image, or that starts at opacity 0
+- A hero image named only in CSS, or a hero that starts at opacity 0
 - A requestAnimationFrame loop with no exit, or a window scroll listener driving animation
 
 ## Writing (`rules/writing.md`)
@@ -154,5 +154,5 @@ Visible or searchable signs of careless work, by topic. Use for a first pass, th
 - Stats, testimonials or logos that trace to no source
 - A review with no file:line or selector, no severity and no not-checked list
 - "Build passes" or "no issues found" offered as proof with no capture and no stated scope
-- A product preview built from styled divs, or version strings, clocks and status dots that report nothing
+- Version strings, clocks and status dots that report nothing
 - A verdict that says "close enough", "mostly there" or "pass with notes"

@@ -4,13 +4,13 @@ Correct elements, order and document metadata give assistive technology the same
 - **A11-01** `must` `std` Use the native element that matches the behaviour: button for actions, a with href for navigation, native inputs inside a form.
   values: WCAG 4.1.2 (A), 2.1.1 (A). <button type="button">, <a href>, <details>/<summary>, <dialog> or popover, <select>, <input>
   why: Native elements bring role, focus, keyboard activation and form behaviour that a styled div lacks.
-  check: grep for onClick on div/span, role="button", and <a> without href; each hit needs a native replacement.
+  check: grep for onClick on div/span, role="button", and <a> without href; each hit needs a native replacement, or a custom widget that passes A11-03.
 - **A11-02** `must` `std` Mark up a control that changes the URL as a link and one that changes the page in place as a button.
-  values: WCAG 4.1.2 (A). Appearance is free: a link may look like a button and the reverse.
-  why: Links support open-in-new-tab and middle-click, and screen readers announce where each control leads.
+  values: WCAG 4.1.2 (A).
+  why: Links support open-in-new-tab and middle-click.
   check: grep for buttons whose handler only navigates, and anchors with href="#" or javascript: URLs.
 - **A11-03** `must` `std` Build custom widgets only when no native element fits, then implement the full WAI-ARIA pattern for the role.
-  values: WCAG 4.1.2 (A), 2.1.1 (A). role="button" needs tabindex="0" plus Enter and Space. Overlays also need Escape, focus containment, focus return, outside click and scroll lock. Try select, details, radio group or datalist first. Add Enter and Space key handlers only to non-native elements; a native button already fires click on both keys.
+  values: WCAG 4.1.2 (A), 2.1.1 (A). role="button" needs tabindex="0" plus Enter and Space. Modal dialogs also need Escape, focus containment and focus return. Try select, details or a radio group first. Add Enter and Space key handlers only to non-native elements; a native button already fires click on both keys.
   why: An ARIA role promises a keyboard model, and a role without that behaviour misleads screen reader users.
   check: For each role= attribute, open the matching APG pattern and press every listed key.
   unless: A maintained primitive library already implements the pattern.
@@ -24,7 +24,7 @@ Correct elements, order and document metadata give assistive technology the same
   check: List h1 to h6 in DOM order: exactly one h1 and no jump such as h2 to h4.
   unless: Titles inside an embedded demo or illustration use div so they stay out of the host page outline.
 - **A11-06** `must` `std` Make a skip link the first focusable element whenever navigation or other chrome precedes the main content.
-  values: WCAG 2.4.1 (A) requires a way to bypass blocks repeated across pages. A skip link (technique G1) is one sufficient technique; landmarks (ARIA11) and headings (H69) are others, but only the link serves sighted keyboard users. <a class="skip-link" href="#main">Skip to content</a>; visually hidden until focused, then shown above the fixed header without shifting layout.
+  values: WCAG 2.4.1 (A) requires a way to bypass blocks repeated across pages. A skip link (technique G1) is one sufficient technique; landmarks (ARIA11) and headings (H69) are others. <a class="skip-link" href="#main">Skip to content</a>; visually hidden until focused, then shown above the fixed header without shifting layout.
   why: Keyboard users otherwise tab through the whole header on every page load.
   check: Load the page and press Tab once: a visible skip link appears, and Enter moves focus into main.
   unless: Main content is already the first thing in the DOM.
@@ -55,9 +55,9 @@ Correct elements, order and document metadata give assistive technology the same
   why: The title is the first thing a screen reader announces and the label on tabs and history entries.
   check: Navigate between routes and read document.title after each: it changes and names the current view.
 - **A11-13** `must` `std` Never put aria-hidden on a focusable element or on any ancestor of one; use inert to disable a subtree.
-  values: WCAG 4.1.2 (A), 1.3.1 (A). <div inert> removes the subtree from focus and from the accessibility tree together. Hide off-stage panels, closed drawers and inactive scenes with visibility: hidden or inert; opacity: 0 alone leaves them focusable.
+  values: WCAG 4.1.2 (A). <div inert> removes the subtree from focus and from the accessibility tree together. Hide off-stage panels, closed drawers and inactive scenes with visibility: hidden or inert; opacity: 0 alone leaves them focusable.
   why: A hidden element that still takes focus leaves screen reader users on a control with no name or role.
-  check: document.querySelectorAll('[aria-hidden="true"] :is(a[href],button,input,select,textarea,[tabindex])') returns nothing reachable.
+  check: document.querySelectorAll(':is([aria-hidden="true"], [aria-hidden="true"] *):is(a[href],button,input,select,textarea,[tabindex])') returns nothing reachable.
 - **A11-14** `should` `std` Remove ARIA that adds nothing: labels on generic div or span, roles that repeat the element, and references to missing ids.
   values: Also keep role="menu" for application menus only; site navigation is a list of links inside nav.
   why: Redundant or broken ARIA is ignored at best and overrides correct native semantics at worst.
@@ -83,21 +83,21 @@ Correct elements, order and document metadata give assistive technology the same
   values: SwiftUI: .accessibilityAddTraits(.isButton), .isHeader. UIKit: insert traits by union, since assignment wipes existing ones. Compose: Modifier.clickable(role = Role.Button), semantics { heading() }; contentDescription = null only for decoration beside visible text.
   why: Traits drive how VoiceOver and TalkBack announce an element and let users jump by heading.
   check: Open the VoiceOver rotor or TalkBack reading controls on Headings: every section title is listed.
-- **A11-97** `must` `std` Mark data tables with th for header cells, scope on row and column headers, and a caption.
-  values: WCAG 1.3.1 (A). <th scope="col">, <th scope="row">, <caption>; id and headers attributes for headers that cannot be associated by row or column.
+- **A11-97** `must` `std` Mark data tables with th for header cells, and add scope when a table has both row and column headers.
+  values: WCAG 1.3.1 (A). <th scope="col">, <th scope="row">, <caption> in most situations; id and headers attributes for headers that cannot be associated by row or column.
   why: Screen readers speak the matching header with each cell only when headers are marked up and associated.
-  check: Inspect each data table: header cells are th with scope, and no td is styled bold to act as a header.
+  check: Inspect each data table: header cells are th, with scope when there are both row and column headers, and no td is styled bold to act as a header.
 - **A11-98** `must` `std` Wrap each radio group, checkbox group and set of related fields in a fieldset with a legend.
-  values: WCAG 1.3.1 (A), 3.3.2 (A); techniques H71 and ARIA17. <fieldset><legend>Output format</legend>…</fieldset>, or role="group" with aria-labelledby. Keep the legend short, since some screen readers repeat it with every field.
+  values: WCAG 1.3.1 (A), 3.3.2 (A); techniques H71 and ARIA17. <fieldset><legend>Output format</legend>…</fieldset>, or role="group" (role="radiogroup" for radio buttons) with aria-labelledby. Keep the legend short, since some screen readers repeat it with every field.
   why: Without the group name a screen reader announces the options and never the question they answer.
-  check: Query input[type=radio] and repeated address blocks; each set sits inside a fieldset with a legend or a labelled role="group".
-- **A11-99** `must` `std` Keep repeated navigation in the same relative order on every page, and name same-function components identically.
+  check: Query input[type=radio] and repeated address blocks; each set sits inside a fieldset with a legend or a labelled role="group" or role="radiogroup".
+- **A11-99** `must` `std` Keep repeated navigation in the same relative order on every page, and name repeated same-function components consistently.
   values: WCAG 3.2.3 (AA), 3.2.4 (AA). A search control named "Search" on one page is never "Find" on another. A change the user starts, such as a reordering preference, is allowed.
   why: People who rely on memory, magnification or a screen reader find a control by where it was and what it was called.
-  check: Compare the header, navigation and footer of five page types: same order, same names, same icons for the same function.
+  check: Compare the header, navigation and footer of five page types: same order, and names and icons that make the same function recognisable.
 - **A11-100** `must` `std` Offer at least two ways to reach each page, such as navigation plus search or a sitemap.
   values: WCAG 2.4.5 (AA). Any two of: navigation links, site search, sitemap, table of contents, links from a hub page.
-  why: People differ in how they find content: some cannot use long menus, and others cannot spell a search term.
+  why: People differ in how they find content: some find search easier than a long menu, and others prefer a table of contents or site map.
   check: Pick three deep pages and confirm each is reachable by two independent routes.
   unless: The page is a step in, or the result of, a process such as checkout.
 - **A11-115** `should` `std` Expose every grouping that is shown only visually, such as an image and its caption or a card's parts, to assistive technology.

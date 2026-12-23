@@ -2,7 +2,7 @@
 Targets must be large enough to hit, and layouts must survive zoom, text scaling and constrained input.
 
 - **A11-48** `must` `std` Make every pointer target at least 24 by 24 CSS px, or keep a 24px clear circle around smaller ones.
-  values: WCAG 2.5.8 (AA). Spacing exception: a 24px circle centred on each undersized target must not touch another target or its circle, so 20px targets need a 4px gap.
+  values: WCAG 2.5.8 (AA). Spacing exception: a 24px circle centred on each undersized target must not overlap another target or its circle, so 20px targets need a 4px gap.
   why: Small adjacent targets cause wrong activations for users with tremor or limited dexterity.
   check: Read getBoundingClientRect() for each a, button and input: width and height >= 24, or the spacing test passes.
   unless: Links inside a sentence, controls whose size the browser sets, a control with an equivalent 24px alternative on the same page, or an essential presentation.
@@ -13,12 +13,13 @@ Targets must be large enough to hit, and layouts must survive zoom, text scaling
   unless: Dense desktop tools used with a mouse may keep 32px controls, never below 24px.
 - **A11-50** `must` `std` Give every drag, swipe, pinch or path gesture a single-tap alternative and a keyboard alternative.
   values: WCAG 2.5.7 (AA, dragging), 2.5.1 (A, pointer gestures). Sortable rows get move up and move down buttons; kanban cards get a move-to menu; sliders accept arrow keys; carousels get previous and next buttons. Slide-to-confirm gets a real button, swipe-to-dismiss a visible close control, pinch a zoom action, before and after sliders arrow buttons and keyboard steps, 3D viewers named rotate and zoom buttons. Avoid custom multi-finger gestures.
-  why: Dragging needs sustained fine motor control that many users, and all switch users, do not have.
+  why: Some people cannot drag precisely, and head pointers, eye-gaze systems and other adapted devices can make dragging error-prone.
   check: For each drag handler, find the button or menu that produces the same result and operate it by click and by keyboard.
+  unless: The gesture itself is essential, such as drawing a signature.
 - **A11-51** `must` `std` Never disable zoom: omit user-scalable=no and maximum-scale from the viewport meta tag.
   values: WCAG 1.4.4 (AA). <meta name="viewport" content="width=device-width, initial-scale=1">. Stop iOS input zoom by setting inputs to 16px text. Remove the double-tap delay with touch-action: manipulation on tappable elements.
-  why: People with low vision pinch to zoom, and blocking it removes their only way to read small text.
-  check: grep -E 'user-scalable=(no|0)|maximum-scale=1' returns nothing.
+  why: Blocking zoom can stop people with low vision from reading the page.
+  check: grep -E 'user-scalable=(no|0)|maximum-scale' returns nothing.
 - **A11-52** `must` `std` Make the page reflow at 320 CSS px wide and at 400% zoom with no horizontal scroll and no clipped text.
   values: WCAG 1.4.10 (AA): no two-dimensional scrolling at a width of 320 CSS px, or at a height of 256 CSS px for horizontally scrolling content. 1.4.4 (AA): text resizes to 200%. Fluid widths, height: auto, unitless line-height, min-width: 0 on flex children. Tables, maps and code may scroll inside their own container.
   why: Zoom users see a narrow viewport, and two-direction scrolling makes every line a chore.

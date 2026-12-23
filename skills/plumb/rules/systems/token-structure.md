@@ -13,7 +13,7 @@ Tokens are the contract between design and code, so their layers, names and sour
 - **SYS-03** `must` `consensus` Name semantic tokens by role, never by value or appearance.
   values: --color-text-secondary, --color-bg-surface, --text-metadata; avoid --gray-dark, --text-14, blue-button
   why: A role name tells the reader where the token may be used and stays true when its value changes.
-  check: List semantic token names; flag any that contain a hue, a shade word or a raw number.
+  check: List semantic token names; flag any that contain a hue, a shade word or a raw value, such as the 14 in --text-14. An ordinal, as in $layer-01, is fine.
   unless: Primitive tokens, which are named by hue and step.
 - **SYS-04** `should` `consensus` Follow one naming grammar and one word per concept across all tokens and props.
   values: --color-{bg|text|border}-{variant}-{state}; pick one of danger, destructive or error; kebab-case CSS, PascalCase components, camelCase props; category, role, variant, then state; design variables slash-separated: color/bg/primary, spacing/md
@@ -53,14 +53,14 @@ Tokens are the contract between design and code, so their layers, names and sour
   values: One of: a tokens CSS file, or a Design Tokens format JSON file ($value, $type; .tokens or .tokens.json; format version 2025.10); export design variables with aliases kept
   why: Two hand-edited sources drift, and the stale one is often the easier to find.
   check: Search the repository for a second definition of any token; generated files carry a header naming their source.
-- **SYS-13** `must` `consensus` Allow an off-system value only with a same-line comment that states the reason.
+- **SYS-13** `should` `practice` Allow an off-system value only with a comment on the same or previous line that states the reason.
   values: A fixed marker the team can grep, such as /* ds-exception: reason */; a value that recurs signals a missing scale step
   why: A silent literal becomes a precedent that the next author or agent copies.
   check: Search added lines for arbitrary values, hex, inline styles and !important; each needs the marker and a reason of real length.
 - **SYS-14** `must` `consensus` Document only tokens that exist in the implementation, and add no empty or invented roles.
   values: a project with no implementation gets a seed file that commits the direction and marks unresolved values as to be resolved, with no components section
   why: A documented token that does not exist gets used and fails without warning.
-  check: Diff the token names in the design document against the token source; the sets must be equal.
+  check: Diff the token names in the design document against the token source; every documented name must exist there.
 - **SYS-15** `should` `consensus` Define control sizes as one fixed set that ties height, padding, font size and icon size together.
   values: Touch or mixed input: 32, 40, 48px. Pointer-only dense tools: 28, 32, 40px. Example default: 40px high, 16px padding, 14px text, 18px icon.
   why: Shared heights let buttons, inputs and selects sit in one row and align.
@@ -110,7 +110,7 @@ Tokens are the contract between design and code, so their layers, names and sour
   unless: Systems whose tokens are defined on :root.
 - **SYS-78** `must` `std` Give every inline SVG instance unique ids for its gradients, clip paths, masks and filters.
   values: a per-instance prefix, for example from useId()
-  why: Duplicate ids make later copies reference the first definition, so they break when it is hidden or removed.
+  why: Duplicate ids make later copies reference the first definition, so they break when it is hidden.
   check: Render the same icon twice and group document.querySelectorAll("[id]") by id. Expect no duplicates.
 - **SYS-79** `should` `practice` Give each concept exactly one icon, keep stroke and size values in variables, and build all icon outputs with one command.
   values: a concepts table with search tags; exported SVGs plus a manifest are the contract; components, sprite and catalogue come from one build; one component per distinct artwork, with no name prop that switches artwork

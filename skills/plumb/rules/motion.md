@@ -3,7 +3,7 @@
 Motion governs how interface elements appear, leave, respond and travel. The canon treats animation as a cost that must buy feedback, continuity or orientation, and gives exact durations, curves and distances for the cases where it does.
 
 Principles:
-- Every animation has a stated job; if removing it loses no information, it goes.
+- Every animation has a stated job.
 - The more often an element is used, the less it moves, down to zero for keyboard and high-frequency actions.
 - Motion answers input on the first frame: fast, decelerating, short in distance, and quicker to leave than to arrive.
 - The user can interrupt, reverse or ignore any animation, and the interface keeps working if motion never runs.

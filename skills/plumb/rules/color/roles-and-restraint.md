@@ -19,16 +19,17 @@ Decide what each colour means before choosing any value.
   why: An accent signals by being rare, so spreading it removes the signal.
   check: Squint at a screenshot: the accent appears only on the primary action, selection, focus, links and small state marks.
   unless: Marketing or brand surfaces may give one saturated colour a whole region (30-60%) as a deliberate strategy.
-- **COL-05** `must` `consensus` Give the filled accent to exactly one primary action per view, on the button background.
+- **COL-05** `must` `consensus` Give the filled accent to at most one primary action per view, on the button background.
   why: Two filled actions cancel each other, and accent text on a neutral button reads as a link.
-  check: Count elements using the solid accent fill in each view, dialog or card; expect 1.
+  check: Count buttons using the solid accent fill in each view or dialog; expect at most 1.
+  unless: Native Apple apps, where Apple allows up to two prominent buttons per view.
 - **COL-06** `must` `std` Keep the interactive colour off headings, decoration and anything that cannot be clicked.
   why: Users learn that the colour means clickable, and decoration in that colour sends false signals.
   check: List every element using the accent text or fill token; each must be a link, control, selection or focus state.
   unless: Selected states such as the active tab may carry the accent on icon and label.
 - **COL-07** `must` `consensus` Assign each colour one meaning, apply it wherever that meaning occurs, and never decorate with status colours.
-  values: hues within 15 degrees of OKLCH hue read as one colour; red error, amber warning, green success, blue info
-  why: Users read near hues as the same colour, so reuse blurs the meaning and decoration cheapens it.
+  values: red error, amber warning, green success, blue info
+  why: Reuse blurs the meaning and decoration cheapens it.
   check: Search for danger, success and warning tokens outside status components.
 - **COL-08** `should` `practice` Keep status roles in their own tokens and at least 15 degrees of hue away from the accent.
   values: hue distance >= 15 degrees in OKLCH; if the brand is red, style destructive actions as outlined with an icon

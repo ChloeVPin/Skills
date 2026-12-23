@@ -1,10 +1,10 @@
 # Surfaces: Borders
 Lines carry structure and state.
 
-- **SUR-22** `must` `std` Keep real borders on inputs, dividers, table cells and outlined buttons, with control edges at 3:1.
+- **SUR-22** `must` `std` Give an input or button edge at least 3:1 contrast where it is the only cue to the control.
   values: 3:1 against the adjacent surface for input and ghost-button borders that are the only cue to the control (WCAG 2.2 SC 1.4.11, AA; 2.999:1 fails); disabled controls are exempt
-  why: WCAG 1.4.11 requires 3:1 where the edge is what identifies a control, and a shadow alone will not separate similar surfaces.
-  check: Measure the border colour of inputs and outlined buttons.
+  why: WCAG 1.4.11 requires 3:1 where the edge is what identifies a control.
+  check: Measure the border of every text input, labelled or not, or its fill where it has no border, and the edge of every button that shows no text or icon.
 - **SUR-23** `should` `consensus` Draw decorative borders and dividers in a translucent colour.
   values: light: black at 8-14% alpha; dark: white at 6-12% alpha; tune per surface; dividers at about half the border strength
   why: An alpha line adapts to any background, while a fixed grey suits only the surface it was picked on.

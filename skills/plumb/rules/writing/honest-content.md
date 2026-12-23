@@ -2,7 +2,7 @@
 Nothing on the page may claim more than the source material supports.
 
 - **WRI-43** `must` `std` Never invent proof: customers, logos, testimonials, ratings, awards, statistics, prices or capabilities.
-  values: Real proof only: quotes verbatim with name and role, figures with their source, logos of customers who agreed. With no real testimonial, show none. US law since 2024: the FTC rule bans fake or AI-generated reviews and testimonials, undisclosed insider reviews and bought follower counts.
+  values: Real proof only: quotes verbatim with name and role, figures with their source, logos of customers who agreed. With no real testimonial, show none. US law since 2024: the FTC rule bans fake reviews and testimonials, AI-generated ones included, undisclosed insider reviews and bought fake followers.
   why: Fabricated proof is deception, and it destroys trust when noticed.
   check: Trace every number, quote and logo on the page to the brief or a cited source.
 - **WRI-44** `should` `practice` Invent demo data freely for product mocks, and label it as sample data.

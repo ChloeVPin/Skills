@@ -19,7 +19,7 @@ Keep per-frame work on the compositor and off the main thread.
   check: grep transition lists for box-shadow.
   unless: A single small element changing shadow on hover costs little; measure before swapping.
 - **PRF-41** `must` `consensus` Keep animated blur under 20px, and confine blur and backdrop-filter to small, bounded regions.
-  values: blur() < 20px when animated; 2 to 5px to soften a crossfade. Prefer a plain translucent scrim behind modals; cut blur layers on low-end devices. Aim for 8px or less on one-shot animated blur. Put backdrop-filter only on fixed or sticky elements, never stack one backdrop-filter over another, and keep grain or noise on a single fixed layer with pointer-events: none.
+  values: blur() < 20px when animated; 2 to 5px to soften a crossfade. Prefer a plain translucent scrim behind modals; cut blur layers on low-end devices. Aim for 8px or less on one-shot animated blur.
   why: Blur cost grows with radius and area, and large animated blurs drop frames on phones.
   check: grep for blur( values of 20px or more inside transitions and keyframes, and for backdrop-filter on full-viewport elements.
 - **PRF-42** `should` `std` Add will-change only after measuring dropped frames, only on the moving element, and remove it at rest.
@@ -34,7 +34,7 @@ Keep per-frame work on the compositor and off the main thread.
   values: ref.current.style.transform = …, or a motion value (y.set(next)). Commit to state once, on release. Pointer and scroll handlers only record the target; one requestAnimationFrame callback writes the transform, at most once per frame. In React, move ticking state such as timers into a small child so heavy siblings do not re-render.
   why: A state update per pointer move re-renders the component tree up to 120 times a second.
   check: grep for state setters inside pointermove, scroll, wheel and requestAnimationFrame callbacks.
-- **PRF-45** `must` `std` Batch all layout reads before all style writes, and never read layout every frame.
+- **PRF-45** `must` `std` Batch all layout reads before all style writes.
   values: Reads that force layout when styles changed earlier in the same frame: offsetHeight, offsetWidth, getBoundingClientRect(), scrollTop, getComputedStyle(). Read first, then write in requestAnimationFrame; observe size with ResizeObserver.
   why: A read after a write forces a synchronous layout, and doing it in a loop multiplies the cost.
   check: The performance trace shows no "Forced reflow" warnings; grep for layout reads inside loops that also set styles.

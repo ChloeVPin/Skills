@@ -2,17 +2,17 @@
 Metadata and install assets are defined once, agree with each other, and reach crawlers and devices that carry no session.
 
 - **SYS-105** `must` `std` Define each page's metadata in one place, and make title, description, canonical and og:url agree.
-  values: og:url equals the canonical URL; one title, description, canonical and robots tag per page; sanitise user-generated strings; hreflang only for pages that exist, each locale canonical to itself; preview and staging deployments default to noindex
+  values: og:url equals the canonical URL; one title, description and canonical per page; sanitise user-generated strings; hreflang only for pages that exist, each locale canonical to itself; preview and staging deployments default to noindex
   why: Duplicate or conflicting tags let each crawler and share card pick a different answer.
-  check: Fetch the rendered HTML and count title, meta description, canonical and robots tags. Each appears once, and og:url equals the canonical.
+  check: Fetch the rendered HTML and count title, meta description and canonical tags. Each appears once, and og:url equals the canonical.
 - **SYS-106** `should` `practice` Use absolute URLs for Open Graph and Twitter images, and verify the preview on a deployed URL.
   values: twitter:card=summary_large_image; og:type website or article
   why: Share crawlers do not resolve relative paths, so a relative image yields a blank card.
   check: Grep og:image and twitter:image content for values that do not start with https://.
 - **SYS-107** `must` `std` Add JSON-LD only for content the page renders, and never invent ratings, reviews, prices or organisation details.
   values: JSON-LD is the format Google recommends; several items per page are fine, nested or linked by @id; include every required property of the type
-  why: Structured data the page does not show is fabricated and risks a search penalty.
-  check: For each JSON-LD property, find the matching visible text on the rendered page.
+  why: Structured data the page does not show breaks Google's guidelines and can cost the page its rich results.
+  check: For each name, price, rating and review in the JSON-LD, find the matching visible text on the rendered page.
 - **SYS-108** `must` `std` Serve icons, the web manifest and startup images without authentication.
   values: curl -I with no cookies returns 200 and image/png; detect installed mode with matchMedia('(display-mode: standalone)'); iOS ignores manifest background_color, orientation and maskable icons, honours theme_color from Safari 15, and takes the label from short_name; a manifest that needs credentials requires crossorigin="use-credentials" on its link
   why: The operating system fetches them without cookies, so a login redirect leaves a blank icon.

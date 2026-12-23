@@ -5,7 +5,7 @@ Sound is optional, rare and always backed by a visible change.
   values: Sound setting with an off state; in-app volume default 0.3; gain never above 1.0; ambient audio needs a visible toggle, a volume ramp and a pause on visibilitychange
   why: Unexpected audio is intrusive, and many users want none at all.
   check: Find the sound setting, turn it off, and confirm every sound call checks it; grep for audio.volume = 1.
-- **INT-71** `must` `consensus` Pair every sound with a visible state change on the same frame.
+- **INT-71** `must` `std` Pair every sound with a visible state change.
   values: Call the sound in the same handler and tick as the state update; never signal by audio alone
   why: Users who are deaf, muted or in a quiet room must lose no information, and late sound feels disconnected.
   check: Mute the device and repeat each action; every outcome is still clear on screen.
@@ -24,7 +24,7 @@ Sound is optional, rare and always backed by a visible change.
   check: Grep for new AudioContext( and confirm one call site; reload and trigger the first sound with a click.
 - **INT-75** `must` `std` Anchor each gain envelope with setValueAtTime, then ramp exponentially to 0.001, never to zero.
   values: gain.gain.setValueAtTime(0.3, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05); the target value must be positive: a ramp to 0 throws
-  why: An exponential ramp to zero is invalid and throws, and a ramp with no start point clicks.
+  why: An exponential ramp to zero is invalid and throws, and a ramp runs from the previous scheduled value, so the anchor sets where it starts.
   check: Grep exponentialRampToValueAtTime(0, and ramps with no setValueAtTime before them.
 - **INT-115** `must` `std` Mute any autoplaying video, give it a visible pause control, and never play unprompted sound for more than three seconds.
   values: <video autoplay muted playsinline> plus a pause button; never assume autoplay succeeded: check the play() promise; WCAG 1.4.2 (A) permits longer automatic audio when a pause, stop or separate volume control exists

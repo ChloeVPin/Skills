@@ -2,9 +2,9 @@
 Settle the words and the register before writing any single string.
 
 - **WRI-01** `must` `std` Use one word for each object and action everywhere, from button to confirmation to toast.
-  values: Keep a glossary: concept, its one label, the reason. Give each repeated fact (a price, an opening time) one value and one wording. One label per intent on a page: three buttons that all open signup share one wording, and the closing section repeats the hero action word for word. In prose, repeat the right noun; never rotate agent, assistant and tool for one thing. WCAG 3.2.4 (AA): components with the same function are identified consistently across pages.
+  values: Keep a glossary: concept, its one label, the reason. Give each repeated fact (a price, an opening time) one value and one wording. Repeated buttons with the same function, such as three that open signup, best share one wording. In prose, repeat the right noun; never rotate agent, assistant and tool for one thing. WCAG 3.2.4 (AA): components with the same function are identified consistently across pages.
   why: Two words for one thing make users think there are two things.
-  check: Search string files for synonym pairs (project/workspace, delete/remove, archive/move to storage); each concept returns one term. List every button and link by destination; one destination has one label.
+  check: Search string files for synonym pairs (project/workspace, delete/remove, archive/move to storage); each concept returns one term.
 - **WRI-02** `should` `consensus` Before writing, search existing strings and locale files, and reuse their nouns, verbs and casing.
   values: Search for t(, i18n., <FormattedMessage, $t( and locale files; edit copy in the locale file; flag legal, pricing and consent text for its owner When editing a string in source, keep interpolation tokens, plural branches, ICU syntax, rich-text tags and keys intact.
   why: Copy that ignores established terms creates a second voice, and a literal string in markup bypasses translation.

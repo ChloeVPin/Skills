@@ -13,7 +13,7 @@ Sections. Open only the ones the task touches.
 
 | File | Covers | Rules | Must |
 |---|---|---|---|
-| `rules/layout/spacing-scale-and-rhythm.md` | Spacing scale and rhythm: Spacing is the first grouping tool, so every value comes from one scale and every gap states a relationship. | 16 | 6 |
+| `rules/layout/spacing-scale-and-rhythm.md` | Spacing scale and rhythm: Spacing is the first grouping tool, so every value comes from one scale and every gap states a relationship. | 16 | 4 |
 | `rules/layout/alignment-and-grid.md` | Alignment and grid: Shared edges make a page look deliberate; a single wrapper and grid produce those edges. | 18 | 4 |
 | `rules/layout/hierarchy-and-composition.md` | Hierarchy and composition: A layout succeeds when the eye lands on the main thing first and can find the rest in order. | 13 | 2 |
 | `rules/layout/overflow-and-resilient-sizing.md` | Overflow and resilient sizing: Real content is longer, shorter and stranger than the mock-up, so sizes come from content and constraints. | 22 | 9 |

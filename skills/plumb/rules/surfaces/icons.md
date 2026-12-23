@@ -1,13 +1,13 @@
 # Surfaces: Icons
 Icons are one family, weighted like the text beside them.
 
-- **SUR-43** `must` `std` Take every icon from one set, at one stroke weight and corner style per product.
-  values: base grid 24x24; sizes from tokens; native apps: SF Symbols on iOS and Material Symbols on Android, never a web icon set
+- **SUR-43** `must` `consensus` Take every icon from one set, at one stroke weight and corner style per product.
+  values: base grid 24x24; sizes from tokens; native apps: SF Symbols on iOS and Material Symbols on Android
   why: Sets differ in grid, stroke and corners, so mixed or hand-drawn glyphs look assembled from parts.
   check: Grep icon imports; expect one library.
-- **SUR-44** `must` `consensus` Never use emoji, Unicode symbols or HTML entities as interface icons.
-  why: Text glyphs render differently on each platform and never match the icon set.
-  check: Grep markup for arrow, check, cross, warning and star characters and for emoji in buttons, nav and feature lists.
+- **SUR-44** `must` `consensus` Never use emoji as interface icons.
+  why: Emoji render differently on each platform.
+  check: Grep markup for emoji in buttons, nav and feature lists.
   unless: Emoji as user content, such as messages and reactions.
 - **SUR-45** `should` `practice` Ship icons as inline SVG with width and height attributes, never as an icon font.
   values: <svg width='16' height='16' viewBox='0 0 24 24'>

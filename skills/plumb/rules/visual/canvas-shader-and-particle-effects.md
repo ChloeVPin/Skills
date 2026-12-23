@@ -41,7 +41,7 @@ Run the cheapest renderer that fits, stop it when unseen, and keep the real page
   values: Never position: fixed, never behind body text, never one page-long canvas. Quiet fields can hold UI: grain gradient, mesh, silk. Focal effects stay clear of UI: orb, god rays, aurora, caustics.
   why: A moving field behind body copy lowers reading contrast and keeps the GPU busy for the whole page.
   check: Inspect each canvas: computed position is not fixed, height is at most one viewport, and no paragraph text overlaps a focal effect.
-- **VIS-52** `must` `std` Ship a non-WebGL fallback that keeps the element recognisable, and make it forceable for testing.
+- **VIS-52** `must` `consensus` Ship a non-WebGL fallback that keeps the element recognisable, and make it forceable for testing.
   values: Fallback is a required input of the component, with a force flag. Mark the stage when GL runs so CSS hides the fallback art: .stage[data-gl] .fallback { display: none }. Guard every call when context creation returns null. The fallback poster matches the live frame. Listen for webglcontextlost and show the fallback when it fires.
   why: Context creation fails on blocked GPUs, old devices and lost contexts, and an untested fallback is usually a blank box.
   check: Force the fallback, or make getContext return null, and screenshot: the element must still read as itself.
@@ -50,7 +50,7 @@ Run the cheapest renderer that fits, stop it when unseen, and keep the real page
   why: A glow designed for black turns into a grey smudge when it is inverted or faded onto white.
   check: Screenshot the effect in both colour schemes, including with the page's theme toggle set against the OS; neither may show a grey box or a washed-out core.
 - **VIS-65** `must` `std` Drive every animation loop with requestAnimationFrame and compute motion from its timestamp.
-  values: function frame(t) { const dt = t - last; last = t; ...; requestAnimationFrame(frame) }; the call is one-shot; background timers are throttled after about 10s in Chrome and 30s in Firefox
+  values: function frame(t) { const dt = t - last; last = t; ...; requestAnimationFrame(frame) }; the call is one-shot
   why: The callback follows the display refresh rate and pauses in background tabs, which timers do not.
   check: grep for setInterval and setTimeout that write styles or draw to a canvas; expect none.
 - **VIS-66** `should` `std` Handle webglcontextlost, and release a context you no longer need with WEBGL_lose_context.
@@ -66,7 +66,7 @@ Run the cheapest renderer that fits, stop it when unseen, and keep the real page
   why: getError, getParameter, checkFramebufferStatus and CPU readPixels stall the pipeline, about 1ms each or longer while the GPU catches up.
   check: Profile a frame: no getError, getParameter or readPixels calls appear inside the rAF callback.
 - **VIS-69** `must` `std` Test for every WebGL extension before use, and stay within the limits all devices share.
-  values: Safe minimums: MAX_TEXTURE_SIZE 4096, 8 fragment texture units, 4 vertex texture units, 16 vertex attributes, 64 fragment uniform vectors; float render targets need EXT_color_buffer_float
+  values: Safe minimums: MAX_TEXTURE_SIZE 4096, 8 fragment texture units, 4 vertex texture units, 16 vertex attributes, 64 fragment uniform vectors; float render targets need EXT_color_buffer_float in WebGL 2 and WEBGL_color_buffer_float in WebGL 1
   why: getExtension returns null when a feature is missing, and a development GPU supports far more than a low-end phone.
   check: grep getExtension calls: each result is null-checked and has a degraded path.
 - **VIS-70** `should` `std` Declare shader precision explicitly, with a mediump fallback where fragment highp is missing.

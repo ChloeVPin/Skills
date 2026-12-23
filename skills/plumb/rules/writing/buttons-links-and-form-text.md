@@ -1,10 +1,11 @@
 # Writing: Buttons, links and form text
 Labels are promises about what happens next.
 
-- **WRI-12** `must` `std` Label every button with a verb plus its object, stating what will happen.
-  values: 1 to 5 words Add the noun whenever context does not make it obvious ('Delete message'). Menu items drop articles ('New folder'). Name the sign-in method ('Sign in with Face ID'). A nav action uses the job's own verb (Book, Shop, Listen).
+- **WRI-12** `should` `std` Label a button with a verb that says what will happen, and add the object when the context does not make it obvious.
+  values: Example: 'Delete message'. Menu items drop articles ('New folder'). Name the sign-in method ('Sign in with Face ID'). A nav action uses the job's own verb (Book, Shop, Listen).
   why: The label decides what people expect the control to do.
-  check: Match button text against ^(OK|Submit|Confirm|Yes|No|Continue)$.
+  check: Match button text against ^(OK|Submit|Confirm|Yes|No)$.
+  unless: Steps of one flow may use Continue or Next, a purely informational alert may use OK, and a button that cancels says Cancel.
 - **WRI-13** `must` `std` Write link text that names its destination and makes sense when read alone.
   values: No arrow glued to link or button text.
   why: Screen-reader users browse a list of links, where 'click here' means nothing.
@@ -43,7 +44,7 @@ Labels are promises about what happens next.
   why: Position and color change across screen sizes and themes and mean nothing to a screen reader user.
   check: Search copy for 'green', 'red', 'on the right', 'on the left', 'above', 'round' next to 'button' or 'icon'.
 - **WRI-75** `must` `research` Never put a requirement, consequence or recovery step only in a tooltip, or lasting guidance only in an empty state.
-  why: Tooltips are missed on touch and by many keyboard users, and an empty state disappears with the first item.
+  why: Tooltips are missed on touch, and by keyboard users when they open only on mouse hover, and an empty state disappears with the first item.
   check: Disable hover and add one item to each list; every instruction needed to finish the task is still on screen.
 - **WRI-76** `should` `std` Write a tooltip as one verb-first phrase of at most 60 to 75 characters, in sentence case with no final period.
   values: maximum 60-75 characters (Apple HIG, macOS and visionOS); describe only the control under the pointer; leave out the control's own name

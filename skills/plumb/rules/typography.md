@@ -15,7 +15,7 @@ Sections. Open only the ones the task touches.
 |---|---|---|---|
 | `rules/typography/scale-and-hierarchy.md` | Scale and hierarchy: Decide the text roles once, then make every element use one of them. | 17 | 1 |
 | `rules/typography/reading-text.md` | Reading text: Size, measure and leading decide whether paragraphs get read. | 20 | 8 |
-| `rules/typography/tracking-weight-and-case.md` | Tracking, weight and case: Spacing and weight need different settings at different sizes. | 15 | 3 |
+| `rules/typography/tracking-weight-and-case.md` | Tracking, weight and case: Spacing and weight need different settings at different sizes. | 15 | 2 |
 | `rules/typography/wrapping-truncation-and-overflow.md` | Wrapping, truncation and overflow: Text length is unknown at build time, so every slot needs a plan for long content. | 15 | 2 |
 | `rules/typography/numerals-punctuation-and-details.md` | Numerals, punctuation and details: Small settings that separate finished text from default text. | 16 | 2 |
 | `rules/typography/choosing-typefaces.md` | Choosing typefaces: Pick few faces, give each a job, and match the choice to the kind of surface. | 6 | 0 |

@@ -20,8 +20,8 @@ Start by asking what the effect does for the reader, then cut whatever has no an
   why: A style reads through its whole system, so one contradicting cue makes it look accidental.
   check: List the style's rules for type, colour, depth and motion; grep the CSS for the opposite (box-shadow blur in Swiss, easing in brutalist, #000 text in Scandinavian).
 - **VIS-05** `must` `std` Build a visual concept from the page's working parts: real links, live text and a real button, never a painted poster.
-  values: Keep generated background images free of lettering and set all copy in HTML over them. Draw technical overlays on an image in HTML and CSS, about one target box and three labels, using only supplied values.
-  why: A viewport rendered as a picture cannot be read by assistive technology, translated, selected or clicked.
+  values: Keep generated background images free of lettering and set all copy in HTML over them. Draw technical overlays on an image in HTML and CSS, using only supplied values.
+  why: A painted link or button cannot be clicked, and people who need another text size, colour or font cannot adjust text inside a picture.
   check: Disable images and canvas: navigation, headline, body copy and primary action must still be present and focusable.
   unless: Logotypes, and text inside a picture with significant other visual content such as a screenshot or diagram; WCAG 1.4.5 (AA) exempts both.
 - **VIS-06** `should` `practice` Write a spec for each effect before building it: trigger, duration, meaning, spawn cap, cleanup rule and reduced-motion equivalent.
@@ -34,4 +34,4 @@ Start by asking what the effect does for the reader, then cut whatever has no an
 - **VIS-61** `must` `std` Never let any content flash more than three times in one second.
   values: A general flash is a pair of opposing luminance changes of 10% or more where the darker state is below 0.80; saturated red flashes count separately. Exempt only when the flashing area stays under 25% of any 10 degree visual field; that field is about 341 x 256 CSS px
   why: WCAG 2.3.1 (Level A) sets this limit because faster flashing can trigger seizures.
-  check: Step through strobes, glitch effects and fast cuts frame by frame and count opposing luminance changes per second.
+  check: Step through strobes, glitch effects and fast cuts frame by frame and count pairs of opposing luminance changes per second.

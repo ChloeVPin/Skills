@@ -6,7 +6,7 @@ Spacing and weight need different settings at different sizes.
   why: Default tracking looks loose as type grows and cramped when tiny, and em scales with size.
   check: grep letter-spacing values in px; inspect computed letter-spacing on h1 and on body.
   unless: Faces with optical sizes or built-in size tracking, such as SF Pro, which the system already tracks positive above 24pt.
-- **TYP-25** `must` `consensus` Never track tighter than -0.04em, and stop before any two glyphs touch.
+- **TYP-25** `should` `practice` Never track tighter than -0.04em, and stop before any two glyphs touch.
   why: Crushed tracking destroys letter shapes and is a common fault in generated hero text.
   check: Zoom the rendered heading to 400% and inspect pairs such as 'rn', 'tt' and 'ff'.
 - **TYP-26** `should` `consensus` Leave body text at normal tracking, and never exceed 0.05em on running text.
@@ -29,7 +29,7 @@ Spacing and weight need different settings at different sizes.
   why: Screen readers and translators get real words, and a restyle needs no copy edit.
   check: grep source strings for words of four or more capitals that are not acronyms.
 - **TYP-31** `must` `consensus` Use weight 400 or heavier below 18px, and weights 100 to 300 only at 28px and above.
-  why: Thin strokes vanish at small sizes, more so on low-density screens.
+  why: Thin strokes vanish at small sizes.
   check: Flag computed font-weight under 400 on any element smaller than 28px.
 - **TYP-32** `should` `opinion` Avoid an italic word or an oversized italic serif as the device that makes a headline feel editorial.
   values: Also covers a single word set in a second color, weight, highlight or underline. Set the whole headline one way, and keep two faces out of one headline.

@@ -9,10 +9,10 @@ First use should reach real value fast and teach in context.
   why: People give information more readily once the product has earned it.
   check: Confirm the first session can reach the core feature without entering billing or profile data.
   unless: Ask early when the product cannot work without the data, such as a bank connection for a budgeting tool.
-- **UXF-48** `must` `consensus` Make every onboarding step skippable, never show it again to returning users, and keep it replayable from help.
-  values: visible Skip and Back on each step; a completion flag stored per user
+- **UXF-48** `must` `consensus` Make every onboarding step the product does not require skippable, never show it again to returning users, and keep it replayable from help.
+  values: visible Back on each step and Skip on each optional one; a completion flag stored per user
   why: Forced tours block people who already know what they want.
-  check: Find Skip on step one. Finish or skip onboarding, reload, and confirm it does not reappear.
+  check: Find Skip on each optional step. Finish or skip onboarding, reload, and confirm it does not reappear.
 - **UXF-49** `should` `consensus` Limit a product tour to five steps and three concepts, each anchored to a real interface element.
   values: 5 steps or fewer; 1 to 3 concepts; spotlight real elements; allow free click-through; intro screens: at most 3 value points and one button
   why: People retain little from a tour, so a short one tied to live controls is what survives.
@@ -22,10 +22,10 @@ First use should reach real value fast and teach in context.
   why: Help is remembered when it arrives at the moment of need.
   check: Confirm there is no separate tutorial mode and that each hint stores its dismissal.
   unless: Do not rely on hints to teach a custom pattern. Use the convention if the custom one confuses people.
-- **UXF-51** `must` `research` Give every empty state a one-line explanation and one primary action that creates the first item.
+- **UXF-51** `must` `research` Give every empty state a one-line explanation and, where possible, one primary action that fits it; on first use, the one that creates the first item.
   values: types to handle differently: first use (value plus action or template), user cleared (light touch), no results (alternatives, clear filters), no permission (reason, how to get access), error (what happened, retry); filtered-to-zero names the active query and offers Clear filters; no permission names who can grant access and offers to request it
   why: An empty screen is the first thing new users see, and an explanation alone leaves them stuck.
-  check: Render each list with zero items and confirm a heading, one sentence and one button. Check each of the five types.
+  check: Render each list with zero items in each of the five types. Confirm a heading, one sentence and the action named for that type; a cleared list may go without one.
   unless: Keep lasting information out of empty states, since it disappears once content exists.
 - **UXF-52** `consider` `consensus` When an empty product is hard to understand, pre-fill clearly labelled sample data that users can clear.
   values: label: 'Sample data'; one action removes all of it

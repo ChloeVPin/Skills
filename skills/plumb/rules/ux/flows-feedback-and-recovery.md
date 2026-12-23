@@ -7,7 +7,7 @@ Every action gets an answer, every state has an exit and every flow has an end.
 - **UXF-37** `must` `consensus` Design separate states for empty, loading, failed, partial and no-permission, and never reuse one for another.
   values: also distinguish 'unavailable' from 'not applicable' where the difference changes what the user does; list every state before building: populated, first run, cleared, filtered to zero, loading, partial, each error kind, stale, end of list; mark any that cannot occur n/a with a reason
   why: A failed request that looks like 'no data' tells users something false.
-  check: Force each condition (empty array, pending promise, 500, 403) and confirm five visibly different renders.
+  check: Force each condition (empty array, pending promise, 500, 403, one of two requests failing) and confirm five visibly different renders.
 - **UXF-38** `should` `research` Act at once with undo for reversible actions, and confirm only irreversible, multi-item or shared-impact actions.
   values: toast: "Project archived. Undo"; a confirm dialog names the object and the consequence; no alert for a common undoable action, and no warning when the loss is the stated result of the command
   why: Frequent confirmations train people to click through, which removes protection where it counts.
@@ -72,7 +72,7 @@ Every action gets an answer, every state has an exit and every flow has an end.
   why: Stale prices, balances or statuses presented as current lead to wrong decisions.
   check: Cut the network and wait past the refresh interval. A timestamp or stale marker appears and any 'Live' badge goes.
 - **UXF-88** `must` `std` Warn before a session expires, give at least 20 seconds to extend in one action, and keep input after re-login.
-  values: 'Session ends in 60s' with Stay Signed In; at least 20 s to respond; after sign-in, return to the same route with fields intact WCAG 2.2.1 (A): the user can extend at least ten times, or turn off or adjust the limit beforehand; limits over 20 hours are exempt.
+  values: 'Session ends in 60s' with Stay Signed In; at least 20 s to respond; after sign-in, return to the same route with fields intact WCAG 2.2.1 (A): the user can extend at least ten times, or turn off or adjust the limit beforehand; limits over 20 hours are exempt. Keeping input after sign-in is 2.2.5 (AAA).
   why: WCAG 2.2.1 requires adjustable timing, and an unannounced sign-out discards work in progress.
   check: Shorten the session lifetime in a test build. Expect the warning, a one-click extension, and restored input after a forced re-login.
   unless: Sessions with no time limit.

@@ -6,7 +6,7 @@ Nothing on the page should move unless the user moved it.
   why: Media with no reserved size starts at zero or 300x150 and pushes content when it arrives.
   check: Throttle the network and reload; Cumulative Layout Shift from media must be 0.
 - **LAY-49** `must` `std` Reserve space for content that arrives late, or place it where it pushes nothing.
-  values: min-height on the slot; skeleton lines in the final line box; cookie and announcement bars rendered on the server or as fixed overlays; page-top banners as position: sticky so they take their own height
+  values: min-height on the slot; skeleton lines in the final line box; cookie and announcement bars rendered on the server or as fixed overlays
   why: Banners, ads and data-dependent blocks inserted after load shove the page down under the reader.
   check: Record a slow load and step through frames; no element below an async block may change position.
 - **LAY-50** `should` `consensus` Keep an element's width constant when its content changes state.
@@ -21,7 +21,7 @@ Nothing on the page should move unless the user moved it.
   values: Fixed height token, such as 72px desktop and 56px phone; shrink contents with transform if needed
   why: A header that changes its layout height when it sticks moves the content under it.
   check: Scroll past the sticky threshold and compare the header's offsetHeight before and after.
-- **LAY-53** `must` `std` Offset anchor targets and page content by the height of any fixed or sticky bar.
+- **LAY-53** `must` `std` Offset anchor targets by the height of any fixed or sticky bar, and page content by the height of any fixed bar.
   values: html { scroll-padding-block-start: var(--header-height) }; padding-bottom equal to a fixed bottom bar's height; scroll-padding-block-end for a sticky footer
   why: Hash links, focused fields and the first section otherwise land underneath the bar.
   check: Follow an in-page link and Tab to a field near the top; the target must be fully visible below the header.

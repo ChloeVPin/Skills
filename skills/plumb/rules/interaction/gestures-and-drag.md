@@ -5,6 +5,7 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   values: Swipe to delete plus a Delete item in the row menu; drag to reorder plus Move up and Move down; a long-press menu also opens by right-click and by keyboard; WCAG 2.5.7 (AA) requires a single-pointer path with no dragging, so a keyboard path alone does not pass; WCAG 2.5.1 (A) requires the same for multipoint and path gestures
   why: Gestures are invisible, and many keyboard, switch and screen reader users cannot perform them.
   check: List every swipe, drag, pinch and long-press handler and find a control that does the same thing.
+  unless: A gesture essential to the activity, such as entering a signature, which WCAG 2.5.1 and 2.5.7 exempt.
 - **INT-26** `should` `consensus` Start a drag only after the pointer moves about 10px, then lock the axis and track from there.
   values: About 10px on touch; 3-5px for a mouse; long press 500ms; fine pointer recipe: start at 3px, lock the axis at 10px; cancel a long press if the finger moves
   why: A movement threshold separates taps and page scrolls from intended drags and picks the correct axis.
@@ -22,6 +23,7 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   values: offset = e.clientY - rect.top at pointerdown; set transform directly per move; transition: none while dragging; on pick-up lift the item slightly: scale 1.02 and a deeper shadow, never 1.1 or a rotation
   why: Any smoothing during tracking makes the element trail the finger and breaks the sense of holding it.
   check: Record a slow drag and step frames; the grabbed point stays under the finger the whole time.
+  unless: Past a boundary, where INT-31 adds resistance, and across the axis a drag locks (INT-26).
 - **INT-30** `should` `practice` On release, commit a dismissal when either distance or velocity passes its threshold, then settle with a spring seeded by release velocity.
   values: Sheets: dismiss if release velocity toward the edge > 500 px/s, or the sheet is released past half its travel (Material's Android BottomSheetBehavior, which counts device pixels). Vaul at 0.4 px/ms or 25% of the drawer, Sonner toasts at 0.11 px/ms or 45px. Compute velocity from the last few pointer samples, over the last 100ms before release; check whether the library reports px/s or px/ms
   why: Distance-only thresholds ignore short fast flicks, and a fixed-duration ease makes every fling land the same way.
@@ -32,8 +34,8 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   check: Drag a sheet beyond its fully open position; it moves a little and returns on release.
   unless: Snap rows that must never rest between points can use near-zero elasticity (0.05).
 - **INT-32** `must` `consensus` Clear drag and pressed state on pointercancel, lostpointercapture and window blur, and discard the pending activation.
-  values: Listen for pointerup, pointercancel, lostpointercapture, blur; each resets state and calls releasePointerCapture; also reset on visibilitychange and on a change in pointer count; release listeners, observers, timers and frames on teardown
-  why: Stuck drag state is a silent failure that appears only on real devices and breaks the next gesture.
+  values: Listen for pointerup, pointercancel, lostpointercapture, blur; each resets state; also reset on visibilitychange; release listeners, observers, timers and frames on teardown
+  why: Stuck drag state breaks the next gesture.
   check: Grep each pointerdown handler for matching pointercancel and lostpointercapture handlers; start a drag, switch apps, return, and drag again.
 - **INT-33** `should` `consensus` Mark buttons, inputs and scrollers inside a draggable surface so pressing them does not start the drag.
   values: if (e.target.closest("button, a, input, [data-no-drag]")) return; one primary gesture per region

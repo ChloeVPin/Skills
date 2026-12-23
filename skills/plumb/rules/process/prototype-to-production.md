@@ -7,16 +7,16 @@ What a demo needs before it can ship, and how to hand it over.
   check: Every conditional render in the component maps to a named state that opens from a URL.
 - **PRO-79** `must` `consensus` Design loading, empty and error states to the same standard as the main flow before any handoff.
   values: Required per interactive surface: loading, empty, error, success, disabled, validation. Resolve unclear copy, weak actions and missing states before adding visual effects.
-  why: Users meet these states first and most often when something has already gone wrong.
+  why: Users meet some of these states when something has already gone wrong.
   check: The handoff or pull request lists each state with a capture.
 - **PRO-80** `must` `consensus` Test every rendered value with realistic worst-case data, and every list at zero, one and its upper bound.
   values: A 40+ character hyphenated name with diacritics, a 60+ character email, a one-letter name, missing optional fields, one unbreakable string, emoji, RTL text. Lists at 0, 1, page size, page size + 1 and 1,000+ rows. Take limits from the schema or maxLength, never random filler. For translation growth use the W3C and IBM table: English up to 10 characters grows to 200 to 300%, 11 to 20 to 180 to 200%, 21 to 30 to 160 to 180%, 31 to 50 to 140 to 160%, 51 to 70 to 151 to 170%, over 70 to 130%. Test at the real limit and one past it. Strings: a 64-character email, a long filename whose extension must stay visible, a 30-letter word, a UUID, a URL with a query string, script tags, entities, embedded newlines, whitespace-only and zero-width titles, CJK text without spaces. Test user-generated and server-provided content hardest.
   why: Demo data is short and tidy; real data overflows, wraps and goes missing.
   check: A worst-case fixture exists and loads through the same boundary as demo data, e.g. ?data=worst.
 - **PRO-81** `must` `consensus` Check each surface at 320px, the widest layout, 200% zoom, dark mode, RTL and a long-string locale.
-  values: 320px; 2560px, or 50% zoom to simulate ultra-wide; zoom 200%; dir="rtl"; pseudo-localisation or German; largest system text size; landscape on phones. Use fixed-width containers to test a component at its real container width. Emulate safe-area insets at phone sizes: 44px top and 34px bottom at 375x812. Check interactive figures at 390px in active states as well as at rest. WCAG 2.2 AA requires two of these: reflow at 320 CSS px (1.4.10, equal to 1280px at 400% zoom) and text resize to 200% (1.4.4). The rest are practice.
+  values: 320px; 2560px, or 50% zoom to simulate ultra-wide; zoom 200%; dir="rtl"; pseudo-localisation or German; largest system text size; landscape on phones. Use fixed-width containers to test a component at its real container width. Emulate safe-area insets at phone sizes: 44px top and 34px bottom at 375x812. Check interactive figures at 390px in active states as well as at rest. WCAG 2.2 AA requires three of these: reflow at 320 CSS px (1.4.10, equal to 1280px at 400% zoom), text resize to 200% (1.4.4) and use in either orientation (1.3.4). The rest are practice.
   why: Each environment breaks layouts in a different way that a default desktop viewport hides.
-  check: document.documentElement.scrollWidth > window.innerWidth at 320px means horizontal overflow.
+  check: document.documentElement.scrollWidth > document.documentElement.clientWidth at 320px means horizontal overflow.
   unless: RTL and extra locales when the product does not support them.
 - **PRO-82** `should` `consensus` Stress interactions with rapid clicks, fast typing, interrupted animations, close-while-opening, slow network and offline.
   values: Also: keyboard only, screen reader, touch, combined loading and error, reload, back and deep link. Test error paths as thoroughly as the happy path. Report only breaks actually seen. For scroll-driven pages: slow forward, slow reverse, fast flick, scrollbar drag, anchor jumps, reload mid-segment, resize mid-segment, a tab hidden for 10 seconds. Sweep the pointer slowly across a strip of items and watch for the active state dropping out.
@@ -26,14 +26,14 @@ What a demo needs before it can ship, and how to hand it over.
   values: After a fix, re-check the demo state too. Where a quality bar is machine-checkable, add a test. After a fix, re-test the exact failing case, typical content and one neighbouring boundary. Before a refactor, list existing features, buttons and states, then check each afterwards.
   why: A fix for one state often breaks a neighbouring one that looked fine before.
   check: The fixture file is committed with the tests, and the state switcher was walked after the last edit.
-- **PRO-84** `must` `research` Before release, replace every prototype shortcut: mock data, client-only auth, happy-path forms, index keys, hard-coded values, desktop-only interaction.
+- **PRO-84** `should` `practice` Before release, replace every prototype shortcut: mock data, client-only auth, happy-path forms, index keys, hard-coded values, desktop-only interaction.
   values: Mock data becomes real loading, error and empty states. Client-only auth becomes server session and permission checks. Happy-path forms gain validation and recoverable errors. Index keys become stable ids. Literals become tokens. Add keyboard, touch and reduced-motion paths. GOV.UK Service Manual: prototype code skips production concerns such as security and scale, and must not simply be copied into production.
   why: Each shortcut that made the demo fast becomes a defect under real users and data.
-  check: grep "key={i" and "key={index"; grep for mock and fixture imports outside tests and stories.
+  check: grep -E "key=\{(i|idx|index)\}"; grep for mock and fixture imports outside tests and stories.
 - **PRO-85** `must` `consensus` Remove demo code, debug hooks, placeholder copy, dead links and secrets, and label any remaining sample data as synthetic.
   values: Ship no non-functional controls or missing assets. In development, outline bracketed placeholders and failed visuals in red. Give a real 404 page that links home, a favicon and a social preview image near 1200x630. Grep the diff for added console.* and debugger lines, and git status for untracked scratch files. For a marketing site also check privacy and terms links, title, description, a skip link and a way back from every page.
   why: Leftover scaffolding leaks keys, misleads users and makes the product look unfinished.
-  check: grep -i "TODO|lorem|\[placeholder\]|console\.log|debugger"; grep href="#"; scan the repo for keys.
+  check: grep -iE "TODO|lorem|\[placeholder\]|console\.log|debugger"; grep 'href="#"'; scan the repo for keys.
 - **PRO-86** `should` `consensus` Test touch and gesture work on a physical phone, and label emulated captures as emulated.
   values: At least one real iPhone and one low-cost Android, reached through the dev server's local IP. Check with the keyboard open and in landscape. Say what produced the evidence: emulated viewport, synthesized touch, or device. Record OS build and date for device checks. Chromium mobile emulation is not Safari or a phone.
   why: Emulation misses real touch, slow processors, browser chrome and the on-screen keyboard.

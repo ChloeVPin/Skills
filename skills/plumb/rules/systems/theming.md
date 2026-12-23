@@ -24,7 +24,7 @@ A theme is a remapping of semantic tokens, applied before paint and checked in e
   why: A token missing from one theme falls back to the other theme's value and produces unreadable pairs.
   check: Run the token test; also confirm some selector or script actually applies the dark values.
 - **SYS-23** `must` `std` Hold every theme and style to one accessibility floor: 4.5:1 text contrast, keyboard operation, visible focus, reduced motion.
-  values: WCAG 2.2 AA: 4.5:1 body text, 3:1 large text (18pt, or 14pt bold) and UI boundaries; disabled controls are exempt; honouring reduced motion is our floor and goes beyond AA
+  values: WCAG 2.2 AA: 4.5:1 body text, 3:1 large text (18pt, or 14pt bold) and whatever visual detail is needed to identify a control or its state; disabled controls are exempt; honouring reduced motion is our floor and goes beyond AA
   why: A visual direction never exempts a product from the baseline that makes it usable.
   check: Run contrast checks on rendered pairs in each theme and Tab through one screen per theme.
 - **SYS-24** `should` `practice` Gate newer platform features so the page completes its core task without them.

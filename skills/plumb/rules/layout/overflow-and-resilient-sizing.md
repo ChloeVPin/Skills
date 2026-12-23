@@ -4,7 +4,7 @@ Real content is longer, shorter and stranger than the mock-up, so sizes come fro
 - **LAY-37** `must` `std` Set min-width: 0 on flex and grid children that hold text.
   values: min-width: 0 on the flex child; grid-template-columns: minmax(0, 1fr) in grids
   why: These children default to a minimum of their content width, so long text overflows where it should wrap or truncate.
-  check: Put a 200-character unbroken string in each text slot and check the container width stays the same.
+  check: Put a 200-character unbroken string in each text slot and check that the flex or grid child stays inside its container.
 - **LAY-38** `must` `consensus` Set flex-shrink: 0 on avatars, icons, badges and trailing actions in flex rows.
   values: flex-shrink: 0 (or flex: none); white-space: nowrap on badges
   why: Fixed-size items otherwise squash into ovals or wrap when a sibling grows.
@@ -15,7 +15,7 @@ Real content is longer, shorter and stranger than the mock-up, so sizes come fro
   check: Grep for width and height in px on buttons, tabs, chips and labels; test at 200% text zoom.
   unless: Icon-only controls with a fixed square size.
 - **LAY-40** `must` `consensus` Decide per text slot how overflow behaves: wrap first, truncate only where the full text stays reachable.
-  values: overflow-wrap: anywhere for identifiers; text-overflow: ellipsis with white-space: nowrap; line-clamp: 2; a +N control for long tag rows; truncate filenames in the middle; never truncate numbers
+  values: overflow-wrap: anywhere for identifiers; text-overflow: ellipsis with overflow: hidden and white-space: nowrap; -webkit-line-clamp: 2 with display: -webkit-box, -webkit-box-orient: vertical and overflow: hidden; a +N control for long tag rows; truncate filenames in the middle; never truncate numbers
   why: Unhandled long strings break the layout, and silent truncation hides meaning.
   check: Feed each slot a long name, a long URL and 20 tags; nothing may overflow and nothing may become unreachable.
 - **LAY-41** `must` `std` Allow no horizontal page scroll at any supported width, and never mask it with overflow-x: hidden on body.
@@ -27,8 +27,8 @@ Real content is longer, shorter and stranger than the mock-up, so sizes come fro
   values: width: 100%; or inset-inline: 0 for fixed bars
   why: 100vw includes the scrollbar width, so the element is wider than the page whenever a classic scrollbar shows.
   check: Grep for 100vw; test with scrollbars set to always visible. Test with a classic 15px scrollbar drawn.
-- **LAY-43** `must` `consensus` Render menus, popovers, tooltips and dialogs in the top layer so no ancestor can clip them.
-  values: <dialog>, the popover attribute, position: fixed or a portal; clamp to the viewport and flip sides when space runs out; when an overlay does not fit: flip, then shift along the edge, then cap its height and scroll inside; keep 8px from trigger and viewport edges; CSS anchor positioning (position-area, position-try-fallbacks) inside @supports
+- **LAY-43** `must` `consensus` Render menus, popovers, tooltips and dialogs where no ancestor can clip them: in the top layer or in a portal.
+  values: <dialog> opened with showModal(), the popover attribute, or a portal outside the clipping ancestor; clamp to the viewport and flip sides when space runs out; when an overlay does not fit: flip, then shift along the edge, then cap its height and scroll inside; keep 8px from trigger and viewport edges; CSS anchor positioning (position-area, position-try-fallbacks) inside @supports
   why: An absolutely positioned menu inside an overflow: hidden or scrolling ancestor gets cut off.
   check: Open each overlay with its trigger near every viewport edge and inside a scrolling container.
 - **LAY-44** `should` `consensus` Test every component with one item, many items, the longest value and each optional field missing.

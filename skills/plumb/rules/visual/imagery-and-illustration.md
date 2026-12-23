@@ -18,9 +18,9 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
   values: Illustration sets: one extrusion or shadow direction (for example always down-right), faces shaded from one ramp with the top lightest. Never repeat a frame; a crop or mirror counts as a repeat. Apply one declared photo treatment per theme in CSS to every photograph.
   why: Mixed lighting cues and treatments break the sense of one authored point of view.
   check: Place all images side by side: shadows fall the same way, saturation and contrast match, 3D and flat styles are not mixed.
-- **VIS-12** `must` `consensus` Inspect every generated image for anatomy, stray lettering, logos, lighting and context, and never substitute it for real people.
-  values: For identity-matched generation pass a screenshot as reference image; isolate subjects with a matting pass and export RGBA PNG. Open a found photograph at full size, at least 1600px wide, and reject it if it shows another business's name, sign or logo, a recognisable landmark, or a face that could pass as the client's staff. Licences: CC0, CC BY, CC BY-SA, public domain.
-  why: Generated imagery often has defects, and synthetic people where real ones are expected destroy trust.
+- **VIS-12** `should` `practice` Inspect every generated image for anatomy, stray lettering, logos, lighting and context, and never substitute it for real people.
+  values: For identity-matched generation pass a screenshot as reference image; isolate subjects with a matting pass and export RGBA PNG. Open a found photograph at full size and reject it if it shows another business's name, sign or logo, a recognisable landmark, or a face that could pass as the client's staff. Licences: CC0, CC BY, CC BY-SA, public domain.
+  why: Generated imagery often has defects.
   check: Zoom to 200%: count fingers, read any text in the image, compare shadow direction with the page's other imagery.
 - **VIS-13** `should` `practice` Show other companies' logos as current official artwork in original colour and proportion, sized by eye for equal presence.
   values: object-fit: contain; equal-width tracks; include only the marks the scene needs; no monogram placeholders.

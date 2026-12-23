@@ -4,7 +4,7 @@ Decide the text roles once, then make every element use one of them.
 - **TYP-01** `must` `consensus` Define a type scale of named roles, each fixing size, line-height and weight, and use only those roles.
   values: Display 2.25rem/1.1/600; Title 1.5rem/1.2/600; Heading 1.125rem/1.3/600; Body 1rem/1.5/400; Caption 0.8125rem/1.4/400 A size that falls between two steps snaps to the step below and takes that step's line-height (19px becomes 18px).
   why: One decision per role keeps text consistent across screens and contributors.
-  check: List every computed font-size on a screen; each must map to a role token. More than 6 distinct sizes is a defect. grep arbitrary sizes such as text-[19px] or font-size: 19px.
+  check: List every computed font-size on a screen; each must map to a role token. grep arbitrary sizes such as text-[19px] or font-size: 19px.
 - **TYP-02** `should` `consensus` Generate sizes from one ratio and keep adjacent roles visibly apart.
   values: Ratio 1.2 for dense product UI, 1.25 by default, 1.333 for expressive pages. 16px base at 1.25: 16 / 20 / 25 / 31 / 39 / 49. At least one step between body and the main heading is 1.25x or more. Full 1.25 ladder in rem: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052. If two sizes look nearly alike, make them the same size.
   why: Steps like 15, 16 and 17px cannot signal different jobs, so the hierarchy reads flat.

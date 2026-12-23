@@ -2,7 +2,7 @@
 Each width gets its own composition, built from the narrowest upward and driven by available space.
 
 - **LAY-54** `must` `std` Set the viewport meta tag to device width at scale 1 and never disable zoom.
-  values: <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">; never user-scalable=no; leave maximum-scale unset (WCAG needs 2x, 5x is best practice)
+  values: <meta name="viewport" content="width=device-width, initial-scale=1">; never user-scalable=no; leave maximum-scale unset (WCAG needs 2x, 5x is best practice)
   why: Without it phones render a desktop-width page, and blocking zoom fails WCAG 1.4.4 for low-vision users.
   check: Grep the head for user-scalable=no and maximum-scale=1; both fail.
 - **LAY-55** `should` `research` Write the narrow single-column layout first and add complexity with min-width queries.
@@ -39,7 +39,7 @@ Each width gets its own composition, built from the narrowest upward and driven 
   why: Notches, rounded corners and the home indicator cover controls, and the insets are zero unless the meta tag opts in.
   check: Grep for position: fixed and sticky bars with no env(safe-area-inset-*); test in a notched-device simulator in both orientations. Confirm the layout is still correct when every inset is 0px.
 - **LAY-63** `must` `consensus` Keep critical actions where zoom, scrolling and the on-screen keyboard cannot hide them.
-  values: Dialog: max-height: 100dvh, scrolling body, action row outside the scroll area; phones: primary actions in the lower half; max-height: calc(100dvh - 2rem) with overflow-y: auto; width: min(90vw, 600px); test at 320px height
+  values: Dialog: max-height: 100dvh, scrolling body, action row outside the scroll area; dvh ignores the on-screen keyboard by default, so lift the action row as in LAY-90; phones: primary actions in the lower half; max-height: calc(100dvh - 2rem) with overflow-y: auto; width: min(90vw, 600px); test at 320px height
   why: A submit button below the fold of a tall modal or under the keyboard cannot be reached.
   check: At 375x667 with 200% zoom and the keyboard open, confirm the primary action is visible and tappable.
 - **LAY-64** `must` `std` Branch layout on available width, never on device type or orientation name.
@@ -67,10 +67,10 @@ Each width gets its own composition, built from the narrowest upward and driven 
   values: Wrapper capped at 1280 to 1520px; column counts fixed above 1440px; cap any vw-sized visual; test at 1920 and 2560px
   why: Content pinned left or stretched across a 2560px monitor loses its measure and its composition.
   check: Load at 2560px: the content column is centred and line lengths match those at 1440px.
-- **LAY-93** `must` `std` At 400% zoom, reflow text with no sideways scroll and keep fixed bars within a quarter of the height.
-  values: Emulate 320x256; fixed plus sticky bars together at most 64px; unpin bars when the viewport is under 480px tall
-  why: At that zoom the viewport is 320 by 256 CSS pixels, and two pinned bars leave almost nothing for content.
-  check: Set the viewport to 320x256 and sum the heights of all fixed and sticky elements.
+- **LAY-93** `must` `std` At 400% zoom, reflow text with no sideways scroll.
+  values: Emulate 320x256; WCAG strongly suggests that sticky and fixed bars turn static at small viewport sizes, or that the user can toggle them (technique C34 shows the media queries)
+  why: At 400% zoom a 1280 by 1024 window is 320 by 256 CSS pixels, where sticky or fixed bars can make reading difficult.
+  check: Set the viewport to 320x256; text reads with no sideways scroll.
 - **LAY-94** `must` `std` Keep every function reachable at every width; change the arrangement, never the feature set.
   values: Wider layouts may show more at once or swap a tab bar for a sidebar; narrow ones keep section order and content
   why: People on phones need the same tasks, and a hidden feature looks like a missing one.
