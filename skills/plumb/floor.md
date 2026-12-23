@@ -25,7 +25,7 @@ The two `must` rules from each topic that the most independent vetted practition
   check: Grep margin, padding, gap and inset declarations for px values outside the scale; grep utility classes for arbitrary values such as p-[13px].
   unless: Optical corrections of 1 to 2px (see LAY-23) and hairline borders.
 - **LAY-58** `must` `consensus` Recompose each pattern for narrow widths instead of scaling the wide layout down.
-  values: Sidebar to icon rail to drawer; modal to full-screen sheet; popover content to a sheet at compact widths (Apple HIG, iOS and iPadOS: reserve popovers for wide views); card grid 4, 3, 2, 1 columns; tabs to a scrolling row; secondary content folded; content dialogs become bottom sheets below 600px while alerts stay centred; below 768px remove rotations and negative-margin overlaps; phone to tablet: list and detail side by side
+  values: Sidebar to labelled rail (UXF-28) to drawer; modal to full-screen sheet; popover content to a sheet at compact widths (Apple HIG, iOS and iPadOS: reserve popovers for wide views); card grid 4, 3, 2, 1 columns; tabs to a scrolling row; secondary content folded; content dialogs become bottom sheets below 600px while alerts stay centred; below 768px remove rotations and negative-margin overlaps; phone to tablet: list and detail side by side
   why: A shrunk desktop layout passes overflow checks while its text and targets become too small to use.
   check: At 375px check body text is 16px or more and targets 24px or more, 44px where A11-49 applies; grep for transform: scale on layout wrappers.
 - **SUR-43** `must` `consensus` Take every icon from one set, at one stroke weight and corner style per product.
@@ -50,10 +50,10 @@ The two `must` rules from each topic that the most independent vetted practition
   why: Small targets cause missed taps, and extending the hit area keeps the visual design unchanged.
   check: Measure getBoundingClientRect of each control including pseudo-elements; flag anything under 24px. Under 44px inside @media (pointer: coarse), report A11-49 instead.
   unless: Links inside a sentence of body text, and native controls the browser sizes, both exempt under WCAG 2.5.8.
-- **INT-43** `must` `std` Show each error as text next to its field, linked with aria-describedby and aria-invalid, and focus the first invalid field after failed submit.
-  values: aria-invalid="true" aria-describedby="email-error"; reserve one line of height for the message; add a linked summary at the top when several fields fail; with three or more errors focus a summary whose links repeat the inline messages word for word, and prefix the page title with "Error: "; WCAG 3.3.1 (A) requires the field in error to be identified and described in text
-  why: Users land where the fix is needed, and screen readers announce the problem together with the field.
-  check: Submit an invalid form: focus moves to the first bad field, or to the summary with three or more errors; each bad field has aria-invalid; and the inline messages do not move the submit button.
+- **INT-43** `must` `std` Show each error as text next to its field, linked with aria-describedby and aria-invalid.
+  values: aria-invalid="true" aria-describedby="email-error"; reserve one line of height for the message; WCAG 3.3.1 (A) requires the field in error to be identified and described in text; it requires neither a summary (WRI-106) nor a focus move (A11-67)
+  why: Screen readers announce the problem together with the field.
+  check: Submit an invalid form: each bad field has aria-invalid and an aria-describedby that points to visible error text next to it, and the inline messages do not move the submit button.
 - **A11-57** `must` `std` Give every animation a reduced-motion variant that removes movement and keeps short opacity and colour changes.
   values: WCAG 2.3.3 is Level AAA: motion animation triggered by interaction can be disabled. Colour and opacity changes are not motion animation. .panel { transition: opacity 150ms ease-out } @media (prefers-reduced-motion: no-preference) { .panel { transition-property: opacity, translate, scale } }
   why: Large movement can trigger vestibular symptoms, while a fade still tells the user that something changed.

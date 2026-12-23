@@ -46,7 +46,7 @@ Exact timings for common components, each consistent with the general rules abov
   why: Fading the old slide out first leaves a blank frame, and auto-advance is motion the user did not request.
   check: Step frames mid-advance: both slides are visible and no frame is empty. Enable Reduce Motion: slides change only on input.
 - **MOT-133** `should` `research` Show a busy indicator for waits over 1 second, and percent-done progress with a cancel control over 10 seconds.
-  values: Under 0.1s: show the result only. 0.1-1s: no special feedback. 1-10s: busy state or spinner. Over 10s: progress bar with percent done and a way to interrupt.
+  values: Under 0.1s: show the result only. 0.1-1s: no special feedback needed; INT-51 allows a loader from 300ms. 1-10s: busy state or spinner. Over 10s: progress bar with percent done and a way to interrupt.
   why: Nielsen's limits: 0.1s feels instantaneous, 1s keeps the flow of thought, 10s is the limit of attention.
   check: Throttle the network; time each wait and confirm the indicator type matches its band.
   unless: The amount of work is unknown: show an indeterminate indicator, a status line and a way to cancel (PRF-10).

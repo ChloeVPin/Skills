@@ -5,9 +5,9 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
   values: 100ms. Apply :active or the pressed style on pointerdown, independent of when the request completes.
   why: Past 100ms users stop feeling that they caused the change, and with no sign at all they may repeat the input.
   check: Record at 60fps and count frames between input and first visual change: 6 frames or fewer.
-- **PRF-08** `should` `research` Deliver the result of an action within 400ms, or update the interface optimistically and reconcile later.
+- **PRF-08** `should` `practice` Deliver the result of an action within 400ms, or update the interface optimistically and reconcile later.
   values: 0 to 100ms feels instant; over 1s needs progress; past 10s attention leaves the task, so show percent-done, or a status line where the amount of work is unknown (PRF-10), and a way to cancel. The limit covers waiting, and deliberate motion is separate.
-  why: Feedback inside 400ms keeps attention, and research puts the limit for an unbroken train of thought at 1 second.
+  why: Research puts the limit for an unbroken train of thought at 1 second; 400ms is a tighter target that two practitioners set.
   check: Throttle the API to 1s: toggles, likes and list edits still update at once and roll back on error.
   unless: Destructive or irreversible actions wait for server confirmation.
 - **PRF-09** `should` `practice` Show a spinner or skeleton only after about 300ms of waiting, then keep it visible for at least 300ms.
@@ -64,7 +64,7 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
   why: People abandon an app that shows nothing useful within a couple of seconds.
   check: Measure a release build on the oldest supported device with the network off.
 - **PRF-94** `should` `research` For any wait of 10 seconds or more, show percent-done progress and a clear way to cancel.
-  values: Under 1s: no indicator. 2 to 10s: a looped indicator. 10s or more: percent-done, or step counts such as 3 of 12 files, plus cancel.
+  values: Under 1s: no indicator needed; INT-51 allows one from 300ms. 2 to 10s: a looped indicator. 10s or more: percent-done, or step counts such as 3 of 12 files, plus cancel.
   why: Ten seconds is the limit of attention on one task, and people leave unless they know how long remains.
   check: Throttle the slowest operation past 10s and confirm that a determinate indicator and a cancel control appear.
   unless: The amount of work is unknown: show an indeterminate indicator, a status line and a way to cancel (PRF-10).

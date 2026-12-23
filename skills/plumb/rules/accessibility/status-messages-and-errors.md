@@ -17,7 +17,7 @@ Changes that happen away from focus must be announced, and errors must be tied t
   values: WCAG 3.3.1 (A), 1.3.1 (A). <input id="email" aria-invalid="true" aria-describedby="email-error"><p id="email-error">Enter an email address, such as name@example.com.</p>
   why: An error far from its field, or unlinked, leaves screen reader users guessing which input failed and why.
   check: Submit an empty form: every invalid field has aria-invalid="true" and a describedby id that resolves to visible text.
-- **A11-67** `should` `research` After a failed submit, move focus to the first invalid field, or to a linked error summary on long forms.
+- **A11-67** `should` `research` After a failed submit, move focus to the first invalid field, or to a linked error summary.
   values: Summary: a focusable container (tabindex="-1") above the form listing each error as a link to its field.
   why: Without a focus move, the user stays on the submit button.
   check: Submit with errors: document.activeElement is the first invalid field or the summary, and each summary link focuses its field.

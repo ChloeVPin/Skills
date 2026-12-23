@@ -19,7 +19,7 @@ Each width gets its own composition, built from the narrowest upward and driven 
   check: Place the component in a 300px column on a wide viewport and confirm it takes its narrow form.
   unless: Page-level layout, which uses media queries.
 - **LAY-58** `must` `consensus` Recompose each pattern for narrow widths instead of scaling the wide layout down.
-  values: Sidebar to icon rail to drawer; modal to full-screen sheet; popover content to a sheet at compact widths (Apple HIG, iOS and iPadOS: reserve popovers for wide views); card grid 4, 3, 2, 1 columns; tabs to a scrolling row; secondary content folded; content dialogs become bottom sheets below 600px while alerts stay centred; below 768px remove rotations and negative-margin overlaps; phone to tablet: list and detail side by side
+  values: Sidebar to labelled rail (UXF-28) to drawer; modal to full-screen sheet; popover content to a sheet at compact widths (Apple HIG, iOS and iPadOS: reserve popovers for wide views); card grid 4, 3, 2, 1 columns; tabs to a scrolling row; secondary content folded; content dialogs become bottom sheets below 600px while alerts stay centred; below 768px remove rotations and negative-margin overlaps; phone to tablet: list and detail side by side
   why: A shrunk desktop layout passes overflow checks while its text and targets become too small to use.
   check: At 375px check body text is 16px or more and targets 24px or more, 44px where A11-49 applies; grep for transform: scale on layout wrappers.
 - **LAY-59** `should` `practice` Give navigation a dedicated narrow-width pattern, and keep the primary action outside the menu.

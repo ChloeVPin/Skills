@@ -38,10 +38,10 @@ Help people enter data once, in their own format, and never lose it.
   values: aria-disabled="true" and aria-busy="true" plus a handler guard; send an idempotency key; stack idle and busy content in one grid cell or keep the label mounted at opacity 0; spinner 16px, one lap per second; optional progressive label such as "Checking out…"; GOV.UK: also reject duplicate submissions on the server, since a script guard fails without JavaScript
   why: This prevents duplicate writes, tells assistive technology which button is busy, and stops the layout from shifting.
   check: Click submit 10 times fast and confirm one request is sent; measure the button width before and during loading.
-- **INT-43** `must` `std` Show each error as text next to its field, linked with aria-describedby and aria-invalid, and focus the first invalid field after failed submit.
-  values: aria-invalid="true" aria-describedby="email-error"; reserve one line of height for the message; add a linked summary at the top when several fields fail; with three or more errors focus a summary whose links repeat the inline messages word for word, and prefix the page title with "Error: "; WCAG 3.3.1 (A) requires the field in error to be identified and described in text
-  why: Users land where the fix is needed, and screen readers announce the problem together with the field.
-  check: Submit an invalid form: focus moves to the first bad field, or to the summary with three or more errors; each bad field has aria-invalid; and the inline messages do not move the submit button.
+- **INT-43** `must` `std` Show each error as text next to its field, linked with aria-describedby and aria-invalid.
+  values: aria-invalid="true" aria-describedby="email-error"; reserve one line of height for the message; WCAG 3.3.1 (A) requires the field in error to be identified and described in text; it requires neither a summary (WRI-106) nor a focus move (A11-67)
+  why: Screen readers announce the problem together with the field.
+  check: Submit an invalid form: each bad field has aria-invalid and an aria-describedby that points to visible error text next to it, and the inline messages do not move the submit button.
 - **INT-44** `must` `research` Keep every entered value when a submission or request fails.
   values: Also keep values when dependent options reload.
   why: Clearing a form on failure punishes the user for a system problem.
