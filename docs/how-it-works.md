@@ -3,13 +3,14 @@
 ## A rule
 
 ```text
-- **MOT-13** `should` `consensus` Make each exit take 60-80% of the matching enter duration.
-  values: Modal 250ms in, 200ms out. Dropdown 200-250ms in, 150ms out.
+- **MOT-13** `should` `research` Make each exit take 60-80% of the matching enter duration.
+  values: Modal 250ms in, 200ms out. Dropdown 200-250ms in, 150ms out. Menu 200ms open, 120ms close. Spring equivalent: double stiffness on exit (300 in, 600 out, damping 30). More pairs: panel 400ms in, 350ms out; toast 350ms in, 250ms out. Never delay a close or hover-out, and never put overshoot on a close.
   why: The user has already decided to leave, so a lingering exit only holds up the next action.
   check: For every enter/exit pair compute exit / enter; flag ratios of 1.0 or above.
+  unless: Single reversible motions keep one duration both ways: tab pill, accordion, icon swap, page slide.
 ```
 
-Each rule has a stable ID, a level, an evidence basis, exact values where they exist, a reason, a check, and an `unless` when there is an exception.
+Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,364 of the 1,455 also give exact values, and an `unless` marks an exception.
 
 ## Level
 
@@ -23,10 +24,10 @@ Each rule has a stable ID, a level, an evidence basis, exact values where they e
 
 | Basis | Rests on | Rules |
 | --- | --- | --- |
-| `std` | A specification or the platform owner's guideline | 391 |
+| `std` | A specification or the platform owner's guideline | 374 |
 | `research` | Published usability research or a recognised reference text | 145 |
 | `consensus` | Three or more independent vetted practitioners | 459 |
-| `practice` | One or two vetted practitioners | 390 |
+| `practice` | One or two vetted practitioners, or platform advice that is not a standard | 407 |
 | `opinion` | Taste, or unverified sources only | 70 |
 
 Only `std`, `research` and `consensus` rules can be `must`.
@@ -35,19 +36,25 @@ Only `std`, `research` and `consensus` rules can be `must`.
 
 1. **Extracted.** About 7,500 rules were pulled from 81 public skill repos by designers and design engineers.
 2. **Merged.** Repeats became one rule each, written in our own words. Exact values were kept. Where sources disagreed, one position was chosen and the other recorded in [Disagreements](disagreements.md).
-3. **Vetted.** Each author was checked against what they publish about themselves, and each repo for originality. 31 repos are tier A, 22 tier B, 28 tier C. Repos by one person count as one voice. Popularity did not decide a tier. See [Sources](sources.md).
+3. **Vetted.** Each author was checked against what they publish about themselves, and each repo for originality. Of the 81, 31 are tier A, 22 tier B and 28 tier C. Four more were vetted later and are named only in Disagreements; no rule counts them. Repos by one person count as one voice. Popularity did not decide a tier. See [Sources](sources.md).
 4. **Checked.** Every topic was compared with primary sources: WCAG 2.2, the ARIA Authoring Practices Guide, MDN, web.dev, Apple's Human Interface Guidelines, GOV.UK, Nielsen Norman Group and others. About 140 rules were corrected and about 170 were added from the standards. See [Evidence](evidence.md) and the logs in [verification](verification/).
+5. **Checked again.** On 8 December 2026 the `std` rules that name no standard were read sentence by sentence against their references. None was unsupported. A rule is called partly supported when its main claim has a source but a value, its scope or its strength goes further than that source. The pass corrected 29 values or scopes, gave 97 rules the check they lacked, moved 18 rules from `std` to `practice` and added detail to 97.
+6. **Settled.** Where two rules gave different values, the one with the stronger evidence was kept. Each choice is in [Disagreements](disagreements.md), marked "Settled" with its date.
 
 ## How an agent loads it
 
-`SKILL.md` is a router of about 1,000 words. It points to 13 topic indexes, each under 1,000 tokens, which point to section files of about 1,600 tokens on average. An agent opens only the sections a task touches.
+`SKILL.md` is a router of about 1,000 words. It points to 13 topic indexes, each under 1,000 tokens, which point to 97 section files of about 2,200 tokens on average, counting four characters as one token. An agent opens only the sections a task touches.
 
 Three modes: **build** applies rules while writing, **review** is read-only and reports findings, **fix** applies reported findings only.
 
 ## Limits
 
 - Checked in December 2026. Browser support and standards move.
-- Material Design 3's site could not be read during checking. Its values were confirmed through Android documentation where possible.
+- Material Design 3's site was read first hand only for easing, durations and motion physics. Its other values were confirmed through Google's Android documentation where possible.
 - Not every rule was fetched against a source. Rules without a reference in [Evidence](evidence.md) rest on practitioner agreement and are labelled that way.
 - Some authors' employment history is self-reported.
 - The skill has not yet been tested inside an agent on a production codebase.
+
+## Research trail
+
+The working notes, quotes, open questions and 141 proposed rules that are not in the skill are kept at the tag [`research-2026-12`](https://github.com/ChloeVPin/Skills/tree/research-2026-12).

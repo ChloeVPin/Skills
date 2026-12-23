@@ -1,11 +1,11 @@
 ---
 name: plumb
-description: Interface design canon for building, reviewing and fixing UI. Use for any UI work - components, pages, styling, motion, forms, copy, accessibility, design review - or when output looks generic. 1455 rules from vetted designers, checked against WCAG, platform guidelines and usability research, each with a reason, an exact value, a check and its evidence basis.
+description: Interface design canon for building, reviewing and fixing UI. Use for any UI work - components, pages, styling, motion, forms, copy, accessibility, design review - or when output looks generic. 1455 rules from designers' public work, checked against WCAG, platform guidelines and usability research, each with a reason, a check, its evidence basis and, where there is one, an exact value.
 ---
 
 # Plumb
 
-1455 interface rules in 13 topics. Every rule has an ID, a level, an evidence basis, a reason, exact values where they exist, a check, and an `unless`.
+1455 interface rules in 13 topics. Every rule has an ID, a level, an evidence basis, a reason and a check. Exact values and an `unless` are given where they exist.
 
 ## How to use this skill
 
@@ -35,7 +35,7 @@ description: Interface design canon for building, reviewing and fixing UI. Use f
 
 ## Reading a rule
 
-`- **ID** \`level\` \`basis\` Rule.` followed by `values`, `why`, `check`, `unless`.
+`- **ID** \`level\` \`basis\` Rule.` followed by `values`, `why`, `check` and `unless`; `values` and `unless` only where they exist.
 
 Level says how hard to hold the line:
 - `must`: holds unless its `unless` applies.
@@ -46,7 +46,7 @@ Basis says what the rule rests on, so you know how much weight it carries when r
 - `std`: a specification or the platform owner's guideline (WCAG 2.2, ARIA practices, CSS and HTML behaviour, Apple, Material, Core Web Vitals). Treat as fact.
 - `research`: published usability research or a recognised reference text.
 - `consensus`: three or more independent, vetted practitioners agree. No formal standard.
-- `practice`: a specific technique from one or two vetted practitioners. Never a `must`.
+- `practice`: a specific technique from one or two vetted practitioners, or platform advice that is not a standard. Never a `must`.
 - `opinion`: taste or house style. Never a `must`. Yield at once to the project or the brief.
 
 ## Applying rules
