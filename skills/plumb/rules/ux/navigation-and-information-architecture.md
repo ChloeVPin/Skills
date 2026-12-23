@@ -40,9 +40,9 @@ Structure follows what users do, and navigation always shows where they are.
   check: Compare nav DOM order and position across five routes including one deep page. They must match.
   unless: Focused flows such as checkout may strip navigation down to a way back.
 - **UXF-31** `should` `consensus` Keep primary content within three levels of hierarchy and show breadcrumbs at three or more levels.
-  values: max 3 levels; breadcrumbs from depth 3; URL pattern /section/subsection/item-slug; last crumb is plain text with aria-current="page"; crumbs show hierarchy, never history; on phones show only the parent
+  values: max 3 levels; breadcrumbs from depth 3; URL pattern /section/subsection/item-slug; last crumb is plain text with aria-current="page"; crumbs show hierarchy, never history; when the trail is wider than its container, fold the middle crumbs, from the second on, into one ellipsis button whose accessible name counts them, such as '3 hidden steps', and which opens them as a menu; the first crumb, the parent link and the current page stay, and a folded crumb returns as soon as it fits (fluid-functionalism breadcrumb; Apple's path control likewise hides the names between the first and last items); on phones show only the parent
   why: Deep trees hide content, and breadcrumbs show how to climb back.
-  check: Compute the maximum path depth from the route table. Pages at depth 3 or more need a breadcrumb nav. The last breadcrumb must not be a link.
+  check: Compute the maximum path depth from the route table. Pages at depth 3 or more need a breadcrumb nav. The last breadcrumb must not be a link. Narrow the container until the trail overflows: the middle crumbs fold into one counted menu, and the first crumb, the parent and the current page stay.
 - **UXF-32** `should` `practice` Reflect filters, tabs, sort, pagination and the open item in the URL.
   values: query parameters for filter, sort and page; path segments for items; history.pushState() or router equivalent
   why: State in the URL makes views shareable and keeps Back, Forward and reload working.
@@ -57,7 +57,7 @@ Structure follows what users do, and navigation always shows where they are.
   why: A list designed for ten items fails without warning at ten thousand.
   check: Render each list with 1,000 items and confirm a chosen pattern handles it.
 - **UXF-35** `should` `consensus` Keep search reachable at every screen size, and answer zero results with suggestions and a way to clear filters.
-  values: recent or suggested queries on focus; on zero results: a message, alternative queries, a clear-filters action; one app-wide search location; current scope named in the placeholder or a scope bar, broad by default, about 3 scopes at most; a clear button in the field; a clear-history action; zero results name the query WCAG 2.4.5 (AA): more than one way to reach a page, such as navigation plus search.
+  values: recent or suggested queries on focus; on zero results: a message, alternative queries, a clear-filters action; one app-wide search location; current scope named in the placeholder or a scope bar, broad by default, about 3 scopes at most; a clear button in the field; a clear-history action; zero results name the query; where search is a main task, give it a primary position, such as its own tab in a tab bar or a place among the main toolbar actions (Apple HIG Searching); where search takes filter tokens, offer them among the suggestions so people learn which exist (Apple HIG Search fields). WCAG 2.4.5 (AA): more than one way to reach a page, such as navigation plus search.
   why: Search is the fallback when browsing fails, so it must never end in a blank page.
   check: Check search is present at 375px wide. Search a nonsense string and confirm the page offers a next step.
   unless: Search does not replace clear structure. Fix the navigation as well.
@@ -67,9 +67,9 @@ Structure follows what users do, and navigation always shows where they are.
   check: Render the tab bar signed out, with empty data and with a restricted role. The same tabs appear in the same order, none disabled.
   unless: Customisation the user chooses, which Apple HIG supports on iPad. The rule comes from native tab bars.
 - **UXF-75** `should` `std` Use tab bars for navigation only, segmented controls to switch or filter the current view, and toolbars for actions.
-  values: segments all text or all icons, noun labels, similar widths; no action segment among selection segments
+  values: segments all text or all icons, noun labels, similar widths; no action segment among selection segments; in-page tabs also take a noun or short noun phrase that predicts the panel, a verb phrase only where it fits better (Apple HIG Tab views); on macOS, switch views in the main window area with a tab view, and keep segmented controls for switching views in a toolbar or inspector pane (Apple HIG Segmented controls)
   why: Mixing actions and destinations in one bar makes both unpredictable.
-  check: For each item in a tab bar or segmented control, confirm it changes the view and triggers no create, delete or submit.
+  check: For each item in a tab bar or segmented control, confirm it changes the view and triggers no create, delete or submit. Each tab and segment label is a noun or short noun phrase.
 - **UXF-76** `should` `practice` Give every screen of an installed web app its own Back or close control.
   values: detect with matchMedia('(display-mode: standalone)'); applies to every screen reachable from the entry screen
   why: Standalone display mode removes the browser's Back button, so a screen without one is a dead end.
@@ -78,10 +78,10 @@ Structure follows what users do, and navigation always shows where they are.
   values: validate the payload; signed out: sign in, then continue to the target; target gone: explain and link to the parent list; route every entry point through one navigation function
   why: Entry points arrive when the app is closed, signed out or out of date as often as when it is ready.
   check: Open each deep link in a fresh signed-out session and with a deleted item id. Expect a sign-in that resumes, or a not-found page with a way back.
-- **UXF-78** `should` `practice` Hold results still while focus is in a filter panel, and on phones apply filters only on an Apply action.
-  values: dim the whole result set while refetching; phones: a filter sheet with an Apply button
+- **UXF-78** `should` `practice` Hold results still while focus is in a filter panel or a cell editor, and on phones apply filters only on an Apply action.
+  values: dim the whole result set while refetching; phones: a filter sheet with an Apply button; inline editing: while a cell editor has focus or an open popup, rows keep their sort order, filtering and page, and edits still show; when the editor lets go, its row settles into its sorted, filtered and paged place (fluid-functionalism data-table)
   why: Results that jump on every change and update piecemeal make people lose their place.
-  check: Change three filters in a row by keyboard. The result list does not scroll, and it dims as one block during refetch.
+  check: Change three filters in a row by keyboard. The result list does not scroll, and it dims as one block during refetch. Sort by a column and edit a cell in it so the row would move: it stays until focus leaves the editor, then settles.
 - **UXF-79** `should` `practice` Mark the end of a loaded list, keep loaded items when a later page fails, and hold new items behind a button.
   values: 'Showing 40 of 40'; inline Retry below the last loaded row; a '3 New' button that reveals arrivals; hide pagination when everything fits one page
   why: A feed that just stops reads as broken, and content inserted above pushes the reader off their place.

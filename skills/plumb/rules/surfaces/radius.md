@@ -8,6 +8,7 @@ Corners form one family and nest concentrically.
 - **SUR-31** `consider` `consensus` Skip concentric maths when the gap exceeds about 24px or padding is deliberately uneven, and floor inner radii at 6px.
   values: gap > 24px: independent radii; inner radius >= 6px
   why: Layers far apart read as separate surfaces, and tiny computed radii look sharp by accident.
+  check: For each nested radii pair, compute inner = outer minus the gap. Flag any computed inner radius below 6px, and any gap above 24px that still uses concentric maths instead of independent radii.
 - **SUR-32** `must` `consensus` Define a radius scale of three steps plus full, mapped to component types.
   values: sharp 4/6/8 or soft 8/12/16 for controls / cards and menus / dialogs; 9999px for avatars and pills
   why: Radius chosen per component drifts, and a mapped scale keeps families consistent.
@@ -23,3 +24,4 @@ Corners form one family and nest concentrically.
 - **SUR-35** `consider` `practice` Pick the radius family to fit the product's tone.
   values: sharp: fintech and developer tools; soft: default; round: consumer apps
   why: Sharp corners read precise and technical, and round ones read friendly.
+  check: Confirm the project records one radius family (sharp, soft or round) matched to its tone, and that every radius token derives from it. Flag one-off radii outside the family.

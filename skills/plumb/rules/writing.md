@@ -16,7 +16,7 @@ Sections. Open only the ones the task touches.
 | `rules/writing/vocabulary-and-voice.md` | Vocabulary and voice: Settle the words and the register before writing any single string. | 20 | 3 |
 | `rules/writing/buttons-links-and-form-text.md` | Buttons, links and form text: Labels are promises about what happens next. | 16 | 5 |
 | `rules/writing/errors.md` | Errors: An error message decides whether the user recovers or leaves. | 6 | 4 |
-| `rules/writing/empty-loading-success-and-confirmation-states.md` | Empty, loading, success and confirmation states: Each state gets its own short, parallel wording. | 10 | 2 |
+| `rules/writing/empty-loading-success-and-confirmation-states.md` | Empty, loading, success and confirmation states: Each state gets its own short, parallel wording. | 10 | 1 |
 | `rules/writing/numbers-dates-and-translation.md` | Numbers, dates and translation: Let the platform format values, and write strings that survive other languages. | 11 | 3 |
 | `rules/writing/honest-content.md` | Honest content: Nothing on the page may claim more than the source material supports. | 9 | 2 |
 | `rules/writing/headlines-and-page-copy.md` | Headlines and page copy: On a page that sells or reports, headings carry the content for readers who only scan. | 11 | 0 |

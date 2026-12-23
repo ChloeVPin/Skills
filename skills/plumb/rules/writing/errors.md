@@ -13,12 +13,14 @@ An error message decides whether the user recovers or leaves.
 - **WRI-24** `must` `research` Keep blame, 'Oops', exclamation marks and raw error codes out of error text.
   values: A code may follow the message in small text when support needs it
   why: Blame and forced cheer add frustration, and a code is a diagnosis the user cannot act on.
+  check: Search error strings for 'Oops', '!', blame phrasing (user-directed fault) and bare error codes inside the message. Each failure is a violation; a support code may appear only after the message, in its own small-text slot.
 - **WRI-25** `must` `research` Tell the user what happened to their work, and keep everything they entered.
   why: Fear of lost work is the first question after any failure.
   check: Trigger each error; form fields still hold the entered values.
 - **WRI-26** `should` `research` Show each error beside the field or control that caused it.
   values: GOV.UK adds an error summary at the top of the page that repeats each message.
   why: A message far from its source forces the user to hunt for the problem.
+  check: Submit a form with errors: each error renders beside the field or control that caused it (and is programmatically tied to it). A GOV.UK-style summary at the top may repeat the messages; a message with no field adjacency is a failure.
 - **WRI-106** `should` `research` On a form with errors, repeat each field message in a summary at the top, using the same words.
   values: GOV.UK: error summary at the top with focus moved to it, the same wording beside each field, and 'Error: ' prefixed to the page title.
   why: A summary tells screen reader and zoom users that the submission failed and takes them to each field.

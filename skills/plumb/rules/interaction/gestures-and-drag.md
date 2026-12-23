@@ -64,9 +64,9 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   why: Stacked sheets hide context, and a grabber is the only visible sign that a sheet resizes.
   check: Open a sheet from inside a sheet; the first one closes or the content pushes within it.
 - **INT-87** `should` `practice` On a zoomable canvas, zoom about the pointer or pinch centre, and zoom about the viewport centre for buttons and keys.
-  values: translate = focus - (focus - oldTranslate) * newScale / oldScale; Ctrl/Meta+wheel and pinch zoom; Space+drag and middle-drag pan; provide a reset-view control; never arm Space-to-pan while a text field has focus
+  values: translate = focus - (focus - oldTranslate) * newScale / oldScale; Ctrl/Meta+wheel and pinch zoom; Space+drag and middle-drag pan; provide a reset-view control; never arm Space-to-pan while a text field has focus; limit the scale to a minimum and a maximum that suit the content, e.g. never so far in that one character fills the screen (Apple HIG); these limits bind the canvas's own zoom, never page zoom (A11-51)
   why: A zoom that drifts away from the pointer makes people lose the thing they were looking at.
-  check: Place the pointer over a landmark and zoom in and out; the landmark stays under the pointer.
+  check: Place the pointer over a landmark and zoom in and out; the landmark stays under the pointer. Zoom in and out past both ends; the scale stops at its limits.
 - **INT-88** `should` `practice` After a drag or pan ends, swallow the click that follows so nothing under the pointer activates.
   values: If movement passed the drag threshold, call preventDefault and stopPropagation on the next click in a capture listener; also covers a dragged switch thumb
   why: The browser fires click after pointerup, so a drag that ends on a link or button triggers it by accident.

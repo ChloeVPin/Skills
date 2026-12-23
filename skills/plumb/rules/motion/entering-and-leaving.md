@@ -84,11 +84,11 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   why: A slight blur merges the outgoing and incoming states into one morph and hides the double image.
   check: Step frames at the midpoint; no frame shows two sharp overlapping states.
 - **MOT-83** `should` `consensus` Play an entrance only the first time content appears; never replay it on re-render, state restore, cached views or route swaps.
-  values: Presence wrappers: initial={false} at route and state-swap level. Chat history present at first render mounts with no entrance. Hero sequence: first entry only.
+  values: Presence wrappers: initial={false} at route and state-swap level. Chat history present at first render mounts with no entrance. Hero sequence: first entry only. A one-shot entrance that scrolls out of view before it ends jumps to its final state and frees its canvas; it neither pauses nor replays on return (Meng To's paint-ink-on-scroll).
   why: A replayed entrance tells the user something new arrived when nothing did.
-  check: Navigate away and back, switch tabs and trigger a re-render while recording; content already seen must not fade or slide in again.
+  check: Navigate away and back, switch tabs and trigger a re-render while recording; content already seen must not fade or slide in again. Start an entrance, scroll past before it ends, then scroll back: it is finished and does not play again.
 - **MOT-84** `should` `consensus` Reserve the View Transitions API for navigation-level changes, and use transitions or springs for anything the user can interrupt.
-  values: @view-transition { navigation: auto } for cross-document moves. Toggles, drags, menus: CSS transitions. Support: same-document startViewTransition is Baseline since October 2025; cross-document @view-transition is limited availability (Chrome and Edge 126, Safari 18.2), same-origin only.
+  values: @view-transition { navigation: auto } for cross-document moves. Toggles, drags, menus: CSS transitions. Support: same-document startViewTransition is Baseline since October 2025; cross-document @view-transition is limited availability (Chrome and Edge 126, Safari 18.2), same-origin only; Firefox adds it in 162, in beta as of 2026-12-08, so re-check its Baseline status once that ships.
   why: A view transition freezes the page into snapshots and cannot be retargeted mid-flight.
   check: Grep startViewTransition; each call site must be a route change or a one-shot layout change, never a toggle or drag handler.
 - **MOT-85** `must` `consensus` Fetch data and decode images before starting a view transition or shared-element morph.
@@ -104,7 +104,7 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   why: Crossfading identical content produces a ghosted double image during the move.
   check: Step frames at the midpoint of a resize, filter or expand; no frame shows two copies of the same content.
 - **MOT-88** `should` `practice` Choose view-transition variants with an attribute or transition type on the root, and give untyped back and forward navigation a default.
-  values: html[data-vt="morph"]::view-transition-old(card) { display: none }. Forward and back types set on the link or router call. Types: Chrome and Edge 125, Safari 18, Firefox 144; they are cleared when the transition ends and do not carry across documents.
+  values: html[data-vt="morph"]::view-transition-old(card) { display: none }. Forward and back types set on the link or router call. Types (startViewTransition({ types }), :active-view-transition-type()): Chrome and Edge 125, Safari 18.2, Firefox 147, Baseline since 13 January 2026; the :active-view-transition selector alone is Safari 18 and Firefox 144; they are cleared when the transition ends and do not carry across documents.
   why: Pseudo-classes such as :not() cannot follow ::view-transition pseudo-elements, and browser history moves carry no type.
   check: Grep ::view-transition-*( selectors for trailing :not( or state pseudo-classes. Press the browser back button and confirm a sensible default plays.
 - **MOT-89** `should` `practice` Keep morphs undistorted: put border-radius on the captured element and animate position only where text would stretch.

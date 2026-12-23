@@ -24,9 +24,9 @@ Pages that sell follow the same focus rules, with a few fixed structures.
   why: A newsletter field as the universal closer ignores why the visitor came.
   check: Read the last section before the footer. Its action matches the page's primary action.
 - **UXF-109** `consider` `opinion` Answer the top buying objections in an FAQ of five to eight questions, with answers visible on load.
-  values: questions in the buyer's words, 60 characters or fewer; answers under 50 words that begin with the answer; at least one risk reducer such as a free trial, no card or cancel anytime; move the FAQ earlier for high-friction offers
+  values: questions in the buyer's words, 60 characters or fewer; answers under 50 words that begin with the answer; at least one risk reducer such as a free trial, no card or cancel anytime; move the FAQ earlier for high-friction offers; on a pricing page, answer refunds, trial length, cancellation, what counts as a seat or usage unit, and enterprise procurement (Meng To pricing-page); link each ambiguous plan term or usage unit in the plan comparison to the FAQ answer that defines it (Meng To product-proof-saas)
   why: Unanswered objections stop sign-ups, and an accordion hides exactly what an anxious buyer came for.
-  check: Count FAQ items and confirm the answers are in the rendered text without a click.
+  check: Count FAQ items and confirm the answers are in the rendered text without a click. Each limit or usage unit in the plan comparison that needs explaining links to its answer.
   unless: A support FAQ with dozens of entries may collapse answers and add search.
 - **UXF-110** `should` `practice` On venue and event pages, put today's hours and address, or the date and place, in the nav or hero.
   values: restaurant or shop: today's hours and address; event: date and place as the headline with Tickets in the nav; booking sites: repeat the booking action beside the menu or class list

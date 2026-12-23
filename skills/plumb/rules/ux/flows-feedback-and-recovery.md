@@ -45,7 +45,8 @@ Every action gets an answer, every state has an exit and every flow has an end.
 - **UXF-81** `should` `research` Use a modal only for a short, self-contained task, and never stack modals or open one on page load.
   values: title names the task; one path; visible exit; try inline editing or in-place disclosure first; repeated input-and-watch work such as find and replace goes in a non-modal panel; startup problems show as an inline marker over cached content
   why: A modal hides its context, so one that lingers, branches or arrives unasked traps and annoys people.
-  check: Load each route and expect no open dialog. Trigger every dialog and confirm none opens a second dialog above it.
+  check: Load each route and expect no open dialog. Trigger every dialog and confirm none opens a second dialog above it, other than a single alert.
+  unless: A single alert that warns about or confirms an action inside the open modal may appear above it (INT-67); never more than one alert at a time.
 - **UXF-82** `must` `research` Show the empty state only after the first fetch has resolved with zero items.
   values: condition: status === 'success' && rows.length === 0 NN/g: a 'no records' message shown while content loads misleads; use a progress indicator until the fetch resolves.
   why: A length of zero is also true before data arrives, so the empty message flashes on every load.
@@ -84,9 +85,9 @@ Every action gets an answer, every state has an exit and every flow has an end.
   check: Count inputs per step, and confirm the final step lists every answer with a Change link that returns to it.
   unless: Short or frequently repeated forms work better on one page.
 - **UXF-91** `should` `consensus` On relaunch, restore the task the user was in, with scroll position, drafts, filters and window arrangement.
-  values: store an item identifier per window; restore deliberate arrangement such as sidebar state, split positions and sort order; save irreplaceable state to the server because browsers evict local storage
+  values: store an item identifier per window; restore deliberate arrangement such as sidebar state, split positions and sort order; save irreplaceable state to the server because browsers evict local storage; media resumes from its saved position automatically, with no prompt asking whether to resume (Apple HIG Playing video, in its guidance for apps the TV app opens)
   why: People expect to continue where they stopped, and long-lived work depends on the workspace staying as arranged.
-  check: Quit mid-task and relaunch. The same item, scroll offset and panel layout return.
+  check: Quit mid-task and relaunch. The same item, scroll offset and panel layout return. A video stopped midway plays on from the same point without a prompt.
   unless: Do not restore transient state such as an open menu or tooltip.
 - **UXF-112** `should` `research` Respond within 0.1 s to feel instant, show activity after 1 s, and show progress with a cancel past 10 s.
   values: NN/g, after Miller 1968 and Card 1991: 0.1 s instant; 1 s unbroken flow of thought; 10 s limit of attention, then a percent-done indicator. The Doherty threshold of 400 ms is a 1982 IBM productivity target, not a perceptual limit.

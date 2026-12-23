@@ -75,10 +75,10 @@ Real content is longer, shorter and stranger than the mock-up, so sizes come fro
   values: thead th { position: sticky; top: 0; background: var(--surface) } th[scope=row] { position: sticky; inset-inline-start: 0 }
   why: Without the header and the naming column in view, a cell's value loses its meaning.
   check: Scroll the table down and sideways; header and first column stay visible with no rows showing through.
-- **LAY-86** `consider` `practice` Set a minimum and maximum size on every resizable pane and adapt the layout across that range.
-  values: min-width and max-width (or min and max block size) on the pane
-  why: An unbounded pane can be dragged until its content or its neighbour collapses.
-  check: Drag each pane to both limits and confirm nothing clips or overlaps.
+- **LAY-86** `consider` `std` Set a minimum and maximum size on every resizable pane and adapt the layout across that range.
+  values: min-width and max-width (or min and max block size) on the pane; minimums large enough that the divider stays visible and easy to drag (Apple HIG, macOS split views)
+  why: An unbounded pane can be dragged until its content or its neighbour collapses, and a pane that gets too small can make its divider seem to disappear.
+  check: Drag each pane to both limits and confirm nothing clips or overlaps and the divider stays visible and draggable.
 - **LAY-100** `must` `std` Keep all content readable when users raise line, paragraph, letter and word spacing to the WCAG text-spacing values.
   values: line-height 1.5; paragraph spacing 2em; letter-spacing 0.12em; word-spacing 0.16em, all applied at once (WCAG 2.2 SC 1.4.12, AA)
   why: People with low vision or dyslexia override spacing, and fixed-height boxes then clip or overlap their text.

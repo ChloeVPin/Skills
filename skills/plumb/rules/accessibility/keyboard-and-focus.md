@@ -22,10 +22,10 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   why: Without a visible indicator keyboard users cannot tell where they are on the page.
   check: grep for outline: none and outline: 0; each must sit beside a :focus-visible rule that draws a ring. Then Tab through every control.
 - **A11-31** `should` `std` Draw the focus ring as a solid outline at least 2px thick, offset 2px, shown instantly with no transition.
-  values: WCAG 2.4.13 (AAA) asks for an indicator area at least equal to a 2 CSS px thick perimeter of the component. outline: 2px solid; outline-offset: 2px. Outlines follow border-radius in current browsers (Safari from 16.4).
+  values: WCAG 2.4.13 (AAA) asks for an indicator area at least equal to a 2 CSS px thick perimeter of the component. outline: 2px solid; outline-offset: 2px. Outlines follow border-radius in current browsers (Safari from 16.4). Where a ring is drawn with box-shadow, write outline: 2px solid transparent, not outline: none: forced colours drop box-shadow and paint the transparent outline in a system colour, which keeps the outline this rule's exception asks for (SUR-18 does the same for borders). This is our addition; Hallmark shows the failure: its dusk, refract, specimen and vantage themes remove the outline and draw focus with box-shadow alone.
   why: A thick offset outline stays visible on any fill and survives forced-colours mode, where box-shadows disappear.
-  check: Inspect :focus-visible computed style: outline-style solid, outline-width >= 2px; no transition on outline.
-  unless: Text fields may show a border colour change plus a soft 3px ring, provided an outline remains in forced colours.
+  check: Inspect :focus-visible computed style: outline-style solid, outline-width >= 2px; no transition on outline. For rows that show focus as a highlight, the focused fill differs from the unfocused row by 3:1 or more and from the selected fill. Emulate forced-colors: active and Tab to each field: a ring shows.
+  unless: Text fields may show a border colour change plus a soft 3px ring, and items inside a list, listbox, menu or grid a full-row highlight at 3:1 against the unfocused row and distinct from selection, provided an outline remains in forced colours.
 - **A11-32** `must` `std` Give the focus indicator at least 3:1 contrast against every colour it sits next to.
   values: WCAG 1.4.11 (AA): 3:1 against adjacent colours. 2.4.13 (AAA): 3:1 change between the focused and unfocused states. A two-tone ring handles mixed surfaces: outline in the ring colour over a 2px gap in the page colour. outline: 2px solid currentColor is a safe default; use a brand colour only after checking it at 3:1 on every background. A browser default ring that the author has not modified is exempt from both criteria but must stay visible.
   why: A ring that matches the button fill or the page background is present in code and invisible in use.
@@ -40,9 +40,9 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   check: Open the dialog: Tab cycles inside it, Escape closes it, and document.activeElement is the trigger afterwards.
   unless: Non-modal disclosures, menus and popovers do not trap focus.
 - **A11-35** `should` `practice` After client-side navigation, move focus to the new view's h1 or main element.
-  values: tabindex="-1" on the h1 or main, then .focus(). Restore scroll position on back and forward; scroll to top on new navigation.
+  values: tabindex="-1" on the h1 or main, then .focus(). Restore scroll position on back and forward; scroll to top on new navigation. In-page links into a pinned scroll scene (Meng To's scroll-scrubbed-object-handoff): the link scrolls to the position where that scene is fully shown; after a keyboard activation (the click event's detail is 0), focus moves to the destination heading (tabindex="-1") with focus({ preventScroll: true }) once scroll progress has settled (past 0.96 in the source); in the stacked layout the anchor sits at the final scene's own offset.
   why: A route change without a page load is silent, and focus stays on a link that may no longer exist.
-  check: Activate an in-app link, then read document.activeElement: it sits inside the new view.
+  check: Activate an in-app link, then read document.activeElement: it sits inside the new view. Activate a link into a pinned scene with Enter: the destination scene is complete and document.activeElement is its heading.
 - **A11-36** `must` `std` Keep tooltips free of interactive content, and make any hover or focus popup dismissible, hoverable and persistent.
   values: WCAG 1.4.13 (AA). Escape dismisses without moving focus; the pointer can move onto the popup; it stays until dismissed or the trigger loses hover and focus.
   why: Controls inside a hover tooltip cannot be reached by keyboard, and popups that vanish early defeat magnifier users.

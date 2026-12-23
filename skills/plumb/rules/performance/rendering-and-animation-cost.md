@@ -1,7 +1,7 @@
 # Performance: Rendering and animation cost
 Keep per-frame work on the compositor and off the main thread.
 
-- **PRF-37** `must` `std` Animate transform and opacity by default, and require a stated reason for any other animated property.
+- **PRF-37** `should` `practice` Animate transform and opacity by default, and require a stated reason for any other animated property.
   values: Compositor: transform (translate, scale, rotate), opacity. Paint: color, background, box-shadow, border-radius. Layout: width, height, padding, margin, top, left. Allowed with a reason: clip-path, small filter values, a measured height. React Native follows the same split: animate transform and opacity, such as scaleY with transformOrigin top for a collapsing panel.
   why: Only these two properties skip layout and paint, so they stay smooth while the main thread is busy.
   check: grep transition and @keyframes for width, height, top, left, margin, padding; each hit needs a justification or a swap. Record the animation in the Performance panel: no Layout or Paint events repeat per frame.
@@ -47,9 +47,10 @@ Keep per-frame work on the compositor and off the main thread.
   why: Script-driven animation freezes when the main thread is busy, which is exactly when these play.
   check: Add a 200ms blocking loop during the animation: it keeps moving.
 - **PRF-48** `should` `std` Register touch and wheel listeners as passive, and use native scrolling with IntersectionObserver for scroll effects.
-  values: addEventListener('touchstart', fn, { passive: true }); passive is already the default for wheel, touchstart and touchmove on window, document and body, so set it on element listeners. scroll-driven effects through IntersectionObserver or CSS scroll timelines. Block gestures with touch-action, which keeps listeners passive. Run post-scroll work on scrollend. Link motion to scroll with animation-timeline: view() or scroll() (Baseline newly available, October 2026; keep a static fallback); never animate from a scroll listener or polled scrollY.
+  values: addEventListener('touchstart', fn, { passive: true }); passive is already the default for touchstart and touchmove on window, document and body, and for wheel there only in Chrome and Firefox, not Safari (MDN browser-compat-data), so set it on element listeners and on every wheel listener. scroll-driven effects through IntersectionObserver or CSS scroll timelines. Block gestures with touch-action, which keeps listeners passive. Run post-scroll work on scrollend. Link motion to scroll with animation-timeline: view() or scroll() (Baseline newly available, October 2026; keep a static fallback); never animate from a scroll listener or polled scrollY.
   why: A blocking listener makes the browser wait for script before every scroll frame.
   check: grep for wheel, touchstart and touchmove listeners without passive: true, and for handlers that set scroll position on wheel.
+  unless: Canvas and WebGL scenes, which cannot take a CSS scroll timeline: read a ViewTimeline's currentTime once per animation frame (clamped), or the section's position once per frame only while an IntersectionObserver reports it on screen (VIS-26).
 - **PRF-49** `should` `practice` Debounce search requests by about 300ms and throttle scroll and resize handlers to about 100ms.
   values: Search debounce 300ms; scroll throttle 100ms; resize-observer callbacks 100ms. Show cached or local matches at once while the request waits.
   why: Firing work on every keystroke or scroll event queues more than the main thread can finish.
@@ -63,11 +64,11 @@ Keep per-frame work on the compositor and off the main thread.
   why: The keystroke must paint first, and the filtered list can follow a frame or two later.
   check: With 4x CPU throttle, type into a filter over a large list: characters appear without lag.
 - **PRF-52** `should` `consensus` Pause looping animations, videos and render loops when they are off-screen or the tab is hidden.
-  values: IntersectionObserver toggling animation-play-state: paused (include ::before and ::after); cancelAnimationFrame when hidden and restart on return; visibilitychange for hidden tabs; clamp the delta after a pause: dt = Math.min(dt, 1/30). Cap ambient loops at 30fps. Use an observer threshold near 0.2 and keep elapsed time across the pause. Three.js: renderer.setAnimationLoop(null) on visibilitychange.
+  values: IntersectionObserver toggling animation-play-state: paused (include ::before and ::after); cancelAnimationFrame when hidden and restart on return; visibilitychange for hidden tabs; clamp each frame's delta so a resumed loop does not jump: dt = Math.min(dt, 1/30), where dt is the time between consecutive animation frames. Cap ambient loops at 30fps by adding each clamped dt to a running sum; once the sum reaches 1/30s less about 1ms, advance by the sum, draw and reset it to zero. Never gate at exactly 1/30s and then clamp the gated interval: a 75Hz screen passes every third frame (40ms), which a 1/30s clamp cuts to 33.3ms, so motion runs about 17% slow (about 4% at 144Hz), and at 60Hz a frame that arrives a fraction early skips to 50ms. Use an observer threshold near 0.2 and keep elapsed time across the pause. Three.js: renderer.setAnimationLoop(null) on visibilitychange.
   why: Invisible animation burns battery and competes with visible work for the frame budget.
   check: Scroll the effect out of view and count running animations with document.getAnimations(); CPU use falls to idle.
 - **PRF-53** `should` `consensus` Virtualise lists and tables above about 50 rows so only visible rows are in the DOM.
-  values: > 50 rows. Lighthouse warns above about 800 DOM nodes in body and fails above about 1,400. A windowing library renders the visible range plus a small overscan. React Native and native lists always use the recycling component: FlatList or FlashList, LazyColumn, List.
+  values: > 50 rows. Lighthouse's former DOM-size audit warned above about 800 body nodes and failed above about 1,400; since Lighthouse 13 the Optimize DOM size insight counts no nodes and flags slow layout or style work instead. A windowing library renders the visible range plus a small overscan. React Native and native lists always use the recycling component: FlatList or FlashList, LazyColumn, List.
   why: Thousands of nodes slow style, layout and memory even when they are scrolled out of view.
   check: Scroll a 1,000-row list and count rendered row elements: it stays near the visible count.
   unless: Rows are simple and content-visibility is enough.
@@ -111,8 +112,8 @@ Keep per-frame work on the compositor and off the main thread.
   values: React Native: Reanimated worklets and gesture-handler; fire threshold effects from a UI-thread reaction only when the boolean flips; memoise gesture objects. Flutter: RepaintBoundary around animated subtrees.
   why: An animation driven from the JavaScript thread stalls whenever that thread is busy.
   check: Block the JavaScript thread for 500ms during a gesture: the animation keeps tracking the finger.
-- **PRF-93** `should` `std` Keep the DOM small: stay under about 800 nodes in body, and treat 1,400 as the failure line.
-  values: Lighthouse warns above about 800 body nodes and reports an error above about 1,400. Remove wrapper elements, render hidden panels on demand, and window long lists.
+- **PRF-93** `should` `practice` Keep the DOM small: stay under about 800 nodes in body, and treat 1,400 as the failure line.
+  values: 800 and 1,400 body nodes are this canon's own lines, carried over from Lighthouse's DOM-size audit, which Lighthouse 13 retired; Chrome's replacement Optimize DOM size insight counts no nodes and flags layout or style work over 40ms that touches more than 100 layout objects or 300 elements. Remove wrapper elements, render hidden panels on demand, and window long lists.
   why: Every node adds style, layout and memory cost on load and again after each interaction.
   check: document.body.querySelectorAll('*').length on the heaviest route.
   unless: A document page whose length is the content; apply content-visibility to its sections instead.

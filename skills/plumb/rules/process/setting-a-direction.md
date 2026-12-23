@@ -73,6 +73,7 @@ Decide who the work is for and what it should look like before any code exists.
 - **PRO-17** `consider` `consensus` Find a preference by showing two renders of the same content that differ in exactly one property.
   values: Same content, same size, one variable. Ask which they would keep and why. Separate task requirements from taste choices. Show options without style names or rationales first, collect the reaction, then reveal the reasoning.
   why: People cannot answer abstract taste questions reliably but can pick between two concrete renders.
+  check: For each preference question, diff the two renders: same content, same size, exactly one property differs. The ask is which to keep and why. Style names and rationales are revealed only after the reaction is collected; task requirements are marked separately from taste.
 - **PRO-91** `consider` `opinion` Plan the page as one claim per section, each with its proof, and delete any section that makes no claim.
   values: Proof: a picture, a number, a name or a demonstration. Order sections by the argument. Per section, one line: its single idea, its picture, its height in screens (1 or 2). Re-plan the screens at 768 and 390.
   why: Sections that exist because pages usually have them pad the page and hide the argument.

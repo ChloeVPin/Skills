@@ -13,7 +13,7 @@ Sound is optional, rare and always backed by a visible change.
   values: Allowed: confirmation of a significant action, errors and warnings, notifications. Keep error sounds soft
   why: A sound repeated dozens of times a minute becomes noise and is why users distrust web audio.
   check: Grep sound calls inside mouseenter, keydown, input and scroll handlers.
-  unless: Games, where input sounds are part of play.
+  unless: Games, where input sounds are part of play. On Apple platforms, a custom input view that replaces the system keyboard: it plays the system key click, never a custom sound, so it follows the user's keyboard-sound setting.
 - **INT-73** `should` `practice` Match sound length to the action: 5-15ms for clicks and taps, longer only for outcomes that took time.
   values: Click: 5-15ms noise burst through a bandpass at 3000-6000Hz, Q 2-5; tonal confirmations sweep pitch, e.g. 400Hz to 600Hz over 40ms
   why: A long or grand sound on a trivial action feels absurd and delays the next one.

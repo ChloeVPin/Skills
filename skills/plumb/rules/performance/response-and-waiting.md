@@ -28,8 +28,9 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
   why: Replacing a full list with a spinner throws away information the user was reading.
   check: Trigger a refetch on a populated view: rows stay on screen and scrollTop does not change.
 - **PRF-13** `should` `opinion` Never fake progress or delay a finished result to stage an animation.
+  values: AI status: the activity indicator and its label follow the phase the agent reports, such as searching, solving or composing, and change only when that activity changes; when the phase is unknown, show a generic working state rather than a more interesting guess; never rotate status labels on a timer (Meng To thinking-orbs)
   why: Invented waiting spends user time and destroys trust in every later progress sign.
-  check: grep for setTimeout or sleep calls around success handlers and for progress bars driven by a timer.
+  check: grep for setTimeout or sleep calls around success handlers and for progress bars driven by a timer. For AI status, grep for label lists cycled by setInterval, and confirm each label change follows a phase event from the agent.
 - **PRF-14** `should` `consensus` Paint the page shell at once and stream slow data into reserved regions.
   values: Server-render the shell and critical content; put each slow region behind its own boundary with a sized placeholder (React: Suspense).
   why: Users can orient and start reading while the slowest query is still running.
@@ -58,8 +59,8 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
   values: <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>. Exclude logout, cart and other state-changing URLs. Hold analytics and ads until prerenderingchange when document.prerendering is true.
   why: A prerendered page activates near instantly, while eager rules on a large site waste bytes and server load.
   check: DevTools Application > Speculative loads lists the rules; measure hit rate, bytes and server load before widening.
-- **PRF-81** `should` `std` On native apps reach the first interactive frame about 400ms after a cold launch, behind a matching placeholder.
-  values: About 400ms from icon tap. Do only the minimum before the first frame. The launch screen matches the first real screen and carries no text, and no logo unless the logo is a fixed part of that first screen. Restore prior state, including scroll position.
+- **PRF-81** `should` `std` On Apple platforms, draw the first frame about 400ms after a cold launch, behind a matching placeholder, and be interactive when the launch animation ends.
+  values: About 400ms from icon tap to the first frame (Apple's WWDC 2019 target). Do only the minimum before the first frame. The launch screen matches the first real screen and carries no text, and no logo unless the logo is a fixed part of that first screen. Restore prior state, including scroll position.
   why: People abandon an app that shows nothing useful within a couple of seconds.
   check: Measure a release build on the oldest supported device with the network off.
 - **PRF-94** `should` `research` For any wait of 10 seconds or more, show percent-done progress and a clear way to cancel.

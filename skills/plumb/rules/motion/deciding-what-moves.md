@@ -8,7 +8,8 @@ Most motion decisions are made before any value is chosen: whether this element 
 - **MOT-02** `must` `consensus` Set the amount of motion by how often the user triggers the element, and give actions used 100+ times a day none.
   values: 100+/day (shortcuts, command palette, typing, list navigation): none. Tens/day (hover, row state): colour or opacity only, <= 150ms. Occasional (modal, drawer, toast): standard recipes. Rare or first-run (onboarding, success): expressive motion allowed. Bands: above 100/day none; 10-100/day functional motion only; under 10/day may add one expressive touch. A constantly seen animation is removed, never just shortened.
   why: An animation that pleases once becomes a delay on the hundredth repeat.
-  check: For each animated element estimate daily triggers per user and compare with the tier table.
+  check: For each animated element estimate daily triggers per user and compare with the tier table. Skip animations the platform supplies on standard components, but count any motion the product adds to them or swaps in for them.
+  unless: The animation is one the platform supplies on a standard, unmodified component (back or tab transition, keyboard, scroll). Keep it as shipped and add nothing to it.
 - **MOT-03** `must` `consensus` Show the result of a keyboard shortcut or keyboard navigation step on the next frame with no transition.
   values: Focus rings: static :focus-visible style, transition: none.
   why: Keyboard actions repeat fast, and any transition makes the interface lag behind the key press.

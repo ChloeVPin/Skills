@@ -7,10 +7,10 @@ Size and space targets for fingers, and stop the browser fighting touch input.
   check: Measure getBoundingClientRect of each control including pseudo-elements; flag anything under 24px, or under 44px inside @media (pointer: coarse).
   unless: Links inside a sentence of body text, and native controls the browser sizes, both exempt under WCAG 2.5.8.
 - **INT-16** `must` `std` Keep extended hit areas from overlapping, and leave at least 8px between adjacent touch targets.
-  values: 8px / 8dp gap between targets; shrink the pseudo-element inset until neighbours just clear; between visible edges allow about 24px for borderless controls and 12px for bordered ones; WCAG 2.5.8 spacing exception: a target under 24px passes when a 24px circle centred on it touches no other target or circle, e.g. 20px buttons 4px apart
+  values: 8px / 8dp gap between targets; shrink the pseudo-element inset until neighbours just clear; for pointer input Apple pads each hit region by about 12pt beyond a bezelled control and about 24pt beyond the visible edges of a borderless one, which is padding around one control and not the gap between two (visible gaps are LAY-12's); WCAG 2.5.8 spacing exception: a target under 24px passes when a 24px circle centred on it touches no other target or circle, e.g. 20px buttons 4px apart
   why: Overlapping or touching targets send taps to the wrong control.
   check: Outline every hit area including pseudo-elements with a debug style and look for intersections.
-  unless: Items in a continuous list or menu, which should touch with no gap at all.
+  unless: Items in a continuous list or menu, which should touch with no gap at all. Buttons in a toolbar or button bar used with a pointer, whose hit regions should meet edge to edge without overlapping so the hover highlight never drops out between them; touch layouts keep the 8px gap.
 - **INT-17** `should` `consensus` Leave no dead space inside a list, menu or label-control pair: pad items instead of spacing them, and wrap checkboxes in labels.
   values: Padding on each item, zero gap or margin between items; <label><input type="checkbox"> Text</label>; make the whole form or list row tappable; optionally route a click in a small gap to the highlighted item
   why: A pointer that lands between rows, or between a checkbox and its text, does nothing and makes users guess.
@@ -38,9 +38,9 @@ Size and space targets for fingers, and stop the browser fighting touch input.
   check: Grep for autofocus and autoFocus; load each hit in a touch emulator and confirm no field takes focus on arrival.
   unless: A search or command view the user opened by tapping a search control.
 - **INT-23** `must` `std` Never block or repurpose system gestures, and give each custom gesture one meaning across the whole product.
-  values: Reserved: iOS left-edge back swipe, Android system back, pull-down for notifications, right-click context menu; iOS also reserves three-finger swipe for undo and redo and shake for undo; Android predictive Back must always work
+  values: Reserved: iOS left-edge back swipe, Android system back, pull-down for notifications, right-click context menu; right-click always opens a context menu: never disable it or bind another action to it; a custom context menu may replace the browser's only on an element that has its own actions, it also opens from Shift+F10 and the Menu key, and every item has a visible second path (INT-05, INT-25); text fields and everything else keep the browser's or system's menu; iOS also reserves three-finger swipe for undo and redo and shake for undo; Android predictive Back must always work
   why: System gestures win conflicts, and a swipe that archives in one view and deletes in another causes destructive mistakes.
-  check: On a device, swipe from the left edge on every screen and confirm it goes back; list each custom gesture and its meaning per view.
+  check: On a device, swipe from the left edge on every screen and confirm it goes back; list each custom gesture and its meaning per view. Right-click a text field and a plain area of the page: the browser's own menu opens.
 - **INT-24** `consider` `practice` Disable text selection and the long-press callout on controls only, never on body content.
   values: button, [role="button"] { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
   why: A long press should not select a button label, but users must still copy addresses, errors and order numbers.

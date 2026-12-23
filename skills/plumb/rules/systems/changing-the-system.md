@@ -37,7 +37,7 @@ A shared component has many consumers, so each change states its type, proves it
   values: Lifecycle: proposal with use case, triage for duplication, design, review, build and test, versioned release
   why: Systems fragment when nobody can say who decides.
   check: The repository states an owner and a contribution path in a file the root agent file links to.
-- **SYS-121** `should` `std` Admit a new component only with evidence that several teams need it and that nothing existing covers it.
+- **SYS-121** `should` `practice` Admit a new component only with evidence that several teams need it and that nothing existing covers it.
   values: Proposal: useful, unique. Before publishing: usable (researched with representative users, including disabled people), consistent, versatile (tested across browsers, devices and assistive technology)
   why: GOV.UK accepts proposals that are useful and unique, then publishes only what is usable, consistent and versatile.
   check: Each proposal links examples from more than one product and names the component it would duplicate, if any.

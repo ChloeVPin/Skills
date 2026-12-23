@@ -37,9 +37,9 @@ A layout succeeds when the eye lands on the main thing first and can find the re
   check: Outline each section as a list of element types; identical outlines for three or more sections in a row fail.
   unless: Sections that hold true peers, such as a list of plans.
 - **LAY-34** `should` `research` Place each control beside the thing it changes.
-  values: Buttons 8 to 12px from the field or card content they act on; popovers and menus anchored to their trigger
+  values: Buttons 8 to 12px from the field or card content they act on; popovers and menus anchored to their trigger, without covering it or content people need while the popover is open (Apple HIG); a search field that filters one list sits directly above that list and may stay pinned to the top toolbar while the list scrolls (Apple HIG, iOS)
   why: Nearness implies relationship, so a distant control needs a label to explain what proximity would have shown.
-  check: For each control, measure the distance to its target and check no unrelated element sits between them.
+  check: For each control, measure the distance to its target and check no unrelated element sits between them; open each popover and confirm its trigger is still visible.
 - **LAY-35** `must` `std` Keep DOM order the same as visual reading order.
   values: Avoid order, flex-direction: row-reverse and grid placement that changes sequence for meaningful content
   why: Keyboard focus and screen readers follow the DOM, so reordering with CSS alone sends them on a different path.

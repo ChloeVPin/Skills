@@ -9,7 +9,7 @@ Motion the user drives directly must follow the hand, keep its velocity and chan
   why: Restarting from the logical start or end state produces a visible jump.
   check: Reverse a toggle, accordion and drawer at the midpoint at 0.1x; position must be continuous across the reversal frame. Trigger twice within 100ms: no jump and no queued replay.
 - **MOT-48** `must` `std` Set final state in code directly, and never rely on an animation-end event for correctness.
-  values: If unmount must wait for an exit, back it with a one-shot timer of exit duration + 100ms. transitionend never fires when the transition is cancelled, the property is removed, or display becomes none.
+  values: If unmount must wait for an exit, back it with a one-shot timer of exit duration + 100ms. transitionend never fires when the transition is cancelled, the property is removed, or display becomes none. Meng To's fire-paper-loader resolves each wait on requestAnimationFrame at once while document.hidden is true, because a background tab runs no animation frames and the page build would stall behind them: the same hazard as an end event that never fires.
   why: End events do not fire when an animation is interrupted, skipped by reduced motion or throttled in a background tab.
   check: Grep animationend, transitionend and onAnimationComplete; no state update, focus move or unmount may depend on them alone. Test with animations disabled.
 - **MOT-49** `should` `consensus` Use springs where the user supplies velocity or the object has weight; use duration curves for system state, colour and opacity.
@@ -20,6 +20,7 @@ Motion the user drives directly must follow the hand, keep its velocity and chan
   values: { type: "spring", duration: 0.3-0.5, bounce: 0 }. Physics form: stiffness 300-500, damping 25-30, mass 1. Apple form: damping ratio 1.0, response 0.3-0.4. After a flick: bounce 0.2 or damping ratio 0.8. A spring that feels odd: raise damping first. Overshoot scales inversely with area: pages and panels at most 1-2%, badges and checkmarks 10-20%. Routine curves keep cubic-bezier y values within 0-1. Dismissal off screen: critically damped with overshoot clamped.
   why: Overshoot implies the user threw the object; on a menu that merely opened it looks childish and delays settling.
   check: Grep bounce values above 0, damping below 20 with stiffness above 300, and overshoot beziers (any y value above 1 or below 0, e.g. cubic-bezier(0.68,-0.55,0.27,1.55), back.out, elastic).
+  unless: Material 3 Expressive products, whose expressive scheme overshoots by design; follow its spring tokens there.
 - **MOT-51** `must` `consensus` Keep a dragged element locked to the pointer with a fixed grab offset and no transition until release.
   values: During drag: transition: none; position = pointer - grabOffset. Lifted state: scale 1.03, deeper shadow, applied on press. Smooth only decorative pointer-follow values; functional values such as drag position are never smoothed.
   why: Any smoothing or lag during the drag breaks the sense that the user is holding the object.

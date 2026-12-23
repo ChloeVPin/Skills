@@ -27,9 +27,9 @@ Charts are evidence, so the encoding must be honest and readable without a looku
   why: Familiar steps let a reader interpolate between gridlines without reading every label.
   check: Read the tick values in the rendered chart; none should be an arbitrary number such as 37 or 143.
 - **VIS-45** `should` `practice` Limit a chart to three hues plus a grey Other, and make gridlines the quietest marks on it.
-  values: Primary series 2px in the first colour; comparison series thinner and neutral grey. Contrast order: gridlines, then axis, then text, then data. 3 to 5 solid 1px gridlines. No dot on every point, no bar borders, no shadows; mark only today, the latest value and crossings. Ground under a chart: plain fade or still low-contrast grain.
+  values: Primary series 2px in the first colour; comparison series thinner and neutral grey. Contrast order: gridlines, then axis, then text, then data. 3 to 5 solid 1px gridlines. No dot on every point, no bar borders, no shadows; mark only today, the latest value and crossings. Separate adjacent colour segments in a stacked bar or area with a thin gap in the ground colour, not a border (Apple HIG asks for separators between contiguous areas of colour; the gap is the canon's reading). Ground under a chart: plain fade or still low-contrast grain.
   why: Readers hold only a few colour meanings at once, and loud scaffolding competes with the data.
-  check: Count distinct hues in the rendered chart; inspect gridline stroke against label and series colours.
+  check: Count distinct hues in the rendered chart; inspect gridline stroke against label and series colours; adjacent stacked segments show a gap between their colours.
 - **VIS-46** `should` `practice` Never plot two units on dual y-axes; give each unit its own small chart on a shared x-axis.
   why: The crossing points of two independent scales are artefacts of the axis ranges, and readers take them as meaningful.
   check: grep chart configs for a second y scale, yAxisId, y2 or orientation: "right".

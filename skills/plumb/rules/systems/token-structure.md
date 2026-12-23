@@ -136,7 +136,7 @@ Tokens are the contract between design and code, so their layers, names and sour
   values: "$deprecated": "Use color.text.secondary" (true, false or a reason string); $extensions keys in reverse-domain form, such as com.example.tool
   why: Both are defined properties, so any conforming tool can warn on a deprecated token and must preserve extension data.
   check: Grep the token file for deprecation notes held in $description or in comments; expect none.
-- **SYS-115** `should` `std` Use a component token only inside the component it is named for.
+- **SYS-115** `should` `practice` Use a component token only inside the component it is named for.
   values: A tooltip's max-width token styles the tooltip only; shared needs get a semantic token
   why: Carbon and Spectrum both scope component tokens to one component, so reuse elsewhere breaks when that component changes.
   check: Grep each component token name; every hit sits in its own component's files.

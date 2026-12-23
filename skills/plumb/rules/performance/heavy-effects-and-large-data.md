@@ -6,9 +6,9 @@ Canvas, WebGL, video and big datasets need explicit limits and a fallback.
   why: Shaders fail on some devices, and the page must still read correctly without them.
   check: Disable WebGL in browser flags and reload: the poster shows and no content is missing.
 - **PRF-57** `should` `practice` Initialise WebGL contexts and WASM modules only when their container nears the viewport.
-  values: IntersectionObserver with a rootMargin of about one viewport; dynamic import() for the effect module.
+  values: IntersectionObserver with a rootMargin of about one viewport; dynamic import() for the effect module; for a decorative effect, a small gate module imports the heavy one only when the visitor can see it: the GPU API it needs (WebGPU in the Meng To recipe), matchMedia('(hover: hover) and (pointer: fine)') when it follows the cursor, prefers-reduced-motion and prefers-reduced-transparency not set to reduce, a visible document and a focused window (Meng To add-shader-cursor-trail); visitors who fail the gate never download the effect bundle
   why: Compiling shaders at load competes with the content the user came for.
-  check: Load the page without scrolling: no WebGL context exists for below-the-fold effects, and their modules are not fetched.
+  check: Load the page without scrolling: no WebGL context exists for below-the-fold effects, and their modules are not fetched. Emulate prefers-reduced-motion: reduce or a touch device, then scroll to the effect: the network panel shows no request for its module.
 - **PRF-58** `should` `practice` Cap canvas pixel ratio at 2, and at 1.5 for full-screen or shader-heavy scenes.
   values: renderer.setPixelRatio(Math.min(devicePixelRatio, 2)). Buffer size = CSS size times the chosen ratio; about 1.5 megapixels for heavy shaders; noise, particles and ray marching at half resolution and 30fps or less. Pick the cap after the shader is final, and debounce canvas resize by about 120ms.
   why: A 3x phone screen draws nine times the pixels of 1x for no visible gain in a moving effect.
@@ -18,7 +18,7 @@ Canvas, WebGL, video and big datasets need explicit limits and a fallback.
   why: Browsers cap contexts at about 16 and drop the oldest, and each one holds GPU memory.
   check: Count canvas elements holding a WebGL context after scrolling the full page.
 - **PRF-60** `should` `consensus` Scale effect quality from measured frame time, and simplify when the rate falls below 50fps.
-  values: Target 60fps. If frames exceed about 21 to 24ms, lower the pixel ratio first, then particle count and blur layers. Quality changes must never alter behaviour. Downgrade the technique before removing the motion. Use hysteresis: drop to alternate-frame rendering when average frame work passes 14ms and restore below 9ms. On native, also reduce effects under Low Power Mode or a raised thermal state.
+  values: Target 60fps. If frames exceed about 21 to 24ms, lower the pixel ratio first, then particle count and blur layers. Quality changes must never alter behaviour. Downgrade the technique before removing the motion. Use hysteresis: drop to alternate-frame rendering when average frame work passes 14ms and restore below 9ms. On native, also reduce effects under Low Power Mode or a raised thermal state. Meng To's scroll-worlds reference adds: start sampling frame time only after shader warm-up; downgrade on a sustained run of misses, not single frames (its example: 120 frames above 22ms); do not swing between tiers, and raise quality again only after a long stable interval or a reload.
   why: Fixed quality tuned on a laptop overloads phones and wastes headroom on fast machines.
   check: With 4x CPU throttle, watch the effect: the pixel ratio or detail drops and the frame rate recovers.
 - **PRF-61** `should` `practice` Dispose GPU resources on teardown: geometries, materials, textures, render targets and the renderer.
@@ -26,9 +26,9 @@ Canvas, WebGL, video and big datasets need explicit limits and a fallback.
   why: The garbage collector does not free GPU memory, so each revisit leaks until the context is lost.
   check: Mount and unmount the scene ten times: renderer.info.memory counts return to their starting values.
 - **PRF-62** `should` `practice` Agree target devices and download budgets before building a 3D experience, and ship compressed textures and geometry.
-  values: KTX2 textures sized to on-screen pixel coverage, Draco or Meshopt geometry, glTF/GLB, levels of detail switched by screen size with hysteresis. Meshopt is the default geometry codec; use Draco when only triangle meshes need shrinking. KTX2 uses ETC1S or UASTC.
+  values: KTX2 textures sized to on-screen pixel coverage, Draco or Meshopt geometry, glTF/GLB, levels of detail switched by screen size with hysteresis. Meshopt is the default geometry codec; use Draco when only triangle meshes need shrinking. KTX2 uses ETC1S or UASTC. Budget textures by decoded GPU memory as well as transfer size, about width x height x 4 bytes x 1.33 with mipmaps (Meng To): a 4K JPEG can still take roughly 85 MB decoded (4096 x 4096 x 4 x 1.33 bytes: about 89 million bytes, or 85 MiB), however small the file; KTX2 stays compressed on the GPU, which changes this materially, so confirm with renderer and browser memory figures.
   why: 3D assets are the largest files on the page, and retrofitting compression is costly.
-  check: List model and texture transfer sizes against the agreed budget.
+  check: List model and texture transfer sizes against the agreed budget, with each texture's estimated decoded memory beside its transfer size.
 - **PRF-63** `consider` `opinion` Render a static generated background once, keep it as an image and release the graphics context.
   values: canvas.toBlob() or toDataURL(), then replace the canvas with an img. Bake each still as it nears the viewport, at no more than 2 device pixels and about 1.5 megapixels.
   why: A still image costs nothing per frame, while an idle context still holds memory.
@@ -55,9 +55,9 @@ Canvas, WebGL, video and big datasets need explicit limits and a fallback.
   why: Each draw call carries fixed CPU cost, so thousands of small meshes stall a scene the GPU could draw easily.
   check: Log renderer.info.render.calls per frame before and after.
 - **PRF-86** `consider` `opinion` Enable shadows only on the key light and main meshes, with a tight shadow frustum and a stable light set.
-  values: Switch a light off through intensity or visible, never by removing it or toggling castShadow. Fit the directional light shadow camera to the objects that need shadows.
+  values: Switch a light off through intensity or visible, never by removing it or toggling castShadow. Fit the directional light shadow camera to the objects that need shadows. When nothing that casts a shadow moves, render the shadow map once and redraw it only when a caster or the light changes (Meng To's scroll-worlds demo; three.js: light.shadow.autoUpdate = false, then light.shadow.needsUpdate = true for each redraw). When a shadow changes slowly, redraw its map on a timer rather than every frame (Meng To's light-threejs-backgrounds city redraws its fixed sun's shadow map every 1.2s and a slowly sweeping roof lamp's every 0.12s).
   why: Each shadow-casting light renders the scene again, and adding or removing a light recompiles every material.
-  check: Count lights with castShadow = true, and watch for shader recompiles when lights toggle.
+  check: Count lights with castShadow = true, and watch for shader recompiles when lights toggle. With a static scene, the shadow pass does not run every frame.
 - **PRF-87** `consider` `opinion` Raycast against an explicit list of pickable objects, non-recursively.
   values: raycaster.intersectObjects(pickables, false), or a dedicated layer.
   why: Testing every mesh in the scene on each pointer move scales with scene size.

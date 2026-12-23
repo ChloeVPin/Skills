@@ -18,7 +18,7 @@ A layout must survive right-to-left scripts and longer words without per-locale 
   values: <p dir="auto">, <input dir="auto">, <textarea dir="auto">
   why: A right-to-left message inside a left-to-right interface otherwise gets the wrong alignment and punctuation order.
   check: Enter Arabic or Hebrew text in each input and message view; it aligns to the right.
-- **LAY-107** `should` `std` Align a paragraph of three or more lines by its own language, and shorter text by the interface direction.
-  values: dir="auto" on the paragraph with text-align: start (LAY-98); list items keep one alignment even when scripts mix
+- **LAY-107** `should` `std` On Apple platforms, align a paragraph of three or more lines by its own language, and shorter text by the interface direction.
+  values: Apple-platform guidance; on the web follow LAY-98 instead (dir="auto" with text-align: start aligns every block by its first strong character). List items keep one alignment even when scripts mix.
   why: A left-to-right paragraph set flush right hides the start of every line.
-  check: Render an English paragraph inside an Arabic interface and check that it starts at the left.
+  check: In an Apple-platform build, render an English paragraph inside an Arabic interface and check that it starts at the left.

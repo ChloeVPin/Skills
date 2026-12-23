@@ -15,6 +15,7 @@ Spacing and weight need different settings at different sizes.
 - **TYP-27** `should` `research` Track short uppercase labels at 0.05em to 0.08em.
   values: letter-spacing: 0.05em on a 12px uppercase label Uppercase display type over 40px: 0 to +0.03em.
   why: Capitals set at default spacing look cramped at small sizes.
+  check: grep uppercase label styles: letter-spacing computes between 0.05em and 0.08em; uppercase display type over 40px sits at 0 to +0.03em. Flag values outside either band.
 - **TYP-28** `should` `consensus` Default labels, buttons and headings to sentence case, and use uppercase labels sparingly, never above every heading.
   values: Default label: body face, one step smaller, sentence case, no tracking.
   why: A tracked uppercase eyebrow over each section is the most common template signature.
@@ -22,6 +23,7 @@ Spacing and weight need different settings at different sizes.
 - **TYP-29** `must` `research` Never set sentence-length text in capitals.
   values: Flag 80 or more characters of running uppercase Capitals stay under one line.
   why: Readers recognize words by shape, and capitals remove it.
+  check: Scan string files and rendered pages for runs of 80 or more characters set in capitals (literal uppercase, text-transform: uppercase or small-caps). Each hit must sit on one line as a label; any multi-line uppercase block is a failure.
 - **TYP-30** `should` `consensus` Store strings in natural case and apply capitals with text-transform.
   values: text-transform: uppercase
   why: Screen readers and translators get real words, and a restyle needs no copy edit.
@@ -32,6 +34,7 @@ Spacing and weight need different settings at different sizes.
 - **TYP-32** `should` `opinion` Avoid an italic word or an oversized italic serif as the device that makes a headline feel editorial.
   values: Also covers a single word set in a second color, weight, highlight or underline. Set the whole headline one way, and keep two faces out of one headline.
   why: Both have become reflexive moves in generated landing pages.
+  check: Scan headlines for a single italic word, an oversized italic serif, or one word changed by colour, weight, highlight or underline against the rest of the headline. Each is a failure unless the context is a real editorial setting, a quote or a title of works; two faces in one headline are always a failure.
   unless: Real editorial contexts, quotes and titles of works.
 - **TYP-78** `should` `practice` Give any uppercase display heading that can wrap a line-height of at least 1.0.
   values: line-height 1.02 to 1.08 recommended for wrapping caps
@@ -56,3 +59,4 @@ Spacing and weight need different settings at different sizes.
 - **TYP-101** `consider` `research` Set text read at a glance large and in a regular-width face; avoid condensed faces there.
   values: Applies to single words read in a glance (dashboards, watches, car displays). In that study uppercase single words were read faster than lowercase; this does not extend to sentences.
   why: In an NN/g-reported study condensed text took 11.2 percent longer to read at a glance, and smaller text was slower.
+  check: For glance surfaces (dashboards, watches, car displays), measure text sizes and face widths: text read at a glance is large and set in a regular-width face. Flag condensed faces or small sizes on those elements; single-word uppercase is acceptable there, sentences are not.

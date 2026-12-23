@@ -26,14 +26,16 @@ Blur, glass and texture need a functional reason.
   check: Grep ::before and ::after blocks missing content.
 - **SUR-42** `consider` `practice` Fade to transparent with several colour stops along an easing curve.
   why: A plain two-stop fade to transparent shows a visible edge.
+  check: grep gradients that fade to transparent: flag two-stop fades. Each fade carries several colour stops along an easing curve. Render side by side with a two-stop fade and confirm no visible edge remains.
 - **SUR-71** `consider` `practice` Build a progressive blur from stacked backdrop-filter layers, each masked to its own band.
   values: blur 0.5, 1, 2, 4, 8, 16, 32, 64px; each layer masked over overlapping 12.5% bands; pointer-events: none; z-index below modals
   why: A single blur ends in a hard line, while stacked bands fade the blur into the content.
+  check: Inspect the blur component: stacked backdrop-filter layers stepping through the documented values (0.5, 1, 2, 4, 8, 16, 32, 64px), each masked to its own overlapping band of about 12.5%, pointer-events: none, z-index below modals. Render and confirm no hard blur line. Dense tools and low-power targets may use one solid bar instead.
   unless: Dense tools and low-power targets, where one solid bar is cheaper.
 - **SUR-72** `consider` `practice` Give the fixed or sticky element at each viewport edge its own opaque background-color.
   values: Sample point: edge centre, 4px inside; strip more than 10px deep; fallback is the body background; colour body only, not html and body differently
-  why: Safari 26 tints its status and address bars from the element it samples at the centre of each edge.
-  check: Open the page in Safari 26 on iOS; top and bottom browser bars match the header and footer colours.
+  why: An opaque background at each edge gives the browser one clear colour to show. Safari 26 on iOS appears to tint its status and address bars from the element at the centre of each edge, though Apple does not document it.
+  check: Read the computed background-color of the fixed or sticky element at each viewport edge: it is set and fully opaque. Where a device with Safari 26 on iOS is to hand, compare the top and bottom browser bars with the header and footer colours; Apple does not document this tinting, so treat a mismatch as a prompt to look, not a failure.
 - **SUR-87** `should` `std` In native Apple apps, keep glass on the control and navigation layer and out of the content layer.
   values: Glass: tab bars, toolbars, sidebars, a few key custom controls. Content layer: standard materials (ultra-thin, thin, regular, thick)
   why: Glass marks what floats above content, so glass inside the content blurs that hierarchy.
@@ -44,9 +46,9 @@ Blur, glass and texture need a functional reason.
   why: Thicker materials give text more contrast, while thin ones mainly keep the background in view.
   check: Place the surface over the brightest and busiest content it can meet and check text contrast.
 - **SUR-89** `should` `std` Choose a system material by its stated purpose, never by the colour it happens to show.
-  values: Match the material or vibrancy style to its documented use; put system vibrant colours on top of it
+  values: Match the material or vibrancy style to its documented use; put system vibrant colours on top of it; Windows 11 (Microsoft Learn, Materials): Acrylic only on transient, light-dismiss surfaces such as flyouts and context menus, Smoke only to dim what lies beneath a modal dialog, and Mica, an opaque material tinted with the desktop colour that shows active and inactive window states, as the base layer behind the app's long-lived main window (Microsoft Learn, Mica material)
   why: System settings change how a material looks, so a choice made by eye breaks on another device or setting.
-  check: Turn on Reduce Transparency and Increase Contrast and confirm the surface still reads correctly.
+  check: Turn on Reduce Transparency and Increase Contrast and confirm the surface still reads correctly. On Windows, list each surface's backdrop: Acrylic appears only on flyouts, context menus and other light-dismiss surfaces, and Mica on the main window.
   unless: Web interfaces, which have no system materials.
 - **SUR-94** `should` `std` Give every element that uses backdrop-filter a partly transparent background.
   values: background-color: rgb(255 255 255 / .3); backdrop-filter: blur(10px)

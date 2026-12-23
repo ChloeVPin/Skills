@@ -70,7 +70,7 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
   why: Modern formats compress far better than JPEG or PNG, vectors stay sharp at any size, and lossy compression smears interface text.
   check: List image requests by type in the Network panel; no photograph ships as PNG and no icon as a raster file.
 - **VIS-64** `should` `std` Ship looping animation as a muted inline video, never as an animated GIF.
-  values: <video autoplay loop muted playsinline> with a WebM source first and an MP4 source second; a video without a poster is not an LCP candidate
+  values: <video autoplay loop muted playsinline> with a WebM source first and an MP4 source second; a video counts for LCP by its poster or its first frame, whichever paints first
   why: Video codecs cut the file by most of its size: web.dev's sample 3.7 MB GIF became a 551 KB MP4 and a 341 KB WebM.
-  check: Search the build for .gif files over about 100 KB; Lighthouse flags them under 'Use video formats for animated content'.
+  check: Search the build for .gif files over about 100 KB; since Lighthouse 13 they are flagged under the Improve image delivery insight (formerly the 'Use video formats for animated content' audit).
   unless: Tiny loops of a few frames where a video element costs more than it saves.

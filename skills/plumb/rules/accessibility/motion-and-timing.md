@@ -6,7 +6,7 @@ Movement must be optional, stoppable and never the only way content appears.
   why: Large movement triggers vestibular symptoms, while a fade still tells the user that something changed.
   check: Emulate prefers-reduced-motion: reduce and open every overlay, menu and page: nothing slides, scales or parallaxes, and state changes stay visible. Judge by travel distance: the same 300px slide played in 100ms still fails.
 - **A11-58** `must` `std` Under reduced motion, stop parallax, autoplay, smooth scroll and looping decoration; keep spinners, progress and press feedback.
-  values: Slides and scales become cross-fades of about 150ms; staggered groups appear together with no delays; carousels start paused; skeleton shimmer stops; drags keep 1:1 tracking and drop momentum and bounce. Remove outright: parallax, large-area slides, zoom of large elements, 3D spin, marquees, scroll hijacking and pinned scroll scenes. Looping Lottie files show a static frame or a play control. Travelling or pulsing borders become a static border with a soft ring. Scroll stories still advance with the user's own scrolling.
+  values: Slides and scales become cross-fades of about 150ms; staggered groups appear together with no delays; carousels start paused; skeleton shimmer stops; drags keep 1:1 tracking and drop momentum and bounce. Remove outright: parallax, large-area slides, zoom of large elements, 3D spin, marquees, scroll hijacking and pinned scroll scenes. Looping Lottie files show a static frame or a play control. Travelling or pulsing borders become a static border with a soft ring. A scroll story becomes a stacked document of finished scenes that the user reads by ordinary scrolling; scroll position scrubs nothing (MOT-74).
   why: The preference targets movement across the screen, and small in-place feedback remains useful.
   check: With reduced motion on, scroll the full page and trigger each gesture: no element travels unless the finger moves it.
 - **A11-59** `should` `practice` Under reduced motion or with scripts disabled, show the finished state with nothing left hidden.
@@ -33,8 +33,8 @@ Movement must be optional, stoppable and never the only way content appears.
 - **A11-85** `must` `std` Let users turn off or extend every time limit, and never auto-dismiss content that holds an action.
   values: WCAG 2.2.1 (A): let users turn the limit off, adjust it to at least 10 times the default, or extend it at least 10 times after a warning that leaves 20 seconds to respond. Session expiry warns first and offers more time. One-time-code entry has no short timeout. Toasts with an action stay until dismissed. Sensitive fields offer a show and hide toggle.
   why: People using switch access, screen readers or magnifiers need several times longer to read and respond.
-  check: List every setTimeout that hides UI or ends a session: each has a pause, extend or persist path.
-  unless: The limit is essential, as in a live auction, or is longer than 20 hours.
+  check: List every setTimeout that hides UI or ends a session: each has a pause, extend or persist path. For controls that fade during playback, move the pointer, tap, and press Tab in turn: each brings them back.
+  unless: The limit is essential, as in a live auction, or is longer than 20 hours. Controls that fade or minimise while content plays or is read, such as video playback controls or a minimised toolbar, when pointer movement, a tap, a key press or keyboard focus brings them back and they stay while hovered or focused.
 - **A11-91** `should` `practice` Respond to accessibility preference changes while the page or app is open, without a reload.
   values: matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", handler). CSS media queries update on their own; script values read once at startup do not.
   why: People switch reduced motion, contrast and text size mid-session, often because something just made them ill.

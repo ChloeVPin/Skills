@@ -14,7 +14,7 @@ Metadata and install assets are defined once, agree with each other, and reach c
   why: Structured data the page does not show is fabricated and risks a search penalty.
   check: For each JSON-LD property, find the matching visible text on the rendered page.
 - **SYS-108** `must` `std` Serve icons, the web manifest and startup images without authentication.
-  values: curl -I with no cookies returns 200 and image/png; detect installed mode with matchMedia('(display-mode: standalone)'); iOS ignores manifest background_color, orientation, theme_color and maskable icons, and takes the label from short_name; a manifest that needs credentials requires crossorigin="use-credentials" on its link
+  values: curl -I with no cookies returns 200 and image/png; detect installed mode with matchMedia('(display-mode: standalone)'); iOS ignores manifest background_color, orientation and maskable icons, honours theme_color from Safari 15, and takes the label from short_name; a manifest that needs credentials requires crossorigin="use-credentials" on its link
   why: The operating system fetches them without cookies, so a login redirect leaves a blank icon.
   check: Request each manifest icon URL with no cookies and expect 200 with an image content type.
 - **SYS-124** `should` `std` Set og:title, og:type, og:image and og:url on every shareable page, and add og:image:alt.

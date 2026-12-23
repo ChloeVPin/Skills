@@ -6,7 +6,7 @@ A font that loads late, shifts the layout or silently fails undoes every other c
   why: Missing faces get synthesized with distorted letterforms, and unused files cost bytes.
   check: Compare font-weight values in CSS with the weights declared in @font-face; check the network panel for font files no element uses. Set font-synthesis: none in a test build; any text that changes was using a synthesized bold or italic.
 - **TYP-61** `should` `std` Declare font-display on every @font-face: swap by default, optional where any layout shift is unacceptable.
-  values: swap: no block period, swaps whenever the font arrives. fallback: about 100ms block, 3s swap window. optional: about 100ms block, no swap. block: 2 to 3s of invisible text. web.dev suggests swap for brand type and optional for body text.
+  values: swap: a very short block period (the spec recommends 100ms or less; web.dev's table lists 0ms), then swaps whenever the font arrives. fallback: about 100ms block, 3s swap window. optional: about 100ms block, no swap. block: 2 to 3s of invisible text. web.dev suggests swap for brand type and optional for body text.
   why: Without it text can stay invisible while the font downloads.
   check: Find @font-face blocks that lack font-display.
 - **TYP-62** `should` `std` Pair each web font with a metric-matched fallback face.
@@ -20,6 +20,7 @@ A font that loads late, shifts the layout or silently fails undoes every other c
 - **TYP-64** `consider` `consensus` Choose a variable font when using several weights or custom axes, and static files for one or two weights.
   values: CSS font-weight accepts any number from 1 to 1000, such as 450 or 550; a variable font renders the part of that range its wght axis covers.
   why: A variable file is not automatically smaller, but it removes weight-swap jumps and allows in-between weights.
+  check: Count the weights and custom axes each family renders. Three or more weights or any custom axis: serve a variable font covering the range. One or two weights: serve static files. Compare transferred bytes for the choice.
 - **TYP-65** `should` `consensus` Set antialiased font smoothing once on the root element.
   values: html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale }
   why: macOS otherwise renders text heavier than designed, and per-element settings are inconsistent.
@@ -29,6 +30,7 @@ A font that loads late, shifts the layout or silently fails undoes every other c
   values: src: url(font.woff2) format('woff2'); unicode-range per script. Latin fonts hold roughly 100 to 1,000 glyphs, CJK over 10,000. Check the font license before subsetting.
   why: WOFF2 compresses about 30 percent better than WOFF, and subsets keep unused glyphs off the wire.
   check: Network panel shows only .woff2 font requests.
-- **TYP-104** `should` `std` Preload only fonts needed for first paint, and preconnect to a third-party font origin with crossorigin.
+- **TYP-104** `should` `practice` Preload only fonts needed for first paint, and preconnect to a third-party font origin with crossorigin.
   values: <link rel="preload" as="font" type="font/woff2" crossorigin href="...">; <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>. Inline @font-face declarations in the document head where possible.
   why: Preloading takes bandwidth from other resources and ignores unicode-range, so it pays off only for critical files.
+  check: List the preload links: each as=font preload is a file needed for first paint (verify against what renders above the fold) and carries type and crossorigin. Third-party font origins have a preconnect with crossorigin. Load the page and confirm no font double-fetches and no CORS warnings.

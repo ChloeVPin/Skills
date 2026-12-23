@@ -16,18 +16,18 @@ Tell the truth about what is happening, where the user is looking, without movin
   check: Throttle a request to 100ms and confirm no spinner or skeleton appears; throttle to 400ms and confirm the loader stays at least 300ms.
   unless: Press feedback on the trigger is still immediate.
 - **INT-52** `should` `consensus` Use a skeleton that matches the final layout for loading regions, and reserve spinners for buttons and small inline waits.
-  values: Render the real component in a loading state; row count equals page size; text bars sit in a box with the full line-height; one indicator per region; 3-6 placeholder rows when the count is unknown; crossfade skeleton and content stacked in one grid cell; aria-hidden on the skeleton
+  values: Render the real component in a loading state; row count equals page size; text bars sit in a box with the full line-height; one indicator per region; 3-6 placeholder rows when the count is unknown; crossfade skeleton and content stacked in one grid cell; aria-hidden on the skeleton; the loading state covers only the region waiting for data, and navigation and other actions stay usable meanwhile (Apple HIG)
   why: A skeleton with the real geometry holds the space, so nothing jumps when content arrives.
-  check: Record the transition from loading to loaded and compare frames; nothing outside the placeholders moves. A blank screen during load is a failure.
+  check: Record the transition from loading to loaded and compare frames; nothing outside the placeholders moves. A blank screen during load is a failure. While a region loads, use the navigation and another control: both respond.
   unless: Use a determinate progress bar when progress is measurable.
 - **INT-53** `should` `practice` Keep the previous results on screen with a quiet pending cue while filtering, sorting, paginating or refetching.
   values: Dim to about 0.7 opacity and set aria-busy="true"; library idioms: keepPreviousData, placeholderData; if a background refetch fails, keep the loaded data and report the failure quietly
   why: Clearing the list to a spinner collapses the layout and then expands it again.
   check: Change a filter on a slow network; the old rows stay until the new ones replace them.
 - **INT-54** `should` `consensus` Never let feedback or new content shift what the user is reading or about to click.
-  values: Status text in reserved space or a fixed overlay; pending results at final size; new feed items behind a "3 new posts" pill; on prepend add the scrollHeight delta to scrollTop; animate a live insert only when the user is at the top; a chat log follows new output only while within about 24px of the end
+  values: Status text in reserved space or a fixed overlay; pending results at final size; new feed items behind a "3 new posts" pill; on prepend add the scrollHeight delta to scrollTop; animate a live insert only when the user is at the top; a chat log follows new output only while within about 24px of the end; or, as an alternative chat model, glide a sent message to the top of the view with about 16px of the previous message showing and let the reply grow beneath it without following, with a spacer below keeping that position reachable while the reply is short; wheel, touch, pointer-down or a scrolling key stops the glide where it is, and under reduced motion it jumps (fluid-functionalism)
   why: Content that moves after the user stops expecting it causes lost place and wrong clicks.
-  check: Trigger "Saved" and "Copied" messages and incoming list updates while watching the surrounding elements; none move.
+  check: Trigger "Saved" and "Copied" messages and incoming list updates while watching the surrounding elements; none move. Send a chat message and scroll while the reply streams: the view stops moving at once and stays where the reader left it.
 - **INT-55** `must` `consensus` Apply optimistic updates only to low-risk, reversible actions, and on failure roll back visibly and tell the user.
   values: Suited to toggles, likes, reordering and text edits. Not for payments, bookings or deletions; define the pending look, duplicate guard, failure message and rollback before shipping; a deleted row stays dimmed until the server confirms
   why: Instant response is worth it only when a failure can be undone without the interface having lied.
@@ -74,13 +74,13 @@ Tell the truth about what is happening, where the user is looking, without movin
   why: Repeating the same failing action with the same message traps people in a loop.
   check: Force a request to fail four times; the fourth message differs and offers support or an alternative.
 - **INT-100** `should` `research` Show measured progress as real counts with Cancel, and never display an invented percentage.
-  values: Spinner for 2-10s waits; "Importing 3 of 50" for known size; elapsed time for unknown length; Pause when cancelling would lose work; never switch from circular to bar mid-task; fail a request with no progress after 30s
+  values: Spinner for 2-10s waits; "Importing 3 of 50" for known size; elapsed time for unknown length; weight each real step by its expected duration so a determinate bar advances evenly, never 90% in five seconds and the last 10% in five minutes (Apple HIG); Pause when cancelling would lose work; never switch from circular to bar mid-task; fail a request with no progress after 30s
   why: Fake progress stalls at 99% and destroys trust in every later indicator.
-  check: Grep for timers that increment progress; throttle a long task and confirm the count tracks real work.
+  check: Grep for timers that increment progress; throttle a long task and confirm the count tracks real work and the bar does not race ahead and then stall on the last step.
 - **INT-101** `should` `std` Name the action in every Undo, bind the standard shortcuts, and reveal what changed when the undone item is off screen.
-  values: "Undo Delete Row"; Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z; scroll to and highlight the restored item; batch rapid changes to one property into one step; disable controls when nothing can be undone
+  values: "Undo Delete Row"; Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z; scroll to and highlight the restored item; batch rapid changes to one property into one step, such as a burst of typing in one cell within 1s, so undo takes back the word, not the letter; bind the shortcuts on the region that owns the history, never the window, and leave text fields their own undo (fluid-functionalism); disable controls when nothing can be undone
   why: An unnamed undo makes people guess what will be reversed.
-  check: Delete an item, scroll away, press Cmd/Ctrl+Z; the view scrolls to the restored item and highlights it.
+  check: Delete an item, scroll away, press Cmd/Ctrl+Z; the view scrolls to the restored item and highlights it. Type in a text field inside that region and press Cmd/Ctrl+Z: the field undoes its own typing.
 - **INT-102** `should` `consensus` Show at most three toasts at once, queue the rest, and update a repeated toast in place by a stable id.
   values: Max 3 visible; 24px from the viewport edge, 16px below 600px wide; one corner for the whole product; toast(msg, { id }) or one promise toast per operation
   why: A pile of identical toasts hides the page and buries the one message that matters.

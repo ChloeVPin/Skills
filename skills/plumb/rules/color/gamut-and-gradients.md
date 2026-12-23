@@ -12,6 +12,7 @@ Keep colours inside what the screen can show, and blend them in a perceptual spa
 - **COL-48** `consider` `practice` Add a hex fallback for oklch() only when the supported browser list predates it.
   values: @supports (color: oklch(0 0 0)) { ... } oklch() ships in Chrome 111, Firefox 113 and Safari 15.4.
   why: On a current baseline the fallback is dead code.
+  check: grep stylesheets for hex fallbacks sitting beside oklch() values. Compare the project's declared browser list against oklch() support (Chrome 111, Firefox 113, Safari 15.4): if every target supports it, remove the fallback as dead code; if any target predates it, keep it.
 - **COL-49** `should` `practice` Interpolate gradients in OKLab, and switch to OKLCH or add a middle stop if the centre turns grey.
   values: linear-gradient(in oklab, #3b82f6, #ec4899); in oklch shorter hue Gradients between hex, rgb() or hsl() stops still interpolate in sRGB unless a space is named. Interpolation spaces in gradients: Chrome 111, Safari 16.2, Firefox 127.
   why: sRGB midpoints darken and mute; OKLab keeps brightness even; OKLCH stays vivid but can pass through unexpected hues.
@@ -28,3 +29,4 @@ Keep colours inside what the screen can show, and blend them in a perceptual spa
 - **COL-91** `consider` `std` Test the palette on sRGB and P3 displays and in bright and dim surroundings.
   values: macOS: switch the display profile between Display P3 and sRGB in System Settings; check True Tone devices
   why: Apple HIG notes colours look darker and muted in bright light, brighter in the dark, and can clip on sRGB screens.
+  check: Show the key screens on an sRGB display and a P3 display (or switch the display profile), in bright and dim ambient light. Record whether colours clip, look darker or muted, or shift; anything that only reads correctly in one condition is a failure.

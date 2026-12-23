@@ -79,3 +79,4 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
 - **LAY-78** `consider` `opinion` Draw the hairlines of a cell grid with a 1px gap over a line-coloured parent.
   values: display: grid; gap: 1px; background: var(--line) on the parent; background: var(--surface) on each cell
   why: Borders on every cell double up where cells meet and leave uneven outer edges.
+  check: Inspect the cell grid's CSS: the parent carries display: grid, gap: 1px and the line colour as background; each cell carries the surface colour. No cell may also set a border. Render and measure: gridlines are exactly 1px with even outer edges.

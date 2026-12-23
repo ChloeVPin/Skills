@@ -11,7 +11,7 @@ Every control must show what it is, what state it is in, and that it heard the u
   why: A fixed order stops contradictions such as a hover style on a disabled or busy control.
   check: Hover and press a disabled and a loading control; neither may change appearance.
 - **INT-03** `must` `consensus` Wrap hover styles and hover-triggered motion in a media query for hover-capable fine pointers.
-  values: @media (hover: hover) and (pointer: fine) { .card:hover { ... } }; Tailwind v3: future.hoverOnlyWhenSupported: true (v4 gates hover by default)
+  values: @media (hover: hover) and (pointer: fine) { .card:hover { ... } }; Tailwind v3: future.hoverOnlyWhenSupported: true (v4 gates hover by default). Meng To's practice: its pointer-following scripts (six, among them reveal-ink-on-hover, light-threejs-backgrounds and pollen-pointer-trail) also return early from pointermove when event.pointerType is "touch". The reason is ours: hover and pointer media queries describe only the primary pointer, so on a laptop with a touch screen the query passes and a finger would drive the effect; with the filter, mouse and pen keep it and a finger only scrolls.
   why: A tap on a touch screen fires hover and leaves the style stuck until the next tap elsewhere.
   check: Grep for :hover outside an @media (hover: hover) block; in a touch emulator, tap a control and confirm no hover style remains.
 - **INT-04** `must` `consensus` Detect input capability with hover and pointer media queries, never with user-agent strings or viewport width.
@@ -41,13 +41,14 @@ Every control must show what it is, what state it is in, and that it heard the u
   check: Click every dimmed control and confirm no handler runs; grep for opacity-based disabled classes without the attribute.
   unless: Say why the control is disabled in adjacent text when the reason is not obvious; prefer an enabled control that explains what is missing.
 - **INT-10** `must` `std` Mark the selected or current item with at least two cues, such as fill plus weight, or an indicator bar plus colour.
-  values: Background fill + text colour + 2px border or indicator; aria-current="page" or aria-selected="true"; a popup trigger keeps its pressed look and aria-expanded="true" while its menu is open; WCAG 1.4.1 (A) forbids colour as the only cue
+  values: Background fill + text colour + 2px border or indicator; aria-current="page" or aria-selected="true"; a popup trigger keeps its pressed look and aria-expanded="true" while its menu is open; a list used for navigation keeps the selected row highlighted, while a list of options highlights the pressed row only briefly and then shows a checkmark on the chosen option; WCAG 1.4.1 (A) forbids colour as the only cue
   why: A colour-only difference fails for colour-blind users and is easily confused with hover or focus.
-  check: View the navigation in greyscale and confirm the current item is still obvious; inspect for aria-current or aria-selected.
+  check: View the navigation in greyscale and confirm the current item is still obvious; inspect for aria-current or aria-selected. In a list of options, confirm the chosen option shows a checkmark and exposes its state (INT-126).
+  unless: A list of options, where a checkmark beside the chosen option is enough on its own, because it is a shape and not a colour.
 - **INT-11** `must` `std` Keep a visible focus indicator on every focusable element, and replace any removed outline with a :focus-visible style.
-  values: :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }; no transition on the outline; ring contrast at least 3:1 against its background; outline follows border-radius and must not be clipped by a parent overflow; WCAG 2.4.7 (AA) requires the visible indicator and 1.4.11 (AA) the 3:1 contrast
+  values: :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }; no transition on the outline; ring contrast at least 3:1 against its background; outline follows border-radius and must not be clipped by a parent overflow, nor by clip-path on the focusable element itself, which clips its own outline: clip a background child or pseudo-element instead, or draw the ring on an unclipped wrapper (Meng To); WCAG 2.4.7 (AA) requires the visible indicator and 1.4.11 (AA) the 3:1 contrast
   why: Keyboard users lose their place the moment focus becomes invisible.
-  check: Grep for outline: none or outline: 0 without a paired :focus-visible rule; tab through the page on white and on coloured backgrounds.
+  check: Grep for outline: none or outline: 0 without a paired :focus-visible rule; tab through the page on white and on coloured backgrounds. Grep for clip-path on buttons, links and inputs; each needs its ring drawn outside the clipped shape.
 - **INT-12** `must` `consensus` Set pointer-events: none on decorative layers such as glows, sheens, gradients and custom cursors.
   values: pointer-events: none; aria-hidden="true"; decorative canvases never call preventDefault on pointer events
   why: A decorative layer above a control swallows its clicks, so the control looks live and does nothing.
@@ -59,7 +60,7 @@ Every control must show what it is, what state it is in, and that it heard the u
   check: Count filled buttons visible in each view at once; the count is one.
   unless: Repeated per-item actions in a list or grid, which share one style.
 - **INT-14** `must` `consensus` Give destructive actions a danger colour and place them apart from the primary action.
-  values: Danger colour token; at least 8px gap, or a separate group or menu section; Apple HIG: never give a destructive button the primary role; GOV.UK: do not rely on red alone, and confirm before the destructive step
+  values: Danger colour token; at least 8px gap, or a separate group or menu section; Apple HIG: never give a destructive button the primary role; in context menus on iOS, iPadOS and visionOS Apple lists destructive items such as Delete or Remove last and marks them destructive, one way to form the separate section; GOV.UK: do not rely on red alone, and confirm before the destructive step
   why: Users must recognise risk before clicking, and distance prevents slips onto the wrong button.
   check: Find every delete, remove or reset control and confirm it uses the danger style and does not sit directly beside the primary button.
 - **INT-76** `must` `std` Run actions that change data on click, never on pointerdown, mousedown or touchstart.

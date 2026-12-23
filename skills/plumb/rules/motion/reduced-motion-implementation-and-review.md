@@ -6,7 +6,7 @@ The mechanics that keep motion accessible, cheap to run and verified in motion i
   why: People who ask for less motion still need state feedback; movement is the trigger, fades are safe.
   check: Enable Reduce Motion in the OS or devtools rendering panel; open every overlay. Nothing changes position or size, and state changes still fade.
 - **MOT-74** `must` `consensus` Under reduced motion, show authored sequences, scroll-scrubbed timelines and demos as a designed final frame.
-  values: Bypass smooth scrolling and scrubbed timelines. Demos: the payoff frame, never a mid-change frame. Marquee: static wrapped list. Pinned narrative: stacked document, class applied before paint, return before any animation code runs. Clear inline animation styles (GSAP clearProps). No carousel auto-advance. Give each moment the same still on phones under 640px.
+  values: Bypass smooth scrolling and scrubbed timelines. Demos: the payoff frame, never a mid-change frame. Marquee: static wrapped list. Pinned narrative: stacked document, class applied before paint, return before any animation code runs. Meng To's scroll-worlds recipe treats a scroll-driven 3D camera this way: it holds the authored pose of the chapter in view and changes pose at chapter boundaries, snapping to the nearest camera waypoint with stagger and blur removed. Clear inline animation styles (GSAP clearProps). No carousel auto-advance. Give each moment the same still on phones under 640px.
   why: A shortened animation is still motion; the user asked for the result without the journey.
   check: With Reduce Motion on, load each marketing page: hero, pinned sections and demos render their end state and nothing auto-plays.
 - **MOT-75** `should` `practice` Handle reduced motion in one place, through tokens or a shared media query, never per component.
@@ -35,9 +35,9 @@ The mechanics that keep motion accessible, cheap to run and verified in motion i
   why: SVG elements default to the viewBox origin, so rotation and scale swing around the wrong point.
   check: Rotate the shape 180 degrees; its bounding box centre must not move.
 - **MOT-81** `consider` `practice` Convert per-frame smoothing factors to time-based damping so motion matches at every refresh rate.
-  values: k = 1 - Math.pow(1 - 0.055, dt * 60); x += (target - x) * k Equivalent: x += (target - x) * (1 - Math.exp(-dt / tau)), tau 0.1-0.3s, dt taken from frame timestamps and clamped to 1/30s.
+  values: k = 1 - Math.pow(1 - 0.055, dt * 60); x += (target - x) * k Equivalent: x += (target - x) * (1 - Math.exp(-dt / tau)), tau 0.1-0.3s, dt taken from frame timestamps and clamped to 1/30s. Under reduced motion, a pointer-driven reveal that is content and stays sets k to 1, so the value sits on its target with no trailing ease, as A11-58 keeps a drag 1:1 (Meng To's reveal-ink-on-hover and pollen-pointer-trail); a decorative pointer trail is not loaded at all (PRF-57).
   why: A fixed per-frame lerp runs twice as fast on a 120Hz display as on a 60Hz one.
-  check: Grep x += (target - x) * constant inside requestAnimationFrame loops; compare the result at 60Hz and 120Hz.
+  check: Grep x += (target - x) * constant inside requestAnimationFrame loops; compare the result at 60Hz and 120Hz. With reduced motion on, move the pointer and stop: the effect stops on the same frame.
 - **MOT-82** `should` `consensus` Review every animation in slow motion and frame by frame, including one interruption, before accepting it.
   values: Devtools animation speed 10-25%, or a screen recording stepped at 40-80ms intervals. Inspect press, midpoint, hand-off frame, exit and loop seam. Failure shapes to look for: entrance replaying on content already there; brightness dip in a crossfade; one layer outlasting the rest; shadow switching on or off at an end frame. To match a reference, read el.getAnimations({subtree: true}) timing and keyframes instead of estimating.
   why: Start and end stills hide the faults that matter: jumps at hand-off, double images, restarts and stretched text.
@@ -79,7 +79,7 @@ The mechanics that keep motion accessible, cheap to run and verified in motion i
   values: const mq = window.matchMedia('(prefers-reduced-motion: reduce)'); mq.addEventListener('change', apply). Applies to the Web Animations API, canvas loops, animation libraries and smooth-scroll engines. The query string needs its parentheses.
   why: CSS follows a preference change automatically, but script-driven animations keep running until code stops them.
   check: Toggle Reduce Motion while the page is open; script-driven motion stops without a reload.
-- **MOT-127** `should` `std` Serve a still image and no autoplaying video to users who prefer reduced motion.
+- **MOT-127** `should` `practice` Serve a still image and no autoplaying video to users who prefer reduced motion.
   values: <picture><source srcset="hero.avif" media="(prefers-reduced-motion: no-preference)"><img src="hero.png" alt=""></picture>. Video: start playback from script only when the query reports no-preference; keep controls visible.
   why: web.dev advises against autoplaying video and animated images for users who asked for less motion.
   check: Enable Reduce Motion and reload; no video, GIF or animated image plays without input.

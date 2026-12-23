@@ -4,6 +4,7 @@ Each rule names a pattern readers associate with machine-written text and the ed
 - **WRI-55** `should` `practice` Fix generic copy by adding a fact or a decision, never by swapping in a synonym.
   values: Take every specific from the brief or the client's words; where no fact exists, shorten or remove the section Where the source gives only an abstract benefit, name the missing mechanism, owner, metric or evidence, or ask for it. Replacing one formula with another (clipped aphorisms, tidy triads, dramatic fragments) fixes nothing.
   why: Generic copy comes from missing input, so a synonym is only the next tell.
+  check: For each fix to generic copy, check the diff: a fact or decision was added, or the section was shortened or removed. A synonym swap, or a swap to another formula (clipped aphorism, tidy triad, dramatic fragment), is a failure. Where the source gives only an abstract benefit, the missing mechanism, owner, metric or evidence is named or requested.
 - **WRI-56** `should` `practice` Ship no generation residue: chatbot phrases, bracketed placeholders, lorem ipsum, template tokens, markdown syntax, TODOs or dead links.
   values: 'Certainly!', '[Company Name]', '{{token}}', '##', '**', 'TODO', 'Coming soon', href="#", a stale copyright year Also: 'Great question', 'I'd be happy to', 'I hope this helps', 'I hope this email finds you well', 'Let me know if'; stacked Moreover, Furthermore, Additionally; sentences addressed to the editor echoed into the output; unrendered markdown in an email, DM or SMS.
   why: A conversation or template pasted into the page is the strongest single tell.
@@ -36,10 +37,12 @@ Each rule names a pattern readers associate with machine-written text and the ed
 - **WRI-62** `should` `consensus` Replace abstract container words with the concrete noun.
   values: landscape, ecosystem, journey, 'in the X space', hub, 'the world of', 'where X meets Y', 'in the heart of'
   why: Dead metaphors hide the thing the sentence is about.
+  check: grep copy for the container words (landscape, ecosystem, journey, 'in the X space', hub, 'the world of', 'where X meets Y', 'in the heart of'): each is replaced with the concrete noun unless used literally (ecology, an actual trip, a transport hub), which is recorded.
   unless: The literal sense: an ecosystem in ecology, a journey that is a trip, a transport hub.
 - **WRI-63** `should` `consensus` Delete virtue words about the product or company, and show the quality with a fact.
   values: honest, thoughtful, passionate, genuinely, truly, simply, carefully, intentional, dependable Also condescending words: just, easy, obviously, clearly, basically; intensifiers: really, fundamentally, actually; the house-voice sincerity set: calm, quiet, quietly. Fix: show what makes the thing hard, honest or careful.
   why: A page that calls itself honest proves nothing.
+  check: grep copy for the virtue, condescending and intensifier lists (honest, thoughtful, passionate, genuinely, truly, simply, carefully, intentional, dependable; just, easy, obviously, clearly, basically; really, fundamentally, actually; calm, quiet, quietly): each is deleted and the quality shown with a fact. An adverb that changes meaning, or a third-party attested quality, is kept and recorded.
   unless: An adverb that changes the meaning ("partly refunded") or a quality a named third party attests.
 - **WRI-64** `should` `practice` Remove decorative invented specifics and neat round figures; keep only numbers the source gives, with units.
   values: '3x faster', '10,000+ teams', '98% satisfied', 'Batch No. 047', '6:12 a.m.'
@@ -69,10 +72,12 @@ Each rule names a pattern readers associate with machine-written text and the ed
 - **WRI-69** `should` `practice` Drop exclamation marks, question headlines, hero greetings and invented capitalized concepts from page copy.
   values: Budget for prose: at most one exclamation mark per 1,000 words and one ellipsis per piece. Semicolons and colons are fine.
   why: Each substitutes tone for information.
+  check: Count per piece: at most one exclamation mark per 1,000 words and one ellipsis. Flag question headlines outside an FAQ, hero greetings, and invented capitalized concepts. Allowed exceptions are recorded: a user-typed question on a help page, one congratulation exclamation.
   unless: Questions inside an FAQ. A congratulation may carry one exclamation mark, as Apple's own Activity message does. A question a user would type is a fair heading on a help page.
 - **WRI-70** `should` `practice` Judge tells by clusters and repetition, and recheck after editing for the habit each fix breeds.
   values: Severity: ban (one is a tell), cap (fine once), context (counts only beside others). Side effects: no em dashes breeds comma splices; 'be specific' breeds invented numbers; short sentences breed a drumbeat of fragments; 'add personality' breeds a joke per section. Leave alone: correct grammar, a real list of three, the client's own wording. Mark exact spans (span, pattern, reason); a critique that cannot point to a span is too vague. For each flagged phrase ask: does cutting it lose meaning, would the author defend it as a choice, does it announce or deliver.
   why: One instance proves little, and a banned habit usually returns in a new uniform shape.
+  check: Inspect the critique: each flagged phrase carries an exact span, pattern and reason; a finding with no span is rewritten. Severity classes (ban, cap, context) are applied. After editing, re-scan for the side effects the rule names: comma splices, invented numbers, fragment drumbeats, a joke per section.
 - **WRI-86** `should` `consensus` Cut openers that announce a point before making it, and state the point.
   values: 'Here's the thing', 'Let me be clear', 'It's worth noting', 'The truth is', 'Let's dive in', 'Make no mistake'. Lone-expert setups: 'What most people get wrong', 'Here's what nobody tells you', 'The part everyone misses'. Staged sincerity and teaching voice: 'I'm going to be honest', 'Think about it:', 'Let's break this down', 'And that's okay'.
   why: An announcement frame delays the content and reads as padding.
@@ -86,6 +91,7 @@ Each rule names a pattern readers associate with machine-written text and the ed
 - **WRI-88** `should` `practice` Give actions a human actor; do not let abstractions emerge, shift or tell us things.
   values: 'the decision emerges', 'the data tells us', 'the culture shifts', 'X becomes Y'. Fix: name who did it, or use 'you' or 'we' when no person fits.
   why: An inanimate subject hides who acted, which is usually the fact the reader needs.
+  check: grep copy for inanimate subjects that emerge, shift, become or tell ('the decision emerges', 'the data tells us', 'the culture shifts'): each names the human actor, or uses 'you' or 'we' where no person fits. Status text and technical or scientific prose are exempt and recorded.
   unless: Status text and technical or scientific prose, where an abstract subject is normal ("Sales rose", "The build failed").
 - **WRI-89** `should` `practice` Name the source behind 'studies show', 'experts agree' and 'many argue', or cut the claim.
   why: An authority that cannot be named is not a source.
@@ -98,6 +104,7 @@ Each rule names a pattern readers associate with machine-written text and the ed
 - **WRI-91** `should` `opinion` State the point plainly; use no performed-wit metaphor, and no metaphor more than twice.
   values: At most two uses of one metaphor per piece; no stacked historical analogies
   why: A showy figure of speech reads as a model performing, and the plain version is shorter.
+  check: Count each metaphor's uses per piece: more than two is a failure. Flag stacked historical analogies and performed-wit metaphor; keep a metaphor that explains a mechanism faster than the literal description, recorded as the unless.
   unless: A metaphor that explains a mechanism faster than the literal description.
 - **WRI-92** `should` `consensus` End on the last concrete point: no 'In conclusion', no recap paragraph, no preview-then-recap at every level.
   values: 'In conclusion', 'Ultimately', 'Overall', 'In summary'; a paragraph whose last line restates it; one argument restated several ways. One point per section.
@@ -112,6 +119,7 @@ Each rule names a pattern readers associate with machine-written text and the ed
 - **WRI-94** `should` `consensus` Cut empty hedges and both-sides wrap-ups, and keep qualifiers that carry scope, uncertainty or risk.
   values: Cut: 'It's important to consider', 'on one hand… on the other' when the author has a view, 'could potentially perhaps'. Keep: 'untested above 10k rows', 'I think' when it marks real doubt. A counterpoint gets one sentence.
   why: Symmetric hedging commits to nothing, while a real caveat is information the reader will act on.
+  check: grep copy for empty hedges ('It's important to consider', 'could potentially perhaps') and both-sides wrap-ups where the author has a view: cut them. Qualifiers carrying scope, uncertainty or risk ('untested above 10k rows', a real 'I think') are kept. A counterpoint runs at most one sentence.
 - **WRI-95** `should` `research` Use the direct verb, lead with the subject, and cut scaffolding phrases.
   values: 'made a decision' becomes 'decided'; 'has the ability to' becomes 'can'; cut 'in order to', 'in terms of', 'when it comes to'; 'What makes this hard is the memory limit' becomes 'Memory is the limit'.
   why: Noun-heavy verb phrases and wind-up openers add words with no meaning.
@@ -137,6 +145,8 @@ Each rule names a pattern readers associate with machine-written text and the ed
   check: Diff the edit; every changed span maps to a named problem.
 - **WRI-100** `consider` `opinion` Never add contractions, fragments, friction or personal asides only to make text seem human.
   why: A trick that makes text less true or less like its author swaps one formula for another.
+  check: Diff copy edits for text that gained contractions, fragments, friction or personal asides without a content change: each is a failure unless it serves the author's real voice. The check is the diff itself: style-only 'humanising' edits are reverted.
 - **WRI-101** `should` `consensus` When judging whether text reads as machine-written, name each pattern, quote the line and give the fix.
   values: Finding format: quoted line, pattern name, fix. Never state that text is or is not detectable.
   why: An authorship percentage is a guess, while a quoted line with a named pattern can be acted on.
+  check: Inspect the critique output: every finding quotes the exact line, names the pattern and gives a fix. Any statement about whether text is detectable as machine-written, or any authorship percentage, is a failure.

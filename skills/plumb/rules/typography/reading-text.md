@@ -23,12 +23,14 @@ Size, measure and leading decide whether paragraphs get read.
   why: The best leading shrinks as type grows, and unitless values scale with font size.
   check: grep line-height values in px; divide computed line-height by font-size for each role.
 - **TYP-18** `must` `consensus` Give any text that wraps a line-height of at least 1.3, and 1.4 once it reaches three lines.
-  values: Tight leading is for one or two lines in a height-limited row only. Apple HIG says the same for native text: avoid tight leading at three or more lines.
+  values: Tight leading is for one or two lines in a height-limited row, or a display heading of up to two lines (TYP-17). Apple HIG says the same for native text: avoid tight leading at three or more lines.
   why: Tight leading suits a single line; wrapped lines at tight leading collide.
-  check: Find elements taller than one line whose line-height to font-size ratio is under 1.3.
+  check: Find elements taller than one line whose line-height to font-size ratio is under 1.3, other than display headings of exactly two lines.
+  unless: A display heading of up to two lines may keep TYP-17's 1.0-1.1; at three lines this rule applies.
 - **TYP-19** `should` `consensus` Increase line-height for longer lines, serif faces and light text on dark backgrounds.
   values: On dark surfaces also add slight tracking, or one weight step if strokes look thin
   why: Each of those makes the next line harder to find or the text look tighter.
+  check: For each of the three conditions (lines longer than the body default, a serif face, light text on a dark background), compare the computed line-height with the base body value: it must be increased, or on dark surfaces tracking or one weight step added. Record per case.
 - **TYP-20** `should` `consensus` Avoid combining line-height near 1 with overflow: hidden on a text box.
   why: Stacked diacritics, descenders and tall scripts such as Vietnamese and Thai get clipped.
   check: Render accented capitals and descenders (for example a Vietnamese name and 'gypsy') in the element and look for cut strokes. Test strings: Đặng Thị Ngọc Hân; สมศักดิ์ ใจดี; نور الهدى عبد الرحمن.
@@ -55,6 +57,7 @@ Size, measure and leading decide whether paragraphs get read.
 - **TYP-77** `consider` `practice` Set minimum text size by medium: 24px on a 1920x1080 slide, 10pt in print, 16px on the web.
   values: Slides 24px or more; print body 10 to 12pt; web body 16 to 18px
   why: Viewing distance changes how large a glyph appears, so one floor cannot serve every medium.
+  check: Measure the smallest text per medium: a 1920x1080 slide keeps text at 24px or more, print body stays within 10 to 12pt, web body at 16 to 18px. Flag anything below its medium's floor.
 - **TYP-96** `must` `std` Make all text resize to 200 percent without clipping, overlap or lost functionality.
   values: Size text and its containers in rem or em; no fixed-height text boxes. Captions and images of text are exempt.
   why: WCAG 1.4.4 (AA) requires it, and people with low vision rely on browser zoom and text-size settings.
@@ -66,11 +69,13 @@ Size, measure and leading decide whether paragraphs get read.
 - **TYP-98** `consider` `std` For WCAG AAA text blocks, cap lines at 80 characters, avoid justification and allow 1.5 line spacing.
   values: 80 characters or glyphs, 40 for CJK; no justified text; line spacing at least 1.5 within paragraphs; paragraph spacing at least 1.5 times line spacing; 200% resize with no horizontal scroll; user-selectable text and background colors. A mechanism to reach these values is enough; the default design need not use them.
   why: WCAG 1.4.8 (AAA) lists these as presentation settings users must be able to reach.
+  check: For AAA-target pages, verify a mechanism reaches each 1.4.8 setting: lines capped at 80 characters (40 for CJK), no justified text, line spacing at least 1.5, paragraph spacing at least 1.5 times line spacing, 200% resize with no horizontal scroll, and user-selectable text and background colours. Test each; the default design need not use them, only allow them.
   unless: Projects that target AA only.
 - **TYP-99** `must` `std` Never set font-size in viewport units alone; add a rem term so text still scales.
-  values: font-size: calc(1rem + 1vw) or clamp(1rem, 0.8rem + 1vw, 1.5rem)
+  values: font-size: calc(1rem + 1vw) or clamp(1rem, 0.8rem + 1vw, 1.5rem). A rem + vw size grows slower than zoom: on a 1280px-wide window these grow 1.556x and 1.6x at 200% zoom (plain rem grows 2x) and 2.11x and 2.13x at 300%. WCAG asks that text can reach double size by some zoom or text-size setting, not by the 200% step. Keep the vw term no larger than the rem term at 1280px so the text doubles by 300% zoom (the canon's test ceiling), keep body text in rem, and limit fluid sizing to large display type.
   why: Viewport-sized text ignores zoom and text-size settings, which WCAG lists as failure F94 of 1.4.4.
-  check: grep font-size values whose only length is vw, vh, vmin or vmax; zoom to 200% and confirm text grows.
+  check: grep font-size values whose only length is vw, vh, vmin or vmax and fail them; then on a 1280px-wide window record each fluid size's rendered px at 100% zoom, zoom to 300% and fail any that is less than 2x its 100% size.
 - **TYP-100** `should` `research` Space paragraphs 1em to 1.5em apart and list items at least 0.5em apart.
   values: p + p { margin-top: 1em }; li + li { margin-top: 0.5em }
   why: USWDS finds that less than 0.5em fails to separate blocks and more than 1.5em breaks the flow.
+  check: Measure computed styles at rendered size: p + p margin-top sits between 1em and 1.5em; li + li margin-top is at least 0.5em. Flag either bound violated.

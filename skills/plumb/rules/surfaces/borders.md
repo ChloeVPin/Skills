@@ -27,9 +27,10 @@ Lines carry structure and state.
   values: 1px dividers between rows and none between columns, except between two numeric columns
   why: Extra lines add weight without adding structure.
   check: Delete each hr and border-bottom in turn; restore only those whose removal confuses grouping.
-- **SUR-28** `consider` `consensus` Soften the edge where content scrolls under sticky chrome with a mask fade, declaring both mask properties.
-  values: mask-image and -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%); fade length 24px with matching padding at the faded end; ease the stops (.36 at 5px, .64 at 10px, .84 at 14px, .96 at 19px); fade an end only while more content lies beyond it
+- **SUR-28** `consider` `consensus` Soften the edge where content scrolls under sticky chrome with a mask fade.
+  values: mask-image: linear-gradient(to bottom, transparent, black 15%); add -webkit-mask-image with the same value only where the project supports Chrome before 120 or Safari before 15.4 (mask-image is Baseline since December 2023); fade length 24px with matching padding at the faded end; ease the stops (.36 at 5px, .64 at 10px, .84 at 14px, .96 at 19px); fade an end only while more content lies beyond it
   why: A fade only at the overlap is lighter than a permanent divider, and browsers from before December 2023 need the prefixed property.
+  check: grep every mask-image use: where the project's browser targets include Chrome before 120 or Safari before 15.4, each declares -webkit-mask-image beside it. The fade length matches the padding at the faded end, the stops follow the eased set (.36 at 5px, .64 at 10px, .84 at 14px, .96 at 19px), and each faded end has more content beyond it. Render with content scrolled under the chrome: no hard seam.
 - **SUR-29** `consider` `practice` Keep gradient borders to 1px, low alpha, one hierarchy level, and static by default.
   values: 1px (2px for one hero card); 135deg; stops under 0.4 alpha; background: linear-gradient(fill,fill) padding-box, linear-gradient(135deg,a,b,c) border-box; border: 1px solid transparent
   why: A subtle edge frames content, and a shiny or animated one competes with it.

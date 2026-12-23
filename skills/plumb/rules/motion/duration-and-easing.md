@@ -47,13 +47,14 @@ A small fixed set of durations and curves, chosen by what the element does and h
 - **MOT-21** `consider` `practice` When an animation feels slow, shorten its duration before changing its curve.
   values: If motion feels late, shorten the duration; do not add delay. The only useful delay is about 80ms to filter accidental hover triggers.
   why: Duration dominates perceived speed, and an extreme curve on a long duration still drags through its tail.
+  check: For each animation flagged as slow, check the diff: duration was shortened before any curve change. grep for animation-delay or transition-delay additions: zero new delays, except one hover debounce of about 80ms. Record the before and after durations.
 - **MOT-131** `consider` `std` When building for Material Design 3, take durations from its 16-step token scale.
-  values: Short 50, 100, 150, 200ms. Medium 250, 300, 350, 400ms. Long 450, 500, 550, 600ms. Extra long 700, 800, 900, 1000ms. Material's fade: 150ms in, 75ms out.
+  values: Short 50, 100, 150, 200ms. Medium 250, 300, 350, 400ms. Long 450, 500, 550, 600ms. Extra long 700, 800, 900, 1000ms. The Android library's MaterialFade defaults to 150ms in and 75ms out; those are library defaults, not M3 token values (the token table sets short1 to 50ms and short2 to 100ms). Material now calls this duration system legacy: still used for transitions, no longer maintained; M3 Expressive components move with springs.
   why: Material defines duration as tokens and lengthens them as the animated area or distance grows.
   check: Grep durations in a Material codebase; each maps to a motionDuration token.
   unless: Products outside Material use the token set in MOT-15 and the cap in MOT-11.
-- **MOT-132** `consider` `std` When building for Material Design 3, use its easing tokens: decelerate to enter, accelerate to exit, standard on screen.
-  values: Standard cubic-bezier(0.2, 0, 0, 1). Standard decelerate cubic-bezier(0, 0, 0, 1). Standard accelerate cubic-bezier(0.3, 0, 1, 1). Emphasized decelerate cubic-bezier(0.05, 0.7, 0.1, 1). Emphasized accelerate cubic-bezier(0.3, 0, 0.8, 0.15). Emphasized on-screen motion is a two-segment path, not a single bezier.
+- **MOT-132** `consider` `std` When building for Material Design 3, use its emphasized easing set for most transitions and the standard set for small utility ones: decelerate to enter, accelerate to exit.
+  values: Emphasized decelerate cubic-bezier(0.05, 0.7, 0.1, 1). Emphasized accelerate cubic-bezier(0.3, 0, 0.8, 0.15). Emphasized for motion that begins and ends on screen is a two-segment path on Android with no single cubic-bezier, so on the web and iOS Material falls back to standard. Standard cubic-bezier(0.2, 0, 0, 1). Standard decelerate cubic-bezier(0, 0, 0, 1). Standard accelerate cubic-bezier(0.3, 0, 1, 1). Starting durations: emphasized 500ms, emphasized decelerate 400ms, emphasized accelerate 200ms, standard 300ms, standard decelerate 250ms, standard accelerate 200ms. An exit the user can bring back uses emphasized, not accelerate. Material now calls this easing and duration system legacy: still used for transitions, no longer maintained; M3 Expressive components move with springs.
   why: Material ties each curve to whether the element enters, leaves or stays, so one token set covers every transition.
-  check: Grep cubic-bezier values in a Material codebase; each equals a token value.
+  check: Grep cubic-bezier values in a Material codebase; each equals a token value, and full-screen and common transitions use the emphasized set rather than standard.
   unless: Products outside Material follow MOT-16 to MOT-18.

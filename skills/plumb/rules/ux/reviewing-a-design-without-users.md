@@ -30,4 +30,5 @@ Checks an agent can run alone on a rendered screen before any person tests it.
 - **UXF-116** `consider` `research` Have three to five evaluators run a heuristic review independently, then merge and rank their findings.
   values: NN/g: 3 to 5 evaluators; about 1 to 2 hours each; first use the product, then walk the task again and note violations; consolidate by grouping similar issues.
   why: Each evaluator misses problems the others find, and working alone stops them steering one another.
+  check: Confirm the review records three to five evaluators working independently, each about 1 to 2 hours, using the product first then walking the task again to note violations. Findings are grouped by similarity, merged and ranked. The report notes that this cannot replace research with users.
   unless: A heuristic review cannot replace research with users.

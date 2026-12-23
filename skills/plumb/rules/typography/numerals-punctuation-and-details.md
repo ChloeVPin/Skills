@@ -8,9 +8,11 @@ Small settings that separate finished text from default text.
   unless: Phone numbers, version numbers and figures in prose stay proportional.
 - **TYP-45** `should` `practice` Align numeric columns with tabular numerals in the interface face before switching to monospace.
   why: Digits align without changing the typeface or weakening what monospace means.
+  check: grep numeric columns for monospace families: each must first try font-variant-numeric: tabular-nums in the interface face. Switch to monospace only where the face lacks tabular figures; record the reason. Render aligned columns and confirm digits line up.
 - **TYP-46** `should` `practice` Turn on slashed zero wherever users read or copy IDs, keys and codes.
   values: font-variant-numeric: slashed-zero
   why: Users must never confuse 0 with O in a value they retype.
+  check: List the fields where users read or copy IDs, keys and codes and confirm each sets font-variant-numeric: slashed-zero (or a face whose zero is slashed). Render 0 beside O in each and confirm they are distinguishable.
 - **TYP-47** `should` `std` Use high-level font properties in place of raw feature or variation tags wherever a property exists.
   values: font-weight: 650, not font-variation-settings: 'wght' 650; font-variant-numeric: tabular-nums, not font-feature-settings: 'tnum'
   why: Properties still work on a fallback font, while raw tags fail silently.
@@ -26,10 +28,11 @@ Small settings that separate finished text from default text.
 - **TYP-50** `should` `consensus` Move link underlines clear of descenders and keep skip-ink on.
   values: text-underline-offset: 3px; text-decoration-thickness: from-font or 1px; text-decoration-skip-ink: auto Relative alternative: text-underline-offset: 0.18em; text-decoration-thickness: 0.07em. text-underline-position: from-font.
   why: An underline that touches descenders looks accidental.
+  check: grep link styles for the three properties: text-underline-offset (about 3px, or 0.18em relative), text-decoration-thickness (from-font or 1px, or 0.07em), and text-decoration-skip-ink kept on. Render words with descenders (g, y, p) and confirm the underline clears them.
 - **TYP-51** `should` `practice` Keep text selectable, and keep selected text legible, including gradient-filled text.
-  values: user-select: none only on drag surfaces; ::selection { -webkit-text-fill-color: <solid color> } on gradient text Optional: ::selection { background: var(--accent); color: var(--accent-ink) }.
+  values: user-select: none only on drag surfaces; ::selection { -webkit-text-fill-color: <solid color> } on gradient text Optional: ::selection { background: var(--accent); color: var(--accent-ink) }. Never set pointer-events: none on copy so that an effect behind it receives the pointer; our fix is to listen on a shared ancestor, with pointer-events: none on the effect layer itself (INT-12). Meng To's photo-grid demo shows the failure: it disables pointer events on its article while its own prompt asks for live, selectable type.
   why: Selection is a reading and copying tool.
-  check: Select all on the page; every word stays readable while highlighted.
+  check: Select all on the page; every word stays readable while highlighted. Drag-select each block of copy with a mouse: the selection follows the pointer.
 - **TYP-52** `should` `consensus` Create emphasis with weight or size, and avoid gradient-filled text on headings and metrics.
   why: Gradient fills lower legibility and are among the most recognized marks of generated UI.
   check: grep background-clip: text.
@@ -40,6 +43,7 @@ Small settings that separate finished text from default text.
 - **TYP-54** `consider` `consensus` Trim text boxes to cap height and baseline to center labels in buttons and badges, as an enhancement.
   values: text-box: trim-both cap alphabetic on a display: block span inside the control (Chrome 133, Safari 18.2, Firefox 154; Baseline newly available in 2026). Trim the flex item, never the flex container. Fallback: balance top and bottom padding by eye.
   why: Fonts reserve space above and below glyphs, so labels sit low in tight containers.
+  check: For buttons and badges whose labels sit low, confirm text-box: trim-both cap alphabetic on a display: block span inside the control, never on the flex container. Check browser support against the target list (Chrome 133, Safari 18.2, Firefox 154); where unsupported, balance padding by eye and measure the difference.
 - **TYP-86** `should` `practice` In JSX text, write typographic characters as real UTF-8 or as a braced string expression.
   values: <p>Don’t</p> or <p>Don{"\u2019"}t</p>
   why: A bare \uXXXX escape in a JSX text node prints the backslash sequence literally on the page.

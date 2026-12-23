@@ -28,4 +28,5 @@ Automated tools catch a minority of problems, so every flow also needs a manual 
 - **A11-96** `consider` `opinion` Fix audit findings in a fixed order, starting with accessible names and keyboard access.
   values: Order: names, keyboard access, focus and dialogs, semantics, forms and errors, announcements, contrast and states, media and motion.
   why: Names and keyboard access block whole flows, while later items degrade them.
+  check: Order the audit findings by the stated sequence (names, keyboard access, focus and dialogs, semantics, forms and errors, announcements, contrast and states, media and motion). Any finding that blocks a core flow outright is marked as the exception and scheduled first; the rest keep the order.
   unless: A finding blocks a core flow outright; fix that first.

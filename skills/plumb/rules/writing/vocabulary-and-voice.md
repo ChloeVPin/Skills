@@ -11,18 +11,23 @@ Settle the words and the register before writing any single string.
   check: New user-visible strings appear in the locale file, with no new literals in templates. Diff the placeholders ({name}, {count}, <b>) before and after each edit; the sets match.
 - **WRI-03** `must` `research` Name things in the user's words, and describe what a thing does instead of selling it.
   why: Interface vocabulary is navigation, and internal names or marketing terms slow recognition.
+  check: List every user-visible noun (navigation, buttons, menu items, settings rows) beside the term the code or team uses for it. Flag internal names, marketing adjectives and sales phrasing; each label must name what the thing is or does in the user's words.
 - **WRI-04** `should` `research` Write in plain words a tired reader understands on first pass, and cut idioms, jargon and filler.
   values: Test: a stranger understands the line in 5 seconds Expand an acronym on first use. Present tense. GOV.UK: check any sentence over 25 words. NN/g: aim at grade 6 to 8 for general audiences. WCAG 3.1.5 (AAA) asks for a lower secondary reading level or a simpler version.
   why: Interface text is read while doing something else, and plain copy survives translation.
+  check: Score body copy with a readability formula against grade 6 to 8 for general audiences; flag sentences over 25 words; list idioms, jargon and filler for cutting; expand each acronym on first use; keep present tense. Spot-check: a stranger understands a sample line within 5 seconds.
 - **WRI-05** `should` `research` Write instructions in active voice, imperative mood, addressed to 'you'.
   values: Never mix 'my' and 'your' in one flow; drop the possessive where the noun works alone ('Favorites') 'We' is for something a person on the team does; otherwise drop it ('Couldn't save').
   why: Active imperatives are shorter and say who does what.
+  check: grep instructions for passive constructions and mixed person ('my' beside 'your' in one flow): rewrite in active voice, imperative mood, addressed to 'you'. 'We' appears only where a person on the team acts; a possessive is dropped where the noun works alone.
 - **WRI-06** `should` `std` Hold voice constant and set tone by stakes: warm for success, neutral for routine, calm and plain for errors.
   values: Record voice as 3 to 5 traits, each with a limit ('confident, not arrogant'), plus person, sentence length and banned words One register per page: do not mix telemetry-style fragments, editorial prose and sales punch. Pick the register from the buyer, the price and the client's character, and borrow at most one move from a second.
   why: Voice is the product's identity, while tone answers the user's state in the moment.
+  check: Confirm a voice record exists: 3 to 5 traits, each with a limit, plus person, sentence length and banned words. Sample strings per stake: success reads warm, routine neutral, errors calm and plain. Flag a page mixing registers (telemetry fragments, editorial prose, sales punch) or borrowing more than one move from a second register.
 - **WRI-07** `must` `research` Never joke in messages about loss, money, privacy or blocked work.
   values: Humor, where used, is aimed at the product itself, stays in asides, and is absent from money and health purchases.
   why: Humor trivializes a moment the user experiences as serious.
+  check: Classify each message template by situation (loss, money, privacy, blocked work). Zero humor in those classes: no jokes, puns or playful asides in errors, billing, permission or lockout strings. Humor elsewhere stays product-directed and out of the message body.
 - **WRI-08** `should` `std` Use sentence case for all interface text and capitalize only proper nouns.
   values: If the product uses Title Case: lowercase only a, an, the, and, but, or, nor, for, so, yet, as, at, by, in, of, off, on, per, to, via (unless first or last), and capitalize verb particles ('Log In', 'Turn Off'). Microsoft and GOV.UK use sentence case throughout. Apple uses title-style capitals for button, menu and notification titles and asks only that one style per element type is applied consistently.
   why: Sentence case reads as natural language, and mixed casing reads as carelessness.
@@ -35,9 +40,11 @@ Settle the words and the register before writing any single string.
 - **WRI-10** `should` `std` Describe the outcome in a label, never the gesture; where a gesture must be named, match the device.
   values: 'tap' on touch, 'click' with a pointer, 'select' when both apply GOV.UK: write "select", never "click", because not every user clicks.
   why: A gesture word says nothing about the result and is wrong on the other input type.
+  check: grep copy for gesture words: 'click' and 'tap' are replaced by the outcome ('Save', 'Select'). Where a gesture must be named, it matches the device: 'tap' on touch, 'click' with a pointer, 'select' when both apply. GOV.UK-facing copy never says 'click'.
 - **WRI-11** `should` `research` Write counts as numerals.
   values: NN/g: use digits even for the first word of a sentence; write big numbers as a numeral plus a word (24 billion).
   why: Digits scan faster than spelled-out numbers.
+  check: grep copy for spelled-out counts: each becomes a numeral, including at the start of a sentence; big numbers read numeral plus word ('24 billion'). Vague quantities stay words ('thousands of users'); GOV.UK copy spells 'one' where a digit reads oddly.
   unless: Vague quantities stay as words ("thousands of users"). GOV.UK spells "one" where a digit reads oddly.
 - **WRI-71** `should` `practice` Keep verbs with different consequences distinct: Create makes a new thing, Add places an existing one, Delete destroys, Remove detaches.
   why: A 'Remove' that permanently deletes costs the user data they expected to keep.
@@ -61,6 +68,7 @@ Settle the words and the register before writing any single string.
 - **WRI-110** `consider` `research` Reserve 'must' for legal requirements, use 'need to' for administrative steps and 'can' for options.
   values: GOV.UK: 'must' for a legal duty, 'need' for an administrative step with no criminal consequence, 'can' for an optional action.
   why: Readers decide what to do from these words, so each has to signal one level of obligation.
+  check: List obligation words in copy: 'must' appears only for a legal requirement (or a recorded hard-constraint exception such as a password rule), 'need to' for administrative steps, 'can' for options. Flag each misuse.
   unless: Products with no legal duties may keep 'must' for hard constraints such as password rules.
 - **WRI-112** `consider` `research` Write 'for example' and 'that is' in place of 'eg' and 'ie'.
   values: GOV.UK: use 'for example', 'such as', 'like' or 'including'; replace 'ie' with 'meaning' or 'that is', or rewrite the sentence.
@@ -69,6 +77,8 @@ Settle the words and the register before writing any single string.
 - **WRI-113** `consider` `research` Use simple contractions for a conversational voice, and write 'cannot' or 'do not' where a missed negative would mislead.
   values: Microsoft: use it's, you'll, you're, we're, let's. GOV.UK: 'you'll' is fine; avoid can't, don't, should've, could've, would've.
   why: Contractions sound like speech, but a negative contraction is easier to misread as its opposite.
+  check: grep copy for contractions: simple ones (it's, you'll, you're, we're, let's) pass. Flag can't, don't, should've, could've and would've wherever a missed negative would mislead; expand those to 'cannot' or 'do not'.
 - **WRI-115** `should` `std` Start an instruction with the user's goal, then give the action.
   values: 'To save your changes, select Save.' Name a control by its label without its type: 'Select Save', not 'Select the Save button'.
   why: A reader who sees the goal first can skip an instruction that does not apply.
+  check: Inspect each instruction: it opens with the user's goal, then the action ('To save your changes, select Save.'). Controls are named by their label without the type: 'Select Save', never 'Select the Save button'. Flag goal-last or type-named instructions.

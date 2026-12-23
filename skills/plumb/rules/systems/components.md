@@ -82,7 +82,7 @@ Components carry the system's decisions, so there is one of each, with a small t
   values: type Status = {kind:'idle'}|{kind:'loading'}|{kind:'error',error}|{kind:'done',data}; const _exhaustive: never = status; one writer per status; cross every state with every event and fill each cell with the next state or 'ignored'
   why: Three booleans allow eight combinations when only four make sense, and the other four are bugs.
   check: Grep for sibling isLoading, isError and isSuccess state. Count the combinations they allow against the valid ones.
-- **SYS-88** `must` `std` Store the source value and derive everything else during render; store ids, never copies of objects.
+- **SYS-88** `should` `practice` Store the source value and derive everything else during render; store ids, never copies of objects.
   values: selectedId plus a lookup in place of selectedItem; interpolate scale and opacity from one state value such as pressed
   why: A stored copy goes stale the moment its source changes.
   check: Grep for effects that only set state from props or other state. Each becomes a derived value.

@@ -2,13 +2,13 @@
 Changes that happen away from focus must be announced, and errors must be tied to their fields.
 
 - **A11-63** `must` `std` Choose the announcement by case: none when focus moves there, aria-describedby for field messages, status for updates, alert for urgent errors.
-  values: WCAG 4.1.3 (AA). role="status" is polite and atomic; role="alert" is assertive and atomic. Announce counts as a full phrase, such as "12 results". Never move focus to a toast.
+  values: WCAG 4.1.3 (AA). role="status" is polite and atomic; role="alert" is assertive and atomic. Announce counts as a full phrase, such as "12 results". Never move focus to a toast. A step that becomes active through passive scrolling is not an update to announce: Meng To marks it with aria-current="step" alone and adds no live region.
   why: Overusing assertive alerts interrupts speech, and using nothing leaves changes silent.
   check: Trigger each toast, save, filter and async result with a screen reader on: one announcement, and focus has not moved. Markup proves only that a live region exists; whether it speaks needs a real screen reader.
 - **A11-64** `should` `std` Render live regions empty at page load and change only their text.
-  values: <div role="status" class="sr-only"></div> present from first render; set textContent to announce. To repeat or replace a message, clear the region, then write the text on the next animation frame.
+  values: <div role="status" class="sr-only"></div> present from first render; set textContent to announce. To repeat or replace a message, clear the region, then write the text on the next animation frame. Our addition: a live region carries messages, not a value that keeps changing on its own; a playing clock, a running timer or a frame counter goes in a plain element with no live role, and never in output, which is a polite live region (A11-90). Meng To's html-demo shows the failure: it rewrites an output element with the playback time on every 40ms tick.
   why: Many screen readers ignore a region that is inserted already filled.
-  check: View source or the initial DOM: the status container exists before any message is shown.
+  check: View source or the initial DOM: the status container exists before any message is shown. grep output elements and live regions whose text is written from a timer or a frame loop; expect none.
 - **A11-65** `should` `practice` Mark a region aria-busy while it loads, and announce both the loading state and the result politely.
   values: aria-busy="true" on the updating region; status text "Loading…" then "Loaded, 12 results".
   why: A spinner is visual only, so screen reader users cannot tell that work started or finished.
@@ -34,7 +34,7 @@ Changes that happen away from focus must be announced, and errors must be tied t
   why: Renaming the focused button makes screen readers re-read it or say nothing at all.
   check: Activate the copy button with a screen reader: you hear "Copied" once, and the button name is unchanged.
 - **A11-94** `should` `practice` Have exactly one element announce each status message.
-  values: When live text announces the state, set aria-hidden on the adjacent animated indicator. In scrolling stories announce the scene only once navigation settles.
+  values: When live text announces the state, set aria-hidden on the adjacent animated indicator. In scrolling stories announce the scene only once navigation settles. We never copy a focused native control's own value into a live region: the control already announces its value changes, so the copy doubles every step; announce only a consequence the control does not voice itself, once input settles. Two Meng To demos (falling-leaves, add-mouse-driven-orbit) show the failure, writing each range-input step into a polite status region.
   why: A spinner label, a live region and a toast that all speak the same event read it three times.
   check: Trigger each status with a screen reader on and count the announcements: one per event.
 - **A11-110** `must` `std` When an input error has a known fix, state the fix in the error message.

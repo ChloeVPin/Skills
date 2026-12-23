@@ -50,7 +50,7 @@ Exact timings for common components, each consistent with the general rules abov
   why: Nielsen's limits: 0.1s feels instantaneous, 1s keeps the flow of thought, 10s is the limit of attention.
   check: Throttle the network; time each wait and confirm the indicator type matches its band.
 - **MOT-134** `should` `std` Stop carousel auto-rotation when focus enters or the pointer hovers, and put a stop button first in its tab order.
-  values: Rotation does not resume after focus unless the user restarts it. The button is a native button whose label names the next action, such as Stop slide rotation; no aria-pressed.
+  values: Rotation does not resume after focus unless the user restarts it. The button is a native button whose label names the next action, such as Stop slide rotation; no aria-pressed. While slides advance on their own, the element wrapping them has aria-live="off"; once rotation stops, set it to polite, so only changes the visitor causes are announced (APG carousel pattern, where this wrapper is optional and also carries aria-atomic="false"). We apply the same to a self-playing story or demo. Meng To's paper-cinder-transition shows the failure: it writes every automatic chapter change to a polite status region.
   why: The APG carousel pattern requires it so keyboard, pointer and assistive technology users can all halt the movement.
-  check: Tab into the carousel: rotation stops and the first stop is the rotation button. Hover: rotation stops.
+  check: Tab into the carousel: rotation stops and the first stop is the rotation button. Hover: rotation stops. With a screen reader on, let it rotate through three changes and hear nothing; press Next and hear the new slide once.
   unless: Carousels that never rotate on their own.

@@ -46,6 +46,7 @@ Icons are one family, weighted like the text beside them.
 - **SUR-53** `consider` `practice` Use round line caps on stroked icons.
   values: stroke-linecap: round; stroke-linejoin: round
   why: Butt caps look clipped at stroke ends.
+  check: grep icon SVGs for stroke-linecap and stroke-linejoin: flag butt or square values. Round is the default; a set designed with square caps is recorded as the rule's stated exception.
   unless: A set designed with square caps.
 - **SUR-54** `consider` `practice` Place even-sized glyphs in even-sized boxes.
   why: An odd icon in an even box lands on a half pixel and renders soft or snaps after motion.
@@ -55,11 +56,12 @@ Icons are one family, weighted like the text beside them.
   why: It is the stock generated feature-card pattern and outweighs the text.
   check: Look for grids of cards that each open with a tinted icon tile.
 - **SUR-56** `should` `practice` Show third-party brands with their official marks, in equal boxes on one centre line.
-  values: local SVG files; e.g. Simple Icons; 64x64 boxes in a logo row; no logo wall without real customers; black marks such as GitHub, Apple and X turn white on dark grounds; one colour treatment per logo set; size a landscape mark to about 70% of the tile width
+  values: local SVG files; e.g. Simple Icons; 64x64 boxes in a logo row; no logo wall without real customers; black marks such as GitHub, Apple and X turn white on dark grounds; one colour treatment per logo set; size a landscape mark to about 70% of the tile width; a brand mark in a logo row is information, not decoration, so each takes the brand name as its accessible name (A11-17): alt on an img, or role="img" with aria-label on an inline SVG or icon element; icon-set marks such as Simple Icons arrive with no name, as in Meng To's company-logos demo, whose five iconify-icon marks have none
   why: Redrawn or text-approximated logos are inaccurate and misrepresent the integration.
-  check: Compare each brand mark with the official asset.
+  check: Compare each brand mark with the official asset. Each mark in the row has the brand name as its name in the accessibility tree.
 - **SUR-57** `consider` `std` Avoid hand gestures, region-specific objects and religious or food symbols in icons for international products.
   why: Gestures can offend, and objects such as mailboxes look different by region.
+  check: Inventory the icons in the international product and flag hand-gesture glyphs, region-specific objects (such as mailbox shapes that differ by country), and religious or food symbols. Each hit is replaced with a neutral equivalent and recorded.
 - **SUR-73** `should` `practice` Before drawing a missing icon, measure the existing set and match its stroke, caps, joins, radii, grid and padding.
   values: Record stroke width, linecap, linejoin, corner radius, grid step, padding, diagonal angle (0, 45, 90 degrees) from at least 3 icons sharing a viewBox
   why: An icon drawn from memory of a style looks foreign beside icons drawn to exact numbers.

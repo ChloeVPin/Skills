@@ -57,9 +57,11 @@ Decide what each colour means before choosing any value.
 - **COL-15** `should` `consensus` Reserve extra hues for tags, charts and categories, and never add one as a one-off UI accent.
   values: a category hue goes in a label word, a chart line or the selected row, never as the fill of a section, card or header
   why: A screen that seems to need a new accent usually needs a different layout.
+  check: List every hue in the UI with its role. Each extra hue (beyond the core roles) must appear only in a label word, a chart series or a selected row; a hit on a section, card or header fill is a failure. A screen needing a new accent gets a layout fix instead.
 - **COL-16** `consider` `consensus` Write one sentence naming the colour strategy and the light or dark choice before picking values.
   values: strategies: restrained (neutrals + 1 accent), committed (one colour on 30-60%), full palette (3-4 roles), drenched; restrained means accent under about 5% of any viewport
   why: A stated strategy and use scene prevent the habit of scattered accents and dark-for-developers defaults.
+  check: Open the design note or token README and confirm one sentence names the strategy (restrained, committed, full palette, drenched) and the light or dark choice. For 'restrained', measure accent coverage on a sample viewport: it stays under about 5%.
 - **COL-71** `should` `consensus` Define hover, pressed and selected fills as low-alpha overlays of black on light themes and white on dark themes.
   values: light: hover rgb(0 0 0 / 0.04), selected 0.07, pressed 0.08; dark: hover rgb(255 255 255 / 0.06), selected 0.10; skeleton rgb(0 0 0 / 0.06)
   why: An overlay darkens or lightens whatever surface it sits on, so one token works on every ground and in both themes.
@@ -70,7 +72,7 @@ Decide what each colour means before choosing any value.
   why: A fill set without its text colour inherits whatever ink the parent uses, which is how dark-on-dark and white-on-yellow labels ship.
   check: grep for rules that set background or background-color to a non-neutral token and lack a color declaration.
 - **COL-73** `should` `std` On native platforms take colours from the system semantic roles before any raw value.
-  values: iOS: label, secondaryLabel, systemBackground, secondarySystemBackground, separator, one tint colour on interactive elements only. Android: Material roles primary, on-primary, surface, surface-variant, secondary-container, outline, error; Dynamic Color on Android 12+ with a static fallback scheme.
+  values: iOS: label for primary text, secondaryLabel for subheadings and supplemental text, tertiaryLabel for text that describes an unavailable item or behaviour, quaternaryLabel for watermark text; systemBackground, secondarySystemBackground, separator, one tint colour on interactive elements only. macOS: labelColor, secondaryLabelColor, tertiaryLabelColor and quaternaryLabelColor in the same jobs. Android: Material roles primary, on-primary, surface, surface-variant, secondary-container, outline, error; Dynamic Color on Android 12+ with a static fallback scheme.
   why: System roles adapt to dark appearance, elevation, increased contrast and user dynamic colour without extra work.
   check: grep native UI code for hex literals and fixed RGB colours outside the brand asset definitions.
   unless: A brand colour is defined as a named asset with light, dark and increased-contrast variants.
@@ -82,9 +84,12 @@ Decide what each colour means before choosing any value.
 - **COL-88** `must` `std` On Apple platforms, apply system colours through the API and use each dynamic colour only for its named purpose.
   values: Color.blue, UIColor.label, UIColor.separator; never paste the documented RGB values
   why: Apple HIG warns that documented values change between releases and that repurposed semantic colours break when the appearance changes.
+  check: grep the platform code for hex or RGB literals; compare each against the documented system-colour values it may equal. Zero matches, or each match recorded as a non-semantic brand value. Then toggle appearance (light/dark, Increase Contrast): every semantic colour follows the API and changes with no code edit.
 - **COL-89** `should` `std` On Liquid Glass, tint the background of one primary action and leave other bar controls monochrome.
   values: Tint the background, not the symbol or label, for a primary action; over colourful content keep toolbars and tab bars monochrome
   why: Apple HIG reserves colour on glass for emphasis and shows a toolbar of all-tinted buttons as incorrect.
+  check: Render the toolbar or tab bar on a Liquid Glass platform: exactly one primary action may carry a tinted background, applied to the background and never to the symbol or label. Over colourful content, screenshot the bar and confirm it stays monochrome.
 - **COL-90** `must` `std` On Material, generate the scheme from key colours and tonal palettes, and pair each container only with its own on-role.
   values: Five key colours, each a 13-tone palette; primary with onPrimary, primaryContainer with onPrimaryContainer, surface with onSurface or onSurfaceVariant
   why: Material tone values are chosen so matched roles meet contrast; mixing roles across pairs produces failing combinations.
+  check: Read the theme source: the scheme must come from a key-colour generator over tonal palettes, not hand-picked hex. List every on-role use and verify pairing: primary with onPrimary, primaryContainer with onPrimaryContainer, surface with onSurface or onSurfaceVariant; no cross-pair. Render each pairing and measure its contrast.

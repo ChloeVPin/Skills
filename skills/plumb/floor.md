@@ -24,7 +24,7 @@ The two `must` rules from each topic that the most independent vetted practition
   why: Readers judge relatedness by the ratio of distances, so equal gaps hide the structure.
   check: In the rendered page, measure the gap inside a group and the gap to the next group; the ratio must be 2 or more.
 - **LAY-58** `must` `consensus` Recompose each pattern for narrow widths instead of scaling the wide layout down.
-  values: Sidebar to icon rail to drawer; modal to full-screen sheet; card grid 4, 3, 2, 1 columns; tabs to a scrolling row; secondary content folded; content dialogs become bottom sheets below 600px while alerts stay centred; below 768px remove rotations and negative-margin overlaps; phone to tablet: list and detail side by side
+  values: Sidebar to icon rail to drawer; modal to full-screen sheet; popover content to a sheet at compact widths (Apple HIG, iOS and iPadOS: reserve popovers for wide views); card grid 4, 3, 2, 1 columns; tabs to a scrolling row; secondary content folded; content dialogs become bottom sheets below 600px while alerts stay centred; below 768px remove rotations and negative-margin overlaps; phone to tablet: list and detail side by side
   why: A shrunk desktop layout passes overflow checks while its text and targets become too small to use.
   check: At 375px check body text is 16px or more and targets 44px or more; grep for transform: scale on layout wrappers.
 - **SUR-43** `must` `std` Take every icon from one set, at one stroke weight and corner style per product.
@@ -60,10 +60,10 @@ The two `must` rules from each topic that the most independent vetted practition
   values: WCAG 1.4.3 (AA): 4.5:1 and 3:1. 1.4.6 (AAA): 7:1 and 4.5:1. Muted, secondary, caption and footnote text are held to the same ratio. Never round a measured ratio up: 4.47:1 fails 4.5:1.
   why: Low-contrast text is unreadable for people with low vision and for anyone in bright light.
   check: Run an automated contrast audit, then measure the lightest grey text token against each surface it appears on.
-- **PRF-37** `must` `std` Animate transform and opacity by default, and require a stated reason for any other animated property.
-  values: Compositor: transform (translate, scale, rotate), opacity. Paint: color, background, box-shadow, border-radius. Layout: width, height, padding, margin, top, left. Allowed with a reason: clip-path, small filter values, a measured height. React Native follows the same split: animate transform and opacity, such as scaleY with transformOrigin top for a collapsing panel.
-  why: Only these two properties skip layout and paint, so they stay smooth while the main thread is busy.
-  check: grep transition and @keyframes for width, height, top, left, margin, padding; each hit needs a justification or a swap. Record the animation in the Performance panel: no Layout or Paint events repeat per frame.
+- **PRF-38** `must` `consensus` Name the exact properties in every transition; never use transition: all.
+  values: transition: transform 150ms ease-out, background-color 150ms ease-out. Tailwind: transition-[scale,background-color] or transition-transform, never transition-all.
+  why: transition: all animates layout and paint properties by accident and hides which change is intended.
+  check: grep -E 'transition(-property)?:\s*all|transition-all' returns nothing.
 - **PRF-45** `must` `std` Batch all layout reads before all style writes, and never read layout every frame.
   values: Reads that force layout when styles changed earlier in the same frame: offsetHeight, offsetWidth, getBoundingClientRect(), scrollTop, getComputedStyle(). Read first, then write in requestAnimationFrame; observe size with ResizeObserver.
   why: A read after a write forces a synchronous layout, and doing it in a loop multiplies the cost.

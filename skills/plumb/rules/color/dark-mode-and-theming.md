@@ -25,6 +25,7 @@ Dark is a second palette with its own tuning.
 - **COL-57** `should` `practice` Build dark themes as a full tonal system and confine vivid accents to signals.
   values: vivid accent on status dots, progress, active borders, focus and key labels only
   why: Black plus neon has no surface hierarchy, and an accent flooded across surfaces stops marking state.
+  check: List the dark theme's surface tokens and their chroma: surfaces stay low-chroma neutrals. Count vivid-accent uses and verify each is one of the named signal roles (status dots, progress, active borders, focus, key labels); a vivid accent used as a surface fill is a failure.
 - **COL-58** `should` `practice` Use one theme-switching mechanism for every token.
   values: one of: prefers-color-scheme, a .dark class or data-theme attribute, or light-dark() with color-scheme light-dark() works only where color-scheme: light dark is set; Chrome 123, Firefox 120, Safari 17.5.
   why: Mixing a media query with a class leaves a half-themed page when the user overrides the system setting.
@@ -53,7 +54,7 @@ Dark is a second palette with its own tuning.
   why: Bright media on a dark page glares, and dark logos vanish.
   check: Check every logo and illustration on the dark surface.
 - **COL-77** `consider` `practice` Set accent-color so native checkboxes, radios, ranges and progress bars carry the brand accent.
-  values: :root { accent-color: var(--accent) } Support: Chrome 93, Firefox 92, Safari 15.4.
+  values: :root { accent-color: var(--accent) } Support: Chrome 93, Firefox 92, Safari 26.2; Safari 15.4 to 26.1 and Chrome for Android tint controls without keeping minimum contrast, so it is not Baseline (MDN browser-compat-data).
   why: Unstyled native controls render in the browser default blue beside a themed interface.
   check: Render a native checkbox and range input and compare their fill with the primary button.
 - **COL-86** `must` `std` Declare color-scheme: light dark on the root before using light-dark() in any token.
@@ -63,4 +64,5 @@ Dark is a second palette with its own tuning.
 - **COL-87** `must` `std` On Apple platforms, give every custom colour light, dark and increased-contrast variants, even in a single-appearance app.
   values: Asset catalog Color Set with Any, Dark and High Contrast appearances; the increased-contrast variant must differ visibly
   why: Apple HIG requires colours to work in all three contexts, and Liquid Glass adapts between light and dark on its own.
-  check: Turn on Increase Contrast in light and dark; every custom colour changes and text stays legible.
+  check: Turn on Increase Contrast in light and dark; every custom colour changes and text stays legible. Markup drawn over a PDF or photo keeps its colours when the appearance switches.
+  unless: Ink and markup that people draw on top of existing content such as a PDF or a photo, which keep fixed colours in every appearance so the marks stay visible.

@@ -19,7 +19,7 @@ Each width gets its own composition, built from the narrowest upward and driven 
   check: Place the component in a 300px column on a wide viewport and confirm it takes its narrow form.
   unless: Page-level layout, which uses media queries.
 - **LAY-58** `must` `consensus` Recompose each pattern for narrow widths instead of scaling the wide layout down.
-  values: Sidebar to icon rail to drawer; modal to full-screen sheet; card grid 4, 3, 2, 1 columns; tabs to a scrolling row; secondary content folded; content dialogs become bottom sheets below 600px while alerts stay centred; below 768px remove rotations and negative-margin overlaps; phone to tablet: list and detail side by side
+  values: Sidebar to icon rail to drawer; modal to full-screen sheet; popover content to a sheet at compact widths (Apple HIG, iOS and iPadOS: reserve popovers for wide views); card grid 4, 3, 2, 1 columns; tabs to a scrolling row; secondary content folded; content dialogs become bottom sheets below 600px while alerts stay centred; below 768px remove rotations and negative-margin overlaps; phone to tablet: list and detail side by side
   why: A shrunk desktop layout passes overflow checks while its text and targets become too small to use.
   check: At 375px check body text is 16px or more and targets 44px or more; grep for transform: scale on layout wrappers.
 - **LAY-59** `should` `practice` Give navigation a dedicated narrow-width pattern, and keep the primary action outside the menu.
@@ -27,9 +27,9 @@ Each width gets its own composition, built from the narrowest upward and driven 
   why: A desktop link bar that wraps or scrolls off-screen is unusable, and an action hidden in a menu is rarely found.
   check: At 375px and 768px check that no nav link wraps or clips and the primary action is visible.
 - **LAY-60** `should` `consensus` On narrow screens, scroll dense lookup tables sideways in their own wrapper and stack comparison tables into cards.
-  values: overflow-x: auto on a wrapper with a visible scroll cue; or rows as labelled cards; hide low-priority columns first; keep the row-naming column and the action column in view; give each table a flexible primary column, a minimum width and a stacked tier
+  values: overflow-x: auto on a wrapper with a visible scroll cue; or rows as labelled cards; hide low-priority columns first; keep the row-naming column and the action column in view; give each table a flexible primary column, a minimum width and a stacked tier; when a table stacks into labelled cards, each cell's label comes from the markup (a data-label copied from its th and shown with attr(), or real text), never from words written in the stylesheet, which translation and content edits miss, and the header cells stay in the accessibility tree (A11-97); this is our rule, and Hallmark's arcade theme shows the failure, writing its column labels as CSS content strings and hiding thead with display: none
   why: Lookup needs columns kept intact, while comparing plans across a sideways scroll is impractical.
-  check: At 375px confirm the table never widens the page and every value keeps a visible label.
+  check: At 375px confirm the table never widens the page and every value keeps a visible label. Change a column header in the markup: the stacked label follows. Read the stacked table with a screen reader: it is still announced as a table.
 - **LAY-61** `must` `std` Size app shells and overlays with 100dvh and in-flow full-height sections with 100svh; never use 100vh on mobile.
   values: .app { height: 100dvh } .hero { min-height: 100svh }; supported since Chrome 108, Firefox 101 and Safari 15.4
   why: 100vh is the tallest viewport, so content sits under the browser bar, while dvh on in-flow sections reflows the page mid-scroll.
@@ -76,12 +76,13 @@ Each width gets its own composition, built from the narrowest upward and driven 
   why: People on phones need the same tasks, and a hidden feature looks like a missing one.
   check: List the actions available at 1440px and find each one at 375px.
 - **LAY-95** `should` `practice` Order toolbar items by priority and define which ones move into an overflow menu as width shrinks.
-  values: Leading: back and title. Centre: common controls. Trailing: search and the primary action, always visible. Add a More item only when something is hidden.
+  values: Leading: back and title. Centre: common controls. Trailing: search and the primary action, always visible. Add a More item only when something is hidden. Group items by function and frequency of use, in at most three groups (Apple HIG).
   why: Without a stated priority, the items that drop first are whichever sit last in the markup.
-  check: Narrow the toolbar step by step; the primary action never enters the overflow menu.
+  check: Narrow the toolbar step by step; the primary action never enters the overflow menu. Count the toolbar's groups: three or fewer.
 - **LAY-96** `should` `std` On native platforms use the system navigation containers and switch them by size class.
   values: iOS: tab bar for top-level sections, never for actions; five or fewer tabs so no More tab appears. Android: navigation bar with 3 to 5 destinations at compact width, navigation rail on larger windows, no bottom bar on large screens.
   why: System containers already handle insets, back behaviour and the change from phone to tablet.
+  check: List top-level destinations and test each width class: iOS uses the tab bar for sections (never actions) with five or fewer tabs so no More tab appears; Android uses a navigation bar with 3 to 5 destinations at compact width, a rail on larger windows, and no bottom bar on large screens. Web apps are exempt and follow LAY-59.
   unless: Web apps, which follow LAY-59.
 - **LAY-97** `consider` `std` On foldables keep selection and scroll position across fold changes and keep content off the hinge.
   values: Outer screen as compact width, inner as regular width; partly open: primary and secondary views on either side of the hinge

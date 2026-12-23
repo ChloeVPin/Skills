@@ -23,6 +23,7 @@ Decide the text roles once, then make every element use one of them.
 - **TYP-06** `should` `consensus` Mark emphasis inside a role with one weight step, and set text beside icons at medium weight.
   values: 400 to 500; never a size change
   why: A size change breaks the scale, and medium weight balances an icon's stroke.
+  check: List emphasis spans inside each role: emphasis differs by exactly one weight step (400 to 500 range) and no size change. Text beside icons computes to medium weight. Flag any emphasis that changes size.
 - **TYP-07** `should` `opinion` Set UI headings at weight 500 to 600 and large display headings at 400 to 600.
   values: UI headings 500-600; display 400-600 with negative tracking; no 700 or heavier below 32px
   why: That range reads as a heading without shouting, and heavy weights at large sizes dominate the page.
@@ -34,10 +35,11 @@ Decide the text roles once, then make every element use one of them.
 - **TYP-09** `should` `practice` Set a metric as a small muted label, a large figure and a small delta, with the unit on the figure's line.
   values: Label 12px/500/muted; value 28px/600/primary with tabular-nums (48-72px on a marketing tile); delta 12px/500; white-space: nowrap on value plus unit
   why: Label and value at one size and weight give the eye no entry point.
+  check: Inspect each metric component's computed styles: label is a small muted string (about 12px/500), the value is large (about 28px/600, or 48-72px on a marketing tile) with tabular-nums, the unit sits on the value's line under white-space: nowrap, and the delta is small. Label and value at one size and weight is a failure.
 - **TYP-10** `should` `consensus` Use fixed rem sizes inside product UI, and reserve clamp() for display headings on marketing pages.
-  values: font-size: clamp(2rem, 5vw, 4rem); upper bound at most 6rem Derive the middle term from two anchors: slope = (max - min) / (maxViewport - minViewport); intercept = min - slope x minViewport. 16px at 320 to 24px at 1200 gives clamp(1rem, 0.818rem + 0.909vw, 1.5rem). A font-size in viewport units alone does not respond to zoom and fails WCAG 1.4.4 (failure F94); keep a rem term in the preferred value and test at 200% zoom.
+  values: font-size: clamp(2rem, 5vw, 4rem); upper bound at most 6rem Derive the middle term from two anchors: slope = (max - min) / (maxViewport - minViewport); intercept = min - slope x minViewport. 16px at 320 to 24px at 1200 gives clamp(1rem, 0.818rem + 0.909vw, 1.5rem). A font-size in viewport units alone does not respond to zoom and fails WCAG 1.4.4 (failure F94); keep a rem term in the preferred value and test at 200% zoom. Set a display clamp's minimum from the heading's longest word: compare that word with the narrowest phone width, and make sure it fits on one line without overflowing or breaking inside the word (Meng To's neoclassical-ledger-ui). We test at 320px, A11-52's reflow width, less the page margins.
   why: Fluid sizes remove breakpoint jumps on hero text but make dense interfaces unpredictable.
-  check: grep clamp( and vw inside font-size; no match should sit inside the app shell. No font-size above 6rem. Flag a bare vw font-size with no clamp bounds.
+  check: grep clamp( and vw inside font-size; no match should sit inside the app shell. No font-size above 6rem. Flag a bare vw font-size with no clamp bounds. At 320px wide, the longest word of each display heading sits on one line inside its container.
 - **TYP-11** `should` `practice` Scale headings down on small screens and leave body text at its desktop size.
   values: Phone: h1 32-38px, h2 24-30px, h3 20-24px, body 16px Rule of thumb: phone headings 20 to 30 percent smaller than desktop.
   why: Desktop display sizes overflow a phone, while smaller body text becomes unreadable.

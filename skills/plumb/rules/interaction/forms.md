@@ -48,7 +48,7 @@ Help people enter data once, in their own format, and never lose it.
   check: Force the request to fail with the network blocked; every field, upload and draft still holds its value, and retry sends it again.
   unless: The password after a failed sign-in, which GOV.UK says to clear.
 - **INT-45** `must` `consensus` Warn before leaving a view with unsaved changes, autosave long forms, and never warn when nothing changed.
-  values: beforeunload plus a router guard, both conditional on a dirty flag; persist drafts and the current step; no Reset or Clear-form button; no Save button on a page that autosaves
+  values: beforeunload plus a router guard, both conditional on a dirty flag; persist drafts and the current step; no Reset or Clear-form button; no Save button on a page that autosaves. Apple HIG suggests keeping an unsaved-changes dot for manual save only, since under autosave it implies people must act; an "Edited" label is fine if it clears as soon as the save completes
   why: Silent loss of typed work is the most costly form failure, and needless prompts train users to dismiss them.
   check: Edit a field and navigate away: a prompt appears. Open and leave without editing: no prompt. Reload a long form: the draft returns.
 - **INT-46** `should` `research` Accept input in any reasonable format, trim it, and normalise it yourself instead of blocking keystrokes.
@@ -77,8 +77,8 @@ Help people enter data once, in their own format, and never lose it.
 - **INT-91** `should` `practice` Keep unavailable options and menu items in place, shown disabled, instead of removing them.
   values: aria-disabled="true" on the item; a menu stays openable when every item is unavailable; APG: disabled menu items stay focusable and cannot be activated
   why: Items that vanish make people hunt for them and hide the fact that the option exists.
-  check: Grep option lists for .filter on availability; open each menu in a state where items do not apply.
-  unless: Items the user has no permission ever to see.
+  check: Grep option lists for .filter on availability outside context menus and action sheets; open each menu in a state where items do not apply.
+  unless: Items the user has no permission ever to see. Context menus and Apple action sheets, which leave out actions that cannot run now (macOS context menus may keep Cut, Copy and Paste dimmed); main and menu-bar menus still dim them (Apple HIG).
 - **INT-92** `should` `research` Give password fields a Show button, drop the Confirm Password field, and never prefill a password value.
   values: <button type="button" aria-controls="pw">Show</button>; revert to type="password" on submit; autocomplete="new-password" or "current-password"; offer an alternative to puzzle CAPTCHAs
   why: Seeing the password catches typos better than typing it twice, and a prefilled value exposes a secret.
@@ -89,9 +89,9 @@ Help people enter data once, in their own format, and never lose it.
   check: Paste text longer than the limit; all of it stays in the field and the count shows the excess.
   unless: Fixed-length codes such as a 6-digit OTP.
 - **INT-94** `should` `practice` Build file drop zones around a real, labelled file input, and react to drags only when they carry files.
-  values: <input type="file" accept="..."> visually hidden, never display: none; e.dataTransfer.types.includes("Files"); dropEffect = "copy"; ignore dragleave into children; test accept with upper-case extensions and wrong MIME types; MDN: hide the input with opacity: 0, since visibility: hidden and display: none remove it from assistive technology; accept is a hint, so validate on the server
+  values: <input type="file" accept="..."> visually hidden, never display: none; e.dataTransfer.types.includes("Files"); dropEffect = "copy"; ignore dragleave into children; test accept with upper-case extensions and wrong MIME types; MDN: hide the input with opacity: 0, since visibility: hidden and display: none remove it from assistive technology; accept is a hint, so validate on the server; tell the user which dropped files were refused and why, never discard them silently (Nuxt UI: listen to the reject event; its example names each refused file in an error toast); a selected image slot that supports copy and paste offers the standard Copy, Paste and Delete commands and shortcuts (Apple HIG image wells)
   why: A real input keeps keyboard, screen reader and mobile pickers working when drag and drop is unavailable.
-  check: Tab to the drop zone and press Enter; the file picker opens. Drag selected text over it; no highlight appears.
+  check: Tab to the drop zone and press Enter; the file picker opens. Drag selected text over it; no highlight appears. Drop a file of the wrong type; a message names the file and the reason. Select an image slot and press Cmd/Ctrl+V; the copied image fills it.
 - **INT-95** `should` `practice` On forms that render their own errors, set novalidate, keep the native constraint attributes, and style invalid fields only after interaction.
   values: <form novalidate> with required, type and pattern kept; form[data-submitted] :user-invalid { ... }; never input:invalid at rest; :user-invalid has been in all major browsers since November 2023
   why: Native attributes still feed assistive technology and the validity API, while :invalid at load paints empty fields red.

@@ -58,4 +58,5 @@ Methods a human team runs; an agent can plan them and prepare materials but cann
 - **UXF-122** `consider` `research` Write each user need as 'I need to ... so that ...', from research, describing the problem and no solution.
   values: GOV.UK Service Manual: 'I need/want/expect to [do what], so that [why]'; sounds like a real user; based on research; treat opinions that do not come from users as assumptions to test.
   why: A need that names a solution closes off better designs, and one with no evidence is an assumption.
+  check: Read each user need: it is written as 'I need (or want, or expect) to do what, so that why', comes from research rather than opinion, and names no solution. Opinions without user evidence are marked as assumptions to test. An agent proposes these to the team; it does not run them or invent results.
   unless: Needs real users, so an agent cannot run it alone. Propose it to the team and do not invent results.

@@ -4,6 +4,7 @@ Author colour in a perceptual space and generate ramps by rule.
 - **COL-35** `should` `consensus` Write new colour systems in oklch().
   values: oklch(L C H / alpha): L 0-1 or 0-100%; C from 0, about 0.4 in practice (100% equals 0.4); H 0-360, where red sits near 29, not 0. Support: Chrome 111, Firefox 113, Safari 15.4; Baseline since May 2023.
   why: Lightness is perceptually even and hue holds steady across lightness, so ramps and contrast fixes behave predictably.
+  check: grep new and changed colour declarations for hsl(), hwb() or bare hex: a new colour system must be written in oklch(). Files predating the rule are exempt; record the exemption. Check H stays in degrees with red near 29 and C around 0.4 in practice.
   unless: An existing project with another notation.
 - **COL-36** `should` `practice` Keep the project's existing colour notation; convert formats only as a dedicated migration.
   values: when migrating, change colour values only; leave currentColor, transparent, inherit, gradient interpolation keywords and third-party configs that expect hex
@@ -43,7 +44,7 @@ Author colour in a perceptual space and generate ramps by rule.
   why: A ramp is a list of jobs, and steps picked by eye get used inconsistently.
   check: Every step has at least one semantic token pointing at it.
 - **COL-45** `should` `consensus` Resolve color-mix() and relative-colour values to computed colours before checking contrast.
-  values: color-mix(in oklab, var(--accent) 15%, white); oklch(from var(--x) calc(l - 0.1) c h); hover fill: color-mix(in oklch, var(--accent), var(--text) 10%), mixing toward the text colour, never toward black color-mix() defaults to oklab and is in Chrome 111, Firefox 113, Safari 16.2. Relative colour syntax: Chrome 119 (oklch from 122), Firefox 128, Safari 18. Channel keywords resolve to numbers, so write calc(l - 0.1), never calc(l - 10%).
+  values: color-mix(in oklab, var(--accent) 15%, white); oklch(from var(--x) calc(l - 0.1) c h); hover fill: color-mix(in oklch, var(--accent), var(--text) 10%), mixing toward the text colour, never toward black color-mix() is in Chrome 111, Firefox 113, Safari 16.2. CSS Color 5 now lets the colour space be left out and defaults to oklab, but that came in 2025, after those versions shipped requiring it, so always write the space. Relative colour syntax: Chrome 119 (oklch from 122), Firefox 128, Safari 18. Channel keywords resolve to numbers, so write calc(l - 0.1), never calc(l - 10%).
   why: Derived values pass or fail depending on their inputs, and chained derivations hide the result.
   check: Read getComputedStyle for each derived token in each theme and measure it.
 - **COL-84** `must` `std` Re-derive hue angles when moving a colour from hsl() to oklch(); never reuse the HSL number.

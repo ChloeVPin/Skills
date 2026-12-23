@@ -8,6 +8,7 @@ Let the platform format values, and write strings that survive other languages.
 - **WRI-36** `should` `consensus` Format dates with Intl, show recent times as relative, and switch to an absolute date after 7 days.
   values: Intl.RelativeTimeFormat; Intl.DateTimeFormat; under a minute: 'just now'; handle future dates and time zones Absolute form after 7 days: '12 Dec 2025'. Show the time only for near events.
   why: Hand-built time strings produce nonsense at the edges, and large relative values are hard to interpret.
+  check: grep for hand-built date and time strings: formatting goes through Intl.DateTimeFormat and Intl.RelativeTimeFormat. Render timestamps across the boundary: under a minute reads 'just now', relative form up to 7 days, absolute date after. Test future dates and a second time zone.
 - **WRI-37** `must` `std` Write each message as one whole string with placeholders and locale plural rules; never concatenate fragments.
   values: ICU: {count, plural, =0 {No new messages} one {# new message} other {# new messages}}; Intl.PluralRules(locale).select(count)
   why: Word order and plural forms differ per language, and many languages have more than two plural forms.
@@ -19,6 +20,7 @@ Let the platform format values, and write strings that survive other languages.
 - **WRI-39** `should` `std` Show currency as whole units or with the currency's full minor units, the same throughout one context.
   values: Intl.NumberFormat takes the digits from ISO 4217: 2 for USD and EUR, 0 for JPY, 3 for KWD. { trailingZeroDisplay: 'stripIfInteger' } drops '.00'. GOV.UK: '£75.50 but not £75.00'.
   why: Mixed precision looks inconsistent and misaligns columns.
+  check: List currency renderings per context: minor-unit digits follow the currency's ISO 4217 value (2 for USD and EUR, 0 for JPY, 3 for KWD), and the trailing-zero policy is consistent throughout (stripIfInteger or fixed). Mixed precision inside one context is a failure.
 - **WRI-40** `should` `std` Wrap brand names, code tokens and identifiers in translate="no".
   why: Browser auto-translation otherwise rewrites them.
   check: Turn on browser translation; product names, commands and IDs stay unchanged.

@@ -43,9 +43,9 @@ Measure every pair where it actually renders.
   why: Tinted prose on a tinted panel fails contrast and reads as decoration.
   check: Computed text colour inside alerts equals the neutral text token.
 - **COL-32** `must` `std` Place text over photos or gradients only on a calm region, solid box or scrim, and measure the worst spot.
-  values: scrim: black or ink at 30-55% opacity, confined to the text area; measure at the lightest image point under the text
+  values: scrim: black or ink at 30-55% opacity under light text, confined to the text area; under dark text over a live 3D scene, a gradient in the page colour between canvas and copy, densest on the side that holds the copy and running top-down when the copy stacks (Meng To's example: near 94% opacity at the edge, 86% at 28% width, 29% at 65%); measure at the lightest image point under light text and the darkest under dark text
   why: Contrast varies across an image, so one measurement does not describe it.
-  check: Sample the lightest and darkest pixels under the text at every breakpoint and crop.
+  check: Sample the lightest and darkest pixels under the text at every breakpoint and crop, and over a moving scene with the camera at both extremes.
 - **COL-33** `should` `practice` Give hover, active and focus states more contrast than the resting state.
   values: WCAG 1.4.11 does not require a 3:1 change on hover, but a state change must never lower the contrast of the component or its focus indicator.
   why: A state change that lowers contrast is hard to notice.
@@ -53,6 +53,7 @@ Measure every pair where it actually renders.
 - **COL-34** `consider` `practice` Use the OKLCH lightness gap as a first estimate, then confirm by calculation.
   values: background L > 0.85 needs foreground L < 0.45; background L < 0.25 needs foreground L > 0.75
   why: The gap predicts contrast quickly but does not replace a measurement.
+  check: For each pair judged by the lightness-gap estimate, run the full contrast computation and record estimate beside measured ratio. The pass or fail comes from the computed ratio; the estimate is logged only as the first pass.
 - **COL-75** `should` `practice` Keep gradient text to one hue family, and check contrast at the lightest stop.
   values: stops within 40 degrees of OKLCH hue, both stops tokens; examples: #FFFFFF to #9B9B9B on dark, #000000 to #666666 on light
   why: A gradient is only as readable as its weakest end, and a hue sweep across letters reads as decoration.
@@ -64,6 +65,7 @@ Measure every pair where it actually renders.
 - **COL-79** `consider` `std` For WCAG AAA or small text in custom colours, raise text contrast to 7:1 and large text to 4.5:1.
   values: 7:1 normal text; 4.5:1 for 18pt or 14pt bold and larger; same exemptions as 1.4.3
   why: WCAG 1.4.6 (AAA) sets these ratios, and Apple HIG asks custom colour pairs to aim for 7:1 on small text.
+  check: For projects targeting AAA, run the contrast audit at 1.4.6 thresholds: 7:1 for normal text and 4.5:1 for large text (18pt, 14pt bold and up). List every pair that passes AA but fails AAA; apply the same exemptions as 1.4.3.
   unless: Projects that target AA only.
 - **COL-80** `must` `std` Treat contrast thresholds as hard floors and never round a measured ratio up to pass.
   values: Compare the unrounded ratio in code: ratio >= 4.5, ratio >= 3
@@ -79,6 +81,6 @@ Measure every pair where it actually renders.
   why: APCA is not part of WCAG 2.x; its authors describe it as beta and a candidate for the unfinished WCAG 3.
   check: Every audited pair records its WCAG 2 ratio; any APCA figure sits beside it, never instead of it.
 - **COL-83** `should` `std` Keep the interface usable in forced-colors mode: use system colour keywords and replace shadow-only edges with borders.
-  values: @media (forced-colors: active) { .button { border: 2px solid ButtonText } }; keywords: Canvas, CanvasText, ButtonText, LinkText, Highlight. Make small fixes only; do not build a separate design. forced-color-adjust: none only where colour is the content, such as a swatch.
+  values: @media (forced-colors: active) { .button { border: 2px solid ButtonText } }; keywords: Canvas, CanvasText, ButtonText, LinkText, Highlight. Make small fixes only; do not build a separate design. forced-color-adjust: none only where colour is the content, such as a swatch. Forced colours also set a gradient background-image to none, so a border drawn as a gradient on a masked pseudo-element vanishes: under forced-colors: active give the card a real 1px border in CanvasText and hide the decorative ring and glow (Meng To's gradient-border-flashlight demo). A gradient border built on a transparent real border (SUR-29's recipe) keeps its edge.
   why: Forced colours override author colours and remove box-shadow and non-URL background images.
   check: Emulate forced-colors: active in devtools; every control keeps a visible edge, focus ring and state.

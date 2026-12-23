@@ -8,6 +8,7 @@ Pick few faces, give each a job, and match the choice to the kind of surface.
 - **TYP-56** `should` `consensus` In product UI, use the product's existing face or the system font stack.
   values: font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif
   why: System and workhorse faces load instantly, carry tuned metrics and keep dense screens scannable.
+  check: grep font-family declarations: every family must be the product's existing face or the system stack (system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif). A diff of a polish pass shows no family swap; a specified brand face is exempt.
   unless: A brand face is already specified; never swap the family during a polish pass.
 - **TYP-57** `should` `opinion` On brand and marketing surfaces, choose the typeface for this project and justify any generator-default face.
   values: Needs a stated reason: Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Space Grotesk, Plus Jakarta Sans, DM Sans, Outfit, Playfair Display, Fraunces, Instrument Sans Further faces that need a stated reason: Instrument Serif, Source Sans, Nunito, Raleway, Work Sans, Merriweather, Lora. Method: shortlist two or three faces and set the real headline in each before choosing.
@@ -21,6 +22,7 @@ Pick few faces, give each a job, and match the choice to the kind of surface.
 - **TYP-59** `should` `practice` Restrict display and script faces to large headlines, and set body text in a text face.
   values: Where a family ships Display and Text cuts, use Display at large sizes and Text at small ones Condensed all-caps faces, fat faces, scripts and pixel fonts: headlines only. No display face on labels, buttons or data.
   why: Display faces are drawn for large sizes and lose legibility at text sizes.
+  check: List each font and the sizes and roles it renders at. Display cuts, scripts, condensed all-caps, fat and pixel faces appear only on large headlines; body text uses the text face. Where a family ships Display and Text cuts, Display is used at large sizes and Text at small ones. No display face on labels, buttons or data.
 - **TYP-91** `consider` `practice` When matching type from a screenshot, measure cap height and compare candidate faces at that size.
   values: font-size is about cap height / 0.7 (0.66 for wide faces) after dividing by the capture scale; line-height is the baseline-to-baseline distance
   why: Naming a font by resemblance is a guess; measured cap height, width and weight can be checked.
