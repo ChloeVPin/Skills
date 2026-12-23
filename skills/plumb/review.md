@@ -15,7 +15,7 @@ Read-only. Do not edit source files in this mode.
 
 One line per finding, grouped by file, most severe first:
 
-`path/file.tsx:42  MOT-13  high  exit 250ms equals enter 250ms -> exit 180ms`
+`path/file.tsx:42  MOT-13  medium  exit 250ms equals enter 250ms -> exit 180ms`
 
 Severity:
 - **high**: breaks a `must` rule, or blocks or misleads a user. A broken `std` rule on accessibility is always high.

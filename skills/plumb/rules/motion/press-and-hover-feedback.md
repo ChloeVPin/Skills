@@ -18,6 +18,6 @@ The smallest, most frequent motion in an interface, where exact magnitudes matte
   why: Moving the hit area shifts it from under the pointer, which causes flicker and missed clicks.
   check: Rest the pointer on the element's edge; the hover state must not flicker on and off. Neighbours must not move.
 - **MOT-45** `should` `consensus` Keep hover movement tiny: lift linked cards 2px, zoom media at most 1.03 inside a clipped frame.
-  values: Card lift: translateY(-2px), 180ms in, 120ms out, links only. Media: scale(1.02-1.03) with overflow: hidden on the frame, 600ms in, 400ms out. Button: 1px. No tilt. Unlinked cards and photographs that lead nowhere: no hover movement.
+  values: Card lift: translateY(-2px), 180ms in, 120ms out, links only. Media: scale(1.02-1.03) with overflow: hidden on the frame, 200ms in, 150ms out. Button: 1px. No tilt. Unlinked cards and photographs that lead nowhere: no hover movement.
   why: Hover is a hint that something is clickable; large movement turns a hint into a distraction.
   check: Grep :hover transforms; flag translate above 2px, scale above 1.03, rotate, and hover lift on elements that are not links or buttons.

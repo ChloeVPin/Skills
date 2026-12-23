@@ -23,9 +23,9 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   why: Any smoothing during tracking makes the element trail the finger and breaks the sense of holding it.
   check: Record a slow drag and step frames; the grabbed point stays under the finger the whole time.
 - **INT-30** `should` `practice` On release, commit a dismissal when either distance or velocity passes its threshold, then settle with a spring seeded by release velocity.
-  values: Dismiss if distance >= 40-50% of travel, or velocity > 0.11 px/ms (110 px/s); libraries that report px/s often use 500 px/s; compute velocity from the last few pointer samples; fixed-distance alternative: 120px; measure velocity over the last 100ms before release
+  values: Dismiss if velocity > 500 px/s (0.5 px/ms), or offset > 200px, or projected travel > 40% of the element's height, as in MOT-53; compute velocity from the last few pointer samples, over the last 100ms before release; check whether the library reports px/s or px/ms
   why: Distance-only thresholds ignore short fast flicks, and a fixed-duration ease makes every fling land the same way.
-  check: Flick a sheet a short distance quickly and confirm it dismisses; drag slowly below half and release and confirm it returns.
+  check: Flick a sheet a short distance quickly and confirm it dismisses; drag slowly by less than 200px and less than 40% of its height, release, and confirm it returns.
 - **INT-31** `consider` `consensus` Past a drag boundary, keep moving the element with growing resistance instead of stopping it dead.
   values: x = (overshoot * dimension * 0.55) / (dimension + 0.55 * abs(overshoot)); or an elastic factor near 0.2; same curve for pull-to-refresh and for pinch zoom released out of bounds
   why: A hard stop feels like a frozen interface, while resistance shows the limit and that input is still being read.

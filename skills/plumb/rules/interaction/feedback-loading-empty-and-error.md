@@ -37,7 +37,7 @@ Tell the truth about what is happening, where the user is looking, without movin
   why: Claiming completion early turns a later failure into a false confirmation.
   check: Delay or fail the response; the success wording appears only after a 2xx arrives.
 - **INT-57** `should` `research` Apply reversible actions immediately with an Undo, and reserve confirmation dialogs for irreversible ones.
-  values: Undo toast that stays until dismissed or at least 5s; soft delete with a grace period where possible; nutlope gives a 5-10s undo window
+  values: Undo toast that stays until dismissed, never on a timer (INT-59, A11-85); soft delete with a grace period where possible
   why: Dialogs on routine actions get dismissed by habit, while Undo repairs the real mistake without slowing anyone down.
   check: List every confirm dialog and check whether the action could be undone instead.
   unless: Payments, sends and permanent deletion keep a confirmation.

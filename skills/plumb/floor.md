@@ -26,7 +26,7 @@ The two `must` rules from each topic that the most independent vetted practition
 - **LAY-58** `must` `consensus` Recompose each pattern for narrow widths instead of scaling the wide layout down.
   values: Sidebar to icon rail to drawer; modal to full-screen sheet; popover content to a sheet at compact widths (Apple HIG, iOS and iPadOS: reserve popovers for wide views); card grid 4, 3, 2, 1 columns; tabs to a scrolling row; secondary content folded; content dialogs become bottom sheets below 600px while alerts stay centred; below 768px remove rotations and negative-margin overlaps; phone to tablet: list and detail side by side
   why: A shrunk desktop layout passes overflow checks while its text and targets become too small to use.
-  check: At 375px check body text is 16px or more and targets 44px or more; grep for transform: scale on layout wrappers.
+  check: At 375px check body text is 16px or more and targets 24px or more, 44px where A11-49 applies; grep for transform: scale on layout wrappers.
 - **SUR-43** `must` `std` Take every icon from one set, at one stroke weight and corner style per product.
   values: base grid 24x24; sizes from tokens; native apps: SF Symbols on iOS and Material Symbols on Android, never a web icon set
   why: Sets differ in grid, stroke and corners, so mixed or hand-drawn glyphs look assembled from parts.
@@ -43,10 +43,10 @@ The two `must` rules from each topic that the most independent vetted practition
   values: Enter, exit, press, open, close: ease-out. Reposition, resize, morph, tab indicator: ease-in-out. Hover colour and opacity: ease. Spinner, progress, marquee: linear.
   why: Ease-out moves most in its first frames, so the interface appears to react the instant the user acts.
   check: Grep timing functions; ease-in-out must not appear on elements arriving from off screen or from opacity 0.
-- **INT-15** `must` `std` Give every target a hit area of at least 24x24 CSS px, 44x44 on touch, extending small visuals with padding or pseudo-elements.
-  values: Web minimum 24x24 CSS px (WCAG 2.5.8, Level AA); 44x44 CSS px is WCAG 2.5.5 (Level AAA), not an AA requirement; Apple HIG 44x44pt (visionOS 60x60pt); Android 48x48dp, about 9mm; .icon-btn::before { content: ""; position: absolute; inset: -12px }; aim for 40x40 on dense desktop; inset -4px turns a 16px glyph into 24px, -12px into 40px, -14px into 44px; React Native: hitSlop={12}
+- **INT-15** `must` `std` Give every target a hit area of at least 24x24 CSS px, extending small visuals with padding or pseudo-elements.
+  values: Web minimum 24x24 CSS px (WCAG 2.5.8, Level AA); on touch aim for 44x44 CSS px (A11-49, a should), which is WCAG 2.5.5 (Level AAA), not an AA requirement; Apple HIG 44x44pt (visionOS 60x60pt); Android 48x48dp, about 9mm; .icon-btn::before { content: ""; position: absolute; inset: -12px }; aim for 40x40 on dense desktop; inset -4px turns a 16px glyph into 24px, -12px into 40px, -14px into 44px; React Native: hitSlop={12}
   why: Small targets cause missed taps, and extending the hit area keeps the visual design unchanged.
-  check: Measure getBoundingClientRect of each control including pseudo-elements; flag anything under 24px, or under 44px inside @media (pointer: coarse).
+  check: Measure getBoundingClientRect of each control including pseudo-elements; flag anything under 24px. Under 44px inside @media (pointer: coarse), report A11-49 instead.
   unless: Links inside a sentence of body text, and native controls the browser sizes, both exempt under WCAG 2.5.8.
 - **INT-43** `must` `std` Show each error as text below its field, linked with aria-describedby and aria-invalid, and focus the first invalid field after failed submit.
   values: aria-invalid="true" aria-describedby="email-error"; reserve one line of height for the message; add a linked summary at the top when several fields fail; with three or more errors focus a summary whose links repeat the inline messages word for word, and prefix the page title with "Error: "; WCAG 3.3.1 (A) requires the field in error to be identified and described in text

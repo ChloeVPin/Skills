@@ -1,10 +1,10 @@
 # Interaction: Targets and touch
 Size and space targets for fingers, and stop the browser fighting touch input.
 
-- **INT-15** `must` `std` Give every target a hit area of at least 24x24 CSS px, 44x44 on touch, extending small visuals with padding or pseudo-elements.
-  values: Web minimum 24x24 CSS px (WCAG 2.5.8, Level AA); 44x44 CSS px is WCAG 2.5.5 (Level AAA), not an AA requirement; Apple HIG 44x44pt (visionOS 60x60pt); Android 48x48dp, about 9mm; .icon-btn::before { content: ""; position: absolute; inset: -12px }; aim for 40x40 on dense desktop; inset -4px turns a 16px glyph into 24px, -12px into 40px, -14px into 44px; React Native: hitSlop={12}
+- **INT-15** `must` `std` Give every target a hit area of at least 24x24 CSS px, extending small visuals with padding or pseudo-elements.
+  values: Web minimum 24x24 CSS px (WCAG 2.5.8, Level AA); on touch aim for 44x44 CSS px (A11-49, a should), which is WCAG 2.5.5 (Level AAA), not an AA requirement; Apple HIG 44x44pt (visionOS 60x60pt); Android 48x48dp, about 9mm; .icon-btn::before { content: ""; position: absolute; inset: -12px }; aim for 40x40 on dense desktop; inset -4px turns a 16px glyph into 24px, -12px into 40px, -14px into 44px; React Native: hitSlop={12}
   why: Small targets cause missed taps, and extending the hit area keeps the visual design unchanged.
-  check: Measure getBoundingClientRect of each control including pseudo-elements; flag anything under 24px, or under 44px inside @media (pointer: coarse).
+  check: Measure getBoundingClientRect of each control including pseudo-elements; flag anything under 24px. Under 44px inside @media (pointer: coarse), report A11-49 instead.
   unless: Links inside a sentence of body text, and native controls the browser sizes, both exempt under WCAG 2.5.8.
 - **INT-16** `must` `std` Keep extended hit areas from overlapping, and leave at least 8px between adjacent touch targets.
   values: 8px / 8dp gap between targets; shrink the pseudo-element inset until neighbours just clear; for pointer input Apple pads each hit region by about 12pt beyond a bezelled control and about 24pt beyond the visible edges of a borderless one, which is padding around one control and not the gap between two (visible gaps are LAY-12's); WCAG 2.5.8 spacing exception: a target under 24px passes when a 24px circle centred on it touches no other target or circle, e.g. 20px buttons 4px apart
