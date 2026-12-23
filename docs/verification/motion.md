@@ -163,3 +163,7 @@ References added: MOT-77.
 - **MOT-25**: no vetted source gives 20px as a limit for a hover lift.
 - **MOT-30**: Base UI and Headless UI document a conditional render as the way to animate an exit, so the ban on one was too wide.
 - **MOT-41**: only the values for icon buttons and text buttons have a vetted source.
+
+## Second round, confirmation, 23 December 2026
+
+- **MOT-133**: the source calls feedback under 1 second not necessary, which does not forbid it, so INT-51 may show a loader from 300ms.

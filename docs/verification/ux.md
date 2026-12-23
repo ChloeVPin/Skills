@@ -162,3 +162,9 @@ References added: UXF-11, UXF-15, UXF-18, UXF-40, UXF-41, UXF-47, UXF-92, UXF-11
 - **UXF-115**: repeated the 20 users that PRO-137 lost.
 
 References added: UXF-115.
+
+## Second round, confirmation, 23 December 2026
+
+- **UXF-63**: MeasuringU says that a SUS score from few users is imprecise, not that it needs a quantitative study. The site refuses scripts, so the Internet Archive's copy was read.
+
+References added: UXF-74.

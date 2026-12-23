@@ -133,3 +133,10 @@ References added: PRF-03, PRF-10, PRF-14, PRF-29, PRF-33, PRF-77, PRF-92.
 - **PRF-50**: INP runs until the next frame is shown, so it measures more than input handling.
 
 References added: PRF-09, PRF-26.
+
+## Second round, confirmation, 23 December 2026
+
+- **PRF-08**: the 1982 paper does not give 400ms, and Laws of UX credits it with that number. Two practitioners set it as a target, so the basis is `practice`.
+- **PRF-94**: the same correction as MOT-133.
+
+References added: PRF-08.

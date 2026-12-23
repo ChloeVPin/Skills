@@ -195,3 +195,7 @@ References added: A11-05, A11-11, A11-14, A11-29, A11-46, A11-62, A11-67, A11-68
 - **A11-88**: the source speaks of a lot of interaction, not of multiplied effort.
 
 References added: A11-46.
+
+## Second round, confirmation, 23 December 2026
+
+- **A11-67**: GOV.UK moves focus to the summary even for one error, and "on long forms" was in neither source.

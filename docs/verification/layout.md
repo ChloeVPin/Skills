@@ -153,3 +153,9 @@ References added: LAY-12, LAY-17, LAY-46, LAY-55, LAY-69, LAY-72, LAY-77.
 - **LAY-109**: Apple lets the bar minimise on scroll and lets people customise it. The rule did not say that it is Apple's.
 
 References added: LAY-77.
+
+## Second round, confirmation, 23 December 2026
+
+- **LAY-58**: an unlabelled icon rail went against UXF-28. Nielsen Norman Group and Material both put a label with each icon.
+
+References added: LAY-109.

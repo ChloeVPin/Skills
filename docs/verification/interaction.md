@@ -203,3 +203,8 @@ References added: INT-34, INT-36, INT-40, INT-41, INT-46, INT-51, INT-66, INT-11
 - **INT-126**: a native `select multiple` does not work this way. Only the single one does.
 
 References added: INT-46.
+
+## Second round, confirmation, 23 December 2026
+
+- **INT-43**: WCAG 3.3.1 requires neither a summary nor a focus move. Both stay in WRI-106 and A11-67. The limit of three errors is one practitioner's default. The check now asks for a visible, linked message.
+- **INT-51**: the check demanded a loader at 400ms and failed a product that waits 1 second. It now tests the first 300ms and the hold.
