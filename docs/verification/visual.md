@@ -93,3 +93,8 @@ References added: VIS-69.
 - **VIS-62**: the reason now matches PRF-70: an image named only in CSS or JavaScript is found later.
 
 References added: VIS-62.
+
+## Second round, 23 December 2026
+
+- **VIS-23**: the rate of 10 had no source.
+- **VIS-68**: MDN says up to 1ms or longer. The check lets asynchronous reads through and names the fourth call.

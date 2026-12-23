@@ -87,3 +87,12 @@ References added: SYS-23, SYS-78, SYS-105.
 ## Third check, 23 December 2026
 
 - **SYS-57**: the check now looks for every word the values list.
+
+## Second round, 23 December 2026
+
+- **SYS-42**: neither semver nor GOV.UK has the prefix or one line per component.
+- **SYS-43**: the example and the check name a version, not a date.
+- **SYS-84**: a hidden input is never validated, so required fields need another way.
+- **SYS-123**: Figma has two more types, timing and easing.
+
+References added: SYS-42, SYS-84.

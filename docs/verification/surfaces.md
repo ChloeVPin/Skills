@@ -113,3 +113,20 @@ References added: SUR-44.
 
 - **SUR-31**: the floor for inner radii was 6px here and 2px in SUR-30. 2px has two vetted voices, so both now say 2px.
 - **SUR-60**: cover crops diagrams and screenshots, so contain is named for pictures that must be seen whole.
+
+## Second round, 23 December 2026
+
+- **SUR-05**: "one level" clashed with the offsets in the values, and Material raises light surfaces by darkening them.
+- **SUR-11**: SUR-17 asks for a single ring in dark themes, so the check covers light themes.
+- **SUR-14**: a ring with no blur is a focus ring, so the check asks for a blur above 0.
+- **SUR-47**: the source means rendered pixels, not a 24px grid, and the values now name it.
+- **SUR-49**: only two practitioners give the ranges, so the basis is `practice`.
+- **SUR-50**: Apple prefers filled symbols in tab bars.
+- **SUR-74**: Apple's 80% is for macOS document icons.
+- **SUR-78**: NN/g finds that few icons are understood without a label, so the reason now follows Apple.
+- **SUR-87**: visionOS windows use another glass, so the rule names Liquid Glass. On tvOS, images and buttons take it in focus.
+- **SUR-91**: "means nothing" was too absolute.
+
+References added: SUR-17, SUR-47, SUR-74.
+
+References removed: SUR-13.

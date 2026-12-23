@@ -128,3 +128,16 @@ References added: TYP-13, TYP-15, TYP-16, TYP-63, TYP-96.
 - **TYP-13**: the check failed 14px text in a table cell, which the values allow.
 - **TYP-16**: 55ch became 50ch. In ten faces 43 of 533 lines at 55ch ran past 75 characters, against 1 of 595 at 50ch. The ranges for captions and phones had no source and went under the rule's own floor of 45.
 - **TYP-92**: Apple asks for as much useful text as at the largest standard size, not for no truncation at all.
+
+## Second round, 23 December 2026
+
+- **TYP-22**: the clause on headings had one voice, and Butterick centres major headings over body text that is not centred.
+- **TYP-47**: a raw tag works on any font that has the feature, so "fail silently" was false. MDN gives the reason that now stands there.
+- **TYP-49**: foot and inch marks stay straight, as TYP-87 says, so the check leaves them out.
+- **TYP-52**: "most recognized" ranks what nobody ranked, as in PRO-19.
+- **TYP-62**: Safari 27.3 supports the three override descriptors. The numbers were computed again from the font files.
+- **TYP-75**: the pixel values came from one component, and 4px goes against the USWDS page the rule cites.
+- **TYP-87**: the source calls the marks straight quotes. The check flagged a correct closing quote after a digit.
+- **TYP-103**: the source says a CJK font may have over 10,000 characters.
+
+References added: TYP-22, TYP-47, TYP-48, TYP-49, TYP-62, TYP-75, TYP-80, TYP-87, TYP-88.

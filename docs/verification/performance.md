@@ -107,3 +107,20 @@ References added: PRF-07, PRF-56.
 - **PRF-56**: a software renderer still created a context with the flag set, so "to refuse software rendering" was cut.
 
 References added: PRF-20.
+
+## Second round, 23 December 2026
+
+- **PRF-08**: an indicator from 400ms contradicted NN/g and PRF-94. The limit after 10s has the same exception as MOT-133.
+- **PRF-10**: a spinner does say that the system is working.
+- **PRF-26**: the rule and its check no longer count fonts. "Optional" may drop the web font for the whole page load.
+- **PRF-29**: 400 KiB, 350 KiB, 2.2x and 0.75x came from one tier C repository. The old check read a density-corrected width and missed oversized files.
+- **PRF-30**: the old range left out curly quotes, dashes and accented letters.
+- **PRF-39**: grid rows and interpolate-size ran layout on every frame in a test, so they point to MOT-35.
+- **PRF-40**: two voices, so the basis is `practice`. The recipe lacked position: relative and blocked clicks.
+- **PRF-50**: Safari lacks requestIdleCallback too.
+- **PRF-68**: scheduler.yield() throws in Safari. The new form works in every browser.
+- **PRF-83**: 14 MB, at 4 bytes per pixel.
+- **PRF-92**: only most lab runs stop at load.
+- **PRF-94**: the same exception as MOT-133.
+
+References added: PRF-03, PRF-10, PRF-14, PRF-29, PRF-33, PRF-77, PRF-92.

@@ -163,3 +163,33 @@ References added: INT-05, INT-18, INT-37, INT-39, INT-71, INT-78.
 - **INT-43**: no standard puts the message below the field, and GOV.UK puts it above the input. The rule now says next to it.
 
 References added: INT-18, INT-32.
+
+## Second round, 23 December 2026
+
+- **INT-08**: "darker" is wrong on dark themes, and the part on neutral surfaces contradicted COL-71.
+- **INT-13**: a page may have no main action, so "exactly one" became "at most one".
+- **INT-19**: touch-action has no effect on an inline element, so the check leaves out links inside a sentence.
+- **INT-22**: "half the screen" was nobody's number.
+- **INT-34**: the shared frame, the medium impact for heavy actions and two reasons are not in Apple's guidelines.
+- **INT-36**: an error below the input cannot replace a hint above it. The values now name both places and who uses them.
+- **INT-40**: NN/g checks a new password while it is typed, and GOV.UK waits for the submit.
+- **INT-41**: Apple makes the button available only once the required data is entered.
+- **INT-47**: Baymard limits its finding to checkout and long account forms.
+- **INT-51**: the delay now matches the rule. The limit after 10s has the same exception as MOT-133.
+- **INT-82**: the 1px line came from one practitioner, not from Apple.
+- **INT-83**: the handle on hover came from one practitioner, and touch has no hover.
+- **INT-84**: Apple's own condition was missing.
+- **INT-86**: Apple sets no maximum of three heights.
+- **INT-90**: free text is often simpler than a list, and INT-118 asks for typed dates.
+- **INT-92**: no source compares showing the password with typing it twice.
+- **INT-93**: GOV.UK shows the count from the start and hides it only when few users reach the limit.
+- **INT-96**: two vetted voices, so the basis is `practice`.
+- **INT-112**: the check named a table that is not there.
+- **INT-113**: checkbox and action columns have nothing to do with sorting.
+- **INT-116**: WCAG also exempts user settings, and only the pointer query is limited to the primary pointer.
+- **INT-119**: nobody says that people read the width before the label.
+- **INT-121**: browsers do tell a repeated address apart, so the reason was false. The check now reads the markup.
+- **INT-122**: NIST asks for 15 characters when the password is the only factor. No page says that a length limit blocks password managers.
+- **INT-128**: the old reason was too wide. A test showed what showPopover() leaves out.
+
+References added: INT-34, INT-36, INT-40, INT-41, INT-46, INT-51, INT-66, INT-116, INT-117, INT-118, INT-122, INT-126.

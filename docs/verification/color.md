@@ -115,3 +115,19 @@ References added: COL-68, COL-72.
 
 ## Third check, 23 December 2026
 
+## Second round, 23 December 2026
+
+- **COL-02**: 80 to 90 percent is one person's estimate.
+- **COL-04**: 3% had no vetted source.
+- **COL-10**: one voice for the four roles, so the basis is `practice`.
+- **COL-13**: SUR-23 asks for translucent borders, so borders left the rule.
+- **COL-17**: no vetted page ties warm greys to services or cool greys to software.
+- **COL-20**: placeholders need 4.5:1, so they cannot take the lightest grey.
+- **COL-51**: "most recognised" ranks what nobody ranked, as in PRO-19.
+- **COL-54**: lighter steps work above pure black too.
+- **COL-55**: no study backs eye strain, and alpha text breaks COL-13.
+- **COL-56**: 3.8:1 fails for text and passes for icons and fills.
+- **COL-64**: dimming a dark logo makes it vanish more. Apple darkens only images with a white background.
+- **COL-69**: WCAG counts gridlines that are needed to read a value, so pale ones are not always enough.
+
+References added: COL-69.

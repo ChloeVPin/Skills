@@ -124,3 +124,19 @@ References added: WRI-12, WRI-22, WRI-25, WRI-37, WRI-43.
 
 
 References added: WRI-43.
+
+## Second round, 23 December 2026
+
+- **WRI-38**: W3C's figures are the new length, not the growth, and it advises against abbreviating without banning it.
+- **WRI-41**: W3C says that the header may lack a region.
+- **WRI-72**: GOV.UK says nothing about running text. The check no longer fails a noun such as "Backup codes".
+- **WRI-73**: NN/g says that people see about two words of each item.
+- **WRI-76**: "half a second" had no source. Apple calls a tooltip a small, transient view.
+- **WRI-78**: the icon always shows, the name only without a title.
+- **WRI-95**: the guides do not have the longer list of phrases or the rule on openers.
+- **WRI-103**: GOV.UK says to try to split a long sentence. The reason is now NN/g's.
+- **WRI-106**: GOV.UK shows a summary even for one error. Nothing links it to zoom.
+- **WRI-107**: WCAG speaks of consistent text, and of a new tab that can disorient.
+- **WRI-109**: GOV.UK asks for a lead-in line before bullets, not before steps.
+
+References added: WRI-41, WRI-72, WRI-73, WRI-95, WRI-106, WRI-107.

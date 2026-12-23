@@ -135,3 +135,24 @@ References added: MOT-52, MOT-85.
 - **MOT-50**: the default is such a spring, so the values say what to use after a gesture or an interruption.
 
 References added: MOT-47, MOT-50.
+
+## Second round, 23 December 2026
+
+- **MOT-06**: MOT-45 lifts a linked card by 2px, which this check failed.
+- **MOT-12**: 200 to 400ms for a page change broke the 300ms limit of MOT-11.
+- **MOT-13**: the 60-80% band comes from practitioners, so the basis is `consensus`. The spring pair overshot by 8.8% and the panel pair stood at 87.5%.
+- **MOT-14**: the press and hover times had no source. The check now looks at deliberate actions only, since a plain press may use one duration.
+- **MOT-17**: the check flagged the skill's own ease-in-out curve.
+- **MOT-25**: full travel is for edge-attached toasts. Floating ones rise 12 to 16px (MOT-96).
+- **MOT-29**: the ease keyword breaks MOT-16.
+- **MOT-30**: Firefox does not transition display.
+- **MOT-35**: the check failed interpolate-size, which the values allow.
+- **MOT-41**: the example used a bare ease-out, which MOT-18 rejects.
+- **MOT-43**: 80ms had no source. NN/g's 0.1s stays.
+- **MOT-56**: a 300ms fade did not fit the 300ms total for product UI.
+- **MOT-59**: the numbers come from a page intro, so they are limited to marketing and first-run sequences.
+- **MOT-66**: nobody backs a second moment on a long page or the count of eight sections.
+- **MOT-91**: offsets ignore a running transform, and in a test the element jumped 54px. Reading the rect gave no jump.
+- **MOT-133**: NN/g allows an indeterminate indicator when the amount of work is unknown.
+
+References added: MOT-77.

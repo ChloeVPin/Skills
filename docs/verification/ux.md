@@ -128,3 +128,23 @@ References added: UXF-22, UXF-24, UXF-29, UXF-30, UXF-39, UXF-48, UXF-88.
 
 - **UXF-30**: WCAG covers navigation that is repeated across pages, so the check compares only that.
 - **UXF-88**: WCAG also exempts real-time events and essential limits from the extension.
+
+## Second round, 23 December 2026
+
+- **UXF-11**: the formula had no source we opened. The review argues its point and does not prove it.
+- **UXF-15**: WCAG 3.3.7 now starts its own sentence.
+- **UXF-18**: the effect is about memory, not about noticing.
+- **UXF-27**: people did not see the menu icon, which is not the same as forgetting it.
+- **UXF-28**: NN/g says not to rely on hover to show labels, so tooltips no longer pass.
+- **UXF-38**: many items can be archived and restored, so their number is no reason to confirm. NN/g speaks of serious consequences.
+- **UXF-39**: the limit after 10s has the same exception as MOT-133.
+- **UXF-40**: the reason now says what the source says. GOV.UK tells services to test without an indicator first.
+- **UXF-41**: a silent redirect can spoil only the ending.
+- **UXF-44**: "costs nothing" and "costs time" had no source. NN/g's own reason replaces them.
+- **UXF-45**: "remove every optional field" contradicted INT-47 and the rule's own check.
+- **UXF-47**: Baymard's figure now starts its own sentence.
+- **UXF-92**: 24 hours is Apple's example, not a limit.
+- **UXF-102**: Apple's sentence is about the app icon.
+- **UXF-112**: the copy of the 1982 paper that both checkers read does not give 400 ms as a limit. The limit after 10 s has the same exception as MOT-133.
+
+References added: UXF-11, UXF-15, UXF-18, UXF-40, UXF-41, UXF-47, UXF-92, UXF-111, UXF-112.

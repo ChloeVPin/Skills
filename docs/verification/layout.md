@@ -122,3 +122,23 @@ References added: LAY-02, LAY-03, LAY-04, LAY-26, LAY-37, LAY-43, LAY-48, LAY-53
 - **LAY-63**: of two maximum heights, the one that scrolled the action row off screen was cut.
 
 References added: LAY-22.
+
+## Second round, 23 December 2026
+
+- **LAY-10**: "for the whole product" contradicted the rule's own check. Section spacing belongs to LAY-05, and the dashboard line had no vetted source.
+- **LAY-19**: one practitioner holds the rule, so the basis is `practice`. The value for phones had no source.
+- **LAY-20**: no cited page gives a floor of 55 or full width for tables. In a 12-column grid, 6 or 7 columns run past the cap.
+- **LAY-29**: the limit of 3 lines rested on one tier C voice, and 6rem on none.
+- **LAY-32**: 35% and 50% had no vetted source.
+- **LAY-33**: "clearest" ranks what nobody ranked, and the count of four families had no vetted source.
+- **LAY-45**: the check flagged a negative margin that cancels padding, which is sound CSS.
+- **LAY-46**: Apple says that most people try scrolling, so "nobody" was false. 16 to 32px is one voice and stays in the values.
+- **LAY-65**: nobody counted where layouts fail most.
+- **LAY-76**: in a test, margin-top: auto lined up the buttons and left the prices uneven.
+- **LAY-77**: 6ch clips a UK postcode. "Optional ones last" and the shared height had no source.
+- **LAY-84**: the page names no number of items. PRF-53 covers long lists.
+- **LAY-103**: WCAG's list is longer and open, and the old check failed carousels and code blocks that pass.
+- **LAY-109**: Apple says that people can lose their place when the bar is hidden. It does not say so of a bar that changes.
+- **LAY-112**: the numbers are for tvOS. Android TV asks for others.
+
+References added: LAY-12, LAY-17, LAY-46, LAY-55, LAY-69, LAY-72, LAY-77.

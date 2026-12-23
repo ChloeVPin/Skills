@@ -169,3 +169,17 @@ References added: A11-02, A11-03, A11-06, A11-07, A11-08, A11-09, A11-12, A11-13
 - **A11-104**: a shortcut that works only while its component has focus passes WCAG, so the check accepts it.
 
 References added: A11-01, A11-93, A11-101.
+
+## Second round, 23 December 2026
+
+- **A11-05**: role="heading" with aria-level marks a heading too.
+- **A11-14**: role="list" restores what some browsers drop when the markers are removed.
+- **A11-29**: menubars and toolbars may start on the first item, and one Tab stop per item is not "dozens".
+- **A11-44**: the check now asks for the cue on hover and focus, as the rule does.
+- **A11-62**: no source ties brightness jumps to dizziness, and easing a theme switch contradicted MOT-79. The study shows a risk, not a certain effect.
+- **A11-67**: an inline message is a sign that something failed, so the old words were false.
+- **A11-68**: survey 11 replaces survey 10. A scan does find a missing name, so "fully" was added.
+- **A11-87**: "S" named "Small" breaks A11-18 for voice control.
+- **A11-88**: Tab skips static text, so only swiping counts.
+
+References added: A11-05, A11-11, A11-14, A11-29, A11-46, A11-62, A11-67, A11-68, A11-70, A11-74, A11-88.

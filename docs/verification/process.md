@@ -112,3 +112,20 @@ References added: PRO-45, PRO-53, PRO-81, PRO-126, PRO-138.
 
 - **PRO-01**: "at least three" tokens or components had no source.
 - **PRO-81**: no Apple page was found for insets of 44px and 34px, so the numbers were cut.
+
+## Second round, 23 December 2026
+
+- **PRO-14**: without -E the search found nothing, and "placeholder" matched every input that has one.
+- **PRO-19**: "most recognised" ranks what nobody ranked, and AI models scored the survey. The search needs -E.
+- **PRO-22**: the search needs -E.
+- **PRO-29**: the search needs -E.
+- **PRO-33**: the one list that ranks these puts it second.
+- **PRO-62**: a new session starts with a fresh context. "No memory" was too absolute.
+- **PRO-72**: the old test never ended on a page with a loop or a paused animation.
+- **PRO-89**: the values ban screenshots, not every image.
+- **PRO-108**: no page calls three runs a floor, and PageSpeed Insights can pass a page without INP data.
+- **PRO-130**: the article says "many", not "most".
+- **PRO-131**: nothing backs the reason about solving on the spot.
+- **PRO-137**: 85% is an average. Single groups of five found between 55% and 99%.
+
+References added: PRO-19, PRO-44, PRO-59, PRO-72, PRO-102, PRO-108, PRO-132, PRO-137.
