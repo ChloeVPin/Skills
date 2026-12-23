@@ -23,7 +23,7 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   why: Any smoothing during tracking makes the element trail the finger and breaks the sense of holding it.
   check: Record a slow drag and step frames; the grabbed point stays under the finger the whole time.
 - **INT-30** `should` `practice` On release, commit a dismissal when either distance or velocity passes its threshold, then settle with a spring seeded by release velocity.
-  values: Sheets: dismiss if release velocity toward the edge > 500 px/s, or the sheet is released past half its travel (defaults of Material's Android BottomSheetBehavior, which counts device pixels). Web libraries let go sooner: Vaul at 0.4 px/ms or 25% of the drawer, Sonner toasts at 0.11 px/ms or 45px. Compute velocity from the last few pointer samples, over the last 100ms before release; check whether the library reports px/s or px/ms
+  values: Sheets: dismiss if release velocity toward the edge > 500 px/s, or the sheet is released past half its travel (Material's Android BottomSheetBehavior, which counts device pixels). Vaul at 0.4 px/ms or 25% of the drawer, Sonner toasts at 0.11 px/ms or 45px. Compute velocity from the last few pointer samples, over the last 100ms before release; check whether the library reports px/s or px/ms
   why: Distance-only thresholds ignore short fast flicks, and a fixed-duration ease makes every fling land the same way.
   check: Flick a sheet a short distance quickly and confirm it dismisses; drag slowly by less than half its travel, release, and confirm it returns.
 - **INT-31** `consider` `consensus` Past a drag boundary, keep moving the element with growing resistance instead of stopping it dead.

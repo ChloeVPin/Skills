@@ -30,7 +30,7 @@ Motion the user drives directly must follow the hand, keep its velocity and chan
   why: Without the handoff the element stops for a frame at release and then starts again at a different speed.
   check: Flick an element and step frames across release; speed must be continuous.
 - **MOT-53** `should` `consensus` Choose the snap target from the flick's projected resting point, and dismiss on velocity or distance.
-  values: project(v) = (v / 1000) * d / (1 - d), d = 0.998 (0.99 for snappier); target = nearest snap point to current + project(v). Dismiss if release velocity toward the edge > 500 px/s, or the sheet is released past half its travel (defaults of Material's Android BottomSheetBehavior, which counts device pixels). Check the library's velocity unit (px/s or px/ms). Project each axis separately.
+  values: project(v) = (v / 1000) * d / (1 - d), d = 0.998 (0.99 for snappier); target = nearest snap point to current + project(v). Dismiss if release velocity toward the edge > 500 px/s, or the sheet is released past half its travel (Material's Android BottomSheetBehavior, which counts device pixels). Check the library's velocity unit (px/s or px/ms). Project each axis separately.
   why: A fast short flick expresses clear intent that a distance-only threshold ignores.
   check: Flick a sheet quickly over a short distance: it dismisses. Drag slowly past halfway and release: it dismisses. Drag slightly and release: it returns.
 - **MOT-54** `consider` `practice` Resist drags past a boundary with rubber-banding and clamp overshoot at hard edges.

@@ -59,7 +59,7 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
   values: <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>. Exclude logout, cart and other state-changing URLs. Hold analytics and ads until prerenderingchange when document.prerendering is true.
   why: A prerendered page activates near instantly, while eager rules on a large site waste bytes and server load.
   check: DevTools Application > Speculative loads lists the rules; measure hit rate, bytes and server load before widening.
-- **PRF-81** `should` `std` On Apple platforms, draw the first frame about 400ms after a cold launch, behind a matching placeholder, and be interactive when the launch animation ends.
+- **PRF-81** `should` `std` On iOS, draw the first frame about 400ms after a cold launch, behind a matching placeholder, and be interactive when the launch animation ends.
   values: About 400ms from icon tap to the first frame (Apple's WWDC 2019 target). Do only the minimum before the first frame. The launch screen matches the first real screen and carries no text, and no logo unless the logo is a fixed part of that first screen. Restore prior state, including scroll position.
   why: People abandon an app that shows nothing useful within a couple of seconds.
   check: Measure a release build on the oldest supported device with the network off.

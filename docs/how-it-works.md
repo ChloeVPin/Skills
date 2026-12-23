@@ -10,7 +10,7 @@
   unless: Single reversible motions keep one duration both ways: tab pill, accordion, icon swap, page slide.
 ```
 
-Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,401 of the 1,492 also give exact values, and an `unless` marks an exception.
+Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,400 of the 1,492 also give exact values, and an `unless` marks an exception.
 
 ## Level
 

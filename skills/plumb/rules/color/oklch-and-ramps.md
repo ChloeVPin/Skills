@@ -4,7 +4,7 @@ Author colour in a perceptual space and generate ramps by rule.
 - **COL-35** `should` `consensus` Write new colour systems in oklch().
   values: oklch(L C H / alpha): L 0-1 or 0-100%; C from 0, about 0.4 in practice (100% equals 0.4); H 0-360, where red sits near 29, not 0. Support: Chrome 111, Firefox 113, Safari 15.4; Baseline since May 2023.
   why: Lightness is perceptually even and hue holds steady across lightness, so ramps and contrast fixes behave predictably.
-  check: grep new and changed colour declarations for hsl(), hwb() or bare hex: a new colour system must be written in oklch(). Files predating the rule are exempt; record the exemption. Check H stays in degrees with red near 29 and C around 0.4 in practice.
+  check: grep new and changed colour declarations for hsl(), hwb() or bare hex: a new colour system must be written in oklch(). Files predating the rule are exempt; record the exemption.
   unless: An existing project with another notation.
 - **COL-36** `should` `practice` Keep the project's existing colour notation; convert formats only as a dedicated migration.
   values: when migrating, change colour values only; leave currentColor, transparent, inherit, gradient interpolation keywords and third-party configs that expect hex

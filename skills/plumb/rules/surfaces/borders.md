@@ -29,8 +29,8 @@ Lines carry structure and state.
   check: Delete each hr and border-bottom in turn; restore only those whose removal confuses grouping.
 - **SUR-28** `consider` `consensus` Soften the edge where content scrolls under sticky chrome with a mask fade.
   values: mask-image: linear-gradient(to bottom, transparent, black 15%); add -webkit-mask-image with the same value only where the project supports Chrome before 120 or Safari before 15.4 (mask-image is Baseline since December 2023); fade length 24px with matching padding at the faded end; ease the stops (.36 at 5px, .64 at 10px, .84 at 14px, .96 at 19px); fade an end only while more content lies beyond it
-  why: A fade only at the overlap is lighter than a permanent divider, and browsers from before December 2023 need the prefixed property.
-  check: grep every mask-image use: where the project's browser targets include Chrome before 120 or Safari before 15.4, each declares -webkit-mask-image beside it. The fade length matches the padding at the faded end, the stops follow the eased set (.36 at 5px, .64 at 10px, .84 at 14px, .96 at 19px), and each faded end has more content beyond it. Render with content scrolled under the chrome: no hard seam.
+  why: A fade only at the overlap is lighter than a permanent divider.
+  check: grep every mask-image use: where the project's browser targets include Chrome before 120 or Safari before 15.4, each declares -webkit-mask-image beside it. The fade length matches the padding at the faded end, and each faded end has more content beyond it. Render with content scrolled under the chrome: no hard seam.
 - **SUR-29** `consider` `practice` Keep gradient borders to 1px, low alpha, one hierarchy level, and static by default.
   values: 1px (2px for one hero card); 135deg; stops under 0.4 alpha; background: linear-gradient(fill,fill) padding-box, linear-gradient(135deg,a,b,c) border-box; border: 1px solid transparent
   why: A subtle edge frames content, and a shiny or animated one competes with it.
@@ -39,8 +39,8 @@ Lines carry structure and state.
   values: Toggle a 1px translucent border-bottom from a scroll timeline or an IntersectionObserver sentinel
   why: A line under a header at rest divides nothing, while a line during scroll explains the overlap.
   check: Load the page at scroll position 0 and after scrolling 100px; the hairline appears only in the second.
-- **SUR-69** `consider` `practice` Style custom scrollbars as a thin faint thumb that widens on hover, and skip them on touch devices.
-  values: thumb 4px at 8% ink, 6px at 12% on hover, 16% while dragging; track hit area 10px; apply only inside @media (pointer: fine)
+- **SUR-69** `consider` `practice` Style custom scrollbars as a thin thumb that widens on hover, and skip them on touch devices.
+  values: track hit area 10px; apply only inside @media (pointer: fine)
   why: A heavy scrollbar competes with content, while a thin one with a wide hit track stays usable.
   check: Grep ::-webkit-scrollbar and scrollbar-width rules; each sits inside a fine-pointer query.
 - **SUR-70** `consider` `practice` Render keyboard shortcuts as kbd elements in one key-cap style across the product.

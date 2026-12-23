@@ -7,9 +7,9 @@ Working memory is small, so reduce what users must weigh, recall and format.
   check: Count sibling choices in each ungrouped radio set, card row, menu level and pricing table.
   unless: Familiar ordered sets such as months, countries or an alphabetical list are scanned, so the limit does not apply.
 - **UXF-12** `should` `research` Show common options first and place advanced ones behind a labelled disclosure that expands in place.
-  values: <details><summary>Advanced</summary>...</details> NN/g: keep to 2 disclosure levels, put everything frequently needed on the first, and label the control so users know what is behind it. Apple HIG: no more than one disclosure button per view, the control that expands the view with more options, as in the macOS Save sheet, placed next to what it reveals; disclosure triangles, each with a descriptive label such as 'Advanced Options', show and hide sections of a list or view.
+  values: <details><summary>Advanced</summary>...</details> NN/g: keep to 2 disclosure levels, put everything frequently needed on the first, and label the control so users know what is behind it. Apple HIG: no more than one disclosure button per view, as in the macOS Save sheet, placed next to what it reveals; disclosure triangles, each with a descriptive label such as 'Advanced Options', show and hide sections of a list or view.
   why: Most users need a few options, and inline expansion keeps them in context.
-  check: Confirm no primary action and no frequently used option sits inside a collapsed element, tab or modal. Count controls that expand the whole view with more options: at most one per view.
+  check: Confirm no primary action and no frequently used option sits inside a collapsed element, tab or modal.
   unless: Never hide primary actions, critical decisions or options that expert users reach for often.
 - **UXF-13** `should` `consensus` Split any flat list of ten or more items into labelled groups of three to five.
   values: 10+ items: group; 3 to 5 items per group; describe a 12-step process as 3 to 5 named phases
@@ -53,7 +53,7 @@ Working memory is small, so reduce what users must weigh, recall and format.
   why: Each control signals a different selection model, and its visual weight should match the number of options.
   check: Find radio groups with more than 5 inputs and switches that need a Save button. Both fail. A switch outside a list or settings row, such as in a toolbar, also fails.
 - **UXF-73** `should` `practice` Put task-specific options on the screen they affect, and keep only general, rarely changed options in settings.
-  values: on the screen: sort order, filters, view toggles; detect appearance mode and connected devices; never duplicate system-wide settings such as text size or reduced motion; offer as few settings as possible, since too many make the product less approachable and each one harder to find; add one only when no single default serves the people who need it (Apple HIG Settings)
+  values: on the screen: sort order, filters, view toggles; detect appearance mode and connected devices; never duplicate system-wide settings such as text size or reduced motion; offer as few settings as possible, since too many make the product less approachable and each one harder to find (Apple HIG Settings)
   why: Opening settings suspends the task, and every setting is a decision pushed onto the user.
   check: For each settings item, name the screens it affects. An item that affects exactly one screen moves there. Name who needs a value other than the default; an item nobody needs to change is removed.
 - **UXF-113** `should` `research` Make frequent targets large, place them near where the pointer or thumb already is, and space them apart.

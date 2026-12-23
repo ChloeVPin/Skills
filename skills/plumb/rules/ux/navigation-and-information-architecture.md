@@ -40,7 +40,7 @@ Structure follows what users do, and navigation always shows where they are.
   check: Compare nav DOM order and position across five routes including one deep page. They must match.
   unless: Focused flows such as checkout may strip navigation down to a way back.
 - **UXF-31** `should` `consensus` Keep primary content within three levels of hierarchy and show breadcrumbs at three or more levels.
-  values: max 3 levels; breadcrumbs from depth 3; URL pattern /section/subsection/item-slug; last crumb is plain text with aria-current="page"; crumbs show hierarchy, never history; when the trail is wider than its container, fold the middle crumbs, from the second on, into one ellipsis button whose accessible name counts them, such as '3 hidden steps', and which opens them as a menu; the first crumb, the parent link and the current page stay, and a folded crumb returns as soon as it fits (fluid-functionalism breadcrumb; Apple's path control likewise hides the names between the first and last items); on phones show only the parent
+  values: max 3 levels; breadcrumbs from depth 3; URL pattern /section/subsection/item-slug; last crumb is plain text with aria-current="page"; crumbs show hierarchy, never history; when the trail is wider than its container, fold the middle crumbs, from the second on, into one ellipsis button whose accessible name counts them, and which opens them as a menu; the first crumb, the parent link and the current page stay, and a folded crumb returns as soon as it fits (fluid-functionalism breadcrumb; Apple's path control likewise hides the names between the first and last items); on phones show only the parent
   why: Deep trees hide content, and breadcrumbs show how to climb back.
   check: Compute the maximum path depth from the route table. Pages at depth 3 or more need a breadcrumb nav. The last breadcrumb must not be a link. Narrow the container until the trail overflows: the middle crumbs fold into one counted menu, and the first crumb, the parent and the current page stay.
 - **UXF-32** `should` `practice` Reflect filters, tabs, sort, pagination and the open item in the URL.
@@ -69,7 +69,7 @@ Structure follows what users do, and navigation always shows where they are.
 - **UXF-75** `should` `std` Use tab bars for navigation only, segmented controls to switch or filter the current view, and toolbars for actions.
   values: segments all text or all icons, noun labels, similar widths; no action segment among selection segments; in-page tabs also take a noun or short noun phrase that predicts the panel, a verb phrase only where it fits better (Apple HIG Tab views); on macOS, switch views in the main window area with a tab view, and keep segmented controls for switching views in a toolbar or inspector pane (Apple HIG Segmented controls)
   why: Mixing actions and destinations in one bar makes both unpredictable.
-  check: For each item in a tab bar or segmented control, confirm it changes the view and triggers no create, delete or submit. Each tab and segment label is a noun or short noun phrase.
+  check: For each item in a tab bar or segmented control, confirm it changes the view and triggers no create, delete or submit.
 - **UXF-76** `should` `practice` Give every screen of an installed web app its own Back or close control.
   values: detect with matchMedia('(display-mode: standalone)'); applies to every screen reachable from the entry screen
   why: Standalone display mode removes the browser's Back button, so a screen without one is a dead end.

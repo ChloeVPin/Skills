@@ -29,7 +29,7 @@ Settle the words and the register before writing any single string.
   why: Humor trivializes a moment the user experiences as serious.
   check: Classify each message template by situation (loss, money, privacy, blocked work). Zero humor in those classes: no jokes, puns or playful asides in errors, billing, permission or lockout strings. Humor elsewhere stays product-directed and out of the message body.
 - **WRI-08** `should` `std` Use sentence case for all interface text and capitalize only proper nouns.
-  values: If the product uses Title Case: lowercase only a, an, the, and, but, or, nor, for, so, yet, as, at, by, in, of, off, on, per, to, via (unless first or last), and capitalize verb particles ('Log In', 'Turn Off'). Microsoft and GOV.UK use sentence case throughout. Apple uses title-style capitals for button, menu and notification titles and asks only that one style per element type is applied consistently.
+  values: If the product uses Title Case: capitalize verb particles ('Log In', 'Turn Off'). Microsoft and GOV.UK use sentence case throughout. Apple uses title-style capitals for button, menu and notification titles and asks that one style per element type is applied consistently.
   why: Sentence case reads as natural language, and mixed casing reads as carelessness.
   check: Find labels with two or more capitalized words that are not proper nouns; flag mixed casing among sibling buttons.
   unless: The product or platform already uses Title Case consistently; then apply that one policy to every instance.

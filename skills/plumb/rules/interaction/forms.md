@@ -77,8 +77,8 @@ Help people enter data once, in their own format, and never lose it.
 - **INT-91** `should` `practice` Keep unavailable options and menu items in place, shown disabled, instead of removing them.
   values: aria-disabled="true" on the item; a menu stays openable when every item is unavailable; APG: disabled menu items stay focusable and cannot be activated
   why: Items that vanish make people hunt for them and hide the fact that the option exists.
-  check: Grep option lists for .filter on availability outside context menus and action sheets; open each menu in a state where items do not apply.
-  unless: Items the user has no permission ever to see. Context menus and Apple action sheets, which leave out actions that cannot run now (macOS context menus may keep Cut, Copy and Paste dimmed); main and menu-bar menus still dim them (Apple HIG).
+  check: Grep option lists for .filter on availability outside context menus; open each menu in a state where items do not apply.
+  unless: Items the user has no permission ever to see. Context menus, which leave out actions that cannot run now (macOS context menus may keep Cut, Copy and Paste dimmed); main and menu-bar menus still dim them (Apple HIG).
 - **INT-92** `should` `research` Give password fields a Show button, drop the Confirm Password field, and never prefill a password value.
   values: <button type="button" aria-controls="pw">Show</button>; revert to type="password" on submit; autocomplete="new-password" or "current-password"; offer an alternative to puzzle CAPTCHAs
   why: Seeing the password catches typos better than typing it twice, and a prefilled value exposes a secret.

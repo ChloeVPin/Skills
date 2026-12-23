@@ -85,9 +85,9 @@ Every action gets an answer, every state has an exit and every flow has an end.
   check: Count inputs per step, and confirm the final step lists every answer with a Change link that returns to it.
   unless: Short or frequently repeated forms work better on one page.
 - **UXF-91** `should` `consensus` On relaunch, restore the task the user was in, with scroll position, drafts, filters and window arrangement.
-  values: store an item identifier per window; restore deliberate arrangement such as sidebar state, split positions and sort order; save irreplaceable state to the server because browsers evict local storage; media resumes from its saved position automatically, with no prompt asking whether to resume (Apple HIG Playing video, in its guidance for apps the TV app opens)
+  values: store an item identifier per window; restore deliberate arrangement such as sidebar state, split positions and sort order; save irreplaceable state to the server because browsers evict local storage; media resumes from its saved position, with no prompt asking whether to resume (Apple HIG Playing video, in its guidance for apps the TV app opens)
   why: People expect to continue where they stopped, and long-lived work depends on the workspace staying as arranged.
-  check: Quit mid-task and relaunch. The same item, scroll offset and panel layout return. A video stopped midway plays on from the same point without a prompt.
+  check: Quit mid-task and relaunch. The same item, scroll offset and panel layout return.
   unless: Do not restore transient state such as an open menu or tooltip.
 - **UXF-112** `should` `research` Respond within 0.1 s to feel instant, show activity after 1 s, and show progress with a cancel past 10 s.
   values: NN/g, after Miller 1968 and Card 1991: 0.1 s instant; 1 s unbroken flow of thought; 10 s limit of attention, then a percent-done indicator. The Doherty threshold of 400 ms is a 1982 IBM productivity target, not a perceptual limit.

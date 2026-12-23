@@ -10,7 +10,6 @@ Latin defaults and fixed sizes break in other scripts and under user text settin
   why: Settings tuned for Latin make joined and square scripts hard to read.
   check: For each Arabic, Hebrew and CJK locale, read the computed type settings: Arabic and Hebrew body at 16px minimum; Chinese 16-18px on reading pages, 14-16px in product UI, 13-14px in dense tools; body line-height 1.6-1.75; multi-line headings 1.2-1.35; no negative tracking on display text. Check last lines for one or two orphaned characters.
 - **TYP-68** `should` `std` Set lang and dir correctly and use text-align: start so each paragraph aligns to its own script.
-  values: Paragraphs of three or more lines align by their own language; one and two-line blocks follow the interface direction.
   why: Hyphenation and alignment both depend on the declared language and direction.
   check: html has lang; right-to-left content has dir='rtl' or dir='auto'; grep text-align: left and replace with start.
 - **TYP-69** `must` `std` On native platforms use system text styles and keep font scaling on.
