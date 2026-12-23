@@ -124,3 +124,12 @@ References added: PRF-20.
 - **PRF-94**: the same exception as MOT-133.
 
 References added: PRF-03, PRF-10, PRF-14, PRF-29, PRF-33, PRF-77, PRF-92.
+
+## Second round, third check, 23 December 2026
+
+- **PRF-08**: no source calls 100 to 300ms fast.
+- **PRF-09**: INT-51 says 300ms, and so do more voices. The values now name the limit of 1 second from Nielsen Norman Group.
+- **PRF-39**: a scale stretches the content, so the result does not look the same.
+- **PRF-50**: INP runs until the next frame is shown, so it measures more than input handling.
+
+References added: PRF-09, PRF-26.

@@ -98,3 +98,10 @@ References added: VIS-62.
 
 - **VIS-23**: the rate of 10 had no source.
 - **VIS-68**: MDN says up to 1ms or longer. The check lets asynchronous reads through and names the fourth call.
+
+## Second round, third check, 23 December 2026
+
+- **VIS-23**: the formula needs seconds, and requestAnimationFrame gives milliseconds. MDN's advice is not a specification, so the basis is `practice`.
+- **VIS-68**: these are best practices on MDN, and the specification allows the calls, so the basis is `practice`.
+
+References added: VIS-23.

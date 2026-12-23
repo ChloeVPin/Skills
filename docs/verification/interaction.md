@@ -193,3 +193,13 @@ References added: INT-18, INT-32.
 - **INT-128**: the old reason was too wide. A test showed what showPopover() leaves out.
 
 References added: INT-34, INT-36, INT-40, INT-41, INT-46, INT-51, INT-66, INT-116, INT-117, INT-118, INT-122, INT-126.
+
+## Second round, third check, 23 December 2026
+
+- **INT-13**: Apple limits buttons in a row on watchOS only, and as written a normal toolbar failed.
+- **INT-46**: "looks broken" had no source. The reason is now Vercel's: people get no explanation.
+- **INT-84**: a copied item does not return to its source, so the check covers a move only.
+- **INT-117**: in a test the value changed on scroll only while the field had focus.
+- **INT-126**: a native `select multiple` does not work this way. Only the single one does.
+
+References added: INT-46.

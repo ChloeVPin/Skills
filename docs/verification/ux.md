@@ -148,3 +148,17 @@ References added: UXF-22, UXF-24, UXF-29, UXF-30, UXF-39, UXF-48, UXF-88.
 - **UXF-112**: the copy of the 1982 paper that both checkers read does not give 400 ms as a limit. The limit after 10 s has the same exception as MOT-133.
 
 References added: UXF-11, UXF-15, UXF-18, UXF-40, UXF-41, UXF-47, UXF-92, UXF-111, UXF-112.
+
+## Second round, third check, 23 December 2026
+
+- **UXF-11**: "count" gave no pass or fail.
+- **UXF-13**: repeated the 3 to 5 phases that UXF-40 lost.
+- **UXF-26**: repeated the 1024px that UXF-27 lost.
+- **UXF-27**: the study compares phones with desktops and names no width.
+- **UXF-38**: Apple drops the alert only when people can undo the action. As written the rule dropped it for deleting an account too.
+- **UXF-40**: one practitioner gives 3 to 5 phases, and the same file says structure matters more than the number.
+- **UXF-63**: repeated the 20 users that PRO-137 lost.
+- **UXF-74**: Apple lets the bar minimise on scroll, as LAY-109 now says.
+- **UXF-115**: repeated the 20 users that PRO-137 lost.
+
+References added: UXF-115.

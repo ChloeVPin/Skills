@@ -131,3 +131,8 @@ References added: COL-68, COL-72.
 - **COL-69**: WCAG counts gridlines that are needed to read a value, so pale ones are not always enough.
 
 References added: COL-69.
+
+## Second round, third check, 23 December 2026
+
+- **COL-04**: no vetted source gives the 60% and 30%. The 10% is in the rule itself.
+- **COL-55**: #E0E0E0 lies outside the lightness range that stood beside it.

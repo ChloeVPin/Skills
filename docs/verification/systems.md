@@ -96,3 +96,7 @@ References added: SYS-23, SYS-78, SYS-105.
 - **SYS-123**: Figma has two more types, timing and easing.
 
 References added: SYS-42, SYS-84.
+
+## Second round, third check, 23 December 2026
+
+- **SYS-42**: semver allows breaking changes before 1.0.0, and the check failed them.

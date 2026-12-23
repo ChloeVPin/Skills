@@ -156,3 +156,10 @@ References added: MOT-47, MOT-50.
 - **MOT-133**: NN/g allows an indeterminate indicator when the amount of work is unknown.
 
 References added: MOT-77.
+
+## Second round, third check, 23 December 2026
+
+- **MOT-12**: no vetted source sets a duration by pixel size.
+- **MOT-25**: no vetted source gives 20px as a limit for a hover lift.
+- **MOT-30**: Base UI and Headless UI document a conditional render as the way to animate an exit, so the ban on one was too wide.
+- **MOT-41**: only the values for icon buttons and text buttons have a vetted source.

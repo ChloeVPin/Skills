@@ -130,3 +130,7 @@ References added: SUR-44.
 References added: SUR-17, SUR-47, SUR-74.
 
 References removed: SUR-13.
+
+## Second round, third check, 23 December 2026
+
+- **SUR-87**: Apple puts alerts and popovers in the glass layer too, and the check failed them.

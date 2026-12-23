@@ -140,3 +140,7 @@ References added: WRI-43.
 - **WRI-109**: GOV.UK asks for a lead-in line before bullets, not before steps.
 
 References added: WRI-41, WRI-72, WRI-73, WRI-95, WRI-106, WRI-107.
+
+## Second round, third check, 23 December 2026
+
+- **WRI-41**: Google advises against sending people to another language version on a guess, and the rule did not say so.

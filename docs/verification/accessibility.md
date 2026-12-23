@@ -183,3 +183,15 @@ References added: A11-01, A11-93, A11-101.
 - **A11-88**: Tab skips static text, so only swiping counts.
 
 References added: A11-05, A11-11, A11-14, A11-29, A11-46, A11-62, A11-67, A11-68, A11-70, A11-74, A11-88.
+
+## Second round, third check, 23 December 2026
+
+- **A11-11**: `[dir="rtl"]` also flipped an icon inside a left-to-right block. `:dir(rtl)` did not, in the same test.
+- **A11-26**: the APG marks Home and End as optional, as in A11-29.
+- **A11-29**: the APG accepts aria-activedescendant as well. Tab never moves into a menu, and Home and End are optional for tabs and toolbars.
+- **A11-44**: F73 asks whether design and context show the link. It does not name lists and cards.
+- **A11-70**: a 32px default does not enlarge text set in px, so it finds such text and does not replace a zoom test.
+- **A11-87**: the check failed good names such as "Copy link" on a button.
+- **A11-88**: the source speaks of a lot of interaction, not of multiplied effort.
+
+References added: A11-46.

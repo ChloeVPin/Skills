@@ -129,3 +129,19 @@ References added: PRO-45, PRO-53, PRO-81, PRO-126, PRO-138.
 - **PRO-137**: 85% is an average. Single groups of five found between 55% and 99%.
 
 References added: PRO-19, PRO-44, PRO-59, PRO-72, PRO-102, PRO-108, PRO-132, PRO-137.
+
+## Second round, third check, 23 December 2026
+
+- **PRO-22**: the limit of one label per three sections came from one unverified file. It let empty labels pass and failed true dates.
+- **PRO-33**: neither thumbnail width had a source.
+- **PRO-72**: computed values ignore a scale and round a border, so "exact" was too strong. The rule's own values say how to measure a screenshot, so "never" was too.
+- **PRO-89**: Google says "usually" and does not call such reverts risky.
+- **PRO-102**: no cited page says what users trust.
+- **PRO-108**: Lighthouse says that scores vary, not that one run is noise.
+- **PRO-130**: the source does not ask for market impact to be judged apart.
+- **PRO-132**: WCAG-EM lets a small product skip the sampling step only. The exception switched off the whole audit.
+- **PRO-137**: Nielsen Norman Group now recommends 40 participants for most quantitative studies.
+
+References added: PRO-137.
+
+References removed: PRO-14.

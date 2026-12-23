@@ -142,3 +142,14 @@ References added: LAY-22.
 - **LAY-112**: the numbers are for tvOS. Android TV asks for others.
 
 References added: LAY-12, LAY-17, LAY-46, LAY-55, LAY-69, LAY-72, LAY-77.
+
+## Second round, third check, 23 December 2026
+
+- **LAY-19**: the check failed a horizontal scroller and a picture that bleeds off its outer edge.
+- **LAY-33**: a ban on repeats in adjacent sections and two alternating splits in a row could not both hold. The splits are now the exception.
+- **LAY-67**: repeated the selector that A11-11 lost.
+- **LAY-72**: the check flagged auto margins, which align an item and add no fixed space.
+- **LAY-76**: the source is a web.dev article, not a standard, so the basis is `practice`. In a test with `span 4`, a card that lacks a part moved the rest up.
+- **LAY-109**: Apple lets the bar minimise on scroll and lets people customise it. The rule did not say that it is Apple's.
+
+References added: LAY-77.

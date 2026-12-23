@@ -141,3 +141,10 @@ References added: TYP-13, TYP-15, TYP-16, TYP-63, TYP-96.
 - **TYP-103**: the source says a CJK font may have over 10,000 characters.
 
 References added: TYP-22, TYP-47, TYP-48, TYP-49, TYP-62, TYP-75, TYP-80, TYP-87, TYP-88.
+
+## Second round, third check, 23 December 2026
+
+- **TYP-87**: a quotation may open right before a digit, and the check flagged that mark too.
+- **TYP-88**: G183 is the page that accepts 3:1 contrast in place of an underline. A full stop was missing.
+
+References added: TYP-88.
