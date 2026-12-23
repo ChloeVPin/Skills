@@ -92,3 +92,9 @@ The level and basis did not change unless listed above.
 | UXF-116 | 3-5 evaluators, 1-2 hours each, independent | NN/g Heuristic Evaluations: "Ideally, three to five people should independently evaluate the same interface."; "We recommend reserving about 1–2 hours."; corroborated by Nielsen 1994: "My recommendation is normally to use three to five evaluators" |
 | UXF-120 | Jakob's law wording | NN/g End of Web Design: "Users spend most of their time on other sites. This means that users prefer your site to work the same way as all the other sites they already know." (note: https://www.nngroup.com/articles/jakobs-law/ 404s; the wording lives on end-of-web-design and related pages) |
 | UXF-122 | user needs as "I need/want/expect to … so that …" | GOV.UK Service Manual: "User needs are usually written in the format: I need/want/expect to… [what does the user want to do?] So that… [why does the user want to do this?]" |
+
+## Fact check, 22 December 2026
+
+- **UXF-35, UXF-104**: the Apple pages behind the detail are now cited.
+
+Added: UXF-125, UXF-133, UXF-140, UXF-144, UXF-145, UXF-147, UXF-148.

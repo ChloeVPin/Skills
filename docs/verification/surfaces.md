@@ -77,3 +77,11 @@ The level and basis did not change unless listed above.
 ### Notes
 
 - SUR-74's 80% and 10% figures come from Apple's section on macOS document icons, not its general icon guidance.
+
+## Fact check, 22 December 2026
+
+- **SUR-02**: the check failed the transparent border SUR-18 asks for.
+- **SUR-57**: religious and food symbols removed, since no source names them. Microsoft's Art page now backs the hand-gesture advice.
+- **SUR-89**: Microsoft also puts in-app Acrylic on supporting panes.
+
+Added: SUR-100, SUR-102, SUR-111.

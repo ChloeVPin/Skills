@@ -57,3 +57,10 @@ The level and basis did not change unless listed above.
 ### Notes
 
 - The three.js manual is library documentation, so it is `std` only for rules about three.js itself.
+
+## Fact check, 22 December 2026
+
+- **VIS-64**: the page behind the LCP claim is now cited.
+- **VIS-67**: relight-windblown-portraits removed, because its cap is larger than its photograph.
+
+Added: VIS-78, VIS-82, VIS-83.

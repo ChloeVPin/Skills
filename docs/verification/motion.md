@@ -94,3 +94,10 @@ The level and basis did not change unless listed above.
 
 - m3.material.io was read first hand through the content files its own pages load: easing, durations and the motion physics system. This closes the first pass's gap on web guidance.
 - MOT-08's 0.2 Hz sentence sits in Apple's visionOS section; the rule applies it to loaders everywhere.
+
+## Fact check, 22 December 2026
+
+- **MOT-53**: dismissal at 200px or 40% of travel had no primary source. It is now 500 px/s or half the travel, as in Material's BottomSheetBehavior.
+- **MOT-69**: reading the position once per frame is allowed where no timeline exists.
+- **MOT-81**: only reveal-ink-on-hover follows the pointer 1:1 under reduced motion.
+- **MOT-84**: cross-document view transitions became Baseline on 8 December 2026.

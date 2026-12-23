@@ -91,3 +91,9 @@ The level and basis did not change unless listed above.
 | TYP-101 | condensed text 11.2% slower at a glance; single uppercase words read faster | NN/g Glanceable Reading: "Lowercase lettering required 26% more time for accurate reading than uppercase, and condensed text required 11.2% more time than regular." Caveat the rule already keeps: single words only, "don't necessarily apply to scanning or reading longer text" |
 | TYP-106 | enlarge important content first; keep primary elements toward the top | Apple HIG Typography: "Prioritize important content when responding to text-size changes."; "keep primary elements toward the top of a view even when the font size is very large" |
 | TYP-107 | avoid Ultralight/Thin/Light for interface text; prefer Regular/Medium/Semibold/Bold | Apple HIG Typography: "avoid Ultralight, Thin, and Light font weights, which can be difficult to see, especially when text is small." |
+
+## Fact check, 22 December 2026
+
+- **TYP-41**: the check now shows the characters themselves, not placeholders.
+
+Added: TYP-111.

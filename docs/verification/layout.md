@@ -83,3 +83,9 @@ The level and basis did not change unless listed above.
 | LAY-22 | right-align columns of numbers | GOV.UK Table: "When comparing columns of numbers, align the numbers to the right in table cells." |
 | LAY-96 | Android navigation bar 3 to 5 destinations; iOS avoids a More tab | Android "Layouts and navigation patterns" (the cited reference): "The navigation bar can hold three to five navigation destinations across the same hierarchy level."; Apple HIG Tab bars: the trailing tab "becomes a More tab ... so limit scenarios in your app where this can happen"; "aim for a default list of five or fewer" (customisable tab bars) |
 | LAY-104 | window size classes at 600 / 840 / 1200 / 1600dp | Android "Use window size classes" breakpoint table (fetched); the cited URL is live, and the older .../window-size-classes path redirects to it |
+
+## Fact check, 22 December 2026
+
+- **LAY-34**: the search-field advice is on Apple's Search fields page, now cited.
+
+Added: LAY-115, LAY-116, LAY-121, LAY-124, LAY-125.

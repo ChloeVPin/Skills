@@ -15,7 +15,7 @@ Repos by one person, and packs derived from another pack, count as one voice. So
 | Raphael Salaja | [raphaelsalaja/skill](https://github.com/raphaelsalaja/skill) | MIT | 424 | Employer history is self-reported on his own site; not cross-checked against employer pages. House rules are opinionated 'house defaults', t |
 | Paul Bakaus | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | 348 | Platform (iOS/Android) reference files are second-hand restatements of HIG/Material via another skill; treat those two files as tier C. SKIL |
 | Jakub Krehel | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | MIT | 311 | No past employers listed; record rests on published writing and one current role. Accessibility skill cites WCAG 2.2. |
-| Meng To | [MengTo/Skills](https://github.com/MengTo/Skills) | MIT | 309 | 274 skills (115 web-design), each a recipe for one visual effect from his own demos; high volume suggests agent-assisted authoring. No evals |
+| Meng To | [MengTo/Skills](https://github.com/MengTo/Skills) | MIT | 310 | 274 skills (115 web-design), each a recipe for one visual effect from his own demos; high volume suggests agent-assisted authoring. No evals |
 | Karl Koch (kemiljk) | [kemiljk/skills](https://github.com/kemiljk/skills) | MIT | 286 | Mostly distilled from his own writing and attributed where borrowed. Ships evals for two skills only; the Apple-native and motion skills are |
 | Emil Kowalski | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | 215 | The apple-design skill is a restatement of Apple's talks, not his own practice; treat that one as secondary. Repo doubles as a funnel for hi |
 | Benji Taylor | [benjitaylor/skills](https://github.com/benjitaylor/skills) | No licence file | 124 | Single narrow skill (faux product UI for marketing stills/demos); rules apply to staged product visuals, not general UI. |
@@ -53,7 +53,7 @@ Repos by one person, and packs derived from another pack, count as one voice. So
 | Hassan El Mghari (nutlope) / Together AI | [nutlope/hallmark](https://github.com/nutlope/hallmark) | MIT | 219 | Maker is an AI infrastructure company, not a design organisation; the record is in shipping AI apps, not interface craft. Sole commit author |
 | Justin Wetch | [justinwetch/HIGAgentSkills](https://github.com/justinwetch/HIGAgentSkills) | MIT | 168 | A clearly attributed distillation with a dated source snapshot and tests, but it is unofficial; quote Apple's own page for any rule that mat |
 | Damola (Oyindamola) Akinleye | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | MIT | 97 | Employer is self-reported on the profile and was not confirmed elsewhere. Principles are sensible but mostly qualitative; no evals or cited  |
-| Mickael 'Micka' (micka.design) | [mickadesign/fluid-functionalism](https://github.com/mickadesign/fluid-functionalism) | MIT | 96 | Skill is generated from shipped component code with exact values, plus evals and tests. Career claims come from his own site only; surname n |
+| Mickael 'Micka' (micka.design) | [mickadesign/fluid-functionalism](https://github.com/mickadesign/fluid-functionalism) | MIT | 102 | Skill is generated from shipped component code with exact values, plus evals and tests. Career claims come from his own site only; surname n |
 | Julian Oczkowski | [julianoczkowski/designer-skills](https://github.com/julianoczkowski/designer-skills) | Apache-2.0 | 76 | Career claims are self-reported. Content is a design-process workflow (brief, IA, tokens, review) rather than specific interface rules, and  |
 | Modeinspect (Peter Bokor, Founding Design Engineer) | [modeinspect/design-engineer-skills](https://github.com/modeinspect/design-engineer-skills) | MIT | 54 | Content marketing for a product, though the skills are specific, original workflow guidance (repo orientation, visual QA, component impact)  |
 | Noé Chagué | [noemuch/skills](https://github.com/noemuch/skills) | MIT | 41 | Modest public record; GitHub company field and site disagree on current employer (probably just stale). One skill, about making a design sys |
@@ -112,28 +112,28 @@ Repos by one person, and packs derived from another pack, count as one voice. So
 
 Most-cited reference sites behind `std` and `research` rules:
 
-- w3.org: 328 references
-- developer.mozilla.org: 181 references
-- developer.apple.com: 176 references
+- w3.org: 356 references
+- developer.apple.com: 260 references
+- developer.mozilla.org: 188 references
 - nngroup.com: 138 references
-- web.dev: 95 references
+- web.dev: 101 references
 - design-system.service.gov.uk: 49 references
+- github.com: 35 references
 - guidance.publishing.service.gov.uk: 27 references
-- developer.android.com: 19 references
-- github.com: 18 references
-- developer.chrome.com: 17 references
+- developer.android.com: 22 references
+- developer.chrome.com: 18 references
 - lawsofux.com: 16 references
 - designsystem.digital.gov: 15 references
 - practicaltypography.com: 15 references
 - google.github.io: 15 references
+- learn.microsoft.com: 12 references
 - baymard.com: 9 references
+- developers.google.com: 9 references
 - ftc.gov: 8 references
 - designtokens.org: 8 references
-- developers.google.com: 7 references
+- html.spec.whatwg.org: 7 references
+- raw.githubusercontent.com: 7 references
 - gov.uk: 7 references
 - carbondesignsystem.com: 7 references
 - help.figma.com: 7 references
 - threejs.org: 7 references
-- platform.claude.com: 7 references
-- learn.microsoft.com: 6 references
-- raw.githubusercontent.com: 6 references

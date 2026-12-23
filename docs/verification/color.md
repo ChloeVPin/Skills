@@ -91,3 +91,7 @@ The level and basis did not change unless listed above.
 ### Notes
 
 - COL-27's Lc 58 is a magnitude. The official APCA code gives -58.41 for white on #f97316, where the sign marks light text on a dark ground.
+
+## Fact check, 22 December 2026
+
+- **COL-87**: the exception for markup is on Apple's Apple Pencil and Scribble page, now cited.

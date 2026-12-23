@@ -89,3 +89,11 @@ The level and basis did not change unless listed above.
 | WRI-51 | headings name the thing; no generic or question headings | GOV.UK clear-structure guidance (fetched) |
 | WRI-52 | objective wording 27% more usable (1997) | NN/g How Users Read on the Web: "usability was improved by a good deal in the objective language version (27% better)." |
 | WRI-108/110/113 | no full stop on labels; must/need/can; contractions | Microsoft style guide + GOV.UK clear-language and A-to-Z (fetched) |
+
+## Fact check, 22 December 2026
+
+- **WRI-30**: the check uses the ellipsis character.
+- **WRI-47**: RFC 2606 also reserves example.net and .example.
+- **WRI-108**: Apple's Sliders and Boxes pages are now cited.
+
+Added: WRI-117, WRI-121, WRI-122.

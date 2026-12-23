@@ -65,3 +65,7 @@ Status of the token format, as verified: Design Tokens Specification 2025.10 is 
 ### Notes
 
 - SYS-73 and SYS-111 to SYS-114 keep `std` although the Design Tokens Format Module is a community group report, not a W3C Standard. Its text matches the rules.
+
+## Fact check, 22 December 2026
+
+- **SYS-10, SYS-12, SYS-73, SYS-110 to SYS-114**: the references pointed at a preview draft that says not to use it. They now point at the final report of 28 October 2025.

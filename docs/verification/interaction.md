@@ -76,7 +76,7 @@ WCAG 3.3.7, 3.3.8, 2.5.4 and 3.3.4 were not added here because the accessibility
 
 - **INT-10**: an option list may mark its choice with a checkmark alone (Apple HIG, Lists and tables).
 - **INT-16**: Apple's 12 and 24 point figures are padding around a hit region, not gaps, and pointer bar buttons may meet edge to edge (Apple HIG, Pointing devices).
-- **INT-23**: right-click keeps opening a context menu; a custom one belongs only on elements with their own actions (Apple HIG, Context menus).
+- **INT-23**: right-click keeps opening a context menu. This pass also limited custom menus to elements with their own actions; the fact check found no source for that and removed it.
 - **INT-72**: an Apple custom keyboard may play the system key click (Apple HIG, Virtual keyboards).
 - **INT-108**: Safari supports `closedby` only from 27.3, which was in beta on 8 December 2026. Check again when it ships.
 
@@ -110,3 +110,16 @@ The level and basis did not change unless listed above.
 ### Notes
 
 - INT-98 keeps `must`. The Idempotency-Key draft it cites has expired, so it now also cites RFC 9110.
+
+## Fact check, 22 December 2026
+
+- **INT-03, INT-11**: credits to Meng To corrected.
+- **INT-10, INT-16, INT-72**: the Apple pages behind the detail are now cited.
+- **INT-23**: the limit on where a custom context menu may appear had no source and was removed.
+- **INT-28**: chart scrubbing is `pan-y pinch-zoom`, so a pinch that starts on the chart still zooms.
+- **INT-30**: same correction as MOT-53.
+- **INT-101**: the source also listens on the document when nothing has focus.
+- **INT-108**: `closedby` became Baseline on 14 December 2026.
+- **INT-114**: Apple keeps shortcuts out of context menus, with no exception.
+
+Added: INT-130, INT-132, INT-133, INT-134, INT-138, INT-145, INT-151, INT-154, INT-155, INT-157, INT-161.

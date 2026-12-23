@@ -101,3 +101,10 @@ The level and basis did not change unless listed above.
 | A11-61 | 2.2.2 (A): automatic, >5 seconds, parallel with other content; essential-motion exemption | WCAG 2.2 |
 | A11-63/64 | role=status implicit aria-live=polite, aria-atomic=true; role=alert assertive/atomic; alerts do not move focus; screen readers do not announce pre-load alerts | WAI-ARIA 1.2 https://www.w3.org/TR/wai-aria-1.2/ + APG Alert pattern |
 | A11-01/02/03 | native-element position consistent with APG; note: the APG's explicit "strongly encouraged to use a native host language" sentence exists for links, not buttons; the rule cites WCAG 4.1.2/2.1.1 here, not the APG | APG button/link patterns |
+
+## Fact check, 22 December 2026
+
+- **A11-31**: Hallmark's four themes drop the outline on their text fields only.
+- **A11-85**: the exception for controls that fade is Apple's (Going full screen), and essential controls stay visible.
+
+Added: A11-112, A11-113, A11-115, A11-118.
