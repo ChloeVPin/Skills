@@ -56,7 +56,7 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
 - **INT-84** `should` `std` After a drop, keep the moved content selected, offer Undo, and default to move within a container and copy across containers.
   values: Move inside one list or document, copy between them; a held modifier at drop time switches move to copy (Option on macOS); show a placeholder and progress for slow transfers; Apple HIG: a drag between apps always copies
   why: People need to see where the item went and to reverse a drop made by mistake.
-  check: Drop an item, then press Cmd/Ctrl+Z; it returns to its source.
+  check: Move an item by dropping it, then press Cmd/Ctrl+Z; it returns to its source.
   unless: People expect the other result, and it is the one least likely to frustrate them or lose data.
 - **INT-85** `should` `practice` Drag a sheet that has a scrolling body from its handle, or from the body only when scrolled to the top.
   values: Start body drag only when scrollTop === 0 and the movement is downward; otherwise let the content scroll

@@ -33,7 +33,7 @@ A layout succeeds when the eye lands on the main thing first and can find the re
   check: Render grids with n, n+1 and 1 items; check the last row and compare column heights in splits.
   unless: Space that isolates the focal element is intended; leave it empty and add no filler. When a section looks empty, enlarge its main element or cut the section.
 - **LAY-33** `should` `consensus` Shape each section from its content instead of repeating one label, heading and three-card block.
-  values: No layout family in adjacent sections; at most two alternating image and text splits in a row
+  values: No layout family in adjacent sections, except image and text splits that alternate sides, at most two in a row
   why: The same silhouette for unrelated content is a common sign of a generated page.
   check: Outline each section as a list of element types; identical outlines for three or more sections in a row fail.
   unless: Sections that hold true peers, such as a list of plans.
@@ -58,3 +58,4 @@ A layout succeeds when the eye lands on the main thing first and can find the re
   values: Empty section: keep the tab and explain why there is no content; only a modal view may cover the bar
   why: A bar that disappears can make people lose track of which area they are in.
   check: Visit every section, including empty ones, and confirm the bar and all of its items stay in place.
+  unless: Minimising while people scroll down, which Apple allows on iOS, and customisation the user chooses. The rule comes from native tab bars.

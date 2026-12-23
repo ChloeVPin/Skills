@@ -2,7 +2,7 @@
 Methods a human team runs; an agent can plan them and prepare materials but cannot supply the results.
 
 - **UXF-63** `consider` `research` Run usability tests with about 5 participants per user group on 5 to 8 goal-worded tasks that name no on-screen label.
-  values: start from 3 to 5 research questions; each task has a realistic scenario, a success criterion and an expected time; NN/g: 5 users find about 85% of problems in a model where one user finds 31%; with several distinct groups, 3 to 4 per group; treat success, time and errors as observations, since benchmarks such as SUS (average 68) need about 20 users; pilot one session first
+  values: start from 3 to 5 research questions; each task has a realistic scenario, a success criterion and an expected time; NN/g: 5 users find about 85% of problems in a model where one user finds 31%; with several distinct groups, 3 to 4 per group; treat success, time and errors as observations, since benchmarks such as SUS (average 68) need a quantitative study (PRO-137); pilot one session first
   why: Small samples reveal most serious problems, and tasks that quote the interface give the answer away.
   check: Search the task script for any string that appears as a button or link label in the product.
   unless: Needs real users, so an agent cannot run it alone. Propose it to the team and do not invent results.
@@ -51,8 +51,8 @@ Methods a human team runs; an agent can plan them and prepare materials but cann
   check: Recompute one respondent by hand; the report gives the mean, n and an interval.
   unless: Needs real users, so an agent cannot run it alone. Propose it to the team and do not invent results.
 - **UXF-115** `consider` `research` Use five-user tests to find problems, and never report percentages or benchmarks from them.
-  values: Model: found = N(1 - (1 - L)^n) with L = 31% on average, so 5 users find about 85% and 15 find nearly all. Three rounds of 5 beat one round of 15. Quantitative studies: at least 20 users; eyetracking heatmaps: 39.
-  why: Five users expose most problems in Nielsen's model, but statistics need about 20 participants or more.
+  values: Model: found = N(1 - (1 - L)^n) with L = 31% on average, so 5 users find about 85% and 15 find nearly all. Three rounds of 5 beat one round of 15. NN/g recommends 40 participants for most quantitative studies; eyetracking heatmaps: 39.
+  why: Five users expose most problems in Nielsen's model, but statistics need far more participants.
   check: Reports from small tests list problems and who met them, with no 'x% of users'.
   unless: Needs real users, so an agent cannot run it alone. Propose it to the team and do not invent results.
 - **UXF-122** `consider` `research` Write each user need as 'I need to ... so that ...', from research, describing the problem and no solution.

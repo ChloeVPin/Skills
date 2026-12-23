@@ -30,6 +30,7 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   values: Backgrounds and media may bleed; text and controls stay inside the margins. .full-bleed { grid-column: 1 / -1 }; a cropped element is cut by at least 24px, never a sliver
   why: Crossing an edge by a few pixels, or bleeding to one side only, reads as overflow.
   check: Look for elements whose box crosses the wrapper edge by under 24px or on one side only.
+  unless: A horizontal scroller (LAY-46), and the picture in a split, which may bleed off its outer edge.
 - **LAY-20** `should` `research` Cap running text at 75 characters per line.
   values: max-width: 50ch on text blocks
   why: Prose needs a short measure to be readable.
@@ -68,8 +69,8 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   values: wrapper { position: fixed; inset: 0; display: grid; place-items: center }; round computed sizes: round(down, calc(...), 1px)
   why: A half-pixel position blurs text and hairlines on any element with an odd width or height.
   check: getBoundingClientRect() on dialogs and popovers returns integer x, y, width and height.
-- **LAY-76** `should` `std` Align matching parts across side-by-side cards so titles, prices, lists and buttons share a line.
-  values: grid-template-rows: subgrid with grid-row: span 4 on each card; a flex column with margin-top: auto on the action lines up the action only
+- **LAY-76** `should` `practice` Align matching parts across side-by-side cards so titles, prices, lists and buttons share a line.
+  values: grid-template-rows: subgrid with grid-row: span 4 on each card, and a fixed grid-row per part when a card can lack one; a flex column with margin-top: auto on the action lines up the action only
   why: Cards with different text lengths otherwise put the same element at a different height in each column.
   check: Read the top offset of each card's button and title across the row; they must match.
 - **LAY-77** `should` `research` Size each field to its expected value.

@@ -10,7 +10,7 @@ Automated tools catch a minority of problems, so every flow also needs a manual 
   why: In a UK government test on a page with 143 known barriers, the best scanner found about 40 percent and the worst 17 percent.
   check: CI fails on new violations; the manual review still runs before release.
 - **A11-70** `should` `consensus` Test key flows at 200% and 400% zoom, in forced colours, with reduced motion and with a larger default font.
-  values: DevTools rendering emulation covers forced-colors, prefers-reduced-motion and prefers-contrast. Set the browser default font size to 32px as the text-only zoom test.
+  values: DevTools rendering emulation covers forced-colors, prefers-reduced-motion and prefers-contrast. Set the browser default font size to 32px to find text sized in px, which does not grow.
   why: Each user setting exposes a different class of failure that default conditions hide.
   check: Keep a checklist per flow with one pass or fail entry per setting.
 - **A11-71** `should` `practice` Log each issue with its location, WCAG criterion, severity, user impact and a concrete fix.

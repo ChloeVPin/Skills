@@ -10,7 +10,7 @@
   unless: Single reversible motions keep one duration both ways: tab pill, accordion, icon swap, page slide.
 ```
 
-Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,400 of the 1,492 also give exact values, and an `unless` marks an exception.
+Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,399 of the 1,492 also give exact values, and an `unless` marks an exception.
 
 ## Level
 
@@ -24,10 +24,10 @@ Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,4
 
 | Basis | Rests on | Rules |
 | --- | --- | --- |
-| `std` | A specification or the platform owner's guideline | 398 |
+| `std` | A specification or the platform owner's guideline | 395 |
 | `research` | Published usability research or a recognised reference text | 142 |
 | `consensus` | Three or more independent vetted practitioners | 453 |
-| `practice` | One or two vetted practitioners, or platform advice that is not a standard | 429 |
+| `practice` | One or two vetted practitioners, or platform advice that is not a standard | 432 |
 | `opinion` | Taste, or unverified sources only | 70 |
 
 Only `std`, `research` and `consensus` rules can be `must`.
@@ -42,7 +42,7 @@ Only `std`, `research` and `consensus` rules can be `must`.
 6. **Settled.** Where two rules gave different values, the one with the stronger evidence was kept. Each choice is in [Disagreements](disagreements.md), marked "Settled" with its date.
 7. **Fact-checked.** On 22 December 2026 independent checkers opened the sources behind every fact changed in steps 5 and 6, and behind the best of the proposed new rules. 38 changed rules were corrected again, and their unproven parts were cut. 37 new rules were added, each passed by two checkers or more. A second check, done without seeing the first, then read the 223 rules with a changed fact once more: 29 lost words that were wrong or had no source, and 19 gained the reference that proves them. What both checks overturned is in the logs in [verification](verification/).
 8. **Checked by two.** On 23 December 2026 two checkers tested 191 `must` rules against their sources, and by running code where a rule could be run. The second wrote down a verdict on each rule before reading the first's. Only what both supported was changed: 158 rules were cut back, corrected or relabelled, 31 gained only a reference and 2 stayed as they were. Ten of them went from `must` to `should`. Findings made by one checker alone went to a third, who proved all but three of them. That changed 40 rule texts, 12 of them for the first time. The logs in [verification](verification/) give the reason for each change.
-9. **Second round.** On the same day two checkers did the same with 328 `should` rules marked `std`, `research` or `consensus`. 148 rules were cut back, corrected or relabelled, 29 changed only in their references and 151 stayed as they were. Six got another basis and none changed level. Three rules outside the list repeated a corrected claim and changed with them.
+9. **Second round.** On the same day two checkers did the same with 328 `should` rules marked `std`, `research` or `consensus`. Findings made by one checker alone went to a third, who proved 55 of 61. In all, 158 rules were cut back, corrected or relabelled, 20 changed only in their references and 150 stayed as they were. Nine got another basis and none changed level. Ten rules outside the list repeated or contradicted a corrected claim and changed with them.
 
 ## How an agent loads it
 

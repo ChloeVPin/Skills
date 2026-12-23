@@ -4,7 +4,7 @@ Working memory is small, so reduce what users must weigh, recall and format.
 - **UXF-11** `should` `research` Keep the options compared at one decision point few, highlight a recommended one, and group or disclose the rest.
   values: No fixed count. Hick's law gives a logarithmic rise in reaction time; a 2020 review (CHI) argues that it speaks against, not for, "less is better". Cowan 2001 puts working memory at about 4 chunks; that limits what users must remember, never what a menu may show.
   why: NN/g: the more choices, the longer a decision takes. Visible options are recognised and need no memorising.
-  check: Count sibling choices in each ungrouped radio set, card row, menu level and pricing table.
+  check: Look at each radio set, card row, menu level and pricing table: one that shows many options with none recommended, no groups and nothing disclosed fails.
   unless: Familiar ordered sets such as months, countries or an alphabetical list are scanned.
 - **UXF-12** `should` `research` Show common options first and place advanced ones behind a labelled disclosure that expands in place.
   values: <details><summary>Advanced</summary>...</details> NN/g: keep to 2 disclosure levels, put everything frequently needed on the first, and label the control so users know what is behind it. Apple HIG: no more than one disclosure button per view, as in the macOS Save sheet, placed next to what it reveals; disclosure triangles, each with a descriptive label such as 'Advanced Options', show and hide sections of a list or view.
@@ -12,7 +12,7 @@ Working memory is small, so reduce what users must weigh, recall and format.
   check: Confirm no primary action and no frequently used option sits inside a collapsed element, tab or modal.
   unless: Never hide primary actions, critical decisions or options that expert users reach for often.
 - **UXF-13** `should` `consensus` Split any flat list of ten or more items into labelled groups of three to five.
-  values: 10+ items: group; 3 to 5 items per group; describe a 12-step process as 3 to 5 named phases
+  values: 10+ items: group; 3 to 5 items per group; describe a 12-step process as named phases
   why: Named groups let users skip whole chunks, which a long flat list never allows.
   check: Count direct children of each nav, menu and settings list. 10 or more without group headings fails.
   unless: Lists users scan by a known order, such as alphabetical or chronological.

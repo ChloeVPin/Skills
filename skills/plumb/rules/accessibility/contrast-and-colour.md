@@ -30,7 +30,7 @@ Text and controls must stay legible for low vision, colour blindness and user co
   values: WCAG 1.4.1 (A), technique G183: 3:1 between link and surrounding text is sufficient. The current G183 text does not require the hover and focus cue; we keep it as a default. The link colour still needs 4.5:1 against the background under 1.4.3 (AA).
   why: Colour alone does not mark a link for users who cannot see the hue difference.
   check: Inspect a in running text: text-decoration-line is underline, or the link-to-text ratio is at least 3:1 and hover and focus add a non-colour cue.
-  unless: Links in navigation, lists and cards are identified by position.
+  unless: Links that page design and context make evident, such as navigation.
 - **A11-45** `should` `std` Test in forced-colours mode and keep system colours; never set forced-color-adjust: none on controls.
   values: @media (forced-colors: active) { … }; system colours such as Highlight, ButtonText, CanvasText. Colours are replaced with system colours, box-shadow and text-shadow are forced to none, and gradient backgrounds are removed, so state needs a border or outline. Example: [aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px }; .button { border: 2px solid currentColor }; .card { border: 1px solid CanvasText }; links underlined. Draw icons as inline SVG in currentColor. Consider hiding decorative canvas, WebGL and shader layers under forced-colors: active and prefers-reduced-transparency: reduce, leaving the static background in place (Meng To).
   why: Windows high-contrast users replace the palette, and custom overrides bring back the colours they removed.

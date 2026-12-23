@@ -21,7 +21,7 @@ The visible patterns that mark a page as machine-made, each with its fix.
   why: One container treatment on everything removes the difference between levels of importance.
   check: Count distinct box-shadow, border-radius and padding values on the page. One of each across all containers is the tell.
 - **PRO-22** `should` `consensus` Delete eyebrow labels and 01/02/03 markers unless they carry real metadata or a real sequence.
-  values: Tell: small uppercase letter-spaced text directly above h1 to h3 that restates the heading; numbered section labels on items with no order. Count check: small uppercase tracked labels above headings <= ceil(sectionCount / 3), hero included. Also remove version or beta badges in a hero and "01 / 4" counters on tiles.
+  values: Tell: small uppercase letter-spaced text directly above h1 to h3 that restates the heading; numbered section labels on items with no order. Also remove version or beta badges in a hero and "01 / 4" counters on tiles.
   why: Tracked capitals above every heading and numbers on unordered items add texture without information.
   check: grep -E "uppercase|text-transform: *uppercase" near headings; grep "0[1-9]" in labels. Confirm each is a date, category, status, step or timeline entry.
   unless: The label encodes metadata, or the numbers mark actual steps.
@@ -70,7 +70,7 @@ The visible patterns that mark a page as machine-made, each with its fix.
   why: Decoration standing in for content shows that nobody decided what the area is for.
   check: Each badge or pill encodes a state, count or category that changes with data. Each decorative layer has a stated job.
 - **PRO-33** `should` `consensus` Give each screen one focal point, then blur the render and confirm it still stands out.
-  values: Squint test: filter: blur(6px) on the page, or a 200px-wide thumbnail. Text-mask test: with words blurred, grouping and emphasis still read. Thumbnail: 480px wide for 3 seconds on desktop, 180px for a phone shot. The blurred page should reduce to two or three masses of clearly different size. Delete the hero picture mentally; if the screen says the same thing, the picture is too weak.
+  values: Squint test: filter: blur(6px) on the page, or a thumbnail. Text-mask test: with words blurred, grouping and emphasis still read. The blurred page should reduce to two or three masses of clearly different size. Delete the hero picture mentally; if the screen says the same thing, the picture is too weak.
   why: Flat hierarchy, where every block weighs the same, is a compositional tell.
   check: In the blurred render, the primary element and the section breaks remain visible and nothing else competes.
 - **PRO-34** `must` `consensus` Replace hard-coded colours, div click handlers and transition: all with tokens, native elements and named properties.
@@ -118,6 +118,6 @@ The visible patterns that mark a page as machine-made, each with its fix.
   unless: Pages of one product, which share a system (see PRO-09).
 - **PRO-102** `should` `std` On native platforms, flag reinvented navigation bars, custom back gestures, web-shaped buttons and hover-dependent actions as signs of a ported website.
   values: Test: would a fluent user of this OS trust the screen. Replace web navigation with the platform model, HTML-style controls with system controls, px type with Dynamic Type or sp. A Material-styled codebase on iPhone still honours safe areas, Reduce Motion and edge-swipe back. Custom UI must keep focus rings, keyboard navigation, selection, drag and drop and undo.
-  why: Users trust an app that behaves like their OS, and custom replacements drop system behaviour such as edge-swipe back and Dynamic Type.
+  why: Custom replacements drop system behaviour such as edge-swipe back and Dynamic Type.
   check: Each custom control names the system control it replaces and why.
   unless: Scope: Apple platforms per the HIG; apply the Android equivalents from Material guidance.

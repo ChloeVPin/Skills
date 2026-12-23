@@ -42,9 +42,9 @@ How to brief, correct and verify an agent that builds UI.
   values: Take the before shot ahead of the first edit, or from a git worktree of the base commit outside the repo. Never stash, switch or reset the user's checkout. Run both sides in the same mode, dev against dev or build against build. Mask volatile regions. A pure token swap must pixel-diff at 0%. Treat any unexplained difference as a defect. The user approves new baselines.
   why: Any difference in conditions shows up as a difference in the result and misleads the reader.
   check: Each pair records route, width, theme and state, and the values match.
-- **PRO-72** `should` `consensus` Measure sizes, gaps and colours from computed styles, never from screenshot pixels or by eye.
+- **PRO-72** `should` `consensus` Measure sizes, gaps and colours from computed styles rather than from screenshot pixels or by eye.
   values: getComputedStyle(el).rowGap. Record route, state, viewport width and device pixel ratio. When working only from an image, give sizes as ratios of body text and label them estimates. Read values only after motion settles: el.getAnimations({subtree:true}).filter(a => a.playState === "running" && Number.isFinite(a.effect.getComputedTiming().endTime)).length === 0; loops and scroll-driven animations never settle, so they are left out. Include ::before, ::after and ::placeholder. Divide screenshot measurements by the device scale, and sample colour from a flat patch of at least 4x4 pixels.
-  why: Screenshots vary with pixel ratio and scaling; computed styles are exact.
+  why: Screenshots vary with pixel ratio and scaling.
   check: Every size in a report is in CSS pixels with the property it came from.
 - **PRO-73** `should` `consensus` Replay motion at a tenth of normal speed and step through frames before accepting it.
   values: document.getAnimations().forEach(a => a.playbackRate = 0.1). Also reverse it mid-flight and repeat with reduced motion on. Look for content popping while its container moves, clipping, 1 to 2px jumps and centre-origin popups. Frames establish poses and clearances only; judge rhythm from real-time playback, and say review is pending when none was watched. Capture before, first, middle, last and settled frames in both normal and reduced-motion runs.

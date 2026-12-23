@@ -15,7 +15,7 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   why: Scaling from the centre makes an anchored popup appear to grow out of empty space instead of its trigger.
   check: Inspect computed transform-origin on each open popup; it must not be half the width and half the height (the computed value is in px). Force a flip to the opposite side and confirm the origin follows. Force the popup to flip at a viewport edge; origin and slide direction must flip with it.
 - **MOT-25** `should` `consensus` Move elements only far enough to show direction: 4-16px for UI, the element's own size for edge sheets.
-  values: Text swap 4px. Menus and tooltips 6-8px. Popovers and cards 8-16px. Section entrances 12-24px. Sheets, drawers and edge-attached toasts: translateY(100%) or translateX(100%), never a pixel guess. Treat any UI travel above about 40px as sluggish and pull it toward 8px. Hover lift above 20px looks flimsy.
+  values: Text swap 4px. Menus and tooltips 6-8px. Popovers and cards 8-16px. Section entrances 12-24px. Sheets, drawers and edge-attached toasts: translateY(100%) or translateX(100%), never a pixel guess. Treat any UI travel above about 40px as sluggish and pull it toward 8px.
   why: Long travel takes attention and time without adding information about where the element came from.
   check: Grep translate values in enter and exit states; flag pixel values above 24px and hardcoded pixel offsets on variable-height sheets.
 - **MOT-26** `should` `consensus` Send an element out along the path it came in on, with equal or smaller travel and a shorter duration.
@@ -36,7 +36,7 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   why: A sheet covers real distance, so it earns a longer duration, and the iOS-style curve keeps the first frames fast.
   check: Inspect the sheet's transition and closed transform.
 - **MOT-30** `should` `consensus` Give occasional surfaces both an entrance and an exit, and keep the element in the DOM until its exit finishes.
-  values: CSS: transition plus @starting-style and transition-behavior: allow-discrete. Firefox does not transition display (December 2026), so an element going to display: none disappears at once there. Libraries: a presence wrapper with an exit state on every child. After a fade-out also set visibility: hidden (GSAP: autoAlpha) so the element leaves the hit-test and accessibility tree. Keep library dialogs mounted, never behind a conditional. Cancel a pending close when the surface reopens.
+  values: CSS: transition plus @starting-style and transition-behavior: allow-discrete. Firefox does not transition display (December 2026), so an element going to display: none disappears at once there. Libraries: a presence wrapper with an exit state on every child. After a fade-out also set visibility: hidden (GSAP: autoAlpha) so the element leaves the hit-test and accessibility tree. Cancel a pending close when the surface reopens.
   why: A surface that pops in or vanishes mid-fade breaks the link between the user's action and the result.
   check: Grep conditional renders of overlays ({open && <Panel/>}) with no exit handling; record a close at 0.1x and confirm the fade completes.
   unless: High-frequency surfaces (MOT-02), list add and delete in dense tools, and reduced motion: remove instantly.

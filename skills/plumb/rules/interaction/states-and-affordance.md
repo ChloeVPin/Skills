@@ -55,7 +55,7 @@ Every control must show what it is, what state it is in, and that it heard the u
   check: Call document.elementFromPoint at the centre of each control and confirm it returns the control or its child.
   unless: A scrim that must catch outside clicks to dismiss an overlay.
 - **INT-13** `should` `consensus` Use at most one filled primary button per view, and style every secondary action in one quieter style.
-  values: At most one filled button (Apple allows one or two); secondaries outline or text; at most two buttons side by side
+  values: At most one filled button (Apple allows one or two); secondaries outline or text
   why: Several equal-weight buttons leave users unsure which one moves the task forward.
   check: Count filled buttons visible in each view at once; the count is never more than one.
   unless: Repeated per-item actions in a list or grid, which share one style.

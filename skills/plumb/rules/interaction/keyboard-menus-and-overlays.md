@@ -83,7 +83,7 @@ Floating surfaces and shortcuts must behave the same for keyboard, pointer and t
   values: Type-ahead matters most past 7 options; Home and End past 5; Shift+Arrow, Shift+Space and Ctrl+A are optional extras; aria-multiselectable="true" on multi-select; aria-selected for single, aria-checked for multi; no links or buttons inside options
   why: Long lists are slow to cross one arrow press at a time, and modifier-only selection is hard to discover.
   check: Focus the list and type the first letters of an option; focus jumps to it.
-  unless: A native select, which already does this.
+  unless: A native single select, which already does this.
 - **INT-127** `must` `std` Build every show-and-hide section on a button with aria-expanded that toggles on Enter and Space.
   values: <button aria-expanded="false" aria-controls="panel">; set true while the content shows; or the native details and summary elements
   why: A real button is focusable, announces its state and responds to both keys with no extra script.

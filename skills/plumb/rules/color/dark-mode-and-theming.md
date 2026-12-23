@@ -15,7 +15,7 @@ Dark is a second palette with its own tuning.
   check: Grep dark tokens for #000 as the page background.
   unless: OLED-first products that choose true black on purpose.
 - **COL-55** `should` `consensus` Set dark-theme text in off-white.
-  values: #E0E0E0 to #EDEDED; #ededed on #0a0a0a is 16.9:1; ink L 0.92-0.96
+  values: #E0E0E0 to #EDEDED; #ededed on #0a0a0a is 16.9:1
   why: Pure white on near-black glares.
   check: Grep dark tokens for color: #fff on body text.
 - **COL-56** `should` `consensus` Lower chroma and retune lightness for accent and status colours on dark, then remeasure.

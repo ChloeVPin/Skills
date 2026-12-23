@@ -53,7 +53,7 @@ Help people enter data once, in their own format, and never lose it.
   check: Edit a field and navigate away: a prompt appears. Open and leave without editing: no prompt. Reload a long form: the draft returns.
 - **INT-46** `should` `research` Accept input in any reasonable format, trim it, and normalise it yourself instead of blocking keystrokes.
   values: value.trim(); strip spaces, hyphens and brackets from numbers and codes; accept accents and apostrophes in names; keep an invalid entry visible, never clamp it silently; format displayed numbers with Intl.NumberFormat for the user locale; GOV.UK: accept month names in date fields, and accept a typed unit or currency symbol the form already shows
-  why: Formatting is the system job, and filtering characters while typing makes the field look broken.
+  why: Formatting is the system job, and blocking keystrokes confuses people because they get no explanation.
   check: Paste " 555 867-5309 " into a phone field and a name with an apostrophe into a name field; both are accepted.
   unless: Ambiguous dates: use a date picker, separate fields, or typed entry echoed back with the month named.
 - **INT-47** `should` `research` Mark required and optional fields both, in text or with an explained asterisk, and use one convention across the product.
@@ -102,7 +102,7 @@ Help people enter data once, in their own format, and never lose it.
   check: Click the search icon and the padding of each field; the caret appears in the input.
 - **INT-117** `should` `research` Collect whole numbers in a text input with inputmode="numeric", and avoid type="number" for anything that is not a quantity.
   values: <input type="text" inputmode="numeric">; decimals: inputmode="decimal"; when negatives are allowed omit inputmode, since some keypads lack a minus key; inputmode does not validate
-  why: Number inputs change value on scroll and give no clear feedback when someone types a non-digit.
+  why: Number inputs can change value on scroll and give no clear feedback when someone types a non-digit.
   check: Grep for type="number"; each match is a true quantity, never a card number, code, phone number or year.
   unless: Quantities adjusted in small steps, where the spinner helps.
 - **INT-118** `should` `research` Ask for a known date with three labelled text fields for day, month and year, and never auto-advance between them.

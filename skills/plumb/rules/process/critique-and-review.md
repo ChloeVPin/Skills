@@ -115,7 +115,7 @@ How to examine work, what a finding must contain, and how to reach a verdict.
   check: The count of criteria in the ledger equals the count in scope.
 - **PRO-108** `should` `std` In performance findings, keep field data, lab traces and source inference apart, and base lab conclusions on three or more runs.
   values: Report median and range with URL, state, viewport, CPU and network throttling, cache and auth state. Field: p75 over a rolling 28-day window; missing field data means unavailable. After a fix, re-run the same lab measure and state that field verification is pending. Lighthouse documents that the median of 5 runs is twice as stable as 1. Core Web Vitals are judged at the 75th percentile, split by mobile and desktop.
-  why: A single lab run is noise, and code-level suspicion is a hypothesis until a trace backs it.
+  why: Lab scores vary from run to run, and code-level suspicion is a hypothesis until a trace backs it.
   check: Each number is labelled field, lab or inferred, with its run count.
 - **PRO-109** `should` `practice` Fix audit findings in a loop: record the failing check, apply the fix, re-run the same check, stop if anything new fails.
   values: Record rule ID and selector per violation first. Confirm scope with the user before more than about 10 mechanical fixes or any edit outside the target. Fix with native HTML first; add ARIA only when HTML cannot express the pattern. Anthropic's skill guidance names the same loop: run the validator, fix, repeat, and proceed only when it passes.
@@ -126,7 +126,7 @@ How to examine work, what a finding must contain, and how to reach a verdict.
   why: Each evaluator misses problems the others catch, and seeing earlier findings biases later ones.
   check: The report names each evaluator or context and shows per-evaluator findings before the merged list.
 - **PRO-130** `should` `research` Average severity ratings from at least three evaluators before a rating decides what ships.
-  values: Rate on frequency, impact and persistence. Rate after the merged list exists, so each rater sees every problem. Assess market impact separately.
+  values: Rate on frequency, impact and persistence. Rate after the merged list exists, so each rater sees every problem. Assess market impact too.
   why: One evaluator's severity rating is too unreliable to act on; the mean of three is adequate for many practical purposes.
   check: Each blocking severity shows three or more independent ratings and their mean.
   unless: The finding is on the fixed P1 list in PRO-47.
@@ -138,7 +138,7 @@ How to examine work, what a finding must contain, and how to reach a verdict.
   values: Scope: pages in and out, conformance level (AA is the usual target), baseline of browsers and assistive technology. Sample: structured set plus a random set of 10% of its size (80 gives 8 more). Include every step of each complete process; one failing step fails the process.
   why: A fixed method makes the audit repeatable and shows readers what the sample did and did not cover.
   check: The report states scope, level, baseline, the sample list and how the random pages were picked.
-  unless: The product is small enough to evaluate every page.
+  unless: The product is small enough to evaluate every page: then skip only the sampling step.
 - **PRO-133** `should` `research` Label every review comment that is optional so the author can tell it from a required change.
   values: Google's labels: Nit (minor), Optional or Consider (a suggestion), FYI (nothing expected in this change). Microsoft uses the same Nit prefix. Facts and data outrank preference; the project style guide settles style.
   why: Unlabelled comments all read as mandatory, which stalls a change over matters of preference.

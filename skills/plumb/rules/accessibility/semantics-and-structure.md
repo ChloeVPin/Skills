@@ -48,7 +48,7 @@ Correct elements, order and document metadata give assistive technology the same
   check: grep for margin-left, padding-right, left:, right:, text-align: left in components that hold text.
   unless: The value is purely for centring or for a physical effect such as a shadow.
 - **A11-11** `should` `std` Mirror directional icons in RTL through one mechanism, and leave logos, checkmarks, clocks and media controls unflipped.
-  values: [dir="rtl"] .icon-directional { scale: -1 1 }
+  values: .icon-directional:dir(rtl) { scale: -1 1 }
   why: Arrows and chevrons carry direction, while brand marks and playback symbols mean the same in every script.
   check: Switch dir to rtl: back and next arrows point the other way, play and check icons do not, and no icon flips twice.
 - **A11-12** `must` `std` Give every view a unique document title, most specific part first, and update it on client-side navigation.

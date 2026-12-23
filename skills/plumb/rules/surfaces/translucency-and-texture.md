@@ -39,7 +39,7 @@ Blur, glass and texture need a functional reason.
 - **SUR-87** `should` `std` In native Apple apps, keep Liquid Glass on the control and navigation layer and out of the content layer.
   values: Glass: tab bars, toolbars, sidebars, a few key custom controls. Content layer: standard materials (ultra-thin, thin, regular, thick)
   why: Glass marks what floats above content, so glass inside the content blurs that hierarchy.
-  check: List the views that use a Liquid Glass effect; each one is navigation or a control.
+  check: List the views that use a Liquid Glass effect; each one is navigation, a control, or a system alert or popover.
   unless: Sliders and toggles, which take a glass look while pressed, and tvOS image views and buttons in focus.
 - **SUR-88** `should` `std` Use the more opaque material wherever a translucent surface holds much text or fine detail.
   values: Regular glass for alerts, sidebars and popovers; clear glass only over photos and video, with a 35% dark dimming layer when the content behind is bright

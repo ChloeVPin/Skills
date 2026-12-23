@@ -2,7 +2,7 @@
 Everything a pointer can do must be reachable, visible and predictable from the keyboard.
 
 - **A11-26** `must` `std` Give every pointer interaction a keyboard path that follows the standard keys for its pattern, with no focus traps.
-  values: WCAG 2.1.1 (A), 2.1.2 (A). Tab moves between widgets; arrows move inside composite widgets; Enter and Space activate buttons; Enter follows links; Escape closes the most recently opened overlay; Home and End jump in tabs and lists.
+  values: WCAG 2.1.1 (A), 2.1.2 (A). Tab moves between widgets; arrows move inside composite widgets; Enter and Space activate buttons; Enter follows links; Escape closes the most recently opened overlay; Home and End, optional in the APG, jump in tabs and lists.
   why: Keyboard, switch and voice users depend on the same key conventions across every site.
   check: Unplug the mouse and complete each core flow; note any control you cannot reach, operate or leave.
   unless: Freehand drawing and other functions that depend on the path of the movement need no keyboard path, but they still must not trap focus.
@@ -14,10 +14,10 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   values: WCAG 2.4.3 (A). tabindex="0" joins the tab order; tabindex="-1" takes focus from script or a click, not from Tab.
   why: Positive tabindex pulls elements out of document order and breaks the focus sequence for the whole page.
   check: grep -iE "tabindex=[\"'{]?[1-9]" returns nothing.
-- **A11-29** `should` `std` Make each composite widget one Tab stop and move within it with arrow keys through roving tabindex.
-  values: Active item tabindex="0", the others -1. Combobox: focus stays in the input and aria-activedescendant points at the active option. Tabs: role tablist / tab / tabpanel, with panels kept in the DOM. Home and End jump to the first and last item, lists support typeahead, and handled arrow keys call preventDefault. Re-entering lands on the selected or last-focused item, or on the first item in menubars and toolbars.
+- **A11-29** `should` `std` Make each composite widget one Tab stop and move within it with arrow keys through roving tabindex or aria-activedescendant.
+  values: Active item tabindex="0", the others -1. Combobox: focus stays in the input and aria-activedescendant points at the active option. Tabs: role tablist / tab / tabpanel, with panels kept in the DOM. Home and End jump to the first and last item (optional in the APG for tabs and toolbars), lists support typeahead, and handled arrow keys call preventDefault. Re-entering lands on the selected or last-focused item, or on the first item in menubars and toolbars.
   why: A toolbar or tab list with a Tab stop per item makes keyboard users press Tab once per item.
-  check: Tab into a tab list, menu or toolbar: one Tab enters, arrows move, the next Tab leaves.
+  check: Tab into a tab list or toolbar: one Tab enters, arrows move, the next Tab leaves. Open a menu from its button: arrows move, Tab leaves.
 - **A11-30** `must` `std` Style keyboard focus with :focus-visible, and never remove an outline without an equally visible replacement.
   values: WCAG 2.4.7 (AA). :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px }
   why: Without a visible indicator keyboard users cannot tell where they are on the page.
@@ -71,7 +71,7 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   check: Trigger each async update while typing in a field: document.activeElement stays put.
 - **A11-88** `should` `std` Merge a control's label, value and hint into one focus stop; add a separate stop only for an interactive part.
   values: Text field with label and hint: 1 stop, plus 1 for an interactive trailing icon. Checkbox with label: 1. List row with icon, title and subtitle: 1, plus trailing action. iOS: .accessibilityElement(children: .combine) with hidden controls restored as named custom actions. Compose: mergeDescendants = true.
-  why: Each extra swipe through static parts multiplies the effort of every screen reader visit.
+  why: When every static part is its own stop, people have to interact a lot to move across the screen.
   check: Swipe or Tab through each compound component and count stops against its interactive parts.
 - **A11-104** `must` `std` Let users turn off or remap any shortcut that uses a single letter, number or symbol key.
   values: WCAG 2.1.4 (A). One of: a setting to turn the shortcut off, a setting to remap it to include Ctrl or Alt, or a shortcut active only while its component has focus.

@@ -9,7 +9,7 @@ Every action gets an answer, every state has an exit and every flow has an end.
   why: A failed request that looks like 'no data' tells users something false.
   check: Force each condition (empty array, pending promise, 500, 403, one of two requests failing) and confirm five visibly different renders.
 - **UXF-38** `should` `research` Act at once with undo for reversible actions, and confirm only actions that cannot be undone or have serious consequences.
-  values: toast: "Project archived. Undo"; a confirm dialog names the object and the consequence; no alert for a common undoable action, and no warning when the loss is the stated result of the command
+  values: toast: "Project archived. Undo"; a confirm dialog names the object and the consequence; no alert for a common undoable action
   why: Frequent confirmations train people to click through, which removes protection where it counts.
   check: List every confirm dialog and check each guards something that cannot be undone or has serious consequences.
   unless: Never remove a required approval or review step to save time.
@@ -18,7 +18,7 @@ Every action gets an answer, every state has an exit and every flow has an end.
   why: Without feedback users repeat the action or assume it failed.
   check: Trigger each async action with throttled network. A status must appear, and success or failure must be stated.
 - **UXF-40** `should` `research` Show progress in multi-step flows with a step label and a bar that shows the distance left.
-  values: 'Step 2 of 4' plus a progress bar; group long processes into 3 to 5 named phases
+  values: 'Step 2 of 4' plus a progress bar; group long processes into named phases
   why: The closer people are to finishing a task, the faster they work.
   check: Open each step of every wizard and confirm the current step, total and progress indicator are present.
   unless: The form is simple enough without one. GOV.UK says to test without a progress indicator first.

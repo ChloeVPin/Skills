@@ -2,7 +2,7 @@
 The smallest, most frequent motion in an interface, where exact magnitudes matter most.
 
 - **MOT-41** `should` `consensus` Scale pressable elements to 0.97 on :active over 100-160ms ease-out, and never below 0.95.
-  values: .button:active { transform: scale(0.97) } transition: transform 150ms var(--ease-out). Accepted range 0.96-0.98. Large or full-width controls: 0.98-0.99. By control: checkbox, radio and small icon buttons 0.95; buttons and switches 0.97; menu items and tabs 0.98; large cards 0.985; ghost and link buttons none.
+  values: .button:active { transform: scale(0.97) } transition: transform 150ms var(--ease-out). Accepted range 0.96-0.98. Large or full-width controls: 0.98-0.99. By control: icon buttons 0.95; text buttons 0.97.
   why: A small instant squeeze confirms the press registered; a deep one looks like a toy.
   check: Grep :active, active: and whileTap; flag scale values below 0.95 or above 1, and interactive elements with no pressed state at all.
 - **MOT-42** `should` `practice` Exclude disabled controls from the press scale.

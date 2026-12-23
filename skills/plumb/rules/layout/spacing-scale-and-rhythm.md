@@ -72,5 +72,5 @@ Spacing is the first grouping tool, so every value comes from one scale and ever
 - **LAY-72** `should` `research` Space siblings with gap on the parent and use padding only for the inside of a container.
   values: display: flex; gap: 12px; padding: 16px; no margins on the children
   why: Spacing owned by the parent stays correct when children are added, removed or reused elsewhere.
-  check: Grep component styles for margin-top, margin-bottom and margin-inline on child elements.
+  check: Grep component styles for margin-top, margin-bottom and margin-inline on child elements, leaving out auto.
   unless: Prose flow, where headings and paragraphs carry their own margins (LAY-03).

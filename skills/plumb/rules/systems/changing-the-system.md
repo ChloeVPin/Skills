@@ -16,7 +16,7 @@ A shared component has many consumers, so each change states its type, proves it
 - **SYS-42** `should` `std` Version the system with semver, tag each release and keep a changelog that marks breaking entries.
   values: Patch: fixes. Minor: additions. Major: renamed props, removals, changed behaviour.
   why: The version number tells consumers how risky an upgrade is, and the changelog tells them why.
-  check: Check each release tag has changelog entries and that any removed or renamed export bumped the major version.
+  check: Check each release tag has changelog entries and that, from 1.0.0 on, any removed or renamed export bumped the major version.
 - **SYS-43** `should` `std` Deprecate with a replacement, a migration path and a named removal version; never delete outright.
   values: /** @deprecated Use Button from '@/components/ui/button'. Removed in 3.0. */; keep working for one minor cycle; ship a codemod or shim
   why: Removing something without a path strands consumers and leads them to fork.

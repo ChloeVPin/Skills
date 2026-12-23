@@ -51,9 +51,9 @@ Small settings that separate finished text from default text.
 - **TYP-87** `should` `research` Use the closing single quote for every apostrophe, and keep foot, inch and arc marks as straight quotes.
   values: ’70s and rock ’n’ roll take U+2019; 6'&nbsp;10" stays straight; dimensions use × (U+00D7); subtraction uses − (U+2212)
   why: Smart-quote engines turn word-initial apostrophes the wrong way and curl measurement marks into quotes.
-  check: grep for U+2018 directly before a digit or at the start of a contraction, and for curly quotes used as foot, inch or arc marks.
+  check: grep for U+2018 directly before a digit or at the start of a contraction, where it may only open a quotation, and for curly quotes used as foot, inch or arc marks.
 - **TYP-88** `should` `std` Underline links inside running text at rest, and never underline non-link text for emphasis.
-  values: a { text-decoration: underline } inside p and li; navigation and button-like links may omit it WCAG 1.4.1 (A), failure F73: a link marked by color alone fails unless it has 3:1 contrast with the surrounding text. An underline that appears only on hover or focus does not fix it.
+  values: a { text-decoration: underline } inside p and li; navigation and button-like links may omit it. WCAG 1.4.1 (A), failure F73: a link marked by color alone fails unless it has 3:1 contrast with the surrounding text. An underline that appears only on hover or focus does not fix it.
   why: Color alone does not mark a link for everyone, and an underline on plain text invites a click.
   check: Computed text-decoration-line on a inside p is underline; grep <u> and text-decoration: underline on non-links.
   unless: Navigation, tabs and card titles where position marks the link.

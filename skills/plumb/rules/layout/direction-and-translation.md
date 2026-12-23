@@ -5,7 +5,7 @@ A layout must survive right-to-left scripts and longer words without per-locale 
   values: margin-inline-start, padding-inline-end, inset-inline-start, border-inline-end, text-align: start
   why: Logical properties mirror on their own under dir="rtl", so no per-locale overrides are needed.
   check: Grep for margin-left, padding-right, left:, right:, text-align: left and utility classes ml-, pr-, text-left.
-  unless: Physical geometry such as shadow offsets, and transforms, which need explicit [dir="rtl"] rules.
+  unless: Physical geometry such as shadow offsets, and transforms, which need explicit :dir(rtl) rules.
 - **LAY-68** `must` `std` In right-to-left locales mirror layout, directional icons and progress, and leave logos, numerals, clocks and media controls unmirrored.
   values: Mirror: back arrows, chevrons, steppers, progress bars, ratings. Keep: digits, play and pause, logos, charts' time axes.; Also keep checkmarks, search icons and photos unmirrored; sliders and progress fill from the right; media scrubbers keep their left-to-right direction
   why: Direction carries meaning for arrows and steps, while digits and playback icons keep one orientation in every script.

@@ -25,7 +25,7 @@ Let the platform format values, and write strings that survive other languages.
   why: Browser auto-translation otherwise rewrites them.
   check: Turn on browser translation; product names, commands and IDs stay unchanged.
 - **WRI-41** `should` `research` Take the first language guess from Accept-Language or navigator.languages, never from IP address, and let the user change it.
-  values: Store the chosen language in a cookie or profile. W3C: the header is a starting point; it may lack a region, and many users never change it.
+  values: Store the chosen language in a cookie or profile. W3C: the header is a starting point; it may lack a region, and many users never change it. Google: do not redirect from one language version to another on that guess.
   why: Where a person is does not determine the language they read.
   check: Load with a different Accept-Language; the language follows. Find the language switcher and confirm the choice survives a reload.
 - **WRI-42** `should` `practice` Review copy in the running flow at target widths and 200% zoom, with long names and extreme values.

@@ -7,7 +7,7 @@ A small fixed set of durations and curves, chosen by what the element does and h
   check: Grep durations: any value above 300ms (0.3s) on a product-UI element needs one of the listed exemptions.
   unless: Drawers and sheets that cross a large part of the screen (350-500ms), toasts (400ms), shared-element morphs (300-500ms), and marketing or first-run sequences.
 - **MOT-12** `should` `consensus` Pick duration from a per-element table, and give larger surfaces and longer travel more time.
-  values: Press: 100-160ms. Hover and colour: 100-150ms. Toggle, switch, chip: 150-200ms. Tooltip: 125-150ms. Dropdown, select, popover: 150-250ms. Modal: 200-300ms (250ms typical). Drawer or sheet: 350-500ms. Toast: 400ms. Tab indicator: 240-250ms. Variable distance: clamp(150ms, distance / 500 s, 270ms). Container resize: 2ms per pixel of height change, clamped 150-270ms. By size: under 100px about 150ms, 100-500px about 300ms.
+  values: Press: 100-160ms. Hover and colour: 100-150ms. Toggle, switch, chip: 150-200ms. Tooltip: 125-150ms. Dropdown, select, popover: 150-250ms. Modal: 200-300ms (250ms typical). Drawer or sheet: 350-500ms. Toast: 400ms. Tab indicator: 240-250ms. Variable distance: clamp(150ms, distance / 500 s, 270ms). Container resize: 2ms per pixel of height change, clamped 150-270ms.
   why: A tooltip and a full-height sheet cover different distances, so one duration makes one sluggish or the other abrupt.
   check: Compare each element's duration with its row in the table.
 - **MOT-13** `should` `consensus` Make each exit take 60-80% of the matching enter duration.

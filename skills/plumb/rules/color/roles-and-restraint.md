@@ -15,7 +15,6 @@ Decide what each colour means before choosing any value.
   check: Screenshot the view and count distinct saturated hues outside status and data; expect 1.
   unless: Charts, tags and status indicators.
 - **COL-04** `should` `consensus` In product UI keep the accent to about 10% of the screen or less.
-  values: about 60% dominant neutral, 30% secondary tone, 10% accent
   why: An accent signals by being rare, so spreading it removes the signal.
   check: Squint at a screenshot: the accent appears only on the primary action, selection, focus, links and small state marks.
   unless: Marketing or brand surfaces may give one saturated colour a whole region (30-60%) as a deliberate strategy.

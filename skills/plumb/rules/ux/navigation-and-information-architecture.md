@@ -18,11 +18,11 @@ Structure follows what users do, and navigation always shows where they are.
   why: Short navigation is scannable in one glance and fits without wrapping.
   check: Count direct children of the primary nav at 375px and 1280px wide. Labels must not wrap.
 - **UXF-26** `should` `consensus` Choose navigation by platform and count: bottom bar on mobile, top bar up to seven, sidebar for more or nested destinations.
-  values: bottom bar 3 to 5 (mobile); top bar 4 to 7; sidebar for 8+ or nested, shown from 1024px; grouped sidebar beyond 10; tabs for 2 to 5 parallel views; segmented control for 2 to 4 views
+  values: bottom bar 3 to 5 (mobile); top bar 4 to 7; sidebar for 8+ or nested; grouped sidebar beyond 10; tabs for 2 to 5 parallel views; segmented control for 2 to 4 views
   why: Each pattern has a capacity, and overfilling it hides destinations.
   check: Count destinations and compare the pattern used with the table at 375px, 768px and 1280px.
 - **UXF-27** `should` `research` Keep primary navigation visible on desktop and reserve hamburger drawers for small screens or secondary navigation.
-  values: visible primary nav from 1024px. NN/g study: hidden navigation was used in 27% of desktop tasks against 48% when visible, and desktop tasks took at least 39% longer. On phones, show up to 4 top-level links before hiding any.
+  values: NN/g study: hidden navigation was used in 27% of desktop tasks against 48% when visible, and desktop tasks took at least 39% longer. On phones, show up to 4 top-level links before hiding any.
   why: Destinations hidden behind a menu icon are used less because fewer people notice them.
   check: At 1280px wide, confirm primary destinations are in the DOM and visible without a click.
 - **UXF-28** `should` `research` Pair every navigation icon with a visible text label.
@@ -64,7 +64,7 @@ Structure follows what users do, and navigation always shows where they are.
   values: icon and title on every tab, one word whenever possible; badge a tab only for critical new or updated information
   why: A tab that vanishes or greys out makes the app appear unstable and unpredictable.
   check: Render the tab bar signed out, with empty data and with a restricted role. The same tabs appear in the same order, none disabled.
-  unless: Customisation the user chooses, which Apple HIG supports on iPad. The rule comes from native tab bars.
+  unless: Customisation the user chooses, which Apple HIG supports on iPad, and minimising the bar while people scroll down (LAY-109). The rule comes from native tab bars.
 - **UXF-75** `should` `std` Use tab bars for navigation only, segmented controls to switch or filter the current view, and toolbars for actions.
   values: segments all text or all icons, noun labels, similar widths; no action segment among selection segments; in-page tabs also take a noun or short noun phrase that predicts the panel, a verb phrase only where it fits better (Apple HIG Tab views); on macOS, switch views in the main window area with a tab view, and keep segmented controls for switching views in a toolbar or inspector pane (Apple HIG Segmented controls)
   why: Mixing actions and destinations in one bar makes both unpredictable.

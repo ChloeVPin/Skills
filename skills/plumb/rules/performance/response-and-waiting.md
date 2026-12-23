@@ -6,14 +6,14 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
   why: Past 100ms users stop feeling that they caused the change, and with no sign at all they may repeat the input.
   check: Record at 60fps and count frames between input and first visual change: 6 frames or fewer.
 - **PRF-08** `should` `research` Deliver the result of an action within 400ms, or update the interface optimistically and reconcile later.
-  values: 0 to 100ms feels instant; 100 to 300ms fast; over 1s needs progress; past 10s attention leaves the task, so show percent-done, or a status line where the amount of work is unknown (PRF-10), and a way to cancel. The limit covers waiting, and deliberate motion is separate.
+  values: 0 to 100ms feels instant; over 1s needs progress; past 10s attention leaves the task, so show percent-done, or a status line where the amount of work is unknown (PRF-10), and a way to cancel. The limit covers waiting, and deliberate motion is separate.
   why: Feedback inside 400ms keeps attention, and research puts the limit for an unbroken train of thought at 1 second.
   check: Throttle the API to 1s: toggles, likes and list edits still update at once and roll back on error.
   unless: Destructive or irreversible actions wait for server confirmation.
-- **PRF-09** `should` `practice` Show a spinner or skeleton only after about 400ms of waiting, then keep it visible for at least 500ms.
-  values: Delay 400ms; minimum display 500ms; switch to determinate progress or a status line after about 3s, and always by 10s.
+- **PRF-09** `should` `practice` Show a spinner or skeleton only after about 300ms of waiting, then keep it visible for at least 300ms.
+  values: Delay 300ms (NN/g: no looped indicator under 1s); minimum display 300 to 500ms; switch to determinate progress or a status line after about 3s, and always by 10s.
   why: An indicator that flashes for a few frames reads as a glitch and makes a fast action feel slower.
-  check: Throttle the request to 200ms: no indicator appears. Throttle to 450ms: the indicator stays for at least 500ms.
+  check: Throttle the request to 200ms: no indicator appears. Throttle to 450ms: an indicator that appears stays for at least 300ms.
   unless: First page load, where a layout-matched skeleton shows immediately.
 - **PRF-10** `should` `research` Choose the loading treatment by what is known: layout, duration, or neither.
   values: Known layout: content-shaped skeleton. Known duration: determinate progress. Short unknown: small inline indicator. Long unknown: indeterminate indicator, a status line and a way to cancel or leave.
