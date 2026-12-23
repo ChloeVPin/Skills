@@ -56,7 +56,7 @@ Verified as stated, no change: MOT-85 (Chrome skips cross-document transitions a
 
 ### Corrections
 
-- **MOT-131**: the 150ms and 75ms fade figures are defaults of Google's Android library, not Material tokens.
+- **MOT-131**: this pass kept a sentence on MaterialFade's durations. The second check found it wrong and removed it: the Android library uses its medium4 token (400ms) in and short3 (150ms) out.
 - **MOT-88**: view-transition types shipped in Safari 18.2 and Firefox 147; the versions given before belong to a neighbouring selector.
 - **MOT-84**: Firefox 162, in beta on 8 December 2026, adds cross-document view transitions.
 
@@ -97,7 +97,15 @@ The level and basis did not change unless listed above.
 
 ## Fact check, 22 December 2026
 
-- **MOT-53**: dismissal at 200px or 40% of travel had no primary source. It is now 500 px/s or half the travel, as in Material's BottomSheetBehavior.
+- **MOT-53**: dismissal at 200px or 40% of travel had no primary source. It is now 500 px/s or half the travel, two of the tests in Material's BottomSheetBehavior.
 - **MOT-69**: reading the position once per frame is allowed where no timeline exists.
 - **MOT-81**: only reveal-ink-on-hover follows the pointer 1:1 under reduced motion.
 - **MOT-84**: cross-document view transitions became Baseline on 8 December 2026.
+
+## Second check, 22 December 2026
+
+- **MOT-45**: the zoom times had no source and were removed.
+- **MOT-53**: the two thresholds are tests in Material's code, not its default behaviour on their own.
+- **MOT-131**: the sentence on MaterialFade was wrong and was removed.
+
+References added: MOT-69, MOT-88, MOT-131, MOT-132.

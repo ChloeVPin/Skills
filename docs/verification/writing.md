@@ -19,7 +19,7 @@ Checked 101 rules against WCAG 2.2 Understanding documents (1.3.3, 2.4.4, 2.4.6,
 Clarifications added without changing the position:
 
 - WRI-05: Apple HIG avoids "we" altogether; GOV.UK and Digital.gov accept some passives.
-- WRI-08: Microsoft and GOV.UK use sentence case everywhere; Apple uses title-style capitals on buttons, menus and notification titles and asks only for consistency.
+- WRI-08: Microsoft and GOV.UK use sentence case everywhere; Apple uses title-style capitals on buttons, menus and notification titles, and asks for one style per element type.
 - WRI-11: NN/g uses digits even at the start of a sentence; vague quantities stay as words.
 - WRI-16: Apple HIG backs the ellipsis both for "needs more input" and for an in-progress button label ("Checking out…").
 - WRI-22, WRI-23: WCAG 3.3.1 is level A and 3.3.3 is AA; both now named in values.
@@ -94,6 +94,16 @@ The level and basis did not change unless listed above.
 
 - **WRI-30**: the check uses the ellipsis character.
 - **WRI-47**: RFC 2606 also reserves example.net and .example.
-- **WRI-108**: Apple's Sliders and Boxes pages are now cited.
+- **WRI-108**: Apple's Sliders page is now cited.
 
 Added: WRI-117, WRI-121, WRI-122.
+
+## Second check, 22 December 2026
+
+- **WRI-08**: the list of words to lowercase left out some that Apple and Microsoft lowercase, and was removed. Alert buttons take title-style capitals like other buttons.
+- **WRI-21**: the check demanded one literal sentence, which Apple's own example would fail.
+- **WRI-47**: the two RFCs cover domain names, not phone numbers or addresses.
+- **WRI-108**: the clause on box titles was removed, because the rule's own check failed them.
+- **WRI-49**: the FTC's staff report is cited in place of the press release.
+
+References added: WRI-08.

@@ -12,7 +12,7 @@ Sources fetched in this pass: WCAG 2.2 Understanding 1.4.11 and 1.1.1; W3C CSS B
 | SUR-66 | no support data | Safari reads SVG favicons from version 26; keep a PNG or ICO fallback | https://caniuse.com/link-icon-svg |
 | SUR-36 | no support data | backdrop-filter Baseline since September 2024; prefixed copy for older Safari; HIG placement of glass noted | https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter |
 | SUR-83 | no safe zone | maskable safe zone: circle of radius 40% of width; separate "any" and "maskable" files | https://web.dev/articles/maskable-icon |
-| SUR-69 | faint thumb at 8 to 12% ink, unchallenged | note: MDN asks for thumb and track contrast and a touch-sized hit area; new SUR-97 states it | https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scrollbars_styling |
+| SUR-69 | faint thumb at 8 to 12% ink, unchallenged | note: MDN asks for thumb and track contrast and a touch-sized hit area; new SUR-97 states it. The thumb's values were removed on 22 December 2026 | https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scrollbars_styling |
 | SUR-17 | conflict resolved for rings and lighter fills only | note: Material 3 uses tonal overlays in dark themes (supports the rule); Fluent 2 keeps shadows at higher opacity (supports the other side) | https://developer.android.com/jetpack/compose/themes/material3 , https://fluent2.microsoft.design/elevation |
 | SUR-50 | outline at rest, fill for selected, everywhere | note: Apple HIG prefers filled symbols in tab bars and draws selected states itself | https://developer.apple.com/design/human-interface-guidelines/tab-bars |
 | SUR-18 | transparent border presented as the fix | note: MDN confirms box-shadow is forced to none and shows a system-colour border in a forced-colors query | https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors |
@@ -38,7 +38,7 @@ Confirmed as stated: inner radius equals outer radius minus border thickness, wh
 - SUR-62 (same aspect ratio in a row): zero credible voices; now opinion and consider.
 - SUR-12 and SUR-73: level must on one voice each; neither breaks usability if ignored. Candidates for should.
 - SUR-37: level must on one voice; the legibility aim is sound, the hex values are one author's.
-- SUR-69: faint 4px scrollbar thumb conflicts with MDN's contrast and hit-area advice (SUR-97).
+- SUR-69: the thumb's low contrast conflicts with MDN's advice (SUR-97). Its values were removed on 22 December 2026.
 - SUR-26 and SUR-55: bans on side stripes and icon tiles are anti-template taste; real products use both.
 - SUR-15, SUR-35, SUR-39, SUR-40: style preferences from one or two voices.
 - SUR-72: tied to one Safari release's behaviour and likely to date quickly.
@@ -52,7 +52,7 @@ Confirmed as stated: inner radius equals outer radius minus border thickness, wh
 ### Corrections
 
 - **SUR-28**: the `-webkit-` mask prefix is needed only for Chrome before 120 and Safari before 15.4.
-- **SUR-72**: the check no longer depends on Safari 26 tinting its toolbars, which no Apple or WebKit page describes.
+- **SUR-72**: the check no longer depends on Safari 26 tinting its toolbars. The release notes do not mention it, but WebKit's source shows the sampling.
 
 ### Checks added
 
@@ -85,3 +85,11 @@ The level and basis did not change unless listed above.
 - **SUR-89**: Microsoft also puts in-app Acrylic on supporting panes.
 
 Added: SUR-100, SUR-102, SUR-111.
+
+## Second check, 22 December 2026
+
+- **SUR-28**: Firefox has had the plain mask property since version 53, so the reason no longer says all older browsers need the prefix. The check no longer demands the eased stops.
+- **SUR-56**: Simple Icons' SVG files do carry a name, so the claim that they do not was removed.
+- **SUR-69**: the thumb's opacity values were removed, because they are too faint to see.
+
+References added: SUR-57, SUR-72.

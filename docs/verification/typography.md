@@ -97,3 +97,11 @@ The level and basis did not change unless listed above.
 - **TYP-41**: the check now shows the characters themselves, not placeholders.
 
 Added: TYP-111.
+
+## Second check, 22 December 2026
+
+- **TYP-10**: the first clamp() example had no rem term and failed TYP-99's zoom check.
+- **TYP-51**: the Meng To example was removed. In Chromium its text could still be selected.
+- **TYP-68**: the alignment line was Apple's advice for Apple platforms, which LAY-107 holds.
+
+References added: TYP-61.

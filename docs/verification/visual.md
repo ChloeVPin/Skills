@@ -64,3 +64,11 @@ The level and basis did not change unless listed above.
 - **VIS-67**: relight-windblown-portraits removed, because its cap is larger than its photograph.
 
 Added: VIS-78, VIS-82, VIS-83.
+
+## Second check, 22 December 2026
+
+- **VIS-19**: Meng To speaks of a flash, not of a tint.
+- **VIS-25**: Meng To's half-pixel tolerance is measured to the centre of a rail, so the sentence that measured it to an edge was removed.
+- **VIS-64**: `std` to `practice`, as PRF-35, because web.dev advice is not a standard.
+
+References added: VIS-64.

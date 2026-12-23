@@ -108,3 +108,9 @@ The level and basis did not change unless listed above.
 - **A11-85**: the exception for controls that fade is Apple's (Going full screen), and essential controls stay visible.
 
 Added: A11-112, A11-113, A11-115, A11-118.
+
+## Second check, 22 December 2026
+
+- **A11-42**: a claim about every contrast tool had no source and was removed.
+
+References added: A11-15.

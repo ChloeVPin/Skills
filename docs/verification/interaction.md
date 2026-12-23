@@ -123,3 +123,13 @@ The level and basis did not change unless listed above.
 - **INT-114**: Apple keeps shortcuts out of context menus, with no exception.
 
 Added: INT-130, INT-132, INT-133, INT-134, INT-138, INT-145, INT-151, INT-154, INT-155, INT-157, INT-161.
+
+## Second check, 22 December 2026
+
+- **INT-28**: sliders, carousels and sheets now add `pinch-zoom` too, so a pinch still zooms. Tested in Chromium, not on a phone.
+- **INT-30**: same correction as MOT-53. Vaul's velocity threshold is not always lower than Material's, so that comparison was removed.
+- **INT-54**: the chat view in the source does follow a long reply once it outgrows the spacer.
+- **INT-91**: Apple says to hide unavailable items in context menus, and does not say it for action sheets.
+- **INT-100**: Apple asks for an even pace, not for a way to weight the steps.
+
+References added: INT-23, INT-28, INT-94.

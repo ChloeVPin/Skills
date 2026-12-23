@@ -86,7 +86,7 @@ The level and basis did not change unless listed above.
 | UXF-25 | mobile bottom bar 3 to 5; Apple suggests five or fewer tabs (disagreements note) | Android "Layouts and navigation patterns" (the cited reference): "The navigation bar can hold three to five navigation destinations across the same hierarchy level."; Apple HIG Tab bars: "aim for a default list of five or fewer" (in the customisable-tab-bar paragraph). The desktop 7 stays convention, as the rule says |
 | UXF-63 | about 5 participants per user group; 3 to 4 per group when groups overlap | NN/g How Many Test Users (the rule's second reference): "you'll need close to 5 users per group. Typically, you can get away with 3–4 users per group because the user experience will overlap somewhat between the two groups." |
 | UXF-98 | account deletion inside the product, easy to find, completion time stated | Apple Developer 5.1.1(v): "Apps ... that support account creation must also let people initiate deletion of their account within the app."; "Make the account deletion option easy to find in your app."; "If your process ... takes a reasonable amount of time ... Inform the person how long it will take"; "apps that make it unnecessarily difficult ... will not pass review." The "no more steps than sign-up" test stays a practitioner yardstick (already recorded in disagreements.md) |
-| UXF-98 (second ref) | FTC dark patterns report | https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers; page is live, title confirmed |
+| UXF-98 (second ref) | FTC dark patterns report | This pass read only the press release. The [staff report](https://www.ftc.gov/system/files/ftc_gov/pdf/P214800%20Dark%20Patterns%20Report%209.14.2022%20-%20FINAL.pdf), pages 14 and 15, is cited since 22 December 2026 |
 | UXF-101 | marketing barred from Time Sensitive only | Apple HIG Managing notifications: "Never use the Time Sensitive interruption level to send a marketing notification." |
 | UXF-107 | real materials only for logos, testimonials, stats, screenshots | FTC final rule (14 Aug 2024, 16 CFR Part 465): "announced a final rule ... prohibiting their sale or purchase and allow the agency to seek civil penalties against knowing violators." |
 | UXF-116 | 3-5 evaluators, 1-2 hours each, independent | NN/g Heuristic Evaluations: "Ideally, three to five people should independently evaluate the same interface."; "We recommend reserving about 1–2 hours."; corroborated by Nielsen 1994: "My recommendation is normally to use three to five evaluators" |
@@ -98,3 +98,12 @@ The level and basis did not change unless listed above.
 - **UXF-35, UXF-104**: the Apple pages behind the detail are now cited.
 
 Added: UXF-125, UXF-133, UXF-140, UXF-144, UXF-145, UXF-147, UXF-148.
+
+## Second check, 22 December 2026
+
+- **UXF-12**: the definition of a disclosure button was wrong, and the check counted the wrong control.
+- **UXF-31**: the example of an accessible name was misquoted.
+- **UXF-73**: a condition credited to Apple is not on its page.
+- **UXF-75, UXF-106**: the checks failed cases the rules allow.
+- **UXF-91**: Apple's line on resuming video is about playback the person has just started, not about a relaunch.
+- **UXF-94, UXF-95, UXF-97, UXF-98**: the FTC's staff report is cited in place of the press release. UXF-94 cites GDPR Art. 7(3) for withdrawing consent.

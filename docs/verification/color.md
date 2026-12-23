@@ -95,3 +95,9 @@ The level and basis did not change unless listed above.
 ## Fact check, 22 December 2026
 
 - **COL-87**: the exception for markup is on Apple's Apple Pencil and Scribble page, now cited.
+
+## Second check, 22 December 2026
+
+- **COL-35**: the check asked for a chroma that lies near the top of the range, so it was removed.
+
+References added: COL-45, COL-76, COL-77.

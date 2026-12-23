@@ -54,7 +54,7 @@ Confirmed exact: LCP 2.5s / 4.0s, INP 200ms / 500ms, CLS 0.1 / 0.25, 75th percen
 - **PRF-48**: Safari never made wheel listeners passive by default. Canvas and WebGL scenes gain an exception that reads a ViewTimeline once per frame.
 - **PRF-52**: a 30fps cap and the 1/30s resume clamp together slowed animation on some screens; the clamped steps are now summed.
 - **PRF-53**, **PRF-93**: Lighthouse 13 retired the DOM-size audit, and the insight that replaced it sets no limit on the node count.
-- **PRF-81**: Apple's two launch targets, first frame and interactive, are stated separately and scoped to Apple platforms.
+- **PRF-81**: Apple's two launch targets, first frame and interactive, are stated separately.
 - **PRF-97**: Lighthouse 13's document request insight checks the main document only, from 1,400 bytes, with no percentage.
 
 ### Level and basis
@@ -83,3 +83,10 @@ The level and basis did not change unless listed above.
 - **PRF-38**: references added.
 - **PRF-53, PRF-93**: Lighthouse 13 reports the element count but sets no limit on it.
 - **PRF-72**: four demos fail this way, not three.
+
+## Second check, 22 December 2026
+
+- **PRF-57**: the check failed touch devices that the rule allows.
+- **PRF-81**: Apple's talk speaks of iOS, so the rule now does too.
+
+References added: PRF-38, PRF-48, PRF-53, PRF-93, PRF-97.
