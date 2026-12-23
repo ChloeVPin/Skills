@@ -14,7 +14,7 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   why: Capture keeps the drag alive when the pointer leaves the element, and a second finger otherwise makes the element jump.
   check: Grep drag handlers for setPointerCapture; drag past the element edge, then add a second finger, and confirm the drag holds.
 - **INT-28** `must` `consensus` Declare touch-action on every custom drag surface for the axis the browser may still scroll.
-  values: Horizontal slider or carousel: touch-action: pan-y. Vertical sheet: pan-x. Free pan or zoom canvas: none; chart scrubbing: pan-y pinch-zoom; a horizontally pannable surface also sets overscroll-behavior-x: none while active to stop history swipes; never put touch-action: none on nested scrollable content; MDN warns that touch-action: none can block browser zoom, so scope it to the drag surface only
+  values: Horizontal slider or carousel: touch-action: pan-y pinch-zoom. Vertical sheet: pan-x pinch-zoom. Free pan or zoom canvas: none; chart scrubbing: pan-y pinch-zoom; a horizontally pannable surface also sets overscroll-behavior-x: none while active to stop history swipes; never put touch-action: none on nested scrollable content; MDN warns that touch-action: none can block browser zoom, so scope it to the drag surface only
   why: Without it the browser and the gesture both claim the touch, and the drag stutters or the page fails to scroll.
   check: On a touch device, drag the control along its axis to completion, then swipe across it along the page axis and confirm the page scrolls.
   unless: Prefer native scroll-snap for carousels, which needs no custom drag.
