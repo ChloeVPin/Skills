@@ -113,3 +113,7 @@ Icons are one family, weighted like the text beside them.
   why: Optical size adjusts stroke weight to the drawn size, and a lower grade cuts the glare of light glyphs on dark.
   check: Inspect font-variation-settings where the icon size differs from 24px and in the dark theme.
   unless: Static SVG icon sets.
+- **SUR-102** `consider` `std` Point a disclosure triangle to the trailing side when collapsed and down when open, and a disclosure button down when collapsed and up when open.
+  values: triangle at the leading edge of its label: pointing right when collapsed in left-to-right text, mirrored to point left in right-to-left (LAY-68, A11-11); label a triangle with what it reveals, such as Advanced Options; a disclosure button sits beside the control whose options it reveals, as in the macOS Save sheet (Apple HIG); the default marker of <details> follows the same convention (HTML Standard, CSS Counter Styles); aria-expanded on custom controls (A11-15)
+  why: The glyph's direction tells people whether content is hidden or shown before they click.
+  check: Toggle each disclosure control in left-to-right and right-to-left layouts: a collapsed triangle points toward the text and an open one down; a disclosure button points down, then up.

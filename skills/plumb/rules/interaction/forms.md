@@ -127,3 +127,20 @@ Help people enter data once, in their own format, and never lose it.
   values: Minimum 8 or more; no maxlength, which silently truncates pasted values; same rules on every screen that takes the password; reject common passwords; after a failed sign-in do not say which of the two fields was wrong
   why: Length limits and hidden rules block password managers and passphrases and surface only as errors.
   check: Paste a 64-character password into sign-up and sign-in; both accept it whole.
+- **INT-132** `consider` `std` Ask for gender only when the product needs it, and then consider options such as nonbinary, self-identify and decline to state.
+  values: Needed for, e.g., health or legal reasons (Apple HIG); self-identify can open a free-text field (ours); optionally let people give the pronouns they want to be addressed by (Apple HIG); when nothing needs the answer, remove the field (UXF-45).
+  why: Most products never use a person's gender, and a two-option question excludes people who are neither or would rather not say.
+  check: Find every gender field and name the need it serves; remove it if there is none. Where it stays, confirm it offers more than two options and a way to decline.
+- **INT-133** `should` `std` Offer passkeys in place of passwords where possible, and where passwords remain, back them with two-factor authentication.
+  values: Passkeys (WebAuthn), with autocomplete="username webauthn" on the username field for autofill; password sign-in requires a second factor; code fields accept paste and autofill (autocomplete="one-time-code", INT-38, A11-54); on Apple platforms, Face ID, Optic ID or Touch ID protect an app people stay signed in to
+  why: A password alone can be guessed, reused or phished; a passkey removes the shared secret, and a second factor stops a stolen password from being enough.
+  check: Create an account and sign in with a passkey alone; then sign in with a password and confirm a second factor is required.
+- **INT-134** `should` `std` Use a select to choose one of several mutually exclusive values, and a menu button for a list of actions or submenus.
+  values: Apple names them pop-up button (select) and pull-down button (menu button). A select shows the current choice; a menu button has aria-haspopup="menu" (INT-124). Never put an action in a select, and never let a change navigate or submit (INT-77). Multiple selection: checkboxes (UXF-72).
+  why: A list that looks like a value picker but runs commands surprises people, and a command menu cannot show a current choice.
+  check: Read every select's options; each is a value, none runs a command such as Delete or Export, and none opens a submenu.
+- **INT-138** `should` `practice` When a combobox closes without a pick, show the current selection in the field again and clear the typed query.
+  values: Micka Touillaud's fluid-functionalism keeps what the field shows apart from what filters: opening with a selection shows its label and lists every option until the user types; closing without a pick, by Escape or an outside press, restores the label and empties the query. APG likewise has Escape close the popup without changing the earlier choice.
+  why: Leftover query text makes the field claim a value that was never chosen.
+  check: Pick an option, reopen, type a few letters and press Escape: the field shows the picked label, and reopening lists every option.
+  unless: A combobox that accepts free text, where the typed text is the value.

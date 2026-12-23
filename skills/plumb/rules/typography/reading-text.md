@@ -79,3 +79,8 @@ Size, measure and leading decide whether paragraphs get read.
   values: p + p { margin-top: 1em }; li + li { margin-top: 0.5em }
   why: USWDS finds that less than 0.5em fails to separate blocks and more than 1.5em breaks the flow.
   check: Measure computed styles at rendered size: p + p margin-top sits between 1em and 1.5em; li + li margin-top is at least 0.5em. Flag either bound violated.
+- **TYP-111** `should` `std` When a container's width follows the viewport, never set font-size in container query units alone; add a rem term, as TYP-99 requires for viewport units.
+  values: Applies to cqi, cqw, cqh, cqb, cqmin and cqmax, and to min(), max() or a custom property where that term wins. font-size: calc(1rem + 1cqi). WCAG failure F94 names viewport units only; container units act the same here because each is 1% of a container that shrinks in CSS pixels as zoom grows (our reading, confirmed by test).
+  why: Zoom shrinks a fluid container in CSS pixels, so text sized only by it stays the same size on screen.
+  check: Grep font-size, and the custom properties it uses, for cq units, then apply TYP-99's zoom measurement to each one.
+  unless: The container has a fixed size in rem or px on the axis the unit measures, so zoom enlarges it like everything else. A fixed width with container-type: inline-size covers cqi and cqw in horizontal text; cqh, cqb, cqmin and cqmax can still fall back to the small viewport and fail.

@@ -16,10 +16,10 @@ Sections. Open only the ones the task touches.
 | `rules/visual/deciding-whether-an-effect-belongs.md` | Deciding whether an effect belongs: Start by asking what the effect does for the reader, then cut whatever has no answer. | 8 | 2 |
 | `rules/visual/imagery-and-illustration.md` | Imagery and illustration: Use pictures as evidence, hold one style across the set, and inspect anything generated. | 17 | 2 |
 | `rules/visual/gradients-glows-and-textures.md` | Gradients, glows and textures: A few parameters decide whether a CSS light effect looks clean or cheap. | 4 | 0 |
-| `rules/visual/canvas-shader-and-particle-effects.md` | Canvas, shader and particle effects: Run the cheapest renderer that fits, stop it when unseen, and keep the real page underneath. | 21 | 4 |
+| `rules/visual/canvas-shader-and-particle-effects.md` | Canvas, shader and particle effects: Run the cheapest renderer that fits, stop it when unseen, and keep the real page underneath. | 22 | 4 |
 | `rules/visual/3d-scenes.md` | 3D scenes: Treat a 3D scene as one lit world with a restrained camera. | 8 | 3 |
 | `rules/visual/product-shots-device-frames-and-faux-ui.md` | Product shots, device frames and faux UI: Depict the real product, simplified to the story, inside chrome with true proportions. | 8 | 1 |
-| `rules/visual/data-graphics.md` | Data graphics: Charts are evidence, so the encoding must be honest and readable without a lookup. | 9 | 1 |
+| `rules/visual/data-graphics.md` | Data graphics: Charts are evidence, so the encoding must be honest and readable without a lookup. | 11 | 1 |
 
 Quick tells:
 - Gradient text, glow borders or stacked backdrop-filter with no stated purpose.

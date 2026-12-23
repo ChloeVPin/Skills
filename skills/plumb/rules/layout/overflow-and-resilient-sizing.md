@@ -92,3 +92,8 @@ Real content is longer, shorter and stranger than the mock-up, so sizes come fro
   values: position: sticky; top: 0; ancestors use overflow: visible or clip (LAY-80)
   why: A sticky element pins to its nearest ancestor with a scrolling mechanism, and without an inset it behaves as relative.
   check: Scroll the page; if the element does not pin, walk up its ancestors looking for overflow other than visible or clip.
+- **LAY-125** `should` `std` Never set overflow: hidden on html or body of a page whose content can outgrow the screen, except while a modal is open.
+  values: The browser applies the root's overflow to the viewport, so hidden there removes scrolling by touch, wheel and scroll bar (CSS Overflow). Zoom and short phones are where content outgrows the screen (WCAG 1.4.4, 1.4.10; A11-52). Full-screen hero: min-height: 100svh (LAY-61), with the page carrying on below. Modal lock: INT-107. Decorative overflow: clip it on a wrapper (LAY-80).
+  why: A locked root cuts off everything past the first screen, and short phones and zoomed windows are where that content ends up.
+  check: Grep html and body rules for overflow: hidden outside a modal-open selector; at 390x664 and at 200% zoom, scroll by touch or wheel to every control and every line of copy.
+  unless: An app shell that fills the viewport and scrolls its own regions (LAY-61).

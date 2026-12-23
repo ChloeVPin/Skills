@@ -42,3 +42,7 @@ Consequential choices stay honest, symmetric and reversible, and every interrupt
   values: increment a badge or insert the item into the list
   why: The person is already there, so a banner repeats what the screen can show directly.
   check: Trigger an event with the app in the foreground. The list or badge updates and no system banner appears.
+- **UXF-133** `should` `std` Ask for a rating only after real engagement and at a natural pause, never at first launch, during onboarding or mid-task.
+  values: Engagement: a finished game level or a significant task (Apple HIG). Apple suggests at least a week or two between requests, and asking again only after further engagement. On iOS, iPadOS and macOS prefer the system rating prompt (Apple HIG).
+  why: People asked before they have used the product have no opinion yet and may be more likely to leave negative feedback, and a prompt in the middle of a task interrupts it.
+  check: Install fresh and go through first launch, onboarding and the middle of a task: no rating prompt appears. Trigger it after a finished significant task, then confirm the code records the date and will not ask again within a week or before further engagement.

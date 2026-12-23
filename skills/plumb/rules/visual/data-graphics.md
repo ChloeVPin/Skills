@@ -37,3 +37,11 @@ Charts are evidence, so the encoding must be honest and readable without a looku
   values: Heatmap cells at least about 8px. State the bucket size in the tooltip. Live charts: buffer the last 60 to 300 seconds, downsample older data and provide a pause control. At most about 500 candles visible.
   why: Marks denser than the pixel grid alias into noise and cost render time with no added information.
   check: Compute points / plotWidth and plotWidth / barCount at the narrowest supported width.
+- **VIS-82** `should` `std` Give every chart of one dataset, such as a preview and its expanded view, one chart type and the same colours, marks, annotations and layout.
+  values: Apple Health Trends: each small trend chart and the full view it opens share style, colours, marks and annotations. Charts with a similar purpose also share type and style; change type or style only to highlight a meaningful difference between charts. Series colours across charts: COL-67.
+  why: A matching style tells people the data is the same and lets them carry what they learned from one chart to the next.
+  check: Open each chart preview and its expanded view side by side: same chart type, series colours, mark shapes, annotation style and axis placement.
+- **VIS-83** `should` `std` Show a chart's key values and main message without interaction, and keep scrubbing, tapping and hovering for extra detail.
+  values: Apple Stocks: the line for the chosen period is on screen at rest; dragging a vertical indicator through it adds the value at a chosen time. Hover-only content is already barred by INT-05; the one-sentence summary and data table come from A11-22.
+  why: Anything shown only on interaction is missed by people who never think to scrub, hover or tap.
+  check: Load each chart and touch nothing: the headline value, period and main trend are readable; scrubbing or hovering only adds point values.

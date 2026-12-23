@@ -77,3 +77,11 @@ Every control, image and data graphic needs words that a screen reader can speak
   values: WCAG 1.3.3 (A). "Select Continue", never "press the green button on the right" or "wait for the beep".
   why: A reference such as the round button on the right means nothing to a screen reader user or on a reflowed layout.
   check: grep copy for left, right, above, below, round, green, red; each instruction also names the control.
+- **A11-113** `should` `std` Write each chart element's accessibility label as context, then the actual value, without subjective words, ambiguous formats or colour names.
+  values: "June 6: 7,962 steps", not "almost 8,000 steps". Apple names rapidly, gradually and almost as subjective; "June 6", not "6/6"; "60 minutes" or "60 meters", not "60m". Name what a series represents, not its colour, and refer to each axis the same way everywhere. Applies to aria-label and aria-valuetext on marks and scrubbers (A11-81). The one-sentence summary still states the takeaway (A11-22).
+  why: Subjective words pass on the author's reading of the data, while actual values let screen reader users judge it for themselves.
+  check: Read every mark label and aria-valuetext: each value carries its date or category, none uses rapidly, gradually, almost or a colour name, and dates and units are written out.
+- **A11-118** `should` `std` Keep a decorative glyph added with CSS content out of the accessible name of the link or control it decorates.
+  values: Text from ::before and ::after counts toward the accessible name, so an arrow or plus sign is read with the link or summary. Give it an empty alternative: content: "\2192" / "" (Chrome 77, Firefox 128, Safari 17.4). An older browser drops the whole declaration, so put a plain content: "\2192" line before it. Or put the glyph in an aria-hidden element (A11-17).
+  why: Screen readers read the glyph as part of the name, so links and buttons are announced with stray words such as "right arrow".
+  check: Read each link, button and summary in the accessibility tree: its name holds no stray arrow or symbol.

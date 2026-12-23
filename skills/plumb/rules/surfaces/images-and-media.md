@@ -61,3 +61,7 @@ Every image renders, is framed on purpose and keeps a clean edge.
   why: An empty alt tells assistive technology to skip the image, while filler text is read out as noise.
   check: List img elements whose alt is missing or equals image, photo, picture, spacer or the file name.
   unless: Images that carry information, which need a real description (SUR-60).
+- **SUR-111** `should` `std` Show video at its own aspect ratio: never stretch it, and never export it with letterbox or pillarbox bars inside the frame.
+  values: Let the player add any bars. object-fit: contain where the whole frame must be seen; cover only where cropped edges are acceptable, such as a background loop. Apple's system player fits standard video (4:3, 16:9 and anything up to 2:1) and ultrawide video (above 2.40:1) with bars as needed, and fills wide video (2:1 through 2.40:1) with some edge cropping.
+  why: Bars baked into the file make the picture smaller in full-screen and fit modes and break edge-to-edge views such as Picture in Picture.
+  check: Open a frame of each video file and confirm there are no black bars in the pixels; confirm no video box is styled with object-fit: fill at a ratio other than the file's own.

@@ -82,3 +82,13 @@ Settle the words and the register before writing any single string.
   values: 'To save your changes, select Save.' Name a control by its label without its type: 'Select Save', not 'Select the Save button'.
   why: A reader who sees the goal first can skip an instruction that does not apply.
   check: Inspect each instruction: it opens with the user's goal, then the action ('To save your changes, select Save.'). Controls are named by their label without the type: 'Select Save', never 'Select the Save button'. Flag goal-last or type-named instructions.
+- **WRI-121** `should` `std` Refer to unspecified people without gendered words, using plural or role nouns, and show a generic person with a non-gendered figure.
+  values: Apple HIG: 'Subscribers can post recipes to your shared folder', not 'You can let a subscriber post his or her recipes to your shared folder'; dropping his and her also keeps the sentence inclusive when localised into languages with gendered pronouns. Generic person glyphs: SF Symbols figure and person. Avatars, emoji and characters: let people customise them rather than fixing a gender.
+  why: Gendered references to an unknown person exclude some readers and carry needless gender into translations.
+  check: Search copy for he, she, him, his, her, he or she, his or her and s/he referring to an unspecified person; check that the icon for a generic user is not gendered.
+  unless: Copy about a specific person uses the pronouns that person gives.
+- **WRI-122** `should` `std` Never use a disability to stand for a fault, and write about people's goals and achievements before any disability they have.
+  values: Words to replace when used for a fault: crazy, insane, blind to, cripple, dumb (Google style guide); fell on deaf ears, turned a blind eye to (Apple Style Guide). Google's example: "crazy outliers" becomes "baffling outliers". Ordinary phrases such as "I see your point" are fine (Apple Style Guide). Include people with disabilities when you represent a variety of people (Apple HIG).
+  why: Disability used as a byword for failure tells disabled readers the product thinks less of them.
+  check: Search copy for crazy, insane, crippl, dumb, blind to, blind eye and deaf ears used for a fault; in copy about a person with a disability, confirm the disability is not the first thing said.
+  unless: Writing about a specific person or community uses the terms they use for themselves.

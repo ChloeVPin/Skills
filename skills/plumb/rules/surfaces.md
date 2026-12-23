@@ -15,11 +15,11 @@ Sections. Open only the ones the task touches.
 |---|---|---|---|
 | `rules/surfaces/depth-model.md` | Depth model: Decide how the product shows layers before styling any edge. | 11 | 4 |
 | `rules/surfaces/shadows.md` | Shadows: Shadows imitate one light source, quietly. | 13 | 0 |
-| `rules/surfaces/borders.md` | Borders: Lines carry structure and state. | 13 | 2 |
+| `rules/surfaces/borders.md` | Borders: Lines carry structure and state. | 14 | 2 |
 | `rules/surfaces/radius.md` | Radius: Corners form one family and nest concentrically. | 6 | 2 |
 | `rules/surfaces/translucency-and-texture.md` | Translucency and texture: Blur, glass and texture need a functional reason. | 13 | 0 |
-| `rules/surfaces/icons.md` | Icons: Icons are one family, weighted like the text beside them. | 27 | 4 |
-| `rules/surfaces/images-and-media.md` | Images and media: Every image renders, is framed on purpose and keeps a clean edge. | 15 | 3 |
+| `rules/surfaces/icons.md` | Icons: Icons are one family, weighted like the text beside them. | 28 | 4 |
+| `rules/surfaces/images-and-media.md` | Images and media: Every image renders, is framed on purpose and keeps a clean edge. | 16 | 3 |
 
 Quick tells:
 - Parent and child with the same border-radius and a small gap

@@ -15,11 +15,11 @@ Sections. Open only the ones the task touches.
 |---|---|---|---|
 | `rules/ux/hierarchy-and-focus.md` | Hierarchy and focus: Decide what each screen is for, then make that the most visible thing on it. | 11 | 3 |
 | `rules/ux/choices-defaults-and-cognitive-limits.md` | Choices, defaults and cognitive limits: Working memory is small, so reduce what users must weigh, recall and format. | 16 | 2 |
-| `rules/ux/navigation-and-information-architecture.md` | Navigation and information architecture: Structure follows what users do, and navigation always shows where they are. | 23 | 7 |
+| `rules/ux/navigation-and-information-architecture.md` | Navigation and information architecture: Structure follows what users do, and navigation always shows where they are. | 28 | 7 |
 | `rules/ux/flows-feedback-and-recovery.md` | Flows, feedback and recovery: Every action gets an answer, every state has an exit and every flow has an end. | 23 | 6 |
 | `rules/ux/onboarding-and-empty-states.md` | Onboarding and empty states: First use should reach real value fast and teach in context. | 10 | 3 |
-| `rules/ux/consent-permissions-and-notifications.md` | Consent, permissions and notifications: Consequential choices stay honest, symmetric and reversible, and every interruption is earned. | 10 | 6 |
-| `rules/ux/ai-and-automated-features.md` | AI and automated features: Generated output is uncertain, so people need to see it, steer it and take it back. | 3 | 0 |
+| `rules/ux/consent-permissions-and-notifications.md` | Consent, permissions and notifications: Consequential choices stay honest, symmetric and reversible, and every interruption is earned. | 11 | 6 |
+| `rules/ux/ai-and-automated-features.md` | AI and automated features: Generated output is uncertain, so people need to see it, steer it and take it back. | 4 | 0 |
 | `rules/ux/landing-and-pricing-pages.md` | Landing and pricing pages: Pages that sell follow the same focus rules, with a few fixed structures. | 7 | 1 |
 | `rules/ux/reviewing-a-design-without-users.md` | Reviewing a design without users: Checks an agent can run alone on a rendered screen before any person tests it. | 7 | 0 |
 | `rules/ux/research-and-testing-with-real-users.md` | Research and testing with real users: Methods a human team runs; an agent can plan them and prepare materials but cannot supply the results. | 12 | 0 |

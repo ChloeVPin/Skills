@@ -62,3 +62,7 @@ Labels are promises about what happens next.
   why: These are labels, and the platform style guides tell writers to drop their end punctuation.
   check: Search heading, button and title-attribute text for a trailing '.' or ':'; in macOS apps, a colon after a label that introduces a control passes.
   unless: A label that is a question keeps its question mark, and in macOS apps a label that introduces a control ends with a colon.
+- **WRI-117** `should` `std` Name Face ID, Touch ID or Optic ID only on a device that offers it; on the web, say passkey.
+  values: Apple platforms: read the available type from LABiometryType and use the matching name (Apple HIG). On the web, a site is never given the biometric data and a passkey may live on another device, so never name a biometric. To decide whether to offer creating a passkey, check PublicKeyCredential.getClientCapabilities() for passkeyPlatformAuthenticator, where supported.
+  why: Naming a method the device lacks sends people looking for an option that does not exist.
+  check: Open sign-in and security settings on a device or simulator without biometrics: no string names Face ID, Touch ID or Optic ID; grep for those names hard-coded rather than chosen from the detected type.

@@ -16,9 +16,9 @@ Sections. Open only the ones the task touches.
 | `rules/layout/spacing-scale-and-rhythm.md` | Spacing scale and rhythm: Spacing is the first grouping tool, so every value comes from one scale and every gap states a relationship. | 16 | 6 |
 | `rules/layout/alignment-and-grid.md` | Alignment and grid: Shared edges make a page look deliberate; a single wrapper and grid produce those edges. | 18 | 4 |
 | `rules/layout/hierarchy-and-composition.md` | Hierarchy and composition: A layout succeeds when the eye lands on the main thing first and can find the rest in order. | 13 | 2 |
-| `rules/layout/overflow-and-resilient-sizing.md` | Overflow and resilient sizing: Real content is longer, shorter and stranger than the mock-up, so sizes come from content and constraints. | 21 | 9 |
-| `rules/layout/layout-stability.md` | Layout stability: Nothing on the page should move unless the user moved it. | 11 | 4 |
-| `rules/layout/responsive-adaptation.md` | Responsive adaptation: Each width gets its own composition, built from the narrowest upward and driven by available space. | 28 | 9 |
+| `rules/layout/overflow-and-resilient-sizing.md` | Overflow and resilient sizing: Real content is longer, shorter and stranger than the mock-up, so sizes come from content and constraints. | 22 | 9 |
+| `rules/layout/layout-stability.md` | Layout stability: Nothing on the page should move unless the user moved it. | 14 | 4 |
+| `rules/layout/responsive-adaptation.md` | Responsive adaptation: Each width gets its own composition, built from the narrowest upward and driven by available space. | 29 | 9 |
 | `rules/layout/direction-and-translation.md` | Direction and translation: A layout must survive right-to-left scripts and longer words without per-locale patches. | 5 | 1 |
 
 Quick tells:

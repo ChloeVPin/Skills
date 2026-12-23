@@ -99,3 +99,25 @@ Structure follows what users do, and navigation always shows where they are.
   why: WCAG 2.4.5 requires it at level AA, because people differ in how they find things.
   check: Pick five deep pages and reach each by two different routes.
   unless: Pages that are a step in, or the result of, a process, such as a checkout step.
+- **UXF-140** `should` `std` Switch between a few panels of related content with visible tabs, not a select or pop-up menu.
+  values: tabs take one click and show every choice, while a pop-up or select takes two and hides the choices (Apple HIG, macOS tab views); tab counts follow UXF-26; a select still suits choosing a value (INT-90)
+  why: Tabs show every panel at once and switch in one click, while a menu hides them behind an extra click.
+  check: Find each select, pop-up button or dropdown that swaps one panel for another: it holds more panels than UXF-26 allows as tabs, or it is replaced by a tab list.
+  unless: Too many panels to show as tabs, where a select or a menu of views is acceptable.
+- **UXF-144** `should` `std` Use page dots only for a flat, ordered sequence of up to about 10 peer pages.
+  values: one dot per page in a fixed order, a solid dot for the current page, dots equally spaced (Apple HIG); more than about 10 peer pages: a grid or list people can open in any order; hierarchical or non-sequential pages: a sidebar or split view (Apple HIG); carousels keep previous and next buttons (A11-50)
+  why: Dots promise one ordered row of equal pages, and more than about ten cannot be counted at a glance.
+  check: Count the dots in each pager and carousel: ten or fewer, each standing for a page at the same level, in one fixed order.
+- **UXF-145** `should` `std` Open content in the current window or tab by default, and leave opening a new one to the person's explicit choice.
+  values: On the web: links without target="_blank" (W3C G200), so the browser's own open-in-new-tab gestures stay the person's choice; a link that must open a new tab says so (A11-84, WRI-107). In apps with windows: offer the new window as a command in a context menu or the File menu (Apple HIG).
+  why: New windows and tabs opened unasked can disorient people, and too many of them clutter the app.
+  check: Activate each link and command that shows content: it opens in place unless the person chose a new window or tab; grep target="_blank" and window.open and justify each one.
+  unless: Content that must stay open beside the current task, such as a compose window beside the message it answers (Apple HIG), or help that would otherwise interrupt a form in progress.
+- **UXF-147** `should` `practice` Keep a paginated table on its page through edits, moves, deletes and undo; return to page 1 only for a new search, filter or sort.
+  values: TanStack Table: set autoResetPageIndex: false, since every edit to data otherwise returns to page 1. That also turns off the automatic reset on filter and sort, so set pageIndex to 0 yourself on a new search, filter or sort, and step back to the last page that has rows when the current one empties. Micka Touillaud's fluid-functionalism data table behaves this way.
+  why: Jumping to page 1 after an edit on a later page throws people out of the place they were working.
+  check: On page 2 or later, edit a cell, delete a row and undo: the table stays on that page. Delete every row of the last page: it steps back one page. Apply a filter and then a sort from page 2: each returns to page 1.
+- **UXF-148** `should` `practice` When active filters are out of sight in a collapsed filter row, mark the control that reopens it.
+  values: Micka Touillaud's fluid-functionalism data table puts a dot on the Filter button while filters apply out of sight, shows the button pressed while the filter row is open, and drops the row when nothing is filtered. The dot also needs a text equivalent (WCAG 1.3.1), such as the accessible name "Filters, 2 active".
+  why: Rows hidden by a filter nobody can see read as missing data.
+  check: Apply a filter and collapse the filter row: the Filter control shows a mark and its accessible name says filters are active.

@@ -119,3 +119,7 @@ Each width gets its own composition, built from the narrowest upward and driven 
   why: Overscan and TV display settings crop the edges of the picture.
   check: Inspect the outermost content frame at 1920x1080.
   unless: Backgrounds and full-screen media.
+- **LAY-121** `should` `std` When people can hide a pane, give two or more ways to restore it, such as a toolbar button and a keyboard shortcut.
+  values: A toolbar button that stays visible while the pane is hidden, and a menu command with a keyboard shortcut (Apple HIG, macOS). Panes worth hiding sit beside an editing area, such as the navigator and presenter notes in Keynote (Apple HIG).
+  why: A single toggle is easy to lose, and a pane people cannot find again is a feature they no longer have.
+  check: Hide each pane, then restore it once with its button and once with its keyboard shortcut.

@@ -100,3 +100,7 @@ Correct elements, order and document metadata give assistive technology the same
   why: People differ in how they find content: some cannot use long menus, and others cannot spell a search term.
   check: Pick three deep pages and confirm each is reachable by two independent routes.
   unless: The page is a step in, or the result of, a process such as checkout.
+- **A11-115** `should` `std` Expose every grouping that is shown only visually, such as an image and its caption or a card's parts, to assistive technology.
+  values: WCAG 1.3.1 (A). figure with figcaption for an image and its caption; each card's image, title and details together inside one li or article; form fields: A11-98. Native apps: group the elements so VoiceOver reads each image with its caption (Apple HIG).
+  why: A pair that only looks joined, such as a row of images above a row of captions, is read apart by a screen reader.
+  check: Read the DOM or accessibility tree of a gallery and a card list: each image is followed by its own caption inside one group, and each card's parts come before the next card starts.

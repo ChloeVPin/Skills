@@ -1,11 +1,11 @@
 ---
 name: plumb
-description: Interface design canon for building, reviewing and fixing UI. Use for any UI work - components, pages, styling, motion, forms, copy, accessibility, design review - or when output looks generic. 1455 rules from designers' public work, checked against WCAG, platform guidelines and usability research, each with a reason, a check, its evidence basis and, where there is one, an exact value.
+description: Interface design canon for building, reviewing and fixing UI. Use for any UI work - components, pages, styling, motion, forms, copy, accessibility, design review - or when output looks generic. 1492 rules from designers' public work, checked against WCAG, platform guidelines and usability research, each with a reason, a check, its evidence basis and, where there is one, an exact value.
 ---
 
 # Plumb
 
-1455 interface rules in 13 topics. Every rule has an ID, a level, an evidence basis, a reason and a check. Exact values and an `unless` are given where they exist.
+1492 interface rules in 13 topics. Every rule has an ID, a level, an evidence basis, a reason and a check. Exact values and an `unless` are given where they exist.
 
 ## How to use this skill
 
@@ -18,18 +18,18 @@ description: Interface design canon for building, reviewing and fixing UI. Use f
 
 | Topic index | Topic | Rules | Open when the task involves |
 |---|---|---|---|
-| `rules/typography.md` | Typography | 107 | setting or reviewing text: sizes, line height, wrapping, numbers, fonts |
+| `rules/typography.md` | Typography | 108 | setting or reviewing text: sizes, line height, wrapping, numbers, fonts |
 | `rules/color.md` | Color | 91 | choosing or changing any colour, palette, theme, dark mode, contrast |
-| `rules/layout.md` | Layout | 112 | spacing, alignment, grids, breakpoints, density, page structure |
-| `rules/surfaces.md` | Surfaces | 98 | cards, radius, shadows, borders, icons, images, elevation |
+| `rules/layout.md` | Layout | 117 | spacing, alignment, grids, breakpoints, density, page structure |
+| `rules/surfaces.md` | Surfaces | 101 | cards, radius, shadows, borders, icons, images, elevation |
 | `rules/motion.md` | Motion | 134 | any transition, animation, gesture, or a request to make something feel better |
-| `rules/interaction.md` | Interaction | 129 | buttons, forms, menus, overlays, loading, empty and error states, touch, keyboard |
-| `rules/accessibility.md` | Accessibility | 111 | any interactive element, form, dialog, or an accessibility review |
+| `rules/interaction.md` | Interaction | 140 | buttons, forms, menus, overlays, loading, empty and error states, touch, keyboard |
+| `rules/accessibility.md` | Accessibility | 115 | any interactive element, form, dialog, or an accessibility review |
 | `rules/performance.md` | Performance | 99 | slow or janky UI, layout shift, loading behaviour, large lists |
-| `rules/writing.md` | Writing | 115 | any user-facing text: labels, errors, empty states, marketing copy |
-| `rules/ux.md` | UX | 122 | new screens or flows, navigation, onboarding, prioritising what goes where |
+| `rules/writing.md` | Writing | 118 | any user-facing text: labels, errors, empty states, marketing copy |
+| `rules/ux.md` | UX | 129 | new screens or flows, navigation, onboarding, prioritising what goes where |
 | `rules/systems.md` | Design systems | 124 | tokens, component APIs, theming, DESIGN.md, design-system work |
-| `rules/visual.md` | Visual effects, imagery and 3D | 75 | illustration, 3D, shaders, product imagery, demo scenes |
+| `rules/visual.md` | Visual effects, imagery and 3D | 78 | illustration, 3D, shaders, product imagery, demo scenes |
 | `rules/process.md` | Process | 138 | starting a design from a brief, reviewing a design, UI that looks generic, shipping a prototype |
 | `tells.md` | Quick tells | | a fast first pass over existing UI |
 

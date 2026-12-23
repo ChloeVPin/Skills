@@ -81,3 +81,7 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   why: A page that navigates or submits as a user tabs or arrows through options takes control away from them.
   check: grep onfocus, onchange and onblur handlers for location changes, submit() and focus() calls.
   unless: The user was told about the behaviour before reaching the control.
+- **A11-112** `consider` `practice` When a whole card selects a checkbox or radio, draw the keyboard focus ring around the card, not the small control inside.
+  values: Micka Touillaud's fluid-functionalism does this so the focus mark matches the target. label.card:has(input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px }, and the input inside draws no ring of its own. The card's ring meets A11-31 and A11-32.
+  why: The ring should mark the whole area that a click or Space acts on, and a ring on the small box misstates it.
+  check: Tab to each choice card: one ring surrounds the whole card and none sits on the checkbox or radio.

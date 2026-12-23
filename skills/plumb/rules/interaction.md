@@ -16,9 +16,9 @@ Sections. Open only the ones the task touches.
 | `rules/interaction/states-and-affordance.md` | States and affordance: Every control must show what it is, what state it is in, and that it heard the user. | 20 | 14 |
 | `rules/interaction/targets-and-touch.md` | Targets and touch: Size and space targets for fingers, and stop the browser fighting touch input. | 11 | 4 |
 | `rules/interaction/gestures-and-drag.md` | Gestures and drag: Custom gestures must track the finger exactly, end honestly, and always have a button equivalent. | 17 | 5 |
-| `rules/interaction/forms.md` | Forms: Help people enter data once, in their own format, and never lose it. | 28 | 9 |
-| `rules/interaction/feedback-loading-empty-and-error.md` | Feedback, loading, empty and error: Tell the truth about what is happening, where the user is looking, without moving the page. | 24 | 10 |
-| `rules/interaction/keyboard-menus-and-overlays.md` | Keyboard, menus and overlays: Floating surfaces and shortcuts must behave the same for keyboard, pointer and touch. | 22 | 7 |
+| `rules/interaction/forms.md` | Forms: Help people enter data once, in their own format, and never lose it. | 32 | 9 |
+| `rules/interaction/feedback-loading-empty-and-error.md` | Feedback, loading, empty and error: Tell the truth about what is happening, where the user is looking, without moving the page. | 25 | 10 |
+| `rules/interaction/keyboard-menus-and-overlays.md` | Keyboard, menus and overlays: Floating surfaces and shortcuts must behave the same for keyboard, pointer and touch. | 28 | 7 |
 | `rules/interaction/sound.md` | Sound: Sound is optional, rare and always backed by a visible change. | 7 | 5 |
 
 Quick tells:

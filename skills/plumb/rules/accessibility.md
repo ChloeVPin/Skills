@@ -13,9 +13,9 @@ Sections. Open only the ones the task touches.
 
 | File | Covers | Rules | Must |
 |---|---|---|---|
-| `rules/accessibility/semantics-and-structure.md` | Semantics and structure: Correct elements, order and document metadata give assistive technology the same page that sighted users see. | 23 | 16 |
-| `rules/accessibility/names-and-text-alternatives.md` | Names and text alternatives: Every control, image and data graphic needs words that a screen reader can speak. | 18 | 12 |
-| `rules/accessibility/keyboard-and-focus.md` | Keyboard and focus: Everything a pointer can do must be reachable, visible and predictable from the keyboard. | 19 | 12 |
+| `rules/accessibility/semantics-and-structure.md` | Semantics and structure: Correct elements, order and document metadata give assistive technology the same page that sighted users see. | 24 | 16 |
+| `rules/accessibility/names-and-text-alternatives.md` | Names and text alternatives: Every control, image and data graphic needs words that a screen reader can speak. | 20 | 12 |
+| `rules/accessibility/keyboard-and-focus.md` | Keyboard and focus: Everything a pointer can do must be reachable, visible and predictable from the keyboard. | 20 | 12 |
 | `rules/accessibility/contrast-and-colour.md` | Contrast and colour: Text and controls must stay legible for low vision, colour blindness and user contrast settings. | 10 | 5 |
 | `rules/accessibility/pointer-zoom-and-input.md` | Pointer, zoom and input: Targets must be large enough to hit, and layouts must survive zoom, text scaling and constrained input. | 14 | 13 |
 | `rules/accessibility/motion-and-timing.md` | Motion and timing: Movement must be optional, stoppable and never the only way content appears. | 9 | 6 |

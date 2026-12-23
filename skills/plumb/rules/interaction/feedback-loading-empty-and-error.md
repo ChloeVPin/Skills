@@ -101,3 +101,8 @@ Tell the truth about what is happening, where the user is looking, without movin
   values: The changed item itself, a notification list, an activity log or an inbox; otherwise let users switch the timeout off or extend it to ten times the default (WCAG 2.2.1, Level A)
   why: A reader who misses a timed message has no other way to learn what it said.
   check: Trigger each toast, wait for it to vanish, then find the same information elsewhere in the interface.
+- **INT-130** `should` `std` Let a task the person started, such as an upload, export or processing job, finish when they switch away.
+  values: Apple HIG speaks of switching away from the app and names downloading assets and processing a video file. We apply it to moving between views in a web app: run the task outside the view, in an app-level store or a worker, so the view's teardown (PRF-55) aborts only requests the view itself needs. On return, show the result or the current progress.
+  why: People expect work they started to carry on, and a task that stops when they look elsewhere has to be started again.
+  check: Start a long upload or export, go to another view and switch tabs, then return; the task finished or still shows progress, and was not cancelled.
+  unless: Tasks that need more input from the person before they can go on.

@@ -45,3 +45,15 @@ Nothing on the page should move unless the user moved it.
   values: min-height or aspect-ratio on the slot; target a Cumulative Layout Shift of 0.1 or less at the 75th percentile of visits
   why: Collapsing an empty ad or embed slot shifts the page as much as inserting content does.
   check: Block the ad or embed request and reload; nothing below the slot moves.
+- **LAY-115** `should` `std` When a selection, search match or insertion point lands out of view, scroll to it by itself, and only as far as needed.
+  values: Cases Apple lists: a found match or selection made off screen, typing at an insertion point that has scrolled away, a drag-selection past the view's edge, and acting on a selection the person scrolled away from. el.scrollIntoView({ block: "nearest" }); the default is "start", which moves further. If part of a selection already shows, there is no need to scroll the rest in (Apple HIG); keyboard focus follows A11-33. Hash links and chat logs (INT-54) keep their own behaviour.
+  why: Scrolling further than needed throws away the context people use to keep their place.
+  check: Find a match below the fold and select an off-screen item by keyboard: the view moves just far enough to show each. Repeat with the target in view: nothing moves.
+- **LAY-116** `should` `practice` Anchor a dialog that filters a list by its top edge, so its search field stays still as results shrink or grow.
+  values: Micka Touillaud's fluid-functionalism sets the dialog 12dvh from the top; its command menu uses top: max(12dvh, calc(50dvh - 220px)) with a height cap of min(440px, 76dvh), so a full list opens centred and the top edge holds as rows filter. The principle is INT-54; LAY-63's max-height and inner scroll still apply.
+  why: A centred panel moves its input up and down as the results change, under the user's eyes and caret.
+  check: Open the command menu and type until one result remains, then clear the query; the search field does not move.
+- **LAY-124** `should` `std` When a header hides on scroll, bring it back on screen whenever focus moves inside it.
+  values: WCAG 2.4.7 (AA): the focus indicator is visible. A link in a fixed header moved off screen with a transform still takes focus, and the browser cannot scroll it back. header:focus-within { transform: none } cancels the hiding transform.
+  why: A keyboard user who tabs back into a hidden header lands on a link they cannot see.
+  check: Scroll down until the header hides, then Shift+Tab back into it: the header is on screen with a visible focus ring.

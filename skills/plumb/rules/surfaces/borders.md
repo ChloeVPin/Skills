@@ -56,3 +56,7 @@ Lines carry structure and state.
   values: scrollbar-color: <thumb> <track>; scrollbar-width: thin at the narrowest; forced-colors mode resets scrollbar-color to auto
   why: A scrollbar is a control, and a faint or hair-thin thumb cannot be seen or grabbed.
   check: Measure thumb against track contrast, and drag the thumb with a finger on a touch screen.
+- **SUR-100** `consider` `std` Divide resizable panes with a 1px line and a wider invisible drag area, and use a thicker line only for a specific need.
+  values: painted divider 1px (Apple HIG, macOS: the thin divider is 1pt); a specific need is, for example, table rows with strong lines on both sides that make a thin divider hard to see (Apple HIG, macOS); hit area at least 24px across (WCAG 2.5.8, INT-15), 44px on touch (A11-49), e.g. ::before { content: ""; position: absolute; inset: 0 -12px }; a focusable divider is role="separator" with aria-valuenow, moved with the arrow keys (APG window splitter, A11-50); pane limits: LAY-86
+  why: A thin line leaves the most room for content, and the wide hit area keeps it easy to grab.
+  check: Measure the divider: 1px painted and at least 24px of hit area. Drag it, then focus it and move it with the arrow keys. Beside ruled tables, confirm it is still visible.

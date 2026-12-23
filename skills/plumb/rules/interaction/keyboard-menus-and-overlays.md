@@ -97,3 +97,28 @@ Floating surfaces and shortcuts must behave the same for keyboard, pointer and t
   values: <button autofocus>Close</button>; put autofocus on the control the user most likely needs, or on the close button when nothing does; <form method="dialog"> closes the dialog and sets returnValue
   why: showModal otherwise focuses the first focusable element, which is often a close icon or a destructive button.
   check: Open each dialog and read document.activeElement; it is the element carrying autofocus.
+- **INT-145** `should` `std` Make every control inside a tab panel act only on that panel's content, never on another tab's.
+  values: Panels are mutually exclusive and self-contained (Apple HIG); a control that affects several tabs sits outside the tab view; applies to in-page tabs (role="tabpanel")
+  why: People see one panel at a time, so a change to a hidden panel goes unnoticed.
+  check: Operate each control in each panel, then visit the other tabs; nothing in them changed.
+- **INT-151** `should` `std` Give an action sheet few enough choices that it never scrolls.
+  values: Every choice and Cancel fit on the smallest supported screen; each added button takes more time and effort to choose from, and scrolling invites accidental taps (Apple HIG, iOS and iPadOS)
+  why: A scrolling sheet hides some choices, and scrolling through buttons makes accidental taps likely.
+  check: Open each action sheet on the smallest supported phone; every choice and Cancel show without scrolling.
+- **INT-154** `should` `std` Keep a popover that allows several selections open until it is dismissed, and close one on selection only when it offers a single choice.
+  values: Single choice: close on selection and return focus to the trigger (INT-64); multiple choice: stay open after each pick, and close on Escape, an outside click or tap, or an explicit Done
+  why: A multi-select popover that closes after the first pick makes people reopen it for every item.
+  check: In a multi-select popover, pick two options in a row; it stays open. In a single-choice popover, pick one; it closes.
+- **INT-155** `should` `std` Show one popover at a time, never open a popover from inside another, and let nothing but an alert appear above a popover.
+  values: Close the open popover before showing the next; popover="auto" closes unrelated auto popovers but keeps one opened from inside another open, so do not nest them; a dialog opened from a popover closes the popover first, unless it is an alert
+  why: Stacked popovers clutter the screen and leave people unsure which one they are working in.
+  check: From inside each popover, trigger every control that opens another surface; the popover closes first, unless the new surface is an alert or its own menu or tooltip.
+  unless: A menu or tooltip that belongs to a control inside the popover. This exception is ours, for the web; Apple allows only an alert.
+- **INT-157** `consider` `std` Apply a slider's effect live while it moves, so people see the result before they let go.
+  values: Update on the input event, not only on change; Dock's Size slider rescales the icons as it moves (Apple HIG); send saves or requests on change; set values directly with no tween while dragging (MOT-07)
+  why: Seeing the result while dragging lets people stop at the right value instead of guessing and retrying.
+  check: Drag each slider slowly; the effect it controls updates before release.
+- **INT-161** `should` `practice` In a two-step pick such as a date range, commit only the finished pick; closing half-way keeps the previous value.
+  values: The first pick starts the range and the second sets the end, on either side of the start. Only complete ranges reach the change handler. Escape or an outside press half-way closes the picker (A11-26) and drops the half-made range. Micka Touillaud's fluid-functionalism date picker also restores the previous range, but keeps the picker open on the first Escape; we close it, to match A11-26.
+  why: A half-made range is not a value, so saving it or losing the old one surprises people.
+  check: Open a range picker that holds a range, pick a new start and press Escape: it closes, the old range is still shown, and the change handler never ran.

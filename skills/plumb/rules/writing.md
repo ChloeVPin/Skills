@@ -13,8 +13,8 @@ Sections. Open only the ones the task touches.
 
 | File | Covers | Rules | Must |
 |---|---|---|---|
-| `rules/writing/vocabulary-and-voice.md` | Vocabulary and voice: Settle the words and the register before writing any single string. | 20 | 3 |
-| `rules/writing/buttons-links-and-form-text.md` | Buttons, links and form text: Labels are promises about what happens next. | 16 | 5 |
+| `rules/writing/vocabulary-and-voice.md` | Vocabulary and voice: Settle the words and the register before writing any single string. | 22 | 3 |
+| `rules/writing/buttons-links-and-form-text.md` | Buttons, links and form text: Labels are promises about what happens next. | 17 | 5 |
 | `rules/writing/errors.md` | Errors: An error message decides whether the user recovers or leaves. | 6 | 4 |
 | `rules/writing/empty-loading-success-and-confirmation-states.md` | Empty, loading, success and confirmation states: Each state gets its own short, parallel wording. | 10 | 1 |
 | `rules/writing/numbers-dates-and-translation.md` | Numbers, dates and translation: Let the platform format values, and write strings that survive other languages. | 11 | 3 |
