@@ -1,11 +1,8 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Interface skills with the evidence. 1,455 rules in 13 topics." width="480">
-</picture>
+<img src="assets/plumb.svg" alt="A plumb line" width="64">
 
 # Skills
 
-Interface rules for coding agents, and for the people who want to read them. 1,455 rules from vetted designers, checked against WCAG, platform guidelines and usability research. Every rule states its reason, its exact value, how to check it, and what evidence it rests on.
+Interface design rules for coding agents, with the sources behind them. It is one skill, called plumb: 1,455 rules in 13 topics. Every rule gives its reason, a way to check it and the kind of evidence it rests on, and an exact value where there is one.
 
 ## Install
 
@@ -13,11 +10,11 @@ Interface rules for coding agents, and for the people who want to read them. 1,4
 npx skills add ChloeVPin/Skills
 ```
 
-It installs one skill, `plumb`. The skill is Markdown only: no scripts, no hooks, no network calls.
+The skill is Markdown only: no scripts, no hooks, no network calls.
 
 ## Use
 
-An agent with the skill loaded applies it to UI work on its own. You can also ask directly:
+An agent with plumb loaded applies it to UI work on its own. You can also ask directly:
 
 ```text
 plumb review src/components
@@ -33,7 +30,9 @@ src/styles.css:467  A11-38  high  light rich-colour text is 3.07-4.36:1 at 13px 
 
 ## Documentation
 
-[How it works](docs/how-it-works.md) · [Sources](docs/sources.md) · [Evidence](docs/evidence.md) · [Disagreements](docs/disagreements.md) · [Skill](skills/plumb/SKILL.md)
+The rules: [Typography](skills/plumb/rules/typography.md) · [Color](skills/plumb/rules/color.md) · [Layout](skills/plumb/rules/layout.md) · [Surfaces](skills/plumb/rules/surfaces.md) · [Motion](skills/plumb/rules/motion.md) · [Interaction](skills/plumb/rules/interaction.md) · [Accessibility](skills/plumb/rules/accessibility.md) · [Performance](skills/plumb/rules/performance.md) · [Writing](skills/plumb/rules/writing.md) · [UX](skills/plumb/rules/ux.md) · [Design systems](skills/plumb/rules/systems.md) · [Visual effects](skills/plumb/rules/visual.md) · [Process](skills/plumb/rules/process.md)
+
+Behind them: [How it works](docs/how-it-works.md) · [Sources](docs/sources.md) · [Evidence](docs/evidence.md) · [Disagreements](docs/disagreements.md)
 
 ## Credits
 
@@ -41,4 +40,4 @@ Distilled from the public work of the designers listed in [Sources](docs/sources
 
 ## License
 
-MIT
+[MIT](LICENSE)
