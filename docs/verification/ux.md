@@ -1,6 +1,6 @@
 # Verification log: ux
 
-Checked 110 rules against Nielsen Norman Group (ten heuristics, five-user testing and sample sizes, card sorting, tree testing, progressive disclosure, information scent, response times, short-term memory, hamburger menus, icons, confirmation and modal dialogs, empty states, permission requests, heuristic evaluation), Laws of UX (Hick, Miller, Fitts, Jakob, Doherty, serial position, peak-end and the index of laws), Cowan 2001, MeasuringU on SUS, the ISO 9241-11:2018 definition as quoted by NIST, Baymard, the GOV.UK Service Manual and Design System, WCAG 2.2 (2.2.1, 2.4.5, 3.2.3, 3.2.4, 3.3.7), Apple HIG (tab bars, notifications, managing notifications, menus, alerts, buttons, offering help), Android Developers (Material 3 navigation), GDPR Recital 32, the FTC and Apple's account deletion requirement. Result: 122 rules (110 kept, 12 added). Basis: research 42, practice 34, consensus 29, standard 16, opinion 1. The script is scripts/verify_ux.py; it rebuilds from canon_v2/ux.json.
+Checked 110 rules against Nielsen Norman Group (ten heuristics, five-user testing and sample sizes, card sorting, tree testing, progressive disclosure, information scent, response times, short-term memory, hamburger menus, icons, confirmation and modal dialogs, empty states, permission requests, heuristic evaluation), Laws of UX (Hick, Miller, Fitts, Jakob, Doherty, serial position, peak-end and the index of laws), Cowan 2001, MeasuringU on SUS, the ISO 9241-11:2018 definition as quoted by NIST, Baymard, the GOV.UK Service Manual and Design System, WCAG 2.2 (2.2.1, 2.4.5, 3.2.3, 3.2.4, 3.3.7), Apple HIG (tab bars, notifications, managing notifications, menus, alerts, buttons, offering help), Android Developers (Material 3 navigation), GDPR Recital 32, the FTC and Apple's account deletion requirement. Result: 122 rules (110 kept, 12 added). Basis at the time: research 42, practice 34, consensus 29, standard 16, opinion 1.
 
 ## (a) Corrections
 
@@ -57,3 +57,38 @@ Rules added (UXF-111 to UXF-122): ISO 9241-11 definition; response-time limits; 
 - UXF-04 (8px blur, five seconds): a proxy with arbitrary constants.
 - UXF-56 (three plans), UXF-49 (five tour steps, three concepts), UXF-53 (two reminders): house numbers.
 - UXF-104 to UXF-106: sound but unsourced.
+
+## Second pass, 8 December 2026
+
+11 `std` rules whose own text names no standard were read sentence by sentence against their references: 7 supported, 4 partly supported, none unsupported. The `must` rules only partly supported are UXF-74, UXF-96. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Corrections
+
+- **UXF-96**: cited to the law itself in place of a consultancy's copy of the GDPR.
+
+### Checks added
+
+UXF-116, UXF-120, UXF-122.
+
+### Detail added
+
+The level and basis did not change unless listed above.
+
+- Apple HIG: UXF-12, UXF-35, UXF-72, UXF-73, UXF-75, UXF-81, UXF-91, UXF-98, UXF-99, UXF-100, UXF-104, UXF-105, UXF-106.
+- Apple HIG, fluid-functionalism: UXF-31.
+- Meng To: UXF-109.
+- fluid-functionalism: UXF-78.
+
+### Confirmed as stated
+
+| Rule | Claim | Source |
+|---|---|---|
+| UXF-25 | mobile bottom bar 3 to 5; Apple suggests five or fewer tabs (disagreements note) | Android "Layouts and navigation patterns" (the cited reference): "The navigation bar can hold three to five navigation destinations across the same hierarchy level."; Apple HIG Tab bars: "aim for a default list of five or fewer" (in the customisable-tab-bar paragraph). The desktop 7 stays convention, as the rule says |
+| UXF-63 | about 5 participants per user group; 3 to 4 per group when groups overlap | NN/g How Many Test Users (the rule's second reference): "you'll need close to 5 users per group. Typically, you can get away with 3–4 users per group because the user experience will overlap somewhat between the two groups." |
+| UXF-98 | account deletion inside the product, easy to find, completion time stated | Apple Developer 5.1.1(v): "Apps ... that support account creation must also let people initiate deletion of their account within the app."; "Make the account deletion option easy to find in your app."; "If your process ... takes a reasonable amount of time ... Inform the person how long it will take"; "apps that make it unnecessarily difficult ... will not pass review." The "no more steps than sign-up" test stays a practitioner yardstick (already recorded in disagreements.md) |
+| UXF-98 (second ref) | FTC dark patterns report | https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers; page is live, title confirmed |
+| UXF-101 | marketing barred from Time Sensitive only | Apple HIG Managing notifications: "Never use the Time Sensitive interruption level to send a marketing notification." |
+| UXF-107 | real materials only for logos, testimonials, stats, screenshots | FTC final rule (14 Aug 2024, 16 CFR Part 465): "announced a final rule ... prohibiting their sale or purchase and allow the agency to seek civil penalties against knowing violators." |
+| UXF-116 | 3-5 evaluators, 1-2 hours each, independent | NN/g Heuristic Evaluations: "Ideally, three to five people should independently evaluate the same interface."; "We recommend reserving about 1–2 hours."; corroborated by Nielsen 1994: "My recommendation is normally to use three to five evaluators" |
+| UXF-120 | Jakob's law wording | NN/g End of Web Design: "Users spend most of their time on other sites. This means that users prefer your site to work the same way as all the other sites they already know." (note: https://www.nngroup.com/articles/jakobs-law/ 404s; the wording lives on end-of-web-design and related pages) |
+| UXF-122 | user needs as "I need/want/expect to … so that …" | GOV.UK Service Manual: "User needs are usually written in the format: I need/want/expect to… [what does the user want to do?] So that… [why does the user want to do this?]" |

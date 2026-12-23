@@ -1,6 +1,6 @@
 # Verification log: writing
 
-Checked 101 rules against WCAG 2.2 Understanding documents (1.3.3, 2.4.4, 2.4.6, 2.5.3, 3.1.5, 3.2.4, 3.3.1, 3.3.2, 3.3.3), Apple HIG (Writing, Alerts, Buttons, Menus, Keyboards, Notifications, Offering help), Google's Material communication codelab, the Microsoft Writing Style Guide (top 10 tips, capitalization), the Mailchimp Content Style Guide, GOV.UK content guidance (clear language, clear structure, links, titles, A to Z style guide) and Design System (error message, validation), Nielsen Norman Group, Digital.gov plain language guide (the successor of plainlanguage.gov), W3C Internationalization articles, MDN, Google Search Central, the FTC, Baymard and IANA. Result: 115 rules (101 kept, 14 added). Basis: research 30, standard 29, practice 27, consensus 22, opinion 7. The script that applies every change is scripts/verify_writing.py; it rebuilds from canon_v2/writing.json.
+Checked 101 rules against WCAG 2.2 Understanding documents (1.3.3, 2.4.4, 2.4.6, 2.5.3, 3.1.5, 3.2.4, 3.3.1, 3.3.2, 3.3.3), Apple HIG (Writing, Alerts, Buttons, Menus, Keyboards, Notifications, Offering help), Google's Material communication codelab, the Microsoft Writing Style Guide (top 10 tips, capitalization), the Mailchimp Content Style Guide, GOV.UK content guidance (clear language, clear structure, links, titles, A to Z style guide) and Design System (error message, validation), Nielsen Norman Group, Digital.gov plain language guide (the successor of plainlanguage.gov), W3C Internationalization articles, MDN, Google Search Central, the FTC, Baymard and IANA. Result: 115 rules (101 kept, 14 added). Basis at the time: research 30, standard 29, practice 27, consensus 22, opinion 7.
 
 ## (a) Corrections
 
@@ -52,3 +52,40 @@ Rules added (WRI-102 to WRI-115): front-loading (NN/g, GOV.UK); 25-word sentence
 - WRI-53 and WRI-50 (word budgets, 2 to 8 word h1): numbers differ in every source and none is tested.
 - WRI-57 (hype word list): the direction is backed by research on promotional language; the specific word list is fashion and will date.
 - WRI-84: kept only as a lint hint.
+
+## Second pass, 8 December 2026
+
+21 `std` rules whose own text names no standard were read sentence by sentence against their references: 14 supported, 7 partly supported, none unsupported. The `must` rules only partly supported are WRI-12, WRI-13, WRI-29, WRI-35, WRI-37. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Level and basis
+
+- WRI-29: `must` `std` to `should` `practice`, because the reference behind it is not a standard.
+
+### Checks added
+
+WRI-03, WRI-04, WRI-05, WRI-06, WRI-07, WRI-10, WRI-11, WRI-15, WRI-18, WRI-19, WRI-20, WRI-21, WRI-24, WRI-26, WRI-28, WRI-30, WRI-32, WRI-33, WRI-34, WRI-36, WRI-39, WRI-44, WRI-45, WRI-46, WRI-47, WRI-51, WRI-52, WRI-54, WRI-55, WRI-62, WRI-63, WRI-69, WRI-70, WRI-88, WRI-91, WRI-94, WRI-100, WRI-101, WRI-110, WRI-113, WRI-115.
+
+### Detail added
+
+The level and basis did not change unless listed above.
+
+- Apple HIG: WRI-21, WRI-108.
+
+### Confirmed as stated
+
+| Rule | Claim | Source |
+|---|---|---|
+| WRI-04 | grade 6-8 for general audiences | NN/g UX Writing FAQs: "Aim for a 6th – 8th grade reading level for general audiences." |
+| WRI-10 | write "select", never "click" | GOV.UK A-to-Z style guide (guidance.publishing.service.gov.uk, fetched in full) |
+| WRI-13 | link text names its destination | WCAG 2.4.4 Understanding + NN/g better-link-labels (both 200 OK) |
+| WRI-16 | ellipsis for items needing more input; "Checking out…" progress label | Apple HIG Menus: "Append an ellipsis to a menu item's label when the action requires more information before it can complete."; HIG Buttons: "the label 'Checkout' could change to 'Checking out…' while the activity indicator is visible." |
+| WRI-18 | state requirements positively before typing | WCAG 3.3.2 Understanding + Apple HIG (200 OK) |
+| WRI-20 | link straight to a setting | Apple HIG Writing (200 OK); page read, exact sentence not confirmed |
+| WRI-21 | permission formula shown when the user picks the feature | NN/g Permission Requests: "[app] would like to access your [resource] so that you can [benefit/task]."; context-related timing sentence. Terminology note: NN/g says "permission request", and its advice for unexpected requests is to design screens that communicate rationale before the dialog appears |
+| WRI-26 | error summary at top repeating each message | GOV.UK error-summary component (fetched): "you must show both an error summary and an Error message component next to each answer that contains an error." |
+| WRI-27/29 | empty states and destructive confirmations | Apple HIG Writing/Alerts + NN/g empty-state and confirmation-dialog articles (all 200 OK) |
+| WRI-39 | currency whole units or full minor units | GOV.UK A-to-Z money entry (fetched in full) |
+| WRI-43 | never invent proof | FTC final rule 2024 (see [UX](ux.md)) |
+| WRI-51 | headings name the thing; no generic or question headings | GOV.UK clear-structure guidance (fetched) |
+| WRI-52 | objective wording 27% more usable (1997) | NN/g How Users Read on the Web: "usability was improved by a good deal in the objective language version (27% better)." |
+| WRI-108/110/113 | no full stop on labels; must/need/can; contractions | Microsoft style guide + GOV.UK clear-language and A-to-Z (fetched) |

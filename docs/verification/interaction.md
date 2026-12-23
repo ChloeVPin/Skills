@@ -1,6 +1,6 @@
 # Verification log: interaction
 
-Checked 115 rules against WCAG 2.2 Understanding documents, WAI-ARIA APG patterns, MDN, Apple HIG, Microsoft Windows dialog guidance, GOV.UK Design System, Nielsen Norman Group, Baymard, web.dev, Android Accessibility Help and the IETF Idempotency-Key draft. Result: 129 rules (115 kept, 14 added). Basis: consensus 45, standard 43, research 21, practice 18, opinion 2. The script that applies every change is scripts/verify_interaction.py; it rebuilds from canon_v2/interaction.json and validates on each run.
+Checked 115 rules against WCAG 2.2 Understanding documents, WAI-ARIA APG patterns, MDN, Apple HIG, Microsoft Windows dialog guidance, GOV.UK Design System, Nielsen Norman Group, Baymard, web.dev, Android Accessibility Help and the IETF Idempotency-Key draft. Result: 129 rules (115 kept, 14 added). Basis at the time: consensus 45, standard 43, research 21, practice 18, opinion 2.
 
 Every WCAG criterion named in the file now carries its level (A, AA or AAA).
 
@@ -17,10 +17,10 @@ Every WCAG criterion named in the file now carries its level (A, AA or AAA).
 | INT-106 | Menus, tooltips and toasts all on popover="auto" | auto for menus, hint for tooltips (does not close auto popovers; falls back to manual), manual for toasts | https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using |
 | INT-68 | "Shift+Arrow or Page Up/Down: ten steps" presented as the standard keys | APG requires arrows, Home and End; Page Up/Down are optional "larger step"; Shift+Arrow is outside APG and marked as an extra | https://www.w3.org/WAI/ARIA/apg/patterns/slider/ |
 | INT-112 | Menu opens on its "first enabled row" | First item; APG keeps disabled menu items focusable | https://www.w3.org/WAI/ARIA/apg/patterns/menubar/ |
-| INT-30 | "0.11 px/ms (about 500 px/s)" | 0.11 px/ms is 110 px/s; 500 px/s is a separate threshold from another source | arithmetic; source rows in bytopic/interaction.jsonl |
+| INT-30 | "0.11 px/ms (about 500 px/s)" | 0.11 px/ms is 110 px/s; 500 px/s is a separate threshold from another source | arithmetic |
 | INT-44 | No exception | Unless: the password after a failed sign-in, which GOV.UK says to clear | https://design-system.service.gov.uk/patterns/passwords/ |
-| INT-02 | Level should | Level consider, basis opinion (0 credible voices, no primary source for a state precedence) | backing_interaction.json |
-| INT-104 | Level must | Level consider, basis opinion (0 credible voices, no primary source) | backing_interaction.json |
+| INT-02 | Level should | Level consider, basis opinion (0 credible voices, no primary source for a state precedence) | count of vetted voices |
+| INT-104 | Level must | Level consider, basis opinion (0 credible voices, no primary source) | count of vetted voices |
 
 Notes added without changing the position (not counted as corrections):
 - INT-43: GOV.UK always shows an error summary and moves focus to it, even for one error; we focus the first invalid field below three errors.
@@ -66,4 +66,47 @@ Confirmed with no change: WCAG 2.5.8 spacing example (20px targets 4px apart); 2
 
 INT-116 concurrent input (WCAG 2.5.6 AAA, HIG); INT-117 numeric text inputs (GOV.UK, MDN); INT-118 three-field dates (GOV.UK); INT-119 field width matches answer (HIG, GOV.UK); INT-120 radio defaults (GOV.UK, NN/g); INT-121 shipping and billing autocomplete prefixes (MDN); INT-122 password length rules (GOV.UK); INT-123 timed messages persist elsewhere (WCAG 2.2.1 A); INT-124 menu button keys (APG); INT-125 tab keys and activation (APG); INT-126 listbox keys (APG); INT-127 disclosure button (APG); INT-128 popovertarget (MDN); INT-129 dialog autofocus (MDN, APG).
 
-WCAG 3.3.7, 3.3.8, 2.5.4 and 3.3.4 were not added here because accessibility.json already holds them as A11-55, A11-54, A11-108 and A11-111.
+WCAG 3.3.7, 3.3.8, 2.5.4 and 3.3.4 were not added here because the accessibility topic already holds them as A11-55, A11-54, A11-108 and A11-111.
+
+## Second pass, 8 December 2026
+
+18 `std` rules whose own text names no standard were read sentence by sentence against their references: 10 supported, 8 partly supported, none unsupported. The `must` rules only partly supported are INT-23, INT-35, INT-98. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Corrections
+
+- **INT-10**: an option list may mark its choice with a checkmark alone (Apple HIG, Lists and tables).
+- **INT-16**: Apple's 12 and 24 point figures are padding around a hit region, not gaps, and pointer bar buttons may meet edge to edge (Apple HIG, Pointing devices).
+- **INT-23**: right-click keeps opening a context menu; a custom one belongs only on elements with their own actions (Apple HIG, Context menus).
+- **INT-72**: an Apple custom keyboard may play the system key click (Apple HIG, Virtual keyboards).
+- **INT-108**: Safari supports `closedby` only from 27.3, which was in beta on 8 December 2026. Check again when it ships.
+
+### Detail added
+
+The level and basis did not change unless listed above.
+
+- Apple HIG: INT-14, INT-45, INT-52, INT-67, INT-87, INT-91, INT-100, INT-106, INT-109, INT-110, INT-114.
+- Apple HIG, UI UX Pro Max: INT-94.
+- Meng To: INT-03, INT-11, INT-69.
+- fluid-functionalism: INT-54, INT-101.
+
+### Confirmed as stated
+
+| Rule | Claim | Source |
+|---|---|---|
+| INT-13 | one or two prominent buttons per view | Apple HIG Buttons: "Keep the number of prominent buttons to one or two per view." |
+| INT-14 | destructive style for actions people didn't deliberately choose | Apple HIG Alerts: "Use the destructive style to identify a button that performs a destructive action people didn't deliberately choose." |
+| INT-15 | 24x24 AA floor, 44x44 AAA touch | WCAG 2.2 2.5.8 (AA) / 2.5.5 (AAA) |
+| INT-43 | GOV.UK error summary at top, repeats each message next to each error; focus moves to it | GOV.UK Design System error-summary component (fetched this pass): "you must show both an error summary and an Error message component next to each answer that contains an error."; "Put the error summary at the top of the main container."; "You must: move keyboard focus to the error summary" |
+| INT-09 | disabled controls: prefer an enabled control that explains | GOV.UK Button: "Disabled buttons have poor contrast and can confuse some users, so avoid them if possible." |
+| INT-41 | HIG keeps Continue (and a sheet's Done) inactive until required data is present (disagreements note) | Apple HIG Entering data: "if you include a Next or Continue button after a set of text fields, make the button available only after people enter the data you require." HIG Sheets shows "an inactive Done button" on the first and middle steps of a multi-step sheet, in illustrations only |
+| INT-51 | NN/g limits behind the indicator thresholds | NN/g Response Times: 0.1 s instant, 1 s flow of thought, 10 s attention; "percent-done progress indicators should be used for operations taking more than about 10 seconds". The 300ms show delay is consensus, not claimed from this article |
+| INT-68 | arrows, Home, End required; Page Up/Down optional; Shift+Arrow outside APG | APG Slider: "Page Up (Optional)", "Page Down (Optional)"; no Shift+Arrow and no ten-step size anywhere in the pattern |
+| INT-90 | GOV.UK treats select as a last resort | GOV.UK Select: "The select component should only be used as a last resort in public-facing services" |
+| INT-111 | APG tooltip is work in progress; binding requirements from WCAG 1.4.13 | APG Tooltip: "This design pattern is work in progress; it does not yet have task force consensus." The rule cites WCAG 1.4.13 directly for the binding part |
+| INT-112 | APG: a menu focuses its first item; disabled items stay focusable | APG Menu: "keyboard focus is placed on the first item"; "Disabled menu items are focusable but cannot be activated." |
+| INT-120 | never preselect a radio option | GOV.UK Radios: "Do not pre-select radio options as this makes it more likely that users will: not realise they've missed a question; submit the wrong answer" |
+| INT-109 | platform dialog-button order conventions | Apple HIG Alerts + Microsoft Learn dialogs-and-flyouts both confirmed live (200) this pass; the sentence-level ordering claims (Apple destructive-at-top, Windows primary-first) rest on the first pass, not re-fetched |
+
+### Notes
+
+- INT-98 keeps `must`. The Idempotency-Key draft it cites has expired, so it now also cites RFC 9110.

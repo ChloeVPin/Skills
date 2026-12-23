@@ -1,6 +1,6 @@
 # Verification log: color
 
-Checked 78 rules against WCAG 2.2 Understanding documents (1.4.1, 1.4.3, 1.4.6, 1.4.11), the APCA documentation, W3C CSS Color Module Level 4, MDN (pages and browser-compat-data), Apple HIG Color and Dark Mode, Android Developers (Material Design 3 in Compose), Evil Martians' OKLCH article and oklch.com. Contrast ratios and gamut limits quoted in the rules were recomputed with the WCAG 2 luminance formula and the CSS Color 4 OKLab matrices. Result: 91 rules (78 kept, 13 added). Basis: practice 34, standard 30, consensus 23, opinion 4. The script that applies every change is scripts/verify_color.py; it rebuilds from canon_v2/color.json.
+Checked 78 rules against WCAG 2.2 Understanding documents (1.4.1, 1.4.3, 1.4.6, 1.4.11), the APCA documentation, W3C CSS Color Module Level 4, MDN (pages and browser-compat-data), Apple HIG Color and Dark Mode, Android Developers (Material Design 3 in Compose), Evil Martians' OKLCH article and oklch.com. Contrast ratios and gamut limits quoted in the rules were recomputed with the WCAG 2 luminance formula and the CSS Color 4 OKLab matrices. Result: 91 rules (78 kept, 13 added). Basis at the time: practice 34, standard 30, consensus 23, opinion 4.
 
 APCA status, stated once: APCA is not part of WCAG 2.x. Its own README calls the code beta, says full backward compatibility with WCAG 2 is not possible, and describes it as developed for WCAG 3, which is not yet a standard. COL-27 and new rule COL-82 say so, and no rule accepts an APCA value as a pass.
 
@@ -50,3 +50,44 @@ Numbers confirmed by computation: oklch(65% 0 0) gives 6.49:1 with black and 3.2
 - COL-56: Apple brightens system colours in dark appearance; "less saturated" is a practitioner habit.
 - COL-34 and COL-30: lightness-gap shortcuts; only the measured ratio counts.
 - COL-18: level must for tinting secondary text toward the surface hue; a contrast pass (COL-22) is the real requirement.
+
+## Second pass, 8 December 2026
+
+21 `std` rules whose own text names no standard were read sentence by sentence against their references: 16 supported, 5 partly supported, none unsupported. The `must` rules only partly supported are COL-06, COL-72. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Corrections
+
+- **COL-87**: ink drawn over a PDF or photo keeps fixed colours (Apple HIG, Apple Pencil and Scribble).
+- **COL-77**: `accent-color` has full support only from Safari 26.2, so it is not Baseline (MDN browser-compat-data).
+- **COL-45**: the oklab default of `color-mix()` is a 2025 change to CSS Color 5, not part of the first versions that shipped.
+
+### Checks added
+
+COL-15, COL-16, COL-34, COL-35, COL-48, COL-57, COL-65, COL-66, COL-70, COL-79, COL-88, COL-89, COL-90, COL-91.
+
+### Detail added
+
+The level and basis did not change unless listed above.
+
+- Apple HIG: COL-73.
+- Meng To: COL-32, COL-83.
+
+### Confirmed as stated
+
+| Rule | Claim | Source |
+|---|---|---|
+| COL-22 | 4.5:1 / 3:1 AA; #999 on white = 2.85:1 | WCAG 2.2 1.4.3; computed 2.849:1 |
+| COL-23 | 3:1 non-text AA; #e5e5e5 on white = 1.26:1 | WCAG 2.2 1.4.11; computed 1.260:1 |
+| COL-27 | oklch(65% 0 0): black 6.49:1, white 3.23:1; crossover near L 0.56; APCA Lc 58 vs WCAG 2.8:1 on #f97316; contrast-color() Baseline 2026 (Chrome 147, Firefox 146, Safari 26); MDN's #2277d3 black-text warning | computed: 6.4925 / 3.2345 / crossover Y=0.1791 → OKLCH L 0.5637 / 2.8031:1; official apca-w3.js from apcacontrast.com gives -58.41 (magnitude 58; minus = light-on-dark convention); MDN banner "Since April 2026"; MDN page carries the #2277d3 sentence verbatim |
+| COL-28 | white on #3b82f6 = 3.68:1 | computed 3.678:1 |
+| COL-35 | oklch() Chrome 111, Firefox 113, Safari 15.4; Baseline since May 2023 | MDN oklch banner "available across browsers since May 2023" + BCD |
+| COL-48 | @supports (color: oklch(0 0 0)) is a well-formed declaration-syntax query | MDN @supports grammar; exact example inferred-valid, not quoted from MDN |
+| COL-79 | AAA 7:1 / 4.5:1 with the same exemptions as 1.4.3 | WCAG 2.2 1.4.6 |
+| COL-88 | documented system-colour values fluctuate between releases; use the API for the named purpose | Apple HIG Color: "Avoid hard-coding system color values in your app ... may fluctuate from release to release"; "Avoid redefining the semantic meanings of dynamic system colors" |
+| COL-89 | Liquid Glass: tint one primary action's background, symbols/labels monochrome; monochrome bars over colourful content | Apple HIG Color: "apply color to the background rather than to symbols or text ... Refrain from adding color to the background of multiple controls"; "prefer a monochromatic appearance for toolbars and tab bars" |
+| COL-90 | five key colours, each a 13-tone palette; container/on-role pairing | developer.android.com Material Design 3 in Compose: "tonal palette of 13 tones, which are used by Material 3 components"; key colours and role pairings present on the same page |
+| COL-91 | colours darker/muted in bright light, brighter in dim light; P3 gradients can clip on sRGB; test both profiles | Apple HIG Color: "In bright surroundings, colors look darker and more muted. In dark environments, colors appear bright and saturated."; "Gradients that use P3 colors can also sometimes appear clipped on sRGB displays." |
+
+### Notes
+
+- COL-27's Lc 58 is a magnitude. The official APCA code gives -58.41 for white on #f97316, where the sign marks light text on a dark ground.

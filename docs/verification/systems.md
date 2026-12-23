@@ -1,7 +1,7 @@
 # Systems: verification log
 
-124 rules (109 checked, 15 added). Basis: standard 26, research 2, consensus 40, practice 49, opinion 7.
-Sources fetched this session: Design Tokens Format Module (designtokens.org editor's draft, latest published 2025.10) and the W3C Design Tokens Community Group page; Material Web theming (m3.material.io needs JavaScript and returned no content); Adobe Spectrum design tokens; IBM Carbon colour tokens and themes; Atlassian design tokens; USWDS design tokens and component lifecycle; GOV.UK contribution criteria, Button, GOV.UK Frontend versioning; Figma help (variables overview, manage variables, component properties, Dev Mode) and Code Connect docs; MDN (light-dark(), @property, @layer, custom properties, color-scheme, theme-color, @supports, id, ElementInternals, web manifest); WCAG 2.2 Understanding 1.4.3 and 1.4.11; semver.org; Tailwind class detection; React state structure; Nathan Curtis, Naming Tokens; Brad Frost, Atomic Design ch. 2; DESIGN.md spec and README (google-labs-code, alpha); agents.md; ogp.me; Google structured data guidelines.
+124 rules (109 checked, 15 added). Basis at the time: standard 26, research 2, consensus 40, practice 49, opinion 7.
+Sources fetched in this pass: Design Tokens Format Module (designtokens.org editor's draft, latest published 2025.10) and the W3C Design Tokens Community Group page; Material Web theming (m3.material.io needs JavaScript and returned no content); Adobe Spectrum design tokens; IBM Carbon colour tokens and themes; Atlassian design tokens; USWDS design tokens and component lifecycle; GOV.UK contribution criteria, Button, GOV.UK Frontend versioning; Figma help (variables overview, manage variables, component properties, Dev Mode) and Code Connect docs; MDN (light-dark(), @property, @layer, custom properties, color-scheme, theme-color, @supports, id, ElementInternals, web manifest); WCAG 2.2 Understanding 1.4.3 and 1.4.11; semver.org; Tailwind class detection; React state structure; Nathan Curtis, Naming Tokens; Brad Frost, Atomic Design ch. 2; DESIGN.md spec and README (google-labs-code, alpha); agents.md; ogp.me; Google structured data guidelines.
 
 Status of the token format, as verified: Design Tokens Specification 2025.10 is the first stable version (announced 28 October 2025), published as Community Group final reports (Format, Color, Resolver). It is not a W3C Standard and not on the Standards Track.
 
@@ -17,7 +17,7 @@ Status of the token format, as verified: Design Tokens Specification 2025.10 is 
 | SYS-21 | theme-color presented as dependable | noted as limited availability (not Baseline); color-scheme Baseline since Jan 2022 | https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/theme-color |
 | SYS-23 | "WCAG 2.2 AA" label read as covering reduced motion | large text defined (18pt / 14pt bold), disabled exempt, reduced motion marked as house floor beyond AA | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html |
 | SYS-12, SYS-18, SYS-81, SYS-108 | n/a | Values extended: format version and file extension; light-dark() needs color-scheme (Baseline May 2024); color-scheme: dark on a nested component; manifest crossorigin=use-credentials | MDN, designtokens.org |
-| SYS-82, 83, 102, 103, 109 | should | consider, basis opinion (credible_voices = 0, no primary source) | backing_systems.json |
+| SYS-82, 83, 102, 103, 109 | should | consider, basis opinion (zero credible voices, no primary source) | count of vetted voices |
 
 ## (b) Not verified
 
@@ -38,3 +38,30 @@ Status of the token format, as verified: Design Tokens Specification 2025.10 is 
 - SYS-73: only the alias-cycle and deprecation parts are specified by the token format.
 - SYS-88 is labelled standard on the strength of React's own documentation; it is framework guidance, not a web standard.
 - SYS-53, SYS-100, SYS-101 depend on an alpha format that already changed once under the canon.
+
+## Second pass, 8 December 2026
+
+18 `std` rules whose own text names no standard were read sentence by sentence against their references: 7 supported, 11 partly supported, none unsupported. The `must` rules only partly supported are SYS-108, SYS-111, SYS-112, SYS-77, SYS-88. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Corrections
+
+- **SYS-108**: iOS honours the manifest's `theme_color` from Safari 15 (MDN browser-compat-data). The rule said it was ignored.
+
+### Level and basis
+
+- SYS-88: `must` `std` to `should` `practice`, because the reference behind it is not a standard.
+- SYS-115, SYS-121: `std` to `practice`, because the reference behind each is not a standard.
+
+### Confirmed as stated
+
+| Rule | Claim | Source |
+|---|---|---|
+| SYS-43 | deprecate with replacement, migration path, dated removal | semver.org (200) + GOV.UK Frontend "staying up to date" (200); mild flag: semver is a de facto spec, not an RFC |
+| SYS-105 | og:title, og:type, og:image, og:url required per page | ogp.me: "The four required properties for every page are: og:title, og:type, og:image, og:url" |
+| SYS-121 | admit a new component only with evidence several teams need it | GOV.UK contribution criteria (200) + USWDS component lifecycle (200) |
+| SYS-124 | og:image:alt on shareable pages | ogp.me: "If the page specifies an og:image it should specify og:image:alt." |
+| SYS-21 | color-scheme Baseline since February 2022; theme-color limited | MDN color-scheme "Baseline Widely available" (3 February 2022 in web-features 3.49.0) |
+
+### Notes
+
+- SYS-73 and SYS-111 to SYS-114 keep `std` although the Design Tokens Format Module is a community group report, not a W3C Standard. Its text matches the rules.

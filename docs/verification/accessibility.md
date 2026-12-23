@@ -1,6 +1,6 @@
 # Verification log: accessibility
 
-Checked 96 rules against WCAG 2.2 (spec and Understanding documents), WAI-ARIA APG, W3C WAI tutorials, MDN, Apple HIG, Android accessibility documentation, GOV.UK Design System, WebAIM and published research. Result: 111 rules (96 kept, 15 added). Basis: standard 80, practice 15, consensus 12, research 3, opinion 1. The script that applies every change is scripts/verify_a11y.py; it rebuilds from canon_v2/accessibility.json.
+Checked 96 rules against WCAG 2.2 (spec and Understanding documents), WAI-ARIA APG, W3C WAI tutorials, MDN, Apple HIG, Android accessibility documentation, GOV.UK Design System, WebAIM and published research. Result: 111 rules (96 kept, 15 added). Basis at the time: standard 80, practice 15, consensus 12, research 3, opinion 1.
 
 Every success criterion number in the file now carries its conformance level (A, AA or AAA). All levels that were already stated were correct.
 
@@ -32,7 +32,7 @@ Confirmed exact with no change: 1.4.3 4.5:1 and 3:1; 1.4.6 7:1 and 4.5:1; no rou
 
 ## (b) Rules not verified by fetch
 
-- A11-10, A11-75, A11-90: logical properties, translate="no" and the semantics of kbd, samp, data and output. Behaviour is known from the HTML and CSS specs but no page was fetched this session, so basis is practice with no refs. The claim in A11-90 that output is a polite live region was not confirmed on the MDN pages fetched.
+- A11-10, A11-75, A11-90: logical properties, translate="no" and the semantics of kbd, samp, data and output. Behaviour is known from the HTML and CSS specs but no page was fetched in this pass, so basis is practice with no refs. The claim in A11-90 that output is a polite live region was not confirmed on the MDN pages fetched.
 - A11-11: Apple HIG confirms logos, checkmarks and clocks stay unflipped. Media controls are not mentioned there; Material's bidirectionality page was not reachable.
 - A11-46: the Bold Text, Button Shapes and Smart Invert guidance no longer appears on the HIG Accessibility page (reorganised March 2025). The 0.15 OKLCH L figure is a practitioner value.
 - A11-47: APCA thresholds (Lc 75 to 90, 36px and 24px bold large text) come from practitioners and the APCA author; APCA is not part of WCAG 2.2. HIG only names APCA as a popular measure.
@@ -60,3 +60,44 @@ Confirmed exact with no change: 1.4.3 4.5:1 and 3:1; 1.4.6 7:1 and 4.5:1; no rou
 ## Rules added (A11-97 to A11-111), all basis standard
 
 97 data table headers (1.3.1 A); 98 fieldset and legend (1.3.1 A, 3.3.2 A); 99 consistent navigation and identification (3.2.3 AA, 3.2.4 AA); 100 multiple ways (2.4.5 AA); 101 images of text (1.4.5 AA); 102 audio description and live captions (1.2.5 AA, 1.2.4 AA); 103 sensory characteristics (1.3.3 A); 104 character key shortcuts (2.1.4 A); 105 on focus and on input (3.2.1 A, 3.2.2 A); 106 orientation (1.3.4 AA); 107 pointer cancellation (2.5.2 A); 108 motion actuation (2.5.4 A); 109 input purpose (1.3.5 AA); 110 error suggestion (3.3.3 AA); 111 error prevention (3.3.4 AA).
+
+## Second pass, 8 December 2026
+
+6 `std` rules whose own text names no standard were read sentence by sentence against their references: 1 supported, 5 partly supported, none unsupported. The `must` rules only partly supported are A11-58, A11-93. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Corrections
+
+- **A11-85**: controls that fade during playback are allowed when pointer movement, a tap, a key press or focus brings them back (Apple HIG, Pointing devices).
+
+### Checks added
+
+A11-96.
+
+### Detail added
+
+The level and basis did not change unless listed above.
+
+- Apple HIG: A11-15, A11-20.
+- Apple HIG, Hallmark: A11-31.
+- Apple HIG, Meng To: A11-81.
+- Meng To: A11-25, A11-35, A11-42, A11-45, A11-63, A11-64, A11-89, A11-94.
+
+### Confirmed as stated
+
+| Rule | Claim | Source |
+|---|---|---|
+| A11-29 | tabs activate on focus only when panels show without latency (disagreements note) | APG Tabs: "It is recommended that tabs activate automatically when they receive focus as long as their associated tab panels are displayed without noticeable latency." Both automatic and manual activation are defined |
+| A11-38 | 1.4.3 (AA) 4.5:1 / 3:1 large; 1.4.6 (AAA) 7:1 / 4.5:1 | WCAG 2.2 https://www.w3.org/TR/WCAG22/#contrast-minimum |
+| A11-39 | large scale = 18pt (24px) or 14pt bold (18.66px, ~18.5 per Understanding) | WCAG 2.2 dfn + Understanding 1.4.3 |
+| A11-41 | 1.4.11 (AA) 3:1; inactive components and unmodified user-agent appearance exempt | WCAG 2.2 https://www.w3.org/TR/WCAG22/#non-text-contrast |
+| A11-31/32/33 | 2.4.11 (AA) not entirely hidden; 2.4.12 (AAA) no part hidden; 2.4.13 (AAA) 2px-perimeter area and 3:1 state change | WCAG 2.2 |
+| A11-45 | forced-colors: box-shadow/text-shadow forced to 'none'; non-url background-image forced to 'none' | MDN https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors |
+| A11-46 | prefers-reduced-transparency "Limited availability" (Safari unsupported); prefers-contrast broadly available (Chrome 96, Firefox 101, Safari 14.1) | MDN + BCD |
+| A11-48/49 | 2.5.8 (AA) 24x24 CSS px with the 24px-circle spacing exception; 2.5.5 (AAA) 44x44 | WCAG 2.2 |
+| A11-52/53 | 1.4.10 (AA) 320 CSS px width / 256 px height; 320px = 1280px at 400% zoom (Note 1); 1.4.4 (AA) 200% resize | WCAG 2.2 |
+| A11-54 | 3.3.8 (AA) object-recognition and personal-content exceptions; 3.3.9 (AAA) omits both | WCAG 2.2 |
+| A11-56 | 3.2.6 (A) consistent help order; four mechanism names match | WCAG 2.2 |
+| A11-57 | 2.3.3 is Level AAA | WCAG 2.2 |
+| A11-61 | 2.2.2 (A): automatic, >5 seconds, parallel with other content; essential-motion exemption | WCAG 2.2 |
+| A11-63/64 | role=status implicit aria-live=polite, aria-atomic=true; role=alert assertive/atomic; alerts do not move focus; screen readers do not announce pre-load alerts | WAI-ARIA 1.2 https://www.w3.org/TR/wai-aria-1.2/ + APG Alert pattern |
+| A11-01/02/03 | native-element position consistent with APG; note: the APG's explicit "strongly encouraged to use a native host language" sentence exists for links, not buttons; the rule cites WCAG 4.1.2/2.1.1 here, not the APG | APG button/link patterns |

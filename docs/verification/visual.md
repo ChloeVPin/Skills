@@ -1,7 +1,7 @@
 # Visual: verification log
 
-75 rules (60 checked, 15 added). Basis: standard 21, research 0, consensus 18, practice 30, opinion 6.
-Sources fetched this session: three.js manual (How to dispose of objects, Color management, Responsive design) and docs (OutputPass); MDN (WebGL best practices, Optimizing canvas, requestAnimationFrame, OffscreenCanvas, Page Visibility API, prefers-reduced-motion, getContext, Image file type and format guide); web.dev (Optimize LCP, Replace animated GIFs with video); WCAG 2.2 Understanding 2.3.1, 1.4.5, 1.1.1; W3C WAI Images Tutorial (decorative images); Apple HIG Layout (device table did not load). Khronos WebGL wiki (HandlingContextLost) refused automated access; context-loss guidance was taken from MDN instead.
+75 rules (60 checked, 15 added). Basis at the time: standard 21, research 0, consensus 18, practice 30, opinion 6.
+Sources fetched in this pass: three.js manual (How to dispose of objects, Color management, Responsive design) and docs (OutputPass); MDN (WebGL best practices, Optimizing canvas, requestAnimationFrame, OffscreenCanvas, Page Visibility API, prefers-reduced-motion, getContext, Image file type and format guide); web.dev (Optimize LCP, Replace animated GIFs with video); WCAG 2.2 Understanding 2.3.1, 1.4.5, 1.1.1; W3C WAI Images Tutorial (decorative images); Apple HIG Layout (device table did not load). Khronos WebGL wiki (HandlingContextLost) refused automated access; context-loss guidance was taken from MDN instead.
 
 Most rules in this topic are art direction. They are labelled consensus (three or more credible voices), practice or opinion; only platform behaviour and WCAG carry "standard".
 
@@ -15,8 +15,8 @@ Most rules in this topic are art direction. They are labelled consensus (three o
 | VIS-05 | no exceptions stated | unless: logotypes and text inside pictures with significant other content (WCAG 1.4.5, AA) | https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html |
 | VIS-14 | values only | adds: never omit alt, role=presentation has narrower support, prefer CSS background for decoration | https://www.w3.org/WAI/tutorials/images/decorative/ |
 | VIS-52, VIS-23, VIS-48 | n/a | values extended: webglcontextlost; refresh rates 60 to 144Hz; LinearSRGBColorSpace for EXR maps, NoColorSpace default | MDN, three.js manual |
-| VIS-50 | must | consider, basis opinion (credible_voices = 0) | backing_visual.json |
-| VIS-51 | must | consider, basis opinion (credible_voices = 0) | backing_visual.json |
+| VIS-50 | must | consider, basis opinion (zero credible voices) | count of vetted voices |
+| VIS-51 | must | consider, basis opinion (zero credible voices) | count of vetted voices |
 
 ## (b) Not verified
 
@@ -35,3 +35,25 @@ Most rules in this topic are art direction. They are labelled consensus (three o
 - VIS-07: a single source and an ethical position, kept at must as practice.
 - VIS-46 (no dual axes) and VIS-41 (no scaled viewBox) are must-level on one voice each.
 - VIS-62 overlaps the performance topic's LCP rules; it is kept here because hero media is the usual LCP element.
+
+## Second pass, 8 December 2026
+
+19 `std` rules whose own text names no standard were read sentence by sentence against their references: 12 supported, 7 partly supported, none unsupported. The `must` rules only partly supported are VIS-48, VIS-49, VIS-52, VIS-74. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Corrections
+
+- **VIS-64**: a video counts towards LCP by its poster or its first frame (web.dev, updated 4 September 2025).
+- **VIS-21**: the resume step is clamped to 1/30s, as in PRF-52 and MOT-81, and the reduced-motion clause covers decorative effects only.
+- **VIS-26**: says where its progress value comes from. In Chrome 156 a ViewTimeline's `currentTime` matched the rule's formula times 100 inside the section and ran past 0-100 outside it, so it needs a clamp.
+- **VIS-48**, **VIS-49**, **VIS-67**, **VIS-74**, **VIS-75**: three pages of the three.js manual had moved; the links now point at `/manual/pages/`.
+
+### Detail added
+
+The level and basis did not change unless listed above.
+
+- Apple HIG: VIS-45.
+- Meng To: VIS-19, VIS-21, VIS-22, VIS-24, VIS-25, VIS-26, VIS-37, VIS-53, VIS-66, VIS-67, VIS-70, VIS-72, VIS-73.
+
+### Notes
+
+- The three.js manual is library documentation, so it is `std` only for rules about three.js itself.

@@ -1,8 +1,8 @@
 # Verification log: process
 
-Checked 128 rules against Nielsen Norman Group (severity ratings, heuristic evaluation, design critiques, five-user testing, parallel design, prototype fidelity), Google Engineering Practices, the Microsoft Engineering Fundamentals Playbook, W3C WCAG-EM, WCAG 2.2 Understanding documents (Conformance, 1.4.10, 2.1.1, 2.4.7, 2.3.3), W3C WAI tool guidance, W3C Internationalization, GOV.UK Service Manual and Service Standard, Anthropic's Agent Skills documentation, the Claude Code memory documentation, web.dev, the Lighthouse variability document, MDN, Deque and Apple HIG (Designing for iOS). Result: 138 rules (128 kept, 10 added). Basis: consensus 84, practice 21, opinion 16, research 9, standard 8. The script that applies every change is scripts/verify_process.py; it rebuilds from canon_v2/process.json.
+Checked 128 rules against Nielsen Norman Group (severity ratings, heuristic evaluation, design critiques, five-user testing, parallel design, prototype fidelity), Google Engineering Practices, the Microsoft Engineering Fundamentals Playbook, W3C WCAG-EM, WCAG 2.2 Understanding documents (Conformance, 1.4.10, 2.1.1, 2.4.7, 2.3.3), W3C WAI tool guidance, W3C Internationalization, GOV.UK Service Manual and Service Standard, Anthropic's Agent Skills documentation, the Claude Code memory documentation, web.dev, the Lighthouse variability document, MDN, Deque and Apple HIG (Designing for iOS). Result: 138 rules (128 kept, 10 added). Basis at the time: consensus 84, practice 21, opinion 16, research 9, standard 8.
 
-Labelling method: an explicit basis where a primary source or the brief's rules decide it; otherwise the backing data decides (3 or more credible voices consensus, 1 or 2 practice, 0 opinion). Tells of generated UI with fewer than 3 credible voices are opinion. Refs on a consensus or practice rule mean a primary source agrees with part of it, not that it sets the rule.
+Labelling method: an explicit basis where a primary source or the labelling rules decide it; otherwise the number of vetted voices decides (3 or more credible voices consensus, 1 or 2 practice, 0 opinion). Tells of generated UI with fewer than 3 credible voices are opinion. Refs on a consensus or practice rule mean a primary source agrees with part of it, not that it sets the rule.
 
 ## (a) Corrections
 
@@ -13,12 +13,12 @@ Labelling method: an explicit basis where a primary source or the brief's rules 
 | PRO-80 | "Double labels under 11 characters; lengthen longer text by 40 to 60%" | W3C and IBM table: up to 10 characters 200 to 300%, 11 to 20 180 to 200%, 21 to 30 160 to 180%, 31 to 50 140 to 160%, 51 to 70 151 to 170%, over 70 130% | https://www.w3.org/International/articles/article-text-size |
 | PRO-107 | Level must; "Automated rules catch roughly 57% of real defects (Deque)" | Level should (one credible voice; WCAG-EM does not define the six states). 57% is by issue volume in Deque's 2021 study of 13,000+ pages; by criteria the usual figure is 20 to 30% | https://www.deque.com/blog/automated-testing-study-identifies-57-percent-of-digital-accessibility-issues/ and https://www.w3.org/TR/WCAG-EM/ |
 | PRO-47 | List presented as uniform P1 failures | Values now say which items are WCAG 2.2 A or AA, that reduced-motion support is 2.3.3 at AAA (P1 by house policy), and that the last three are judgement calls | https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html |
-| PRO-93 | Level must | Level should: two credible voices, no primary source | backing data |
-| PRO-113 | Level must | Level should: one credible voice (no tier A), no primary source | backing data |
-| PRO-19 | "Gallery survey (filipwojda): ..." stated as fact | "One unaudited gallery survey (filipwojda) reports ..." | source is tier C in cred/sources.json |
-| PRO-91, PRO-105, PRO-117, PRO-122, PRO-123, PRO-125, PRO-127 | Level should, zero credible voices | Basis opinion, level consider, note added to conflict | backing data |
-| PRO-97 | Level consider, zero credible voices | Basis opinion, note added | backing data |
-| PRO-100 | Level should | Opinion, level consider (a tell with one credible voice, none tier A) | backing data |
+| PRO-93 | Level must | Level should: two credible voices, no primary source | count of vetted voices |
+| PRO-113 | Level must | Level should: one credible voice (no tier A), no primary source | count of vetted voices |
+| PRO-19 | "Gallery survey (filipwojda): ..." stated as fact | "One unaudited gallery survey (filipwojda) reports ..." | source is tier C in [Sources](../sources.md) |
+| PRO-91, PRO-105, PRO-117, PRO-122, PRO-123, PRO-125, PRO-127 | Level should, zero credible voices | Basis opinion, level consider, note added to Disagreements | count of vetted voices |
+| PRO-97 | Level consider, zero credible voices | Basis opinion, note added | count of vetted voices |
+| PRO-100 | Level should | Opinion, level consider (a tell with one credible voice, none tier A) | count of vetted voices |
 
 Clarifications added without changing the position:
 
@@ -46,21 +46,47 @@ PRO-129 heuristic evaluation with 3 to 5 independent evaluators (NN/g). PRO-130 
 - PRO-70: "screenshot under about 700 bytes is blank" and the 10s settle timeout. Tool heuristics with no primary source.
 - PRO-81: safe-area insets 44px top and 34px bottom at 375x812. Matches the iPhone X layout from memory; no Apple page fetched that states it.
 - PRO-85: social preview image "near 1200x630". Common practice; the Open Graph protocol sets no size and no primary page was fetched.
-- PRO-102, PRO-126: only HIG "Designing for iOS" was fetched. Material guidance and the simctl and adb commands were not checked this session.
+- PRO-102, PRO-126: only HIG "Designing for iOS" was fetched. Material guidance and the simctl and adb commands were not checked in this pass.
 - PRO-106: the GOV.UK page listing assistive technology and browser pairs failed to load; the rule cites the general testing page.
 - PRO-109: "native HTML first, ARIA only when HTML cannot express the pattern" is the first rule of ARIA; the W3C page was not fetched here.
 - PRO-114: the npm view command and the 12-month release window are practice, not checked.
 - PRO-132: the fetched WCAG-EM text refers to WCAG 2.2; numbers (10% random sample, five steps) match WCAG-EM 1.0 as well.
 - NN/g's lorem ipsum article failed to load, so PRO-14 cites the prototype fidelity article instead.
-- Most direction-setting and agent-workflow rules (PRO-01 to PRO-17, PRO-62 to PRO-77) state no checkable fact; they are labelled from the backing data alone.
+- Most direction-setting and agent-workflow rules (PRO-01 to PRO-17, PRO-62 to PRO-77) state no checkable fact; they are labelled from the number of vetted voices alone.
 
 ## (c) Weakest rules
 
 - PRO-30 (four stock looks, exact hex values): three credible voices by count, but the description is one author's snapshot and will date.
-- PRO-27 (overused font list) and PRO-29 (template chrome): taste lists; the survey in PRO-29's conflict field points the other way for mono labels.
+- PRO-27 (overused font list) and PRO-29 (template chrome): taste lists; the survey in PRO-29's entry in Disagreements points the other way for mono labels.
 - PRO-101 (six-axis fingerprint, share at most 3 of 6) and PRO-100 (one-word composition per viewport): single-author procedures with invented thresholds.
 - PRO-105, PRO-122, PRO-123, PRO-125, PRO-127, PRO-117, PRO-91: zero credible voices. PRO-105 (watch a check fail first) and PRO-122 (walk state sequences) are sound testing habits and deserve a credible source before promotion.
 - PRO-51 (cap of 15 lower-severity findings) and PRO-96 (5 to 15 criteria): numbers are a compromise between sources, with no research behind them.
 - PRO-47: three of its items ("hero looks like placeholder art", "no primary action within 3 seconds", semantic colour misuse) are judgement calls inside a must rule.
 - PRO-94 and PRO-115 remain must on two credible voices each, kept because ignoring them breaks behaviour or writes to live data.
 - PRO-133 and PRO-84 use basis research for Google's and GOV.UK's published guidance; these are institutional practice guides, not studies.
+
+## Second pass, 8 December 2026
+
+6 `std` rules whose own text names no standard were read sentence by sentence against their references: 3 supported, 3 partly supported, none unsupported. The one `must` rule only partly supported is PRO-138. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Checks added
+
+PRO-17.
+
+### Detail added
+
+The level and basis did not change unless listed above.
+
+- Meng To: PRO-116.
+
+### Confirmed as stated
+
+| Rule | Claim | Source |
+|---|---|---|
+| PRO-68 | a merged variant can beat the best single variant | NN/g Parallel and Iterative Design: merged design from 4 parallel versions measured 70% higher usability than the originals' average, against 56% for picking the best one |
+| PRO-108 | keep field data, lab traces and source inference apart | web.dev lab-and-field-data-differences + vitals (both 200 OK) |
+| PRO-134/135/136 | SKILL.md frontmatter, body size, third-party audit | platform.claude.com Agent Skills overview + best practices (both 200 OK); Anthropic is the platform owner for the skill format, so `std` is defensible |
+
+### Notes
+
+- PRO-134 to PRO-136 are about writing agent skills, not interface design. Their `std` rests on one platform owner's documentation.

@@ -1,6 +1,6 @@
 # Verification log: typography
 
-Checked 95 rules against WCAG 2.2 Understanding documents and failure techniques, MDN (pages and browser-compat-data), web.dev, Chrome for Developers, Apple HIG Typography, Android Developers (Material Design 3 in Compose), USWDS, GOV.UK Design System, Butterick's Practical Typography, Baymard and Nielsen Norman Group. Result: 107 rules (95 kept, 12 added). Basis: consensus 37, standard 23, practice 23, research 15, opinion 9. The script that applies every change is scripts/verify_typography.py; it rebuilds from canon_v2/typography.json.
+Checked 95 rules against WCAG 2.2 Understanding documents and failure techniques, MDN (pages and browser-compat-data), web.dev, Chrome for Developers, Apple HIG Typography, Android Developers (Material Design 3 in Compose), USWDS, GOV.UK Design System, Butterick's Practical Typography, Baymard and Nielsen Norman Group. Result: 107 rules (95 kept, 12 added). Basis at the time: consensus 37, standard 23, practice 23, research 15, opinion 9.
 
 ## (a) Corrections
 
@@ -51,3 +51,43 @@ Clarifications added without changing the position (in values, unless or conflic
 - TYP-65: non-standard, one platform, and MDN advises against production use.
 - TYP-23, TYP-59, TYP-78, TYP-79, TYP-86: level must on one or two voices.
 - TYP-29: NN/g reports uppercase single words read faster at a glance, so the rule holds only for sentence-length text, as written.
+
+## Second pass, 8 December 2026
+
+16 `std` rules whose own text names no standard were read sentence by sentence against their references: 6 supported, 10 partly supported, none unsupported. The `must` rules only partly supported are TYP-39, TYP-69, TYP-92, TYP-93, TYP-99. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Corrections
+
+- **TYP-18**: a display heading of up to two lines may keep TYP-17's 1.0-1.1 line height, matching Apple's advice on three or more lines.
+- **TYP-61**: `font-display: swap` has a very short block period, 100ms or less, not none (CSS Fonts 4).
+- **TYP-99**: measured in a browser at 1280px wide, `calc(1rem + 1vw)` grows 1.556x at 200% zoom and 2.11x at 300%. The vw term is now no larger than the rem term, and the check tests at 300%.
+
+### Level and basis
+
+- TYP-104: `std` to `practice`, because the reference behind it is not a standard.
+
+### Checks added
+
+TYP-06, TYP-09, TYP-19, TYP-27, TYP-29, TYP-32, TYP-34, TYP-36, TYP-38, TYP-41, TYP-45, TYP-46, TYP-50, TYP-54, TYP-56, TYP-59, TYP-64, TYP-67, TYP-77, TYP-95, TYP-98, TYP-100, TYP-101, TYP-104, TYP-106, TYP-107.
+
+### Detail added
+
+The level and basis did not change unless listed above.
+
+- Apple HIG: TYP-94.
+- Meng To: TYP-10, TYP-51.
+
+### Confirmed as stated
+
+| Rule | Claim | Source |
+|---|---|---|
+| TYP-01 | M3 defines a type scale of named roles (display, headline, title, body, label × large/medium/small) | developer.android.com Material Design 3 in Compose: "The naming and grouping have been simplified to: display, headline, title, body, and label, with large, medium, and small sizes for each." |
+| TYP-14 | Material label small is 11sp | same page, type-scale table: "labelSmall New Roboto Medium, 11/16" |
+| TYP-34 | text-wrap: pretty Chrome 117, Safari 26, Firefox none; MDN warns of a performance cost | BCD text-wrap.pretty: chrome 117, firefox false, safari 26; MDN: "pretty has a negative effect on performance, so it should be only used for longer blocks of text when the layout is more important than speed." |
+| TYP-54 | text-box: trim-both Chrome 133, Safari 18.2, Firefox 154; Baseline newly available 2026 | MDN banner: Baseline 2026, newly available since August 2026; BCD matches all three versions |
+| TYP-62 | metric-override fallbacks: size-adjust widely available; ascent-override limited | MDN: size-adjust "Baseline Widely available"; ascent-override "Limited availability" |
+| TYP-72 | at least 1.5x whitespace above a heading as below | USWDS Typography: "Use at least 1.5 times the amount of whitespace above the heading as below it." |
+| TYP-95 | macOS ramp 26/32, 22/26, 17/22, 15/20, 13/16 bold, 13/16, 12/15, 11/14, 10/13; tvOS 76/96, 57/66, 48/56, 38/46, 29/36, 25/32 | Apple HIG Typography: every pair matches the macOS and tvOS built-in text-style tables exactly (nuance: current tvOS default weight is Medium) |
+| TYP-101 | condensed text 11.2% slower at a glance; single uppercase words read faster | NN/g Glanceable Reading: "Lowercase lettering required 26% more time for accurate reading than uppercase, and condensed text required 11.2% more time than regular." Caveat the rule already keeps: single words only, "don't necessarily apply to scanning or reading longer text" |
+| TYP-106 | enlarge important content first; keep primary elements toward the top | Apple HIG Typography: "Prioritize important content when responding to text-size changes."; "keep primary elements toward the top of a view even when the font size is very large" |
+| TYP-107 | avoid Ultralight/Thin/Light for interface text; prefer Regular/Medium/Semibold/Bold | Apple HIG Typography: "avoid Ultralight, Thin, and Light font weights, which can be difficult to see, especially when text is small." |

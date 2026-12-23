@@ -1,7 +1,7 @@
 # Surfaces: verification log
 
-98 rules (83 checked, 15 added). Basis: standard 22, research 0, consensus 32, practice 43, opinion 1.
-Sources fetched this session: WCAG 2.2 Understanding 1.4.11 and 1.1.1; W3C CSS Backgrounds and Borders 3 (sections 4 and 6); MDN (forced-colors, mask-image, backdrop-filter, outline, light-dark(), vector-effect, isolation, ::backdrop, CSS scrollbars styling); Apple HIG (Materials, Icons, Tab bars); Google Fonts Material Symbols guide; Android Developers Material 3 in Compose; Microsoft Fluent 2 Elevation; Lucide icon design guide; web.dev (maskable icons, CLS); caniuse (SVG favicons).
+98 rules (83 checked, 15 added). Basis at the time: standard 22, research 0, consensus 32, practice 43, opinion 1.
+Sources fetched in this pass: WCAG 2.2 Understanding 1.4.11 and 1.1.1; W3C CSS Backgrounds and Borders 3 (sections 4 and 6); MDN (forced-colors, mask-image, backdrop-filter, outline, light-dark(), vector-effect, isolation, ::backdrop, CSS scrollbars styling); Apple HIG (Materials, Icons, Tab bars); Google Fonts Material Symbols guide; Android Developers Material 3 in Compose; Microsoft Fluent 2 Elevation; Lucide icon design guide; web.dev (maskable icons, CLS); caniuse (SVG favicons).
 
 ## (a) Corrections
 
@@ -16,7 +16,7 @@ Sources fetched this session: WCAG 2.2 Understanding 1.4.11 and 1.1.1; W3C CSS B
 | SUR-17 | conflict resolved for rings and lighter fills only | note: Material 3 uses tonal overlays in dark themes (supports the rule); Fluent 2 keeps shadows at higher opacity (supports the other side) | https://developer.android.com/jetpack/compose/themes/material3 , https://fluent2.microsoft.design/elevation |
 | SUR-50 | outline at rest, fill for selected, everywhere | note: Apple HIG prefers filled symbols in tab bars and draws selected states itself | https://developer.apple.com/design/human-interface-guidelines/tab-bars |
 | SUR-18 | transparent border presented as the fix | note: MDN confirms box-shadow is forced to none and shows a system-colour border in a forced-colors query | https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors |
-| SUR-62 | level should | level consider, basis opinion (zero credible voices, no primary source) | verify/backing_surfaces.json |
+| SUR-62 | level should | level consider, basis opinion (zero credible voices, no primary source) | count of vetted voices |
 
 Confirmed as stated: inner radius equals outer radius minus border thickness, which SUR-30 extends to padding (CSS Backgrounds 3); shadows take no layout space and do not extend scrollable overflow (SUR-67, SUR-25); two-layer key plus ambient shadows (SUR-11, Fluent 2); icon weight matched to adjacent text (SUR-47, HIG); one consistent icon size, detail and stroke weight (SUR-43, HIG); optical centring fixed in the asset with padding (SUR-52, HIG); standard glyphs for close, delete, search, done, share and More (SUR-78, HIG table); artwork at about 80% of the canvas (SUR-74, HIG); culturally neutral imagery (SUR-57, HIG); Lucide's 24px canvas, 2px stroke, round caps and joins, 2px gaps and pixel-grid alignment (SUR-53, SUR-73, SUR-75, SUR-76); non-scaling-stroke (SUR-48); outlines take no layout space and follow border-radius (SUR-58); ::backdrop only under showModal() (SUR-10); light-dark() Baseline May 2024 (SUR-58).
 
@@ -44,3 +44,36 @@ Confirmed as stated: inner radius equals outer radius minus border thickness, wh
 - SUR-72: tied to one Safari release's behaviour and likely to date quickly.
 - SUR-31: the 24px cut-off and 6px floor split the sources five ways.
 - SUR-50: contradicts Apple's tab bar guidance on its home platform.
+
+## Second pass, 8 December 2026
+
+15 `std` rules whose own text names no standard were read sentence by sentence against their references: 10 supported, 5 partly supported, none unsupported. The `must` rules only partly supported are SUR-43, SUR-60. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Corrections
+
+- **SUR-28**: the `-webkit-` mask prefix is needed only for Chrome before 120 and Safari before 15.4.
+- **SUR-72**: the check no longer depends on Safari 26 tinting its toolbars, which no Apple or WebKit page describes.
+
+### Checks added
+
+SUR-02, SUR-28, SUR-31, SUR-35, SUR-42, SUR-53, SUR-57, SUR-71.
+
+### Detail added
+
+The level and basis did not change unless listed above.
+
+- Meng To: SUR-56.
+- UI UX Pro Max: SUR-89.
+
+### Confirmed as stated
+
+| Rule | Claim | Source |
+|---|---|---|
+| SUR-17 | dark themes replace depth shadows with a ring or lighter fill (M3 reference) | Android "Material Design 3 in Compose": "Material 3 represents elevation mainly using tonal color overlays"; "Elevation overlays in dark themes have also changed to tonal color overlays in Material 3." |
+| SUR-28 | unprefixed mask-image Baseline since December 2023; keep the prefixed copy for older browsers | MDN mask-image: "Baseline Widely available" (December 2023 in web-features 3.49.0) |
+| SUR-74 | artwork about 80% of canvas with 10% margin; glyphs resized by visual weight | Apple HIG Icons: the visual-weight sentence applies to interface icons generally; scope note: the 80%/10% margin sentence sits in the macOS document-icons section ("Define a margin that measures about 10% of the image canvas ... the image occupies about 80% of the image canvas"), not in the general interface-icon guidance. |
+| SUR-53 | round line caps (Lucide-style sets) | rests on the first pass, which records Lucide's 24px canvas, 2px stroke and round caps; not fetched again |
+
+### Notes
+
+- SUR-74's 80% and 10% figures come from Apple's section on macOS document icons, not its general icon guidance.

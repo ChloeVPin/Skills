@@ -1,6 +1,6 @@
 # Verification log: performance
 
-Checked 2026-12-07 against web.dev, MDN, Chrome for Developers, Lighthouse source, Nielsen Norman Group, Laws of UX and Apple. 89 rules annotated, 10 added (PRF-90 to PRF-99). Original kept at canon_v2/performance.json.
+Checked 2026-12-07 against web.dev, MDN, Chrome for Developers, Lighthouse source, Nielsen Norman Group, Laws of UX and Apple. 89 rules annotated, 10 added (PRF-90 to PRF-99).
 
 ## (a) Corrections
 
@@ -44,3 +44,36 @@ Confirmed exact: LCP 2.5s / 4.0s, INP 200ms / 500ms, CLS 0.1 / 0.25, 75th percen
 - PRF-64 (SVG below 1,000 points) and PRF-59 (four WebGL contexts): single-voice thresholds.
 - PRF-41 (blur under 20px, level must): consensus number with no measurement behind it; "must" is generous.
 - PRF-05, PRF-43 (level must, basis practice): sound, but rest on one to three practitioner sources.
+
+## Second pass, 8 December 2026
+
+35 `std` rules whose own text names no standard were read sentence by sentence against their references: 13 supported, 22 partly supported, none unsupported. The `must` rules only partly supported are PRF-01, PRF-02, PRF-37, PRF-45, PRF-71. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Corrections
+
+- **PRF-48**: Safari never made wheel listeners passive by default. Canvas and WebGL scenes gain an exception that reads a ViewTimeline once per frame.
+- **PRF-52**: a 30fps cap and the 1/30s resume clamp together slowed animation on some screens; the clamped steps are now summed.
+- **PRF-53**, **PRF-93**: Lighthouse 13 retired the DOM-size audit, and the insight that replaced it has no node count.
+- **PRF-81**: Apple's two launch targets, first frame and interactive, are stated separately and scoped to Apple platforms.
+- **PRF-97**: Lighthouse 13's document request insight checks the main document only, from 1,400 bytes, with no percentage.
+
+### Level and basis
+
+- PRF-02, PRF-37: `must` `std` to `should` `practice`, because the reference behind each is not a standard.
+- PRF-27, PRF-28, PRF-31, PRF-32, PRF-35, PRF-80, PRF-93, PRF-97, PRF-98, PRF-99: `std` to `practice`, because the reference behind each is not a standard.
+
+### Detail added
+
+The level and basis did not change unless listed above.
+
+- Meng To: PRF-13, PRF-57, PRF-60, PRF-62, PRF-72, PRF-86.
+
+### Confirmed as stated
+
+| Rule | Claim | Source |
+|---|---|---|
+| PRF-01 | LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 at the 75th percentile | web.dev/articles/vitals: "LCP should occur within 2.5 seconds ... INP of 200 milliseconds or less ... CLS of 0.1. or less ... 75th percentile"; "INP became a stable Core Web Vital metric in 2024" (FID successor) |
+| PRF-02 | throttled-test figures trace to Lighthouse config | GoogleChrome/lighthouse docs/throttling.md + core/config/constants.js (raw, both 200 OK); the first pass's 412x823 / 562.5ms corrections stand |
+| PRF-39 | interpolate-size experimental, limited availability | MDN "Limited availability"; BCD Chrome 129, Firefox false, Safari preview |
+| PRF-81 | first frame within ~400ms of cold launch; no launch-screen logos unless fixed on first screen | WWDC 2019 session 423 transcript: "rendering our first frame within 400 milliseconds"; Apple HIG Launching: "don't include logos or other branding elements unless they're a fixed part of your app's first screen" |
+| PRF-09 | indicator thresholds | NN/g Response Times confirms the 1 s and 10 s limits; the 400ms delay and 500ms minimum are `practice` values, not claimed from NN/g |

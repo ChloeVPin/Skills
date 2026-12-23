@@ -1,7 +1,7 @@
 # Layout: verification log
 
-112 rules (98 checked, 14 added). Basis: standard 34, research 13, consensus 37, practice 25, opinion 3.
-Sources fetched this session: WCAG 2.2 Understanding docs (1.3.2, 1.3.4, 1.4.4, 1.4.8, 1.4.10, 1.4.12, 2.4.11, 2.5.8), W3C CSS Overflow 3, MDN (scrollbar-gutter, env(), viewport meta, position, container queries, container-type, anchor positioning, logical properties), web.dev (viewport units, CLS, subgrid, January 2026 platform notes), Apple HIG (Layout, Tab bars, Right to left), Android Developers (window size classes, navigation patterns, foldables), Material bidirectionality, GOV.UK Design System (Layout, Table, Text input, Button), Nielsen Norman Group (proximity, F-pattern, scrolling), W3C Internationalization (text size, dir), Every Layout (Axioms, Stack, Sidebar), caniuse (interactive-widget).
+112 rules (98 checked, 14 added). Basis at the time: standard 34, research 13, consensus 37, practice 25, opinion 3.
+Sources fetched in this pass: WCAG 2.2 Understanding docs (1.3.2, 1.3.4, 1.4.4, 1.4.8, 1.4.10, 1.4.12, 2.4.11, 2.5.8), W3C CSS Overflow 3, MDN (scrollbar-gutter, env(), viewport meta, position, container queries, container-type, anchor positioning, logical properties), web.dev (viewport units, CLS, subgrid, January 2026 platform notes), Apple HIG (Layout, Tab bars, Right to left), Android Developers (window size classes, navigation patterns, foldables), Material bidirectionality, GOV.UK Design System (Layout, Table, Text input, Button), Nielsen Norman Group (proximity, F-pattern, scrolling), W3C Internationalization (text size, dir), Every Layout (Axioms, Stack, Sidebar), caniuse (interactive-widget).
 
 ## (a) Corrections
 
@@ -18,7 +18,7 @@ Sources fetched this session: WCAG 2.2 Understanding docs (1.3.2, 1.3.4, 1.4.4, 
 | LAY-61 | no support data | values: Chrome 108, Firefox 101, Safari 15.4 | https://web.dev/blog/viewport-units |
 | LAY-68 | progress bars mirror, no exception | values: media scrubbers stay left-to-right | https://m1.material.io/usability/bidirectionality.html |
 | LAY-90 | no support data | values: interactive-widget works in Chrome and Firefox on Android, not in iOS Safari | https://caniuse.com/mdn-html_elements_meta_name_viewport_interactive-widget |
-| LAY-81, LAY-83 | level should | level consider, basis opinion (zero credible voices, no primary source) | verify/backing_layout.json |
+| LAY-81, LAY-83 | level should | level consider, basis opinion (zero credible voices, no primary source) | count of vetted voices |
 
 No rule was found plainly false. Confirmed as stated: 320x256 CSS px at 400% (LAY-93), 100vw includes classic scrollbars (LAY-42), overflow: clip is no scroll container while hidden stays script-scrollable (LAY-80), sticky pins to the nearest overflow ancestor (LAY-80, LAY-105), scroll-padding as WCAG technique C43 (LAY-53), size classes over device type (LAY-64, HIG wording), same functions at every size (LAY-94, HIG wording), RTL mirroring list (LAY-68), dir="auto" (LAY-98), numbers right-aligned (LAY-22), one default button (LAY-26), field width as affordance (LAY-77), 75-character lines (LAY-20), container-type containment (LAY-57), subgrid Baseline September 2023 (LAY-76).
 
@@ -46,3 +46,40 @@ No rule was found plainly false. Confirmed as stated: 320x256 CSS px at 400% (LA
 - LAY-93: second half (64px of bars, unpin under 480px) is one voice attached to a real WCAG criterion.
 - LAY-16, LAY-59, LAY-89: level must with one or two voices and no standard behind the "must"; candidates to lower to should.
 - LAY-09, LAY-71: equal padding on four sides and 1.4x per nesting level, single-author heuristics.
+
+## Second pass, 8 December 2026
+
+28 `std` rules whose own text names no standard were read sentence by sentence against their references: 17 supported, 11 partly supported, none unsupported. The `must` rules only partly supported are LAY-37, LAY-39, LAY-53, LAY-61, LAY-62, LAY-93. The quotes are in the [research trail](../how-it-works.md#research-trail).
+
+### Corrections
+
+- **LAY-107**: scoped to Apple platforms. On the web, LAY-98 and W3C's advice on `dir="auto"` win.
+
+### Level and basis
+
+- LAY-86: `practice` to `std`, now cited to Apple HIG, Split views.
+
+### Checks added
+
+LAY-78, LAY-96.
+
+### Detail added
+
+The level and basis did not change unless listed above.
+
+- Apple HIG: LAY-34, LAY-58, LAY-86, LAY-95.
+- Hallmark: LAY-60.
+
+### Confirmed as stated
+
+| Rule | Claim | Source |
+|---|---|---|
+| LAY-28 | important content at top and leading edge | Apple HIG Layout + NN/g F-shaped pattern (both 200 OK) |
+| LAY-41 | no horizontal page scroll; WCAG 1.4.10 exemption for two-dimensional content | WCAG 2.2 1.4.10 Understanding + Note 2 (fetched) |
+| LAY-43 | CSS anchor positioning Baseline Newly available January 2026 with Firefox 147 | MDN anchor-name banner "Baseline 2026"; BCD Chrome 125 / Firefox 147 / Safari 26 (Firefox 147 exact; month unverified) |
+| LAY-93 | 320 CSS px reflow = 400% zoom at 1280px start | WCAG 2.2 1.4.10 Note 1 (fetched verbatim) |
+| LAY-17 | Material 3 / Android fix no column count (disagreements note) | Android "Use window size classes": breakpoints only, no column counts; "fix no column count" is the docs' silence, as the disagreements note implies |
+| LAY-20 | 55-75 characters per line | GOV.UK Layout: "This would usually mean no more than 75 characters per line." (a "usually" tied to the two-thirds layout) |
+| LAY-22 | right-align columns of numbers | GOV.UK Table: "When comparing columns of numbers, align the numbers to the right in table cells." |
+| LAY-96 | Android navigation bar 3 to 5 destinations; iOS avoids a More tab | Android "Layouts and navigation patterns" (the cited reference): "The navigation bar can hold three to five navigation destinations across the same hierarchy level."; Apple HIG Tab bars: the trailing tab "becomes a More tab ... so limit scenarios in your app where this can happen"; "aim for a default list of five or fewer" (customisable tab bars) |
+| LAY-104 | window size classes at 600 / 840 / 1200 / 1600dp | Android "Use window size classes" breakpoint table (fetched); the cited URL is live, and the older .../window-size-classes path redirects to it |
