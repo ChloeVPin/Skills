@@ -37,7 +37,7 @@ Text length is unknown at build time, so every slot needs a plan for long conten
 - **TYP-41** `should` `consensus` Join a number to its unit, and the parts of shortcuts and product names, with non-breaking spaces.
   values: 10&nbsp;MB; ⌘&nbsp;K; or white-space: nowrap around number plus unit Also: &copy;&nbsp;2025; Fig.&nbsp;3; Dr.&nbsp;Smith; &sect;&nbsp;12; CJK number plus unit (38 秒).
   why: A value split from its unit across two lines is easy to misread.
-  check: grep rendered strings for number-unit pairs, shortcuts, and abbreviations split by a normal space: 10 MB, (cmd) K, (copy) 2025, Fig. 3, Dr. Smith, (sect) 12, CJK number-unit pairs. Each must use a non-breaking space or a nowrap wrapper. Render at narrow widths and confirm no split occurs.
+  check: grep rendered strings for number-unit pairs, shortcuts, and abbreviations split by a normal space: 10 MB, ⌘ K, © 2025, Fig. 3, Dr. Smith, § 12, CJK number-unit pairs. Each must use a non-breaking space or a nowrap wrapper. Render at narrow widths and confirm no split occurs.
   unless: Do not glue ordinary words to control heading wraps; use text-wrap: balance.
 - **TYP-42** `must` `consensus` Test every text slot with real long content at each breakpoint and fix all overflow.
   why: Placeholder copy hides the overflow that real names, numbers and translations cause.

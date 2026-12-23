@@ -20,7 +20,7 @@ Nothing on the page may claim more than the source material supports.
 - **WRI-47** `should` `std` Without real contact details, use reserved example domains and invent nothing that could belong to someone.
   values: Email on a reserved domain (hello@brand.example); street and district without number or postcode; no phone number or tel: link IANA reserves example.com and example.org for documentation (RFC 2606, RFC 6761).
   why: A plausible invented phone number or address can point at a real stranger.
-  check: grep mocks for contact details: emails use reserved example domains (example.com, example.org, .test); streets and districts carry no number or postcode; no phone number or tel: link unless real. An invented plausible number or address is a failure (RFC 2606, RFC 6761).
+  check: grep mocks for contact details: emails use reserved example domains (example.com, example.net, example.org, .example, .test); streets and districts carry no number or postcode; no phone number or tel: link unless real. An invented plausible number or address is a failure (RFC 2606, RFC 6761).
 - **WRI-48** `should` `practice` Make sample content realistic and coherent: one product, one story, plausible names and lengths, no lorem ipsum.
   values: Irregular values: 1,238 users, +1.83%, and mixed times ('just now', 'yesterday 16:12', '14 Mar').
   why: Real content exposes length problems, and mismatched placeholder content breaks belief faster than a visual flaw.

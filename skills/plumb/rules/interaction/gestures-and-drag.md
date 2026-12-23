@@ -14,7 +14,7 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   why: Capture keeps the drag alive when the pointer leaves the element, and a second finger otherwise makes the element jump.
   check: Grep drag handlers for setPointerCapture; drag past the element edge, then add a second finger, and confirm the drag holds.
 - **INT-28** `must` `consensus` Declare touch-action on every custom drag surface for the axis the browser may still scroll.
-  values: Horizontal slider or carousel: touch-action: pan-y. Vertical sheet: pan-x. Free pan or zoom canvas: none; chart scrubbing: pan-y; a horizontally pannable surface also sets overscroll-behavior-x: none while active to stop history swipes; never put touch-action: none on nested scrollable content; MDN warns that touch-action: none can block browser zoom, so scope it to the drag surface only
+  values: Horizontal slider or carousel: touch-action: pan-y. Vertical sheet: pan-x. Free pan or zoom canvas: none; chart scrubbing: pan-y pinch-zoom; a horizontally pannable surface also sets overscroll-behavior-x: none while active to stop history swipes; never put touch-action: none on nested scrollable content; MDN warns that touch-action: none can block browser zoom, so scope it to the drag surface only
   why: Without it the browser and the gesture both claim the touch, and the drag stutters or the page fails to scroll.
   check: On a touch device, drag the control along its axis to completion, then swipe across it along the page axis and confirm the page scrolls.
   unless: Prefer native scroll-snap for carousels, which needs no custom drag.
@@ -23,9 +23,9 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   why: Any smoothing during tracking makes the element trail the finger and breaks the sense of holding it.
   check: Record a slow drag and step frames; the grabbed point stays under the finger the whole time.
 - **INT-30** `should` `practice` On release, commit a dismissal when either distance or velocity passes its threshold, then settle with a spring seeded by release velocity.
-  values: Dismiss if velocity > 500 px/s (0.5 px/ms), or offset > 200px, or projected travel > 40% of the element's height, as in MOT-53; compute velocity from the last few pointer samples, over the last 100ms before release; check whether the library reports px/s or px/ms
+  values: Sheets: dismiss if release velocity toward the edge > 500 px/s, or the sheet is released past half its travel (defaults of Material's Android BottomSheetBehavior, which counts device pixels). Web libraries let go sooner: Vaul at 0.4 px/ms or 25% of the drawer, Sonner toasts at 0.11 px/ms or 45px. Compute velocity from the last few pointer samples, over the last 100ms before release; check whether the library reports px/s or px/ms
   why: Distance-only thresholds ignore short fast flicks, and a fixed-duration ease makes every fling land the same way.
-  check: Flick a sheet a short distance quickly and confirm it dismisses; drag slowly by less than 200px and less than 40% of its height, release, and confirm it returns.
+  check: Flick a sheet a short distance quickly and confirm it dismisses; drag slowly by less than half its travel, release, and confirm it returns.
 - **INT-31** `consider` `consensus` Past a drag boundary, keep moving the element with growing resistance instead of stopping it dead.
   values: x = (overshoot * dimension * 0.55) / (dimension + 0.55 * abs(overshoot)); or an elastic factor near 0.2; same curve for pull-to-refresh and for pinch zoom released out of bounds
   why: A hard stop feels like a frozen interface, while resistance shows the limit and that input is still being read.

@@ -68,7 +68,7 @@ Keep per-frame work on the compositor and off the main thread.
   why: Invisible animation burns battery and competes with visible work for the frame budget.
   check: Scroll the effect out of view and count running animations with document.getAnimations(); CPU use falls to idle.
 - **PRF-53** `should` `consensus` Virtualise lists and tables above about 50 rows so only visible rows are in the DOM.
-  values: > 50 rows. Lighthouse's former DOM-size audit warned above about 800 body nodes and failed above about 1,400; since Lighthouse 13 the Optimize DOM size insight counts no nodes and flags slow layout or style work instead. A windowing library renders the visible range plus a small overscan. React Native and native lists always use the recycling component: FlatList or FlashList, LazyColumn, List.
+  values: > 50 rows. Lighthouse's former DOM-size audit warned above about 800 body nodes and failed above about 1,400; since Lighthouse 13 the Optimize DOM size insight reports the element count but sets no limit on it, and flags slow layout or style work instead. A windowing library renders the visible range plus a small overscan. React Native and native lists always use the recycling component: FlatList or FlashList, LazyColumn, List.
   why: Thousands of nodes slow style, layout and memory even when they are scrolled out of view.
   check: Scroll a 1,000-row list and count rendered row elements: it stays near the visible count.
   unless: Rows are simple and content-visibility is enough.
@@ -113,7 +113,7 @@ Keep per-frame work on the compositor and off the main thread.
   why: An animation driven from the JavaScript thread stalls whenever that thread is busy.
   check: Block the JavaScript thread for 500ms during a gesture: the animation keeps tracking the finger.
 - **PRF-93** `should` `practice` Keep the DOM small: stay under about 800 nodes in body, and treat 1,400 as the failure line.
-  values: 800 and 1,400 body nodes are this canon's own lines, carried over from Lighthouse's DOM-size audit, which Lighthouse 13 retired; Chrome's replacement Optimize DOM size insight counts no nodes and flags layout or style work over 40ms that touches more than 100 layout objects or 300 elements. Remove wrapper elements, render hidden panels on demand, and window long lists.
+  values: 800 and 1,400 body nodes are this canon's own lines, carried over from Lighthouse's DOM-size audit, which Lighthouse 13 retired; Chrome's replacement Optimize DOM size insight reports the element count but sets no limit on it, and flags layout or style work over 40ms that touches more than 100 layout objects or 300 elements. Remove wrapper elements, render hidden panels on demand, and window long lists.
   why: Every node adds style, layout and memory cost on load and again after each interaction.
   check: document.body.querySelectorAll('*').length on the heaviest route.
   unless: A document page whose length is the content; apply content-visibility to its sections instead.

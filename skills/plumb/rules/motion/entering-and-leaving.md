@@ -88,7 +88,7 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   why: A replayed entrance tells the user something new arrived when nothing did.
   check: Navigate away and back, switch tabs and trigger a re-render while recording; content already seen must not fade or slide in again. Start an entrance, scroll past before it ends, then scroll back: it is finished and does not play again.
 - **MOT-84** `should` `consensus` Reserve the View Transitions API for navigation-level changes, and use transitions or springs for anything the user can interrupt.
-  values: @view-transition { navigation: auto } for cross-document moves. Toggles, drags, menus: CSS transitions. Support: same-document startViewTransition is Baseline since October 2025; cross-document @view-transition is limited availability (Chrome and Edge 126, Safari 18.2), same-origin only; Firefox adds it in 162, in beta as of 2026-12-08, so re-check its Baseline status once that ships.
+  values: @view-transition { navigation: auto } for cross-document moves. Toggles, drags, menus: CSS transitions. Support: same-document startViewTransition is Baseline since October 2025; cross-document @view-transition is Baseline newly available since 8 December 2026 (Chrome and Edge 126, Safari 18.2, Firefox 162), same-origin only.
   why: A view transition freezes the page into snapshots and cannot be retargeted mid-flight.
   check: Grep startViewTransition; each call site must be a route change or a one-shot layout change, never a toggle or drag handler.
 - **MOT-85** `must` `consensus` Fetch data and decode images before starting a view transition or shared-element morph.

@@ -15,7 +15,7 @@ Each state gets its own short, parallel wording.
 - **WRI-30** `should` `consensus` Write status strings as a parallel set: verb-ing plus object while working, object plus past participle when done.
   values: 'Saving changes…' then 'Changes saved'. Failure: 'Changes not saved. Check your connection and try again.' Partial: '9 of 12 files uploaded. Retry 3 failed files' Tense matches the moment: never 'Searched' while still searching. An inline approval replaces its buttons with the answer ('Approved') in the same slot.
   why: Parallel phrasing lets the user see one message resolve into the next.
-  check: For each async action, list its status strings as a set: working is verb-ing plus object ('Saving changes...'), done is object plus past participle ('Changes saved'), failure offers recovery, partial reports counts ('9 of 12 files uploaded'). Flag tense mismatches. An inline approval replaces its buttons with the answer in the same slot.
+  check: For each async action, list its status strings as a set: working is verb-ing plus object ('Saving changes…'), done is object plus past participle ('Changes saved'), failure offers recovery, partial reports counts ('9 of 12 files uploaded'). Flag tense mismatches. An inline approval replaces its buttons with the answer in the same slot.
 - **WRI-31** `should` `practice` Cut 'successfully' from confirmations and 'please' from routine instructions, and end toasts without a period.
   values: GOV.UK drops "please" from error messages because it implies a choice.
   why: Those words add length without information.

@@ -35,7 +35,7 @@ The mechanics that keep motion accessible, cheap to run and verified in motion i
   why: SVG elements default to the viewBox origin, so rotation and scale swing around the wrong point.
   check: Rotate the shape 180 degrees; its bounding box centre must not move.
 - **MOT-81** `consider` `practice` Convert per-frame smoothing factors to time-based damping so motion matches at every refresh rate.
-  values: k = 1 - Math.pow(1 - 0.055, dt * 60); x += (target - x) * k Equivalent: x += (target - x) * (1 - Math.exp(-dt / tau)), tau 0.1-0.3s, dt taken from frame timestamps and clamped to 1/30s. Under reduced motion, a pointer-driven reveal that is content and stays sets k to 1, so the value sits on its target with no trailing ease, as A11-58 keeps a drag 1:1 (Meng To's reveal-ink-on-hover and pollen-pointer-trail); a decorative pointer trail is not loaded at all (PRF-57).
+  values: k = 1 - Math.pow(1 - 0.055, dt * 60); x += (target - x) * k Equivalent: x += (target - x) * (1 - Math.exp(-dt / tau)), tau 0.1-0.3s, dt taken from frame timestamps and clamped to 1/30s. Under reduced motion, a pointer-driven reveal that is content and stays sets k to 1, so the value sits on its target with no trailing ease, as A11-58 keeps a drag 1:1 (Meng To's reveal-ink-on-hover); a decorative pointer trail is not loaded at all (PRF-57).
   why: A fixed per-frame lerp runs twice as fast on a 120Hz display as on a 60Hz one.
   check: Grep x += (target - x) * constant inside requestAnimationFrame loops; compare the result at 60Hz and 120Hz. With reduced motion on, move the pointer and stop: the effect stops on the same frame.
 - **MOT-82** `should` `consensus` Review every animation in slow motion and frame by frame, including one interruption, before accepting it.

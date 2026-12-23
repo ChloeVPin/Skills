@@ -46,9 +46,9 @@ Blur, glass and texture need a functional reason.
   why: Thicker materials give text more contrast, while thin ones mainly keep the background in view.
   check: Place the surface over the brightest and busiest content it can meet and check text contrast.
 - **SUR-89** `should` `std` Choose a system material by its stated purpose, never by the colour it happens to show.
-  values: Match the material or vibrancy style to its documented use; put system vibrant colours on top of it; Windows 11 (Microsoft Learn, Materials): Acrylic only on transient, light-dismiss surfaces such as flyouts and context menus, Smoke only to dim what lies beneath a modal dialog, and Mica, an opaque material tinted with the desktop colour that shows active and inactive window states, as the base layer behind the app's long-lived main window (Microsoft Learn, Mica material)
+  values: Match the material or vibrancy style to its documented use; put system vibrant colours on top of it; Windows 11: background Acrylic on transient, light-dismiss surfaces such as flyouts and context menus; in-app Acrylic on supporting panes that overlap content, such as a navigation pane; Smoke only to dim what lies beneath a modal dialog; Mica, an opaque material tinted with the desktop colour that shows active and inactive window states, as the base layer behind the app's long-lived main window (Microsoft Learn, Mica material)
   why: System settings change how a material looks, so a choice made by eye breaks on another device or setting.
-  check: Turn on Reduce Transparency and Increase Contrast and confirm the surface still reads correctly. On Windows, list each surface's backdrop: Acrylic appears only on flyouts, context menus and other light-dismiss surfaces, and Mica on the main window.
+  check: Turn on Reduce Transparency and Increase Contrast and confirm the surface still reads correctly. On Windows, list each surface's backdrop: background Acrylic appears only on light-dismiss surfaces, in-app Acrylic only on supporting panes, and Mica on the main window.
   unless: Web interfaces, which have no system materials.
 - **SUR-94** `should` `std` Give every element that uses backdrop-filter a partly transparent background.
   values: background-color: rgb(255 255 255 / .3); backdrop-filter: blur(10px)
