@@ -38,7 +38,7 @@ Size, measure and leading decide whether paragraphs get read.
   values: text-align: start. If justified: text-align: justify; hyphens: auto; correct lang attribute. hyphens: auto does nothing without a lang attribute and a hyphenation dictionary for that language.
   why: Justified text without hyphenation opens rivers of space, and start follows the reading direction.
   check: grep text-align: justify; each hit needs hyphens: auto and a lang attribute.
-- **TYP-22** `should` `research` Center only short statements; left-align paragraphs and keep a heading on the same edge as its body.
+- **TYP-22** `should` `research` Center only short statements; left-align paragraphs.
   why: Centered paragraphs have ragged starts, which makes each new line harder to find.
   check: Flag text-align: center on any block that renders more than three lines.
 - **TYP-23** `should` `practice` Never shrink or gray out body text to make a layout fit; cut the copy instead.
@@ -46,7 +46,7 @@ Size, measure and leading decide whether paragraphs get read.
   why: Small muted paragraphs are unreadable and mark a layout as generated.
   check: Flag paragraphs with font-size under 14px or text contrast under 4.5:1.
 - **TYP-75** `should` `research` Separate paragraphs with vertical space or a first-line indent, never both, and never with doubled br tags.
-  values: p + p { margin-top: 0.75em to 1em } or text-indent: 1.5em with no margin. Product prose in whole pixels: 12px between blocks, 4px between list items, 24px list indent.
+  values: p + p { margin-top: 0.75em to 1em } or text-indent: 1.5em with no margin.
   why: Two signals for one break waste space, and br pairs cannot be restyled or read as paragraphs by assistive tech.
   check: grep <br><br> and <br /><br />; flag paragraphs that have both text-indent and a top or bottom margin.
 - **TYP-76** `consider` `opinion` Keep timed on-screen text visible long enough to read twice at about 140 words per minute.

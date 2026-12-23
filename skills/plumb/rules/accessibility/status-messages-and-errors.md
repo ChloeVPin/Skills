@@ -19,7 +19,7 @@ Changes that happen away from focus must be announced, and errors must be tied t
   check: Submit an empty form: every invalid field has aria-invalid="true" and a describedby id that resolves to visible text.
 - **A11-67** `should` `research` After a failed submit, move focus to the first invalid field, or to a linked error summary on long forms.
   values: Summary: a focusable container (tabindex="-1") above the form listing each error as a link to its field.
-  why: Without a focus move, the user stays on the submit button with no sign that anything failed.
+  why: Without a focus move, the user stays on the submit button.
   check: Submit with errors: document.activeElement is the first invalid field or the summary, and each summary link focuses its field.
 - **A11-72** `should` `practice` When a submit control is disabled, state the reason in visible text next to it.
   values: <p id="why">Add a payment method to continue.</p> with aria-describedby="why" on the button. Keeping the button enabled and validating on submit also satisfies this.

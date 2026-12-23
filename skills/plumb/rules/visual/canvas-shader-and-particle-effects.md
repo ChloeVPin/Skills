@@ -14,7 +14,7 @@ Run the cheapest renderer that fits, stop it when unseen, and keep the real page
   why: A fixed pool bounds memory and frame time; boundary fades hide the recycle pop.
   check: grep for setInterval emitters and arrays that only push; grep smoothstep( calls and confirm the first edge is the smaller one; leave the element and re-enter far away: no trail segment joins the two points. Resize the field from 390px to 1440px wide: the cloud keeps its proportions.
 - **VIS-23** `should` `std` Smooth pointer and camera values with a frame-rate independent factor.
-  values: k = 1 - Math.exp(-rate * dt); value += (target - value) * k; rate about 10 for object yaw. A 0.055 per-frame factor at 60Hz equals rate about 3.4. Displays run at 60, 75, 120 or 144Hz, so a fixed per-frame factor changes speed with the screen.
+  values: k = 1 - Math.exp(-rate * dt); value += (target - value) * k. A 0.055 per-frame factor at 60Hz equals rate about 3.4. Displays run at 60, 75, 120 or 144Hz, so a fixed per-frame factor changes speed with the screen.
   why: A fixed per-frame lerp runs twice as fast on a 120Hz display.
   check: grep lerp calls with a constant factor inside requestAnimationFrame; throttle to 30fps and confirm the motion takes the same time.
 - **VIS-24** `should` `practice` Keep the semantic element in the DOM beneath any canvas effect, and give each canvas one job.
@@ -63,8 +63,8 @@ Run the cheapest renderer that fits, stop it when unseen, and keep the real page
   check: Log canvas.width * canvas.height on a 3x phone and a 4K monitor; both stay under the cap. For a shader that redraws a photograph, the canvas's longest edge in device pixels is no larger than the photograph's.
 - **VIS-68** `should` `std` Keep blocking WebGL calls out of the frame loop.
   values: Query limits once at start-up; read pixels asynchronously through a pixel pack buffer and a fence; check compile status only when linking fails
-  why: getError, getParameter, checkFramebufferStatus and CPU readPixels stall the pipeline, about 1ms each or longer while the GPU catches up.
-  check: Profile a frame: no getError, getParameter or readPixels calls appear inside the rAF callback.
+  why: getError, getParameter, checkFramebufferStatus and CPU readPixels stall the pipeline, for up to 1ms each, or longer while the GPU catches up.
+  check: Profile a frame: no getError, getParameter, checkFramebufferStatus or CPU readPixels calls appear inside the rAF callback.
 - **VIS-69** `must` `std` Test for every WebGL extension before use, and stay within the limits all devices share.
   values: Safe minimums: MAX_TEXTURE_SIZE 4096, 8 fragment texture units, 4 vertex texture units, 16 vertex attributes, 64 fragment uniform vectors; float render targets need EXT_color_buffer_float in WebGL 2 and WEBGL_color_buffer_float in WebGL 1
   why: getExtension returns null when a feature is missing, and a development GPU supports far more than a low-end phone.

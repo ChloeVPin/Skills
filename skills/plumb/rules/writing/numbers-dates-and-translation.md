@@ -13,8 +13,8 @@ Let the platform format values, and write strings that survive other languages.
   values: ICU: {count, plural, =0 {No new messages} one {# new message} other {# new messages}}; Intl.PluralRules(locale).select(count)
   why: Word order and plural forms differ per language, and many languages have more than two plural forms.
   check: Search for string literals joined with + around variables; render counts 0, 1, 2 and 5.
-- **WRI-38** `should` `research` Leave room for translation: about 30% more for long text, double or triple for short labels, and never abbreviate to fit.
-  values: W3C, citing IBM: English strings up to 10 characters grow 200 to 300%; 11 to 20: 180 to 200%; 21 to 30: 160 to 180%; 31 to 50: 140 to 160%; 51 to 70: 151 to 170%; over 70: 130%
+- **WRI-38** `should` `research` Leave room for translation: about 30% more for long text, double or triple for short labels, and avoid abbreviating to fit.
+  values: W3C, citing IBM, new length as a share of the English: up to 10 characters 200 to 300%; 11 to 20: 180 to 200%; 21 to 30: 160 to 180%; 31 to 50: 140 to 160%; 51 to 70: 151 to 170%; over 70: 130%
   why: Translated text expands and breaks fixed-width buttons, headings and column headers.
   check: Pseudo-localize: pad long strings by 30% and double strings under 20 characters, then scan for clipped or wrapped controls.
 - **WRI-39** `should` `std` Show currency as whole units or with the currency's full minor units, the same throughout one context.
@@ -25,7 +25,7 @@ Let the platform format values, and write strings that survive other languages.
   why: Browser auto-translation otherwise rewrites them.
   check: Turn on browser translation; product names, commands and IDs stay unchanged.
 - **WRI-41** `should` `research` Take the first language guess from Accept-Language or navigator.languages, never from IP address, and let the user change it.
-  values: Store the chosen language in a cookie or profile. W3C: the header is a starting point; it often lacks a region and few users ever set it.
+  values: Store the chosen language in a cookie or profile. W3C: the header is a starting point; it may lack a region, and many users never change it.
   why: Where a person is does not determine the language they read.
   check: Load with a different Accept-Language; the language follows. Find the language switcher and confirm the choice survives a reload.
 - **WRI-42** `should` `practice` Review copy in the running flow at target widths and 200% zoom, with long names and extreme values.

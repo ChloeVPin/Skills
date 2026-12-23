@@ -2,7 +2,7 @@
 When several elements move together, timing sets the reading order and must never delay use.
 
 - **MOT-56** `should` `consensus` Stagger grouped entrances 30-50ms per item and finish the whole group within about 300ms.
-  values: Step 30-50ms (default 40ms). Items past the 5th share the 5th item's delay. Group total <= ~300ms in product UI, <= 500ms elsewhere. Item motion: opacity 0 + translateY(8px), 300ms ease-out. Few large items: 80ms step. 30ms step with the cap at the fifth item lets a 150ms fade finish by 270ms.
+  values: Step 30-50ms (default 40ms). Items past the 5th share the 5th item's delay. Group total <= ~300ms in product UI, <= 500ms elsewhere. Item motion: opacity 0 + translateY(8px), 150ms ease-out in product UI, 300ms elsewhere. Few large items: 80ms step. 30ms step with the cap at the fifth item lets a 150ms fade finish by 270ms.
   why: Short offsets read as one ordered gesture; long ones make the user wait for the last item.
   check: Grep stagger and delay multipliers (delay: i * x, staggerChildren, animation-delay); compute step and last-item delay.
   unless: First-load hero sequences of 3-5 chunks may use 80-100ms steps (MOT-68).
@@ -13,7 +13,7 @@ When several elements move together, timing sets the reading order and must neve
   why: Two layers of entrance compound the delay and split attention between the box and its contents.
   check: Find containers with an entrance whose children also have entrance delays.
 - **MOT-59** `should` `consensus` Assign each element a role of lead, support or static; let one lead move furthest and longest.
-  values: Lead: y 12px, 500ms, first. Support: y 6px, 400ms. Decoration: opacity only, 300ms. Static: none. At most 1-2 prominently moving elements per view. Followers repeat the lead with 40-80ms lag and smaller amplitude.
+  values: On marketing and first-run sequences: lead y 12px, 500ms, first; support y 6px, 400ms; decoration opacity only, 300ms. Static: none. At most 1-2 prominently moving elements per view. Followers repeat the lead with 40-80ms lag and smaller amplitude.
   why: When everything moves equally nothing stands out, and the eye has no path to follow.
   check: Pause mid-sequence; one element should be clearly ahead or larger in motion than the rest.
 - **MOT-60** `should` `consensus` Order a sequence by importance and reading direction, or outward from the point the user touched.

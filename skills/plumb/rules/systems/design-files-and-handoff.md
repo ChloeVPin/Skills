@@ -30,6 +30,6 @@ A design file is evidence for the code contract, so both sides name things the s
   why: Structural drift spreads through copies, while a taste note fixes one screen.
   check: Each finding names the node or file, the system component it should be, and the evidence.
 - **SYS-123** `should` `std` Set each design variable's code syntax to the token name the code uses.
-  values: Figma: one name per platform (Web, Android, iOS) in the variable's Code syntax field; aliases link only to variables of the same type; types: color, number, string, boolean
+  values: Figma: one name per platform (Web, Android, iOS) in the variable's Code syntax field; aliases link only to variables of the same type; types: color, number, string, boolean, timing, easing
   why: Dev Mode shows the code syntax in snippets, so engineers copy the real token and not a design-tool name.
   check: In Dev Mode inspect a bound layer; the snippet shows the same token name as the codebase.

@@ -49,7 +49,7 @@ What a demo needs before it can ship, and how to hand it over.
 - **PRO-89** `should` `consensus` Put two edits in one pull request only when a reviewer needs both to understand either, and strip noise.
   values: Noise: whitespace-only diffs, lockfile churn without a dependency change, debug output, commented-out code, scratch routes, screenshots, local config. Stage explicit paths, never git add -A. Take screenshots from commits and keep them out of the branch. Follow the repo's commit conventions; never pass --no-verify. Detect whitespace churn by comparing git diff --stat with git diff -w --stat. One commit per logical change, in the convention visible in recent history. Scan the staged diff for secrets. Google's guide: about 100 lines is a reasonable change, 1,000 is usually too large, and refactors go in their own change.
   why: Unrelated edits and churn hide the real change and make reverts risky.
-  check: git diff -w --ignore-blank-lines prints nothing for files claimed as noise; the diff contains no image or scratch route.
+  check: git diff -w --ignore-blank-lines prints nothing for files claimed as noise; the diff contains no screenshot or scratch route.
 - **PRO-90** `should` `consensus` Open the final report with the result and how to view it, then list assumptions, unverified items and decisions made.
   values: First line: URL, command or file path. Then the verdict at its scope. Then assumed facts, stand-in assets to replace, waivers with reasons, open failures and what was not checked. Call work live only after opening the public URL signed out. Report four things separately: source complete, rendered output checked, system complete, human accepted.
   why: The reader's first need is to see the result; the second is to know what to distrust.
@@ -83,7 +83,7 @@ What a demo needs before it can ship, and how to hand it over.
   check: grep for the removed component, route and class names returns nothing.
 - **PRO-137** `should` `research` Test with about five users per round, fix what they hit, then test again with five more.
   values: One user finds about 31% of problems. Prefer 3 rounds of 5 to 1 round of 15. With two distinct user groups take 3 to 4 from each; with three or more, 3 from each. Quantitative studies need about 20.
-  why: Five users reveal about 85% of usability problems, so further budget finds more when spent on another round.
+  why: Five users reveal about 85% of usability problems on average, so further budget finds more when spent on another round.
   check: The research log shows the round size and the changes made between rounds.
   unless: The study is quantitative.
 - **PRO-138** `must` `std` Before release, pair automated accessibility scans with manual keyboard checks and assistive-technology testing.

@@ -42,8 +42,8 @@ Spacing is the first grouping tool, so every value comes from one scale and ever
   why: Unequal insets with no cause read as a miss, most often a cramped bottom edge under a comfortable top.
   check: Compare the four computed padding values; any difference needs a stated reason.
   unless: Buttons and inputs, where horizontal padding is larger than vertical by design.
-- **LAY-10** `should` `consensus` Choose density from the task and record it as fixed padding values for the whole product.
-  values: Dense tool: panel padding 12 to 16px, row padding 8px. Reading or marketing: card padding 24px, section spacing 64 to 96px.; Data-dense dashboard: gap 8px, card padding 12px, table rows 36px
+- **LAY-10** `should` `consensus` Choose density from the task and record it as fixed padding values.
+  values: Dense tool: panel padding 12 to 16px, row padding 8px. Reading or marketing: card padding 24px
   why: Tools scanned all day need many rows in view, reading pages need air, and drifting between the two looks undecided.
   check: Check that the same component uses the same padding token on every screen of the same kind.
 - **LAY-11** `consider` `practice` Build density modes by moving every spacing value one step along the scale.

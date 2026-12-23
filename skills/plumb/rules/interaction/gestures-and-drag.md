@@ -41,29 +41,30 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   values: if (e.target.closest("button, a, input, [data-no-drag]")) return; one primary gesture per region
   why: Nested tap and drag handlers otherwise steal input from each other and trigger the wrong action.
   check: Press and move slightly on a button inside a draggable sheet; the button activates and the sheet stays still.
-- **INT-34** `should` `std` Fire at most one haptic per meaningful event, on the same frame as its visual change, and never as the only feedback.
-  values: Selection tick for a value change; light impact for a snap or commit; medium for heavy or destructive; notification success, warning or error for outcomes; route every haptic through one helper that checks hardware support and a user setting; skip haptics while camera or microphone is recording
-  why: Late haptics read as glitches, constant ones get switched off, and many devices have them disabled.
-  check: Grep haptic calls; none sit in scroll, move or per-frame handlers, and each has a visible change beside it.
+- **INT-34** `should` `std` Fire at most one haptic per meaningful event, and never as the only feedback.
+  values: Selection tick for a value change; light impact for a snap or commit; notification success, warning or error for outcomes; route every haptic through one helper that checks hardware support and a user setting; skip haptics while camera or microphone is recording
+  why: Haptics that play often become tiresome, and people can turn them off.
+  check: Grep haptic calls; none fires on every frame of a scroll or move, and each has a visible change beside it.
 - **INT-82** `should` `std` Mark a drop destination only while content is over it, show refusal on invalid targets, and return rejected items to their source.
-  values: One highlighted target or a 1px insertion line at a time; cursor: not-allowed or no highlight on invalid targets; spring back on a failed drop; auto-scroll near container edges; clear the highlight on both leave and drop
+  values: One highlighted target or insertion line at a time; cursor: not-allowed or no highlight on invalid targets; spring back on a failed drop; auto-scroll near container edges; clear the highlight on both leave and drop
   why: Live destination feedback tells people where the item will land before they let go.
   check: Drag an item across valid and invalid targets and release on each; watch for a stuck highlight after leaving.
 - **INT-83** `should` `std` Show a translucent preview of the dragged content once the drag starts, with a count badge when several items move.
-  values: Preview opacity 0.5-0.8; cursor: grab at rest, grabbing while dragging; drag handle visible on hover and on focus; Apple HIG: show the drag image after about 3 points of movement; the opacity range is ours
+  values: Preview opacity 0.5-0.8; cursor: grab at rest, grabbing while dragging; Apple HIG: show the drag image after about 3 points of movement; the opacity range is ours
   why: A preview confirms what was picked up while leaving the destination visible underneath.
   check: Select three rows and drag; the preview shows a badge reading 3.
 - **INT-84** `should` `std` After a drop, keep the moved content selected, offer Undo, and default to move within a container and copy across containers.
   values: Move inside one list or document, copy between them; a held modifier at drop time switches move to copy (Option on macOS); show a placeholder and progress for slow transfers; Apple HIG: a drag between apps always copies
   why: People need to see where the item went and to reverse a drop made by mistake.
   check: Drop an item, then press Cmd/Ctrl+Z; it returns to its source.
+  unless: People expect the other result, and it is the one least likely to frustrate them or lose data.
 - **INT-85** `should` `practice` Drag a sheet that has a scrolling body from its handle, or from the body only when scrolled to the top.
   values: Start body drag only when scrollTop === 0 and the movement is downward; otherwise let the content scroll
   why: Without this rule a downward scroll inside the sheet dismisses it, or the sheet can never be dragged.
   check: Scroll the sheet content down, then swipe down inside it; the content scrolls back and the sheet stays.
-- **INT-86** `should` `std` Show one sheet at a time, give a resizable sheet a grabber that responds to tap, and limit it to three heights.
+- **INT-86** `should` `std` Show one sheet at a time, and give a resizable sheet a grabber that responds to tap.
   values: Detents: about half, full, optional custom; tap on the grabber cycles sizes; do not rely on the grabber as the only way to resize
-  why: Stacked sheets hide context, and a grabber is the only visible sign that a sheet resizes.
+  why: Stacked sheets hide context, and a grabber shows that a sheet resizes.
   check: Open a sheet from inside a sheet; the first one closes or the content pushes within it.
 - **INT-87** `should` `practice` On a zoomable canvas, zoom about the pointer or pinch centre, and zoom about the viewport centre for buttons and keys.
   values: translate = focus - (focus - oldTranslate) * newScale / oldScale; Ctrl/Meta+wheel and pinch zoom; Space+drag and middle-drag pan; provide a reset-view control; never arm Space-to-pan while a text field has focus; limit the scale to a minimum and a maximum that suit the content, e.g. never so far in that one character fills the screen (Apple HIG); these limits bind the canvas's own zoom, never page zoom (A11-51)

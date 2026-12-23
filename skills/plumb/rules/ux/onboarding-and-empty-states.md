@@ -5,7 +5,7 @@ First use should reach real value fast and teach in context.
   why: New users stay when they see value early, and lessons delay it.
   check: Count screens and required fields between sign-up and the first-value action. Justify each one.
 - **UXF-47** `should` `research` Defer account creation details, profile, billing and preferences until after the first value.
-  values: explain why each requested item is needed at the point of asking Baymard: 18% of US shoppers abandoned a cart because the site wanted an account.
+  values: explain why each requested item is needed at the point of asking. Baymard: 18% of US shoppers abandoned a cart because the site wanted an account.
   why: People give information more readily once the product has earned it.
   check: Confirm the first session can reach the core feature without entering billing or profile data.
   unless: Ask early when the product cannot work without the data, such as a bank connection for a budgeting tool.
@@ -37,9 +37,9 @@ First use should reach real value fast and teach in context.
   why: Open loops pull people back only when they are real, few and easy to close.
   check: Check each reminder maps to a stored in-progress record and that its link opens the stopped step.
 - **UXF-92** `should` `std` Keep a feature tip to two sentences, show it only to people who have not used the feature, and space tips out.
-  values: 1 to 2 action-led sentences; only for features completable in about 3 actions; at most one tip per 24 hours; store dismissal for good
+  values: 1 to 2 action-led sentences; only for features completable in about 3 actions; a set cadence, for example one tip every 24 hours; store dismissal for good
   why: Tips shown in bursts, or to people who already know the feature, become noise.
-  check: Use a feature, reload, and confirm its tip never shows. Make two tips eligible and confirm only one appears that day.
+  check: Use a feature, reload, and confirm its tip never shows. Make two tips eligible and confirm the second waits for the set cadence.
 - **UXF-93** `should` `practice` Show real content first: no preloader, branding splash, entry gate or pop-up before the first screen.
   values: put branding in the welcome or onboarding screen; show an install or add-to-home-screen hint only after a second visit, never when already installed, never again once dismissed
   why: A gate before any content delays the task and gives people a reason to leave.

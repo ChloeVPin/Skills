@@ -8,22 +8,23 @@ Every action gets an answer, every state has an exit and every flow has an end.
   values: also distinguish 'unavailable' from 'not applicable' where the difference changes what the user does; list every state before building: populated, first run, cleared, filtered to zero, loading, partial, each error kind, stale, end of list; mark any that cannot occur n/a with a reason
   why: A failed request that looks like 'no data' tells users something false.
   check: Force each condition (empty array, pending promise, 500, 403, one of two requests failing) and confirm five visibly different renders.
-- **UXF-38** `should` `research` Act at once with undo for reversible actions, and confirm only irreversible, multi-item or shared-impact actions.
+- **UXF-38** `should` `research` Act at once with undo for reversible actions, and confirm only actions that cannot be undone or have serious consequences.
   values: toast: "Project archived. Undo"; a confirm dialog names the object and the consequence; no alert for a common undoable action, and no warning when the loss is the stated result of the command
   why: Frequent confirmations train people to click through, which removes protection where it counts.
-  check: List every confirm dialog and check each guards something that cannot be undone or affects other people.
+  check: List every confirm dialog and check each guards something that cannot be undone or has serious consequences.
   unless: Never remove a required approval or review step to save time.
 - **UXF-39** `must` `research` Answer every action visibly: status while working, confirmation when done, a warning before risk and an error with a fix.
-  values: four kinds: status, completion, warning, error NN/g limits: 0.1 s feels instant; 1 s keeps the flow of thought and needs a working signal beyond it; past 10 s show percent done and a way to cancel.
+  values: four kinds: status, completion, warning, error NN/g limits: 0.1 s feels instant; 1 s keeps the flow of thought and needs a working signal beyond it; past 10 s show percent done, or a status line where the amount of work is unknown (PRF-10), and a way to cancel.
   why: Without feedback users repeat the action or assume it failed.
   check: Trigger each async action with throttled network. A status must appear, and success or failure must be stated.
 - **UXF-40** `should` `research` Show progress in multi-step flows with a step label and a bar that shows the distance left.
   values: 'Step 2 of 4' plus a progress bar; group long processes into 3 to 5 named phases
-  why: People work harder to finish when the end is visible and close.
+  why: The closer people are to finishing a task, the faster they work.
   check: Open each step of every wizard and confirm the current step, total and progress indicator are present.
+  unless: The form is simple enough without one. GOV.UK says to test without a progress indicator first.
 - **UXF-41** `should` `research` End each flow on an explicit success state that names the next step, scaled to the effort involved.
   values: milestone: full confirmation screen with next steps; routine save: inline 'Saved'; transactional completion: reference number, what happens next and when, a downloadable record, and a page that survives reload
-  why: People judge an experience by its peak and its ending, so a silent redirect wastes both.
+  why: People judge an experience largely by its peak and its ending.
   check: Complete each flow and confirm the final render states the outcome. Flows must not end on an error or setup screen.
 - **UXF-42** `should` `consensus` Write each critical flow as numbered steps: happy path first, then decision branches, error recovery and exits.
   values: label every transition with its trigger and every decision with its criteria; note background work, async delays and notifications
@@ -36,9 +37,9 @@ Every action gets an answer, every state has an exit and every flow has an end.
   unless: Do not persist passwords, payment card data or other sensitive fields.
 - **UXF-44** `should` `research` When one error keeps recurring, redesign the step so it cannot occur.
   values: pickers and constrained inputs in place of free text; disable impossible dates; autocomplete known values
-  why: Preventing a mistake costs the user nothing, while even a good error message costs time.
+  why: Good error messages matter, but the best designs prevent the problem from occurring.
   check: For each validation message, ask whether a constrained input or default would remove the need for it.
-- **UXF-45** `should` `research` Remove every optional field and ask only for what the current step needs.
+- **UXF-45** `should` `research` Ask only for what the current step needs.
   values: Baymard: the average US checkout shows 23.48 form elements; 12 to 14 is achievable. GOV.UK: add a question only when you know why you need it and what you will do with the answer.
   why: Each field adds effort and a reason to abandon.
   check: List the fields in each form and name the feature that consumes each value now. Delete or defer those with none.
@@ -90,9 +91,10 @@ Every action gets an answer, every state has an exit and every flow has an end.
   check: Quit mid-task and relaunch. The same item, scroll offset and panel layout return.
   unless: Do not restore transient state such as an open menu or tooltip.
 - **UXF-112** `should` `research` Respond within 0.1 s to feel instant, show activity after 1 s, and show progress with a cancel past 10 s.
-  values: NN/g, after Miller 1968 and Card 1991: 0.1 s instant; 1 s unbroken flow of thought; 10 s limit of attention, then a percent-done indicator. The Doherty threshold of 400 ms is a 1982 IBM productivity target, not a perceptual limit.
+  values: NN/g, after Miller 1968 and Card 1991: 0.1 s instant; 1 s unbroken flow of thought; 10 s limit of attention, then a percent-done indicator.
   why: These three limits come from human perception and attention and have held since the 1960s.
   check: Throttle the network and time each action; any wait over 1 s shows a working state and any over 10 s shows progress.
+  unless: The amount of work is unknown: show an indeterminate indicator, a status line and a way to cancel (PRF-10).
 - **UXF-118** `must` `std` Never ask for the same information twice in one process: fill it in or offer it for selection.
   values: WCAG 3.3.7 Redundant Entry (A). A 'Same as shipping address' checkbox; carried-over name and email.
   why: WCAG 3.3.7 requires it at level A, since re-entry strains memory and invites errors.

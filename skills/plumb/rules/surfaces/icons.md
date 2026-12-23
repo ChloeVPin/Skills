@@ -19,14 +19,14 @@ Icons are one family, weighted like the text beside them.
   check: Grep SVG sources for hex fill or stroke values and rgba strokes.
   unless: Full-colour brand logos and file-type icons.
 - **SUR-47** `should` `std` Match icon stroke width to the weight of the adjacent text.
-  values: on a 24px grid: 1.5px beside weight 400; 2px beside 500-600; 2.5px beside 700
+  values: Jakub Krehel's rendered widths: 1.5px beside weight 400; 2px beside 500-600; 2.5px beside 700
   why: A hairline icon beside a semibold label looks mismatched.
-  check: Compare each button's font-weight with its icon's stroke-width.
+  check: Compare each button's font-weight with its icon's rendered stroke width.
 - **SUR-48** `should` `practice` Specify stroke in rendered pixels when an icon is drawn below its grid size.
   values: vector-effect: non-scaling-stroke; Lucide absoluteStrokeWidth; or use the set's native 16px grid
   why: A 24px-grid icon shown at 16px scales stroke-width 2 down to about 1.33px.
   check: Measure the painted stroke at each rendered size.
-- **SUR-49** `should` `consensus` Size inline icons at 1em to 1.25em of their text, on the set's native grid sizes.
+- **SUR-49** `should` `practice` Size inline icons at 1em to 1.25em of their text, on the set's native grid sizes.
   values: 16, 20, 24px; tokens such as --icon-sm: 16px, --icon-md: 20px, --icon-lg: 24px; icon to label gap 8px; one drawing serves 0.75x to 1.25x of its grid (a 16px grid covers 12 to 20px)
   why: Arbitrary scales blur strokes and oversized icons dominate their label.
   check: Collect rendered icon sizes; all are on the token list.
@@ -34,7 +34,7 @@ Icons are one family, weighted like the text beside them.
   values: build both variants from one skeleton, with the fill edge where the outline stroke ended
   why: Fill then works as a state signal, and mixed styles in one group carry unequal weight.
   check: In each nav, toolbar and list, only the active item is filled.
-  unless: Icons at 14px or smaller, where filled glyphs stay clearer.
+  unless: Icons at 14px or smaller, where filled glyphs stay clearer, and iOS tab bars, where Apple prefers filled symbols.
 - **SUR-51** `should` `consensus` Test every icon at its smallest rendered size and swap in a simplified glyph if it blurs.
   values: 16px and 20px
   why: Detail drawn for 24px turns to mush at 16px, and open shapes stop reading as closed.
@@ -68,7 +68,7 @@ Icons are one family, weighted like the text beside them.
   check: Diff the new SVG's stroke attributes and viewBox against three neighbours from the set.
   unless: No set exists yet; then pick a full construction first (SUR-43).
 - **SUR-74** `should` `consensus` Fit each glyph to a keyline by its shape, letting round shapes overshoot square ones by about 10%.
-  values: 24 grid with 2 units of padding: circle 20, square 18, landscape 20x16, portrait 16x20; artwork inside about 80% of the canvas
+  values: 24 grid with 2 units of padding: circle 20, square 18, landscape 20x16, portrait 16x20
   why: A circle and a square of equal width look unequal, because the circle covers less area.
   check: Overlay the keyline shapes on each icon; every glyph touches one of them.
 - **SUR-75** `should` `practice` Place straight stroke edges on whole pixels at the icon's native size.
@@ -85,7 +85,7 @@ Icons are one family, weighted like the text beside them.
   check: Grep icon files for transform=, id=, style=, <mask and <clipPath.
 - **SUR-78** `should` `std` Use the conventional glyph for each standard action.
   values: close: x; delete: bin; search: magnifier; done: checkmark; share: platform share glyph; reserve the ellipsis for More
-  why: People recognise scissors, a bin and a magnifier without a label, and an unusual glyph forces them to guess.
+  why: Icons work best when they use familiar metaphors, and an unusual glyph forces people to guess.
   check: List icon-only buttons and compare each glyph with the platform's standard for that action.
 - **SUR-79** `should` `practice` Within one menu group give every item an icon or give none.
   values: Reserve an empty icon slot when a group must mix (LAY-21)
@@ -106,7 +106,7 @@ Icons are one family, weighted like the text beside them.
   check: List buttons and links whose only child is an svg or img and confirm each has an accessible name.
 - **SUR-91** `should` `std` Put text inside an icon only when it carries the meaning, and localise any character it shows.
   values: Formatting icons such as bold may show a character; for a passage of text draw abstract lines and supply a mirrored version for right-to-left
-  why: A Latin letter inside a glyph means nothing to readers of another script.
+  why: A Latin letter inside a glyph may mean nothing to readers of another script.
   check: Search the icon set for glyphs that contain letters and check each has localised variants.
 - **SUR-92** `should` `std` With a variable icon font, set the optical size axis to the rendered size and lower the grade on dark backgrounds.
   values: Material Symbols: font-variation-settings 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; opsz 20 to 48; wght 100 to 700; GRAD -25 on dark; animate FILL from 0 to 1 for selection

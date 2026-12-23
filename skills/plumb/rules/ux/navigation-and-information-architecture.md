@@ -22,14 +22,13 @@ Structure follows what users do, and navigation always shows where they are.
   why: Each pattern has a capacity, and overfilling it hides destinations.
   check: Count destinations and compare the pattern used with the table at 375px, 768px and 1280px.
 - **UXF-27** `should` `research` Keep primary navigation visible on desktop and reserve hamburger drawers for small screens or secondary navigation.
-  values: visible primary nav from 1024px NN/g study: hidden navigation was used in 27% of desktop tasks against 48% when visible, and desktop tasks took at least 39% longer. On phones, show up to 4 top-level links before hiding any.
-  why: Destinations hidden behind a menu icon are used less because people forget they exist.
+  values: visible primary nav from 1024px. NN/g study: hidden navigation was used in 27% of desktop tasks against 48% when visible, and desktop tasks took at least 39% longer. On phones, show up to 4 top-level links before hiding any.
+  why: Destinations hidden behind a menu icon are used less because fewer people notice them.
   check: At 1280px wide, confirm primary destinations are in the DOM and visible without a click.
 - **UXF-28** `should` `research` Pair every navigation icon with a visible text label.
   values: icon + text label on every bottom-bar item
   why: Few icons are understood by everyone, and labels remove the guess.
-  check: Find nav items whose only child is an svg or img. Each needs visible text, or a tooltip plus aria-label as the minimum.
-  unless: A collapsed icon rail on desktop may rely on tooltips if the expanded state shows labels.
+  check: Find nav items whose only child is an svg or img. Each needs visible text.
 - **UXF-29** `must` `research` Mark the current location in navigation on every screen.
   values: aria-current="page" on the link to the page itself, or aria-current="true" on the link to its section when the page has no link of its own, plus a visible active style that does not rely on colour alone
   why: Users need to know where they are before deciding where to go next.

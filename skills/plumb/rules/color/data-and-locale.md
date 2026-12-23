@@ -15,8 +15,8 @@ Chart colour has its own rules, and meaning changes by market.
   values: vary lightness and add shape, pattern or direct labels; simulate protanopia, deuteranopia and tritanopia in both themes and view in greyscale; fix hue-only differences by changing lightness
   why: Red-green confusion is the most common colour-vision deficiency.
   check: Run a deuteranopia simulation; every series stays distinguishable.
-- **COL-69** `should` `std` Keep data marks at 3:1 and data labels at 4.5:1 against the plot background, with pale gridlines.
-  values: 3:1 marks; 4.5:1 labels; gridlines around the 200 step
+- **COL-69** `should` `std` Keep data marks at 3:1 and data labels at 4.5:1 against the plot background, with gridlines fainter than the data.
+  values: 3:1 marks; 4.5:1 labels; gridlines at 3:1 too when the values cannot be read without them
   why: The data has to dominate the grid.
   check: Measure series colours against the chart background.
   unless: WCAG 1.4.11 exempts chart parts when labels and values give the same information as text.

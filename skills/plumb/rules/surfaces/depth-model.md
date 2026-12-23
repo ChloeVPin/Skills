@@ -18,8 +18,8 @@ Decide how the product shows layers before styling any edge.
   values: --shadow-1: 0 1px 2px rgba(0,0,0,.05) card; --shadow-2: 0 2px 8px rgba(0,0,0,.08) dropdown; --shadow-3: 0 8px 24px rgba(0,0,0,.12) dialog
   why: Shadow size communicates height, so it has to come from one scale.
   check: Grep component styles for box-shadow values that are not var(--shadow-*).
-- **SUR-05** `should` `consensus` Place each popover, menu and dialog one elevation level above the surface that opens it.
-  values: surface stack tokens: base, raised, overlay, modal, with an even contrast step between them; compute the level from the parent surface plus an offset (menus +2, dialogs +4 on an 8-step ladder); never make a raised surface darker than its canvas
+- **SUR-05** `should` `consensus` Place each popover, menu and dialog on a higher elevation level than the surface that opens it.
+  values: surface stack tokens: base, raised, overlay, modal, with an even contrast step between them; compute the level from the parent surface plus an offset (menus +2, dialogs +4 on an 8-step ladder)
   why: An overlay at its parent's level blends in and the layering is lost.
   check: Open each overlay and compare its token level to its trigger's surface.
 - **SUR-06** `must` `consensus` Take every z-index from one fixed layer scale.

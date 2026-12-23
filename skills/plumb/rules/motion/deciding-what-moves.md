@@ -28,6 +28,7 @@ Most motion decisions are made before any value is chosen: whether this element 
   values: background-color or border-color, 100-150ms ease-out. One hover signal per element, on the container. No hover state on non-interactive elements.
   why: Scale, lift and shadow growth replayed across a list while the pointer travels read as noise.
   check: Grep :hover rules and hover: utilities on repeated elements for transform, scale, translate or box-shadow.
+  unless: A linked card, which may lift 2px (MOT-45).
 - **MOT-07** `should` `consensus` Animate numbers, charts and table rows only when a value changes after a user action or a live update.
   values: No count-up on page load. No chart redraw from zero on refresh. Updates less than ~100ms apart: set the value with no animation. No overshoot easing or pointer-tracking tilt on data. On data change tween existing marks to the new value (about 280ms); never rebuild from zero. Count-up: real figures only, at most one per page, final value present in the markup.
   why: Motion on data should mean the data changed; replaying it on mount or refresh sends a false signal.

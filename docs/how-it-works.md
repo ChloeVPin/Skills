@@ -3,8 +3,8 @@
 ## A rule
 
 ```text
-- **MOT-13** `should` `research` Make each exit take 60-80% of the matching enter duration.
-  values: Modal 250ms in, 200ms out. Dropdown 200-250ms in, 150ms out. Menu 200ms open, 120ms close. Spring equivalent: double stiffness on exit (300 in, 600 out, damping 30). More pairs: panel 400ms in, 350ms out; toast 350ms in, 250ms out. Never delay a close or hover-out, and never put overshoot on a close.
+- **MOT-13** `should` `consensus` Make each exit take 60-80% of the matching enter duration.
+  values: Modal 250ms in, 200ms out. Dropdown 200-250ms in, 150ms out. Menu 200ms open, 120ms close. Toast 350ms in, 250ms out. Never delay a close or hover-out, and never put overshoot on a close.
   why: The user has already decided to leave, so a lingering exit only holds up the next action.
   check: For every enter/exit pair compute exit / enter; flag ratios of 1.0 or above.
   unless: Single reversible motions keep one duration both ways: tab pill, accordion, icon swap, page slide.
@@ -25,9 +25,9 @@ Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,4
 | Basis | Rests on | Rules |
 | --- | --- | --- |
 | `std` | A specification or the platform owner's guideline | 398 |
-| `research` | Published usability research or a recognised reference text | 143 |
-| `consensus` | Three or more independent vetted practitioners | 457 |
-| `practice` | One or two vetted practitioners, or platform advice that is not a standard | 424 |
+| `research` | Published usability research or a recognised reference text | 142 |
+| `consensus` | Three or more independent vetted practitioners | 453 |
+| `practice` | One or two vetted practitioners, or platform advice that is not a standard | 429 |
 | `opinion` | Taste, or unverified sources only | 70 |
 
 Only `std`, `research` and `consensus` rules can be `must`.

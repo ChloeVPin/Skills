@@ -38,11 +38,11 @@ Real content is longer, shorter and stranger than the mock-up, so sizes come fro
 - **LAY-45** `should` `consensus` Lay out with native CSS: gap, grid, aspect-ratio, sticky and intrinsic sizing, with no script measurement.
   values: gap for spacing; place-items: center; grid-area: 1 / 1 to stack; inset: 0; position: sticky
   why: Script-measured layout thrashes and breaks before hydration, and margin or position hacks fail when content changes.
-  check: Grep for getBoundingClientRect and offsetWidth used to set sizes, negative margins that cancel parent padding, and padding-top percentage hacks.
+  check: Grep for getBoundingClientRect and offsetWidth used to set sizes, and padding-top percentage hacks.
   unless: Measurements that CSS cannot express, such as anchoring to a moving canvas object.
-- **LAY-46** `should` `consensus` Show 16 to 32px of the next item in a horizontal scroller and pad both ends equally.
+- **LAY-46** `should` `consensus` Show part of the next item in a horizontal scroller and pad both ends equally.
   values: padding-inline: 24px; scroll-padding-inline: 24px; scroll-snap-type: x mandatory; item width set so the next one shows 16 to 32px; five or more items; reachable by touch and keyboard scrolling
-  why: A row that ends exactly at the container edge looks complete, so nobody scrolls it.
+  why: A row that ends exactly at the container edge looks complete, so people can miss that it scrolls.
   check: At 375px check that part of the next card is visible and the first and last cards rest on the page margin.
 - **LAY-47** `should` `consensus` Give collapsed content a labelled control that says how much is hidden.
   values: 'Show 12 more results'; '+8' on a tag overflow that opens the full list
@@ -67,7 +67,7 @@ Real content is longer, shorter and stranger than the mock-up, so sizes come fro
   why: A 1 to 2px overflow draws a scrollbar and captures wheel input for nothing.
   check: Flag elements with overflow auto or scroll where scrollHeight minus clientHeight is between 1 and 4px.
 - **LAY-84** `should` `research` Use one vertical scroll container per screen.
-  values: The page or the main pane scrolls; use lazy rendering for lists of 100 or more items
+  values: The page or the main pane scrolls
   why: Nested scrollers trap wheel and touch gestures and hide how much content exists.
   check: Count elements with overflow-y auto or scroll that are ancestors of one another.
   unless: Independent panes, such as a list beside a detail view, and blocks that scroll sideways.

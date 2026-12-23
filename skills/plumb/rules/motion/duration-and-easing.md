@@ -7,18 +7,19 @@ A small fixed set of durations and curves, chosen by what the element does and h
   check: Grep durations: any value above 300ms (0.3s) on a product-UI element needs one of the listed exemptions.
   unless: Drawers and sheets that cross a large part of the screen (350-500ms), toasts (400ms), shared-element morphs (300-500ms), and marketing or first-run sequences.
 - **MOT-12** `should` `consensus` Pick duration from a per-element table, and give larger surfaces and longer travel more time.
-  values: Press: 100-160ms. Hover and colour: 100-150ms. Toggle, switch, chip: 150-200ms. Tooltip: 125-150ms. Dropdown, select, popover: 150-250ms. Modal: 200-300ms (250ms typical). Drawer or sheet: 350-500ms. Toast: 400ms. Tab indicator: 240-250ms. Hierarchical page change: 200-400ms. Variable distance: clamp(150ms, distance / 500 s, 270ms). Container resize: 2ms per pixel of height change, clamped 150-270ms. By size: under 100px about 150ms, 100-500px about 300ms. Route change 200-400ms.
+  values: Press: 100-160ms. Hover and colour: 100-150ms. Toggle, switch, chip: 150-200ms. Tooltip: 125-150ms. Dropdown, select, popover: 150-250ms. Modal: 200-300ms (250ms typical). Drawer or sheet: 350-500ms. Toast: 400ms. Tab indicator: 240-250ms. Variable distance: clamp(150ms, distance / 500 s, 270ms). Container resize: 2ms per pixel of height change, clamped 150-270ms. By size: under 100px about 150ms, 100-500px about 300ms.
   why: A tooltip and a full-height sheet cover different distances, so one duration makes one sluggish or the other abrupt.
   check: Compare each element's duration with its row in the table.
-- **MOT-13** `should` `research` Make each exit take 60-80% of the matching enter duration.
-  values: Modal 250ms in, 200ms out. Dropdown 200-250ms in, 150ms out. Menu 200ms open, 120ms close. Spring equivalent: double stiffness on exit (300 in, 600 out, damping 30). More pairs: panel 400ms in, 350ms out; toast 350ms in, 250ms out. Never delay a close or hover-out, and never put overshoot on a close.
+- **MOT-13** `should` `consensus` Make each exit take 60-80% of the matching enter duration.
+  values: Modal 250ms in, 200ms out. Dropdown 200-250ms in, 150ms out. Menu 200ms open, 120ms close. Toast 350ms in, 250ms out. Never delay a close or hover-out, and never put overshoot on a close.
   why: The user has already decided to leave, so a lingering exit only holds up the next action.
   check: For every enter/exit pair compute exit / enter; flag ratios of 1.0 or above.
   unless: Single reversible motions keep one duration both ways: tab pill, accordion, icon swap, page slide.
 - **MOT-14** `should` `consensus` Time the two directions of an interaction separately: fast for the system's response, slow where the user is deliberating.
-  values: Press down 85-90ms, release 150-220ms. Hover in 150ms, hover out 120ms. Hold-to-confirm fill 2s linear, release snap-back 200ms ease-out. Hold-to-confirm: fire only if the fill completes while still held; drive from pointer and key events and ignore key repeat.
+  values: Hold-to-confirm fill 2s linear, release snap-back 200ms ease-out. Hold-to-confirm: fire only if the fill completes while still held; drive from pointer and key events and ignore key repeat.
   why: Symmetric timing makes either the response feel late or the deliberate phase feel rushed.
-  check: Inspect paired states (:hover and base, :active and base); the duration lives on the state being entered, and the two differ.
+  check: Inspect the paired states (:active and base) of each hold-to-confirm or other deliberate action; the duration lives on the state being entered, and the two differ.
+  unless: A plain press or hover, which may use one duration both ways (MOT-41).
 - **MOT-15** `should` `consensus` Define 4-6 duration tokens and 3-4 easing tokens once, and use only those.
   values: Example: --dur-fast: 120ms; --dur-base: 200ms; --dur-slow: 300ms; --dur-sheet: 450ms; --ease-out; --ease-in-out; --ease-drawer. Same component kind = same duration and curve. Map a value to a token by what the motion does (modal close, tooltip appear), never by the nearest number. A deliberate off-token value lives in one named constant.
   why: One-off values drift apart, and elements of the same kind then move at visibly different speeds.
@@ -30,7 +31,7 @@ A small fixed set of durations and curves, chosen by what the element does and h
 - **MOT-17** `should` `consensus` Never put ease-in on an entrance or on anything answering input, and default exits to ease-out as well.
   values: Allowed exception: an exit of 150ms or less on an element leaving the screen, e.g. cubic-bezier(0.4, 0, 1, 1), or the old snapshot of a view transition.
   why: Ease-in starts slowly, so the first frames after a click show almost nothing and the UI feels unresponsive.
-  check: Grep for ease-in (excluding ease-in-out), easeIn, power*.in and cubic-bezier curves whose first handle hugs the x axis; each hit must be a short exit.
+  check: Grep for ease-in (excluding ease-in-out), easeIn, power*.in and cubic-bezier curves whose first handle hugs the x axis, except ease-in-out curves; each hit must be a short exit.
 - **MOT-18** `should` `consensus` Replace the built-in easing keywords with stronger custom curves stored as tokens.
   values: --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1). Accepted alternative ease-out: cubic-bezier(0.16, 1, 0.3, 1). Also widely used as ease-out: cubic-bezier(0.22, 1, 0.36, 1).
   why: The CSS keywords are shallow curves; a steeper deceleration makes the same duration feel quicker and more decisive.

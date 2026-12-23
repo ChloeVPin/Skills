@@ -10,7 +10,7 @@ A font that loads late, shifts the layout or silently fails undoes every other c
   why: Without it text can stay invisible while the font downloads.
   check: Find @font-face blocks that lack font-display.
 - **TYP-62** `should` `std` Pair each web font with a metric-matched fallback face.
-  values: @font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 107%; ascent-override: 90%; descent-override: 22%; line-gap-override: 0% } (generate the numbers from the font files; do not guess) Pick a fallback of the same class (sans for sans, serif for serif). Support: size-adjust in Chrome 92, Firefox 92, Safari 17. ascent-override, descent-override and line-gap-override in Chrome 87 and Firefox 89 only; Safari has not shipped them, so there only size-adjust applies.
+  values: @font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 107.12%; ascent-override: 90.44%; descent-override: 22.52%; line-gap-override: 0% } (generate the numbers from the font files; do not guess) Pick a fallback of the same class (sans for sans, serif for serif). Support: size-adjust in Chrome 92, Firefox 92, Safari 17. ascent-override, descent-override and line-gap-override in Chrome 87, Firefox 89, Safari 27.3; in older Safari only size-adjust applies.
   why: A fallback with different metrics reflows the page when the web font arrives.
   check: Block the font request and reload; text should occupy the same lines and height.
 - **TYP-63** `must` `consensus` Verify in the rendered page that the intended font loaded.
@@ -27,7 +27,7 @@ A font that loads late, shifts the layout or silently fails undoes every other c
   check: Computed -webkit-font-smoothing on html is antialiased; no per-element overrides.
   unless: Both properties are non-standard and act only on macOS; MDN advises against relying on them, so treat this as a cosmetic house choice.
 - **TYP-103** `should` `std` Serve web fonts as WOFF2 and subset large families with unicode-range.
-  values: src: url(font.woff2) format('woff2'); unicode-range per script. Latin fonts hold roughly 100 to 1,000 glyphs, CJK over 10,000. Check the font license before subsetting.
+  values: src: url(font.woff2) format('woff2'); unicode-range per script. Latin fonts hold roughly 100 to 1,000 glyphs, CJK can exceed 10,000. Check the font license before subsetting.
   why: WOFF2 compresses about 30 percent better than WOFF, and subsets keep unused glyphs off the wire.
   check: Network panel shows only .woff2 font requests.
 - **TYP-104** `should` `practice` Preload only fonts needed for first paint, and preconnect to a third-party font origin with crossorigin.

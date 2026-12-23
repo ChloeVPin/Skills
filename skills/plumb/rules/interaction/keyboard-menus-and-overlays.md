@@ -61,9 +61,9 @@ Floating surfaces and shortcuts must behave the same for keyboard, pointer and t
 - **INT-112** `should` `std` Place initial focus on purpose when an overlay opens: a menu's first item or search field, a long dialog's heading.
   values: Menu with search: focus the field and route typing on rows into it; dialog longer than one screen: focus the heading with tabindex="-1"; destructive dialog: Cancel; APG: a menu focuses its first item, and disabled items stay focusable
   why: Focus placement decides what a keyboard or screen reader user meets first.
-  check: Open each overlay by keyboard and read document.activeElement; it matches the table above.
+  check: Open each overlay by keyboard and read document.activeElement; it matches the values above.
 - **INT-113** `should` `std` Make the whole column header the sort control, expose direction with aria-sort, and reverse on a second click.
-  values: <th aria-sort="ascending"><button>Name</button></th>; reserve the width of checkbox and row-action columns and change only their opacity on hover; set aria-sort only on the currently sorted column; show a distinct neutral icon on unsorted sortable columns
+  values: <th aria-sort="ascending"><button>Name</button></th>; set aria-sort only on the currently sorted column; show a distinct neutral icon on unsorted sortable columns
   why: A small sort icon is a poor target, and without aria-sort the order is invisible to assistive technology.
   check: Click anywhere in a header cell twice; the order flips and aria-sort updates.
 - **INT-114** `should` `std` Keep platform-standard shortcuts for their standard commands, and define custom ones only for the most frequent actions.
@@ -90,7 +90,7 @@ Floating surfaces and shortcuts must behave the same for keyboard, pointer and t
   check: Tab to each expander, press Enter and Space; the panel toggles and aria-expanded, or open on a details element, flips.
 - **INT-128** `should` `std` Open popovers from a button with popovertarget, so the browser handles toggling, Escape, focus return and aria-expanded.
   values: <button popovertarget="menu">; popovertargetaction="show|hide|toggle" (default toggle); the popover follows the button in Tab order; showPopover({ source }) sets focus order but not the ARIA relationship
-  why: The declarative link gives correct keyboard and screen reader behaviour that script-opened popovers must rebuild by hand.
+  why: A popover opened with showPopover() does not expose the expanded state on the button, and without source it is not moved next in Tab order.
   check: Open a popover by keyboard, press Escape and read document.activeElement; it is the invoking button.
   unless: Hover and focus tooltips, which open from events.
 - **INT-129** `should` `std` In a native dialog, mark the initial focus target with autofocus, and never set tabindex on the dialog element.

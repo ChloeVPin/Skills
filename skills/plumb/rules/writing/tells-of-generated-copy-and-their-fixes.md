@@ -121,9 +121,9 @@ Each rule names a pattern readers associate with machine-written text and the ed
   why: Symmetric hedging commits to nothing, while a real caveat is information the reader will act on.
   check: grep copy for empty hedges ('It's important to consider', 'could potentially perhaps') and both-sides wrap-ups where the author has a view: cut them. Qualifiers carrying scope, uncertainty or risk ('untested above 10k rows', a real 'I think') are kept. A counterpoint runs at most one sentence.
 - **WRI-95** `should` `research` Use the direct verb, lead with the subject, and cut scaffolding phrases.
-  values: 'made a decision' becomes 'decided'; 'has the ability to' becomes 'can'; cut 'in order to', 'in terms of', 'when it comes to'; 'What makes this hard is the memory limit' becomes 'Memory is the limit'.
-  why: Noun-heavy verb phrases and wind-up openers add words with no meaning.
-  check: Search for 'in order to', 'in terms of', 'when it comes to', 'the ability to', and sentences opening with What, Why or How that are not questions.
+  values: 'made a decision' becomes 'decided'; 'has the ability to' becomes 'can'; cut 'in order to'.
+  why: Noun-heavy verb phrases add words with no meaning.
+  check: Search for 'in order to' and 'the ability to'.
   unless: A noun phrase that is the established term ("make a payment" on a payments screen).
 - **WRI-96** `should` `practice` Cut or merge any sentence that adds no claim, example, number, name, decision, constraint or consequence.
   values: Density test: cut the passage by half; a strong passage loses specific ideas at once, a weak one loses little.

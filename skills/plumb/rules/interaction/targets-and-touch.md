@@ -20,9 +20,9 @@ Size and space targets for fingers, and stop the browser fighting touch input.
   why: iOS Safari zooms the page when a smaller field takes focus and does not zoom back out.
   check: Read the computed font-size of every form control at a mobile viewport; grep the viewport meta tag for maximum-scale below 2, user-scalable=no or user-scalable=0.
 - **INT-19** `should` `consensus` Apply touch-action: manipulation to buttons, links and other tappable elements.
-  values: a, button, [role="button"], input, label, select, summary { touch-action: manipulation }; manipulation equals pan-x pan-y pinch-zoom: it removes double-tap zoom and keeps pinch zoom
+  values: a, button, [role="button"], input, label, select, summary { touch-action: manipulation }; manipulation equals pan-x pan-y pinch-zoom: it removes double-tap zoom and keeps pinch zoom; it does not apply to inline elements, such as a link inside a sentence
   why: It tells the browser the element never needs double-tap zoom, which removes the tap delay.
-  check: Inspect the computed touch-action of buttons and links.
+  check: Inspect the computed touch-action and display of buttons and links; touch-action has no effect on one that computes to display: inline, so leave out links inside a sentence.
 - **INT-20** `should` `consensus` Replace the mobile tap highlight with your own :active style on every tappable element.
   values: html { -webkit-tap-highlight-color: transparent } plus an :active style
   why: The default translucent flash looks unstyled and competes with designed press feedback.
@@ -34,7 +34,7 @@ Size and space targets for fingers, and stop the browser fighting touch input.
   check: Scroll to the end of an open drawer and keep scrolling; the page behind must stay still. Grep for touchmove handlers that call preventDefault.
 - **INT-22** `should` `consensus` Do not autofocus an input on touch devices; autofocus only on desktop views that have one primary input.
   values: Call el.focus() only when matchMedia("(pointer: fine)").matches
-  why: On a phone, autofocus opens the keyboard, covers half the screen and shifts the layout before the user has read anything.
+  why: On a phone, autofocus can open the keyboard and shift the layout before the user has read anything.
   check: Grep for autofocus and autoFocus; load each hit in a touch emulator and confirm no field takes focus on arrival.
   unless: A search or command view the user opened by tapping a search control.
 - **INT-23** `must` `std` Never block or repurpose system gestures, and give each custom gesture one meaning across the whole product.
@@ -47,6 +47,6 @@ Size and space targets for fingers, and stop the browser fighting touch input.
   check: Grep for user-select: none on body, html or content containers.
 - **INT-116** `should` `std` Accept touch, mouse, keyboard and pen at any moment, and never lock the interface to the input detected first.
   values: Handle pointer events and key events together; never hide keyboard or mouse paths because (pointer: coarse) matched; WCAG 2.5.6 (AAA)
-  why: People on touch laptops and tablets with keyboards switch input mid-task, and a capability query reports only the primary pointer.
+  why: People on touch laptops and tablets with keyboards switch input mid-task, and (pointer: coarse) reports only the primary pointer.
   check: On a touch laptop, start a task by touch and finish it with keyboard and trackpad; every step works.
-  unless: A restriction that is essential or required for security.
+  unless: A restriction that is essential, required for security or required to respect user settings.

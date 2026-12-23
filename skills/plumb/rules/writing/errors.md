@@ -23,6 +23,5 @@ An error message decides whether the user recovers or leaves.
   check: Submit a form with errors: each error renders beside the field or control that caused it (and is programmatically tied to it). A GOV.UK-style summary at the top may repeat the messages; a message with no field adjacency is a failure.
 - **WRI-106** `should` `research` On a form with errors, repeat each field message in a summary at the top, using the same words.
   values: GOV.UK: error summary at the top with focus moved to it, the same wording beside each field, and 'Error: ' prefixed to the page title.
-  why: A summary tells screen reader and zoom users that the submission failed and takes them to each field.
+  why: A summary tells screen reader users that the submission failed and takes them to each field.
   check: Submit an empty form; compare summary text with inline text, and read document.title.
-  unless: A one-field form, where the inline message is enough.

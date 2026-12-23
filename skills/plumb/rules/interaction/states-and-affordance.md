@@ -32,8 +32,8 @@ Every control must show what it is, what state it is in, and that it heard the u
   why: A state that changes layout bounds makes the target jitter under the pointer and causes mis-clicks.
   check: Grep :hover and :active rules for size, padding, margin, border-width or font-weight changes; hover a control and watch siblings for movement.
 - **INT-08** `should` `consensus` On hover, shift a filled control one step within its own colour ramp, never to grey.
-  values: One ramp step or about 10% darker; neutral surfaces move one step up the neutral ramp; bencium gives 10-15% darker
-  why: A grey swap on hover reads as disabled, and a full restyle distracts from the action.
+  values: One ramp step
+  why: A full restyle distracts from the action.
   check: Compare the hover background with the rest background; hue stays the same and lightness changes by one step.
 - **INT-09** `must` `consensus` Make a disabled control look disabled and actually block activation, using the disabled or aria-disabled attribute plus a visual change beyond colour.
   values: opacity 0.38-0.55; cursor: not-allowed; disabled or aria-disabled="true" with a guarded handler; readonly for values that stay focusable and copyable; no required or error styling on a disabled control; inactive controls are exempt from the WCAG 1.4.11 contrast minimum, so the disabled look may be faint
@@ -54,10 +54,10 @@ Every control must show what it is, what state it is in, and that it heard the u
   why: A decorative layer above a control swallows its clicks, so the control looks live and does nothing.
   check: Call document.elementFromPoint at the centre of each control and confirm it returns the control or its child.
   unless: A scrim that must catch outside clicks to dismiss an overlay.
-- **INT-13** `should` `consensus` Use exactly one filled primary button per view, and style every secondary action in one quieter style.
-  values: One filled button; secondaries outline or text; at most two buttons side by side
+- **INT-13** `should` `consensus` Use at most one filled primary button per view, and style every secondary action in one quieter style.
+  values: At most one filled button (Apple allows one or two); secondaries outline or text; at most two buttons side by side
   why: Several equal-weight buttons leave users unsure which one moves the task forward.
-  check: Count filled buttons visible in each view at once; the count is one.
+  check: Count filled buttons visible in each view at once; the count is never more than one.
   unless: Repeated per-item actions in a list or grid, which share one style.
 - **INT-14** `must` `consensus` Give destructive actions a danger colour and place them apart from the primary action.
   values: Danger colour token; at least 8px gap, or a separate group or menu section; Apple HIG: never give a destructive button the primary role; in context menus on iOS, iPadOS and visionOS Apple lists destructive items such as Delete or Remove last and marks them destructive, one way to form the separate section; GOV.UK: do not rely on red alone, and confirm before the destructive step

@@ -5,8 +5,8 @@ Marketing and first-run surfaces may spend more on motion, within a fixed budget
   values: Hide to-be-revealed content only under a class that script sets (html.js [data-reveal]). After a safety timeout, show it anyway. The pre-hide rule must be synchronous CSS scoped to the script class and to prefers-reduced-motion: no-preference, so content never shows and then replays.
   why: Content hidden until a script reveals it stays hidden when the script fails, loads late or never fires.
   check: Load with JavaScript disabled and with animations disabled; scroll the full page and screenshot. No text or media at opacity 0.
-- **MOT-66** `should` `consensus` Give a marketing page one authored motion moment, two on a long page, and leave the rest still.
-  values: 1 moment; 2 at 8 or more sections; never 3. Layers allowed: hero entrance once on load, the authored moment, hover and press feedback. At most one pointer-following effect per page; no replaced cursor and no magnetic button. Scroll reveals and idle loops never count as the moment.
+- **MOT-66** `should` `consensus` Give a marketing page one authored motion moment, and leave the rest still.
+  values: Layers allowed: hero entrance once on load, the authored moment, hover and press feedback. At most one pointer-following effect per page; no replaced cursor and no magnetic button. Scroll reveals and idle loops never count as the moment.
   why: One rehearsed sequence is remembered; many scattered effects blur into noise and slow reading.
   check: Count distinct non-hover animations on the page; scroll end to end and note everything that moves unprompted.
 - **MOT-67** `should` `consensus` Do not apply a fade-up or reveal-on-scroll to every section, card or row.

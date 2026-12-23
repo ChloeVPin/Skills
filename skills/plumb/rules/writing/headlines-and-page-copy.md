@@ -38,9 +38,9 @@ On a page that sells or reports, headings carry the content for readers who only
   values: Nielsen 1997: 79% of test users scanned and 16% read word by word; concise text scored 58% higher, scannable 47%, objective 27%, all three 124%. GOV.UK cites 20 to 28% of words read.
   why: In Nielsen's study, text that was concise, scannable and objective together scored 124% higher on measured usability.
   check: Compare word counts before and after; search for boastful adjectives.
-- **WRI-109** `should` `research` Use a numbered list for steps in a sequence and bullets for unordered items, each under a lead-in line.
-  values: GOV.UK: always a lead-in line; more than one bullet; at most one sentence per bullet; no 'and' or 'or' after items; numbered steps end with a full stop.
-  why: Numbers tell the reader that order matters, and a lead-in line makes each item a complete thought.
+- **WRI-109** `should` `research` Use a numbered list for steps in a sequence, and bullets under a lead-in line for unordered items.
+  values: GOV.UK: bullets always have a lead-in line; more than one bullet; at most one sentence per bullet; no 'and' or 'or' after items; numbered steps end with a full stop.
+  why: Numbers tell the reader that order matters, and a lead-in line makes each bullet a complete thought.
   check: Find bulleted lists whose items describe a sequence, and lists with a single item.
 - **WRI-111** `should` `research` Give every page a unique title that makes sense alone in a tab, a bookmark or a search result.
   values: GOV.UK: unique and informative, 65 characters or less including spaces. Google: distinct, descriptive, concise title text on every page; no fixed limit.

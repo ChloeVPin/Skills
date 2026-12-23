@@ -3,7 +3,7 @@ How to brief, correct and verify an agent that builds UI.
 
 - **PRO-62** `should` `consensus` Keep product facts and durable design decisions in project files the agent reads at the start of every task.
   values: For example PRODUCT.md (audience, job, brand commitments), DESIGN.md (tokens, type, components, decisions with reasons), AGENTS.md or CLAUDE.md (commands, conventions). One fact lives in one file. Keep each feature's brief, tasks, review and screenshots in its own folder. Claude Code loads CLAUDE.md at the start of every session and reads AGENTS.md when no CLAUDE.md exists.
-  why: An agent has no memory of earlier sessions, so anything unwritten gets re-guessed.
+  why: Each session starts with a fresh context, so anything unwritten gets re-guessed.
   check: Give a fresh agent only the file paths and one past decision; it should reproduce the decision and cite file and line.
 - **PRO-63** `should` `consensus` Give an agent feedback as one issue per note: exact element reference, what is seen, what was expected.
   values: Reference: selector, component name, source file:line. Quote exact text for copy fixes. Use design terms and name the token expected. Add data-testid or data-component to key elements. Search by component name before hashed class names. Sketched placements are hints, never pixel specs. Shape of a change request: target, change, magnitude, direction, the state it applies to, and a keep clause for what must stay. State the invariant wanted as well as the symptom. For image or video feedback, one line per observation with its frame or time.
@@ -43,7 +43,7 @@ How to brief, correct and verify an agent that builds UI.
   why: Any difference in conditions shows up as a difference in the result and misleads the reader.
   check: Each pair records route, width, theme and state, and the values match.
 - **PRO-72** `should` `consensus` Measure sizes, gaps and colours from computed styles, never from screenshot pixels or by eye.
-  values: getComputedStyle(el).rowGap. Record route, state, viewport width and device pixel ratio. When working only from an image, give sizes as ratios of body text and label them estimates. Read values only after motion settles: el.getAnimations({subtree:true}).length === 0. Include ::before, ::after and ::placeholder. Divide screenshot measurements by the device scale, and sample colour from a flat patch of at least 4x4 pixels.
+  values: getComputedStyle(el).rowGap. Record route, state, viewport width and device pixel ratio. When working only from an image, give sizes as ratios of body text and label them estimates. Read values only after motion settles: el.getAnimations({subtree:true}).filter(a => a.playState === "running" && Number.isFinite(a.effect.getComputedTiming().endTime)).length === 0; loops and scroll-driven animations never settle, so they are left out. Include ::before, ::after and ::placeholder. Divide screenshot measurements by the device scale, and sample colour from a flat patch of at least 4x4 pixels.
   why: Screenshots vary with pixel ratio and scaling; computed styles are exact.
   check: Every size in a report is in CSS pixels with the property it came from.
 - **PRO-73** `should` `consensus` Replay motion at a tenth of normal speed and step through frames before accepting it.

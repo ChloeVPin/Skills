@@ -7,7 +7,7 @@ Decide what each colour means before choosing any value.
   check: Token names describe a job (text-muted), never a look (gray-500), at the level components consume.
 - **COL-02** `should` `consensus` Build the system from one neutral ramp, one accent ramp and only the status ramps the product renders.
   values: neutral 1 (at least as many steps as the accent), accent 1, status 0-4: danger, warning, success, info; when the brand supplies too few colours, derive the extras from the brand hues in OKLCH
-  why: Neutrals carry 80 to 90 percent of an interface, and every unused ramp is maintenance for zero pixels.
+  why: Every unused ramp is maintenance for zero pixels.
   check: Grep each ramp name; delete ramps with no consumer.
   unless: A second accent is justified when two things must be told apart at a glance.
 - **COL-03** `should` `consensus` Use one accent colour per view and keep every secondary action neutral.
@@ -15,7 +15,7 @@ Decide what each colour means before choosing any value.
   check: Screenshot the view and count distinct saturated hues outside status and data; expect 1.
   unless: Charts, tags and status indicators.
 - **COL-04** `should` `consensus` In product UI keep the accent to about 10% of the screen or less.
-  values: about 60% dominant neutral, 30% secondary tone, 10% accent; strict editorial work: under 3%
+  values: about 60% dominant neutral, 30% secondary tone, 10% accent
   why: An accent signals by being rare, so spreading it removes the signal.
   check: Squint at a screenshot: the accent appears only on the primary action, selection, focus, links and small state marks.
   unless: Marketing or brand surfaces may give one saturated colour a whole region (30-60%) as a deliberate strategy.
@@ -38,9 +38,9 @@ Decide what each colour means before choosing any value.
 - **COL-09** `should` `practice` Match the status role to the user's risk: destructive confirmations use danger, never warning.
   why: The wrong severity misreports how much is at stake.
   check: Review each confirm dialog: irreversible actions use danger tokens.
-- **COL-10** `should` `consensus` Give every status role four variants: tinted background, border, solid fill or icon, and text.
+- **COL-10** `should` `practice` Give every status role four variants: tinted background, border, solid fill or icon, and text.
   values: --danger-bg, --danger-border, --danger-solid, --danger-text; tinted fill: color-mix(in srgb, var(--danger) 12-15%, var(--bg)), or a 50-step surface with 700-step text (800 for warning)
-  why: One hue per status cannot produce a legible banner, outline and label at the same time.
+  why: One colour per status cannot produce a legible banner, outline and label at the same time.
   check: Each rendered status has all four tokens defined in both themes.
 - **COL-11** `must` `std` Pair every colour signal with a second cue: icon, label, shape or pattern.
   why: Colour alone fails for colour-vision deficiencies, in print and across cultures.
@@ -48,10 +48,10 @@ Decide what each colour means before choosing any value.
 - **COL-12** `should` `consensus` Use only palette tokens in component code.
   why: One-off hex values accumulate and escape theme changes.
   check: Grep component styles for #[0-9a-f]{3,8}, rgb( and oklch( outside the token file.
-- **COL-13** `should` `consensus` Build text and border hierarchy from solid tier tokens, never from opacity on one token.
+- **COL-13** `should` `consensus` Build text hierarchy from solid tier tokens, never from opacity on one token.
   values: text: default, secondary, tertiary, quaternary
   why: Solid tiers are tuned per theme, while alpha makes contrast depend on whatever sits behind.
-  check: Grep for opacity modifiers on text and border tokens (text-default/50, rgba text).
+  check: Grep for opacity modifiers on text tokens (text-default/50, rgba text).
 - **COL-14** `should` `practice` Give overlapping chips, cards and avatars opaque fills.
   why: Translucent layers darken where they cross, which shows as a visible seam.
   check: Overlap two instances and inspect the intersection for a darker patch.

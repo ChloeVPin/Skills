@@ -2,8 +2,8 @@
 Automated tools catch a minority of problems, so every flow also needs a manual pass.
 
 - **A11-68** `should` `consensus` Review each flow twice: keyboard only, then with a screen reader checking every control's name, role and state.
-  values: VoiceOver on macOS and iOS, NVDA on Windows, TalkBack on Android. Cover interactive states such as open menus, errors and loading, as well as static screens. Pairings by share in WebAIM survey 10: JAWS with Chrome 24.7%, NVDA with Chrome 21.3%, NVDA with Firefox 10.0%, VoiceOver with Safari 7.0%. Cover one Windows pairing, VoiceOver with Safari on macOS and iOS, and TalkBack with Chrome. Test NVDA in browse and focus modes. On Android inspect the Compose semantics tree.
-  why: Most serious barriers involve focus and announcements, which no static scan can judge.
+  values: VoiceOver on macOS and iOS, NVDA on Windows, TalkBack on Android. Cover interactive states such as open menus, errors and loading, as well as static screens. Pairings by share in WebAIM survey 11: JAWS with Chrome 31.2%, NVDA with Chrome 17.3%, JAWS with Edge 17.0%, NVDA with Firefox 9.1%, VoiceOver with Safari 4.3%. Cover one Windows pairing, VoiceOver with Safari on macOS and iOS, and TalkBack with Chrome. Test NVDA in browse and focus modes. On Android inspect the Compose semantics tree.
+  why: No static scan can fully judge focus and announcements.
   check: Record, per flow, any control that cannot be reached, lacks a name or announces the wrong state. Walk the running page with real Tab presses, forward then backward, and log every stop; never judge focus order from markup.
 - **A11-69** `should` `research` Run automated accessibility checks on every page and state in CI, and treat a clean result as partial.
   values: axe, Lighthouse or WAVE.

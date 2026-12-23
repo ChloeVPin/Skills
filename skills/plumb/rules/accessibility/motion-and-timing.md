@@ -23,9 +23,9 @@ Movement must be optional, stoppable and never the only way content appears.
   why: Persistent motion distracts some people, and for some, blinking content can make the rest of the page difficult or impossible to use.
   check: Find every carousel, ticker, looping video and live feed: each has a pause button reachable by keyboard.
   unless: A loading indicator shown while no other interaction is possible, which stops when the load ends.
-- **A11-62** `should` `research` Avoid full-viewport moving backgrounds, slow oscillation between 0.2 and 0.4 Hz and abrupt brightness jumps.
-  values: Visually induced motion sickness peaked at 0.2 to 0.4 Hz in Diels and Howarth (2013), one cycle every 2.5 to 5 seconds. Ease light and dark theme switches; make large objects semi-transparent while they move.
-  why: These patterns provoke dizziness and nausea even in users who have not set a motion preference.
+- **A11-62** `should` `research` Avoid full-viewport moving backgrounds and slow oscillation between 0.2 and 0.4 Hz.
+  values: Visually induced motion sickness peaked at 0.2 to 0.4 Hz in Diels and Howarth (2013), one cycle every 2.5 to 5 seconds. Make large objects semi-transparent while they move.
+  why: These patterns can provoke dizziness and nausea.
   check: Record the page and look for motion covering most of the viewport or loops lasting several seconds.
 - **A11-76** `must` `std` Never let content flash more than three times in any one second.
   values: WCAG 2.3.1 (A). Applies to video, GIFs, strobing transitions and error blink effects.

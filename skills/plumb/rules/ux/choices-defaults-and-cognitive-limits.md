@@ -2,10 +2,10 @@
 Working memory is small, so reduce what users must weigh, recall and format.
 
 - **UXF-11** `should` `research` Keep the options compared at one decision point few, highlight a recommended one, and group or disclose the rest.
-  values: No fixed count. Hick-Hyman: RT = a + b x log2(n + 1), a logarithmic rise measured on simple, practised choices. Cowan 2001 puts working memory at about 4 chunks; that limits what users must remember, never what a menu may show.
-  why: Decision time rises with the number and complexity of choices, while visible options are recognised and need no memorising.
+  values: No fixed count. Hick's law gives a logarithmic rise in reaction time; a 2020 review (CHI) argues that it speaks against, not for, "less is better". Cowan 2001 puts working memory at about 4 chunks; that limits what users must remember, never what a menu may show.
+  why: NN/g: the more choices, the longer a decision takes. Visible options are recognised and need no memorising.
   check: Count sibling choices in each ungrouped radio set, card row, menu level and pricing table.
-  unless: Familiar ordered sets such as months, countries or an alphabetical list are scanned, so the limit does not apply.
+  unless: Familiar ordered sets such as months, countries or an alphabetical list are scanned.
 - **UXF-12** `should` `research` Show common options first and place advanced ones behind a labelled disclosure that expands in place.
   values: <details><summary>Advanced</summary>...</details> NN/g: keep to 2 disclosure levels, put everything frequently needed on the first, and label the control so users know what is behind it. Apple HIG: no more than one disclosure button per view, as in the macOS Save sheet, placed next to what it reveals; disclosure triangles, each with a descriptive label such as 'Advanced Options', show and hide sections of a list or view.
   why: Most users need a few options, and inline expansion keeps them in context.
@@ -21,7 +21,7 @@ Working memory is small, so reduce what users must weigh, recall and format.
   check: Open each form in a fresh session and a returning session. Count empty fields the system could have filled.
   unless: Do not pre-select or persist destructive, sensitive or consent choices. Keep every remembered value visible and editable before it takes effect. Decide whether a remembered value belongs to the task, session, project, device or account, and show a remembered destination before an action where a stale one would matter.
 - **UXF-15** `should` `research` Let the system absorb formatting work: accept several input formats, derive dependent fields and ask only what the user alone knows.
-  values: accept '+1 (555) 010-9999' and '5550109999'; derive city from postcode; suggest the correction in the error text; never ask again for information already given WCAG 3.3.7 (A): information already entered in a process is auto-filled or offered for selection.
+  values: accept '+1 (555) 010-9999' and '5550109999'; derive city from postcode; suggest the correction in the error text; never ask again for information already given. WCAG 3.3.7 (A): information already entered in a process is auto-filled or offered for selection.
   why: Unavoidable complexity must go somewhere, and software handles parsing more cheaply than people do.
   check: Paste differently formatted phone numbers, dates and card numbers into each field. All valid values must be accepted.
 - **UXF-16** `must` `research` Use standard patterns for frequent and high-stakes interactions, and keep novelty to rare, low-stakes moments.
@@ -34,7 +34,7 @@ Working memory is small, so reduce what users must weigh, recall and format.
   check: Collect every instance of one action (delete, save, filter) across screens and compare label, style, position and result.
 - **UXF-18** `should` `research` Make the one important or destructive action look different from its neighbours.
   values: danger colour for destructive actions; filled style for the primary action
-  why: An item that differs from its group is the one people notice and remember.
+  why: An item that differs from its group is the one people are most likely to remember.
   check: In each button group, confirm at most one item differs in colour or fill, and that it is the intended one.
 - **UXF-19** `consider` `research` Place the most important items first or last in a menu or list, never in the middle.
   values: avoid positions 3 to 5 of a 7-item menu for critical items; home first; account, settings and logout last

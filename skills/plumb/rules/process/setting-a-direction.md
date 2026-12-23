@@ -60,7 +60,7 @@ Decide who the work is for and what it should look like before any code exists.
   check: The direction note names the mode.
 - **PRO-14** `should` `consensus` Write the real copy before planning layout and build with real content throughout.
   why: Layouts built around filler break when real words, names and numbers arrive.
-  check: grep -i "lorem|placeholder|feature one|your text here" returns nothing in the build.
+  check: grep -iE "lorem|feature one|your text here" returns nothing in the build.
 - **PRO-15** `should` `consensus` Write a short direction note before code and check it against the brief.
   values: About 150 words: the one idea and the default it refuses, palette, type roles, first-viewport composition, signature move, exit condition. The note doubles as the user's redirect window: state shape, theme, hero composition, signature and sections once, before building.
   why: Reviewing a plan costs minutes; discovering a wrong direction in built code costs the build.

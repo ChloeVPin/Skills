@@ -6,7 +6,7 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
   why: Past 100ms users stop feeling that they caused the change, and with no sign at all they may repeat the input.
   check: Record at 60fps and count frames between input and first visual change: 6 frames or fewer.
 - **PRF-08** `should` `research` Deliver the result of an action within 400ms, or update the interface optimistically and reconcile later.
-  values: 0 to 100ms feels instant; 100 to 300ms fast; 400ms to 1s needs an indicator; over 1s needs progress; past 10s attention leaves the task, so show percent-done and a way to cancel. The limit covers waiting, and deliberate motion is separate.
+  values: 0 to 100ms feels instant; 100 to 300ms fast; over 1s needs progress; past 10s attention leaves the task, so show percent-done, or a status line where the amount of work is unknown (PRF-10), and a way to cancel. The limit covers waiting, and deliberate motion is separate.
   why: Feedback inside 400ms keeps attention, and research puts the limit for an unbroken train of thought at 1 second.
   check: Throttle the API to 1s: toggles, likes and list edits still update at once and roll back on error.
   unless: Destructive or irreversible actions wait for server confirmation.
@@ -17,7 +17,7 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
   unless: First page load, where a layout-matched skeleton shows immediately.
 - **PRF-10** `should` `research` Choose the loading treatment by what is known: layout, duration, or neither.
   values: Known layout: content-shaped skeleton. Known duration: determinate progress. Short unknown: small inline indicator. Long unknown: indeterminate indicator, a status line and a way to cancel or leave.
-  why: A centred spinner tells the user nothing, while a matched placeholder or real progress sets expectations.
+  why: A spinner shows only that the system is working, while a matched placeholder shows what is coming and real progress shows how long.
   check: For each async region, name which case applies and confirm the matching treatment is used.
 - **PRF-11** `should` `practice` Use a skeleton only when it matches the real content's count, size and position.
   why: A skeleton that differs from the result causes the layout shift it was meant to prevent.
@@ -52,7 +52,7 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
   why: A faster spinner makes an identical wait feel shorter.
   check: Inspect the spinner's animation-duration.
 - **PRF-68** `should` `std` In an interaction handler, apply the visible change first, yield to the browser, then run the heavy work.
-  values: button.classList.add("loading"); await scheduler.yield(); /* heavy work */. Send analytics after the yield or in requestIdleCallback.
+  values: button.classList.add("loading"); requestAnimationFrame(() => setTimeout(heavyWork, 0)). Send analytics after the heavy work, or in requestIdleCallback where it exists.
   why: INP is measured to the next paint, so work queued ahead of that paint counts as delay.
   check: In a trace of the click, the first paint after input precedes the long task.
 - **PRF-76** `consider` `std` Prerender likely next pages with speculation rules at moderate eagerness, scoped to safe URLs.
@@ -67,6 +67,7 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
   values: Under 1s: no indicator. 2 to 10s: a looped indicator. 10s or more: percent-done, or step counts such as 3 of 12 files, plus cancel.
   why: Ten seconds is the limit of attention on one task, and people leave unless they know how long remains.
   check: Throttle the slowest operation past 10s and confirm that a determinate indicator and a cancel control appear.
+  unless: The amount of work is unknown: show an indeterminate indicator, a status line and a way to cancel (PRF-10).
 - **PRF-95** `should` `std` Fetch data before calling startViewTransition, and keep its callback to the DOM change alone.
   values: await data first; then document.startViewTransition(() => updateDOM(data)). Feature-detect and call the update directly when the API is missing. Cap any wait inside the callback, such as fonts, at about 100ms.
   why: The page is frozen from the snapshot until the callback's promise settles, so any wait inside it blocks input.

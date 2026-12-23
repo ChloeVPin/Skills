@@ -11,15 +11,15 @@ Dark is a second palette with its own tuning.
   check: Each higher layer has a higher L than its parent.
 - **COL-54** `should` `consensus` Use a near-black base with tonal steps between page, panel and raised surfaces.
   values: base #0a0a0a-#171717, optionally tinted warm or cool to suit the brand
-  why: Flat pure black leaves no room for a darker shadow or a clear surface hierarchy.
+  why: Flat pure black leaves no room for a darker shadow.
   check: Grep dark tokens for #000 as the page background.
   unless: OLED-first products that choose true black on purpose.
 - **COL-55** `should` `consensus` Set dark-theme text in off-white.
-  values: #E0E0E0 to #EDEDED, or white at 87% alpha on a solid surface; #ededed on #0a0a0a is 16.9:1; ink L 0.92-0.96
-  why: Pure white on near-black glares and tires the eye over long reading.
+  values: #E0E0E0 to #EDEDED; #ededed on #0a0a0a is 16.9:1; ink L 0.92-0.96
+  why: Pure white on near-black glares.
   check: Grep dark tokens for color: #fff on body text.
 - **COL-56** `should` `consensus` Lower chroma and retune lightness for accent and status colours on dark, then remeasure.
-  values: one or two steps less vivid; saturation down 10-20%; chroma down 0.02-0.04 and L up 0.05-0.10; #2563eb on #0a0a0a is 3.8:1 and fails
+  values: one or two steps less vivid; saturation down 10-20%; chroma down 0.02-0.04 and L up 0.05-0.10; #2563eb on #0a0a0a is 3.8:1, under the 4.5:1 that text needs
   why: Colours that pass on white vibrate or fail on dark surfaces.
   check: Dark accent C is lower than light accent C; every pair is remeasured.
 - **COL-57** `should` `practice` Build dark themes as a full tonal system and confine vivid accents to signals.
@@ -49,7 +49,7 @@ Dark is a second palette with its own tuning.
 - **COL-63** `should` `practice` Verify borders, dividers and state changes stay visible in both themes.
   why: An edge tuned for one theme disappears in the other.
   check: Screenshot each component in both themes and compare edges.
-- **COL-64** `should` `std` Supply dark-theme variants of images, illustrations and logos, or dim them.
+- **COL-64** `should` `std` Supply dark-theme variants of images, illustrations and logos that look good only on light, or slightly darken images with a white background.
   values: filter: brightness(0.9) on images with white backgrounds
   why: Bright media on a dark page glares, and dark logos vanish.
   check: Check every logo and illustration on the dark surface.

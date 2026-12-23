@@ -26,13 +26,13 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   why: Text and controls pressed against the screen edge look clipped and collide with curved corners and gesture zones.
   check: At 320 and 375px wide, measure from the viewport edge to the nearest text or control; fail under 16px.
   unless: Backgrounds and media that bleed on purpose (LAY-19).
-- **LAY-19** `should` `consensus` Let an element keep the full gutter or run clearly past the edge, on both sides or neither.
-  values: Backgrounds and media may bleed; text and controls stay inside the margins. .full-bleed { grid-column: 1 / -1 }; a cropped element is cut by at least 24px (16px on phones), never a sliver
+- **LAY-19** `should` `practice` Let an element keep the full gutter or run clearly past the edge, on both sides or neither.
+  values: Backgrounds and media may bleed; text and controls stay inside the margins. .full-bleed { grid-column: 1 / -1 }; a cropped element is cut by at least 24px, never a sliver
   why: Crossing an edge by a few pixels, or bleeding to one side only, reads as overflow.
   check: Look for elements whose box crosses the wrapper edge by under 24px or on one side only.
-- **LAY-20** `should` `research` Cap running text at 55 to 75 characters per line and give tables and charts the full width.
-  values: max-width: 50ch on text blocks; about 6 or 7 of 12 columns; tables span all 12
-  why: Prose needs a short measure to be readable, while data needs width to be compared.
+- **LAY-20** `should` `research` Cap running text at 75 characters per line.
+  values: max-width: 50ch on text blocks
+  why: Prose needs a short measure to be readable.
   check: Count characters in a full line of body text at desktop width; inspect max-width on paragraph containers.
 - **LAY-21** `should` `practice` Give every row of a list the same column template, with an empty track for missing content.
   values: grid-template-columns: 32px minmax(0, 1fr) 80px 24px on every row, or subgrid; status dots hang in the gutter
@@ -69,13 +69,13 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   why: A half-pixel position blurs text and hairlines on any element with an odd width or height.
   check: getBoundingClientRect() on dialogs and popovers returns integer x, y, width and height.
 - **LAY-76** `should` `std` Align matching parts across side-by-side cards so titles, prices, lists and buttons share a line.
-  values: grid-template-rows: subgrid with grid-row: span 4 on each card; or a flex column with margin-top: auto on the action
+  values: grid-template-rows: subgrid with grid-row: span 4 on each card; a flex column with margin-top: auto on the action lines up the action only
   why: Cards with different text lengths otherwise put the same element at a different height in each column.
   check: Read the top offset of each card's button and title across the row; they must match.
-- **LAY-77** `should` `research` Size each field to its expected value and give controls that share a row one height.
-  values: width: 6ch for a postcode; one column of fields, optional ones last; one height such as 36px for input, select and button in a row
-  why: Field width tells people how much to type, and mismatched heights read as misalignment.
-  check: Compare offsetHeight of every control in each form row.
+- **LAY-77** `should` `research` Size each field to its expected value.
+  values: GOV.UK gives a postcode field its 10-character width; one column of fields
+  why: Field width tells people how much to type.
+  check: Compare each field's width with the length of its expected value; flag one that is clearly too long or too short.
 - **LAY-78** `consider` `opinion` Draw the hairlines of a cell grid with a 1px gap over a line-coloured parent.
   values: display: grid; gap: 1px; background: var(--line) on the parent; background: var(--surface) on each cell
   why: Borders on every cell double up where cells meet and leave uneven outer edges.

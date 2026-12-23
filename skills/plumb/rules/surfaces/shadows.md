@@ -4,7 +4,7 @@ Shadows imitate one light source, quietly.
 - **SUR-11** `should` `consensus` Build every shadow from at least two layers: a tight contact shadow and a wider ambient one.
   values: 0 1px 2px rgba(0,0,0,.06), 0 4px 8px rgba(0,0,0,.04), 0 12px 24px rgba(0,0,0,.03)
   why: A single shadow looks flat, while stacked layers imitate how light falls off.
-  check: Count comma-separated layers in each shadow token; expect 2 or more.
+  check: Count comma-separated layers in each light-theme shadow token; expect 2 or more.
 - **SUR-12** `should` `practice` Give every shadow the same light direction, with positive y offsets that grow with elevation.
   values: x offset 0; y offset and blur increase per level
   why: Shadows falling in different directions imply several light sources and look broken.
@@ -15,7 +15,7 @@ Shadows imitate one light source, quietly.
   check: Grep shadow alphas above 0.15.
 - **SUR-14** `should` `consensus` Remove coloured glow shadows and chromatic halos.
   why: A zero-offset coloured blur has no light source, so it reads as an effect and a template habit.
-  check: Grep box-shadow: 0 0 with a non-neutral colour, and radial-gradient halos behind heroes or buttons.
+  check: Grep box-shadow: 0 0 with a blur above 0 and a non-neutral colour, and radial-gradient halos behind heroes or buttons.
 - **SUR-15** `consider` `practice` Avoid hard offset shadows outside a deliberately neobrutalist design.
   values: box-shadow: 4px 4px 0
   why: Out of context they are a recognisable template look.

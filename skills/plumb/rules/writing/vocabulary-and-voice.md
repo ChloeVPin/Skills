@@ -50,15 +50,15 @@ Settle the words and the register before writing any single string.
   why: A 'Remove' that permanently deletes costs the user data they expected to keep.
   check: For each destructive or creating action, compare the label with what the code does to the record.
 - **WRI-72** `should` `research` Write two-word verbs as two words on controls; the joined form is the noun or adjective.
-  values: log in, sign up, set up, check out, back up; 'Log in to', never 'Log into' GOV.UK labels the call to action "Sign in" and keeps "log in" for running text.
+  values: log in, sign up, set up, check out, back up; 'Log in to', never 'Log into'. GOV.UK uses "sign in" rather than "log in" for calls to action.
   why: 'Login' is a thing and 'log in' is an action, so the joined form on a button is a spelling error.
-  check: Match button and link text against ^(Login|Signup|Setup|Checkout|Backup)\b.
-- **WRI-73** `should` `research` Put the distinguishing word first in navigation, settings and headings, and never start sibling labels with the same word.
-  why: People scan the first two words of each row, so a shared first word hides every difference.
+  check: Match button and link text against ^(Login|Signup|Setup|Checkout|Backup)\b; each match must be a noun or adjective, such as "Backup codes".
+- **WRI-73** `should` `research` Put the distinguishing word first in navigation, settings and headings, and avoid starting sibling labels with the same word.
+  why: People see about two words of each row, so a shared first word leaves little to tell the rows apart.
   check: Take the first word of each item in a menu or settings list; flag a word shared by three or more.
-- **WRI-103** `should` `research` Check every sentence over 25 words and split it, and keep paragraphs to five sentences or fewer.
+- **WRI-103** `should` `research` Check every sentence over 25 words and split it where you can, and keep paragraphs to five sentences or fewer.
   values: GOV.UK: split sentences over 25 words; no more than 5 sentences per paragraph. NN/g: 15 to 20 words per sentence at most for web copy.
-  why: Long sentences bury the actor and the action, and readers with low literacy lose the thread.
+  why: In long sentences readers get stuck between clauses.
   check: Count words per sentence in body copy; flag any over 25.
   unless: Legal text that must be quoted exactly.
 - **WRI-104** `consider` `std` Write general-audience text at a lower secondary reading level, and add a plain summary when the subject needs harder language.

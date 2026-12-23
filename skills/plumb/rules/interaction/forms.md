@@ -7,8 +7,8 @@ Help people enter data once, in their own format, and never lose it.
   check: Query all input, select and textarea elements; each has a label with matching for, a wrapping label, or aria-labelledby.
   unless: A lone search field may use a visually hidden label with a search icon.
 - **INT-36** `should` `research` Stack each field as label, then format hint, then input, then error text, in a single column.
-  values: Label above; hint linked by aria-describedby; input at least 44px tall on touch; one column below 640px; reserve the helper line (min-height: 1lh) and let the error replace the hint in it; keep hints to one line of plain text
-  why: A fixed vertical order scans fastest, survives long translated labels, and puts guidance in view before typing starts.
+  values: Label above; hint linked by aria-describedby; input at least 44px tall on touch; one column below 640px; reserve the error line (min-height: 1lh); GOV.UK puts the error between hint and input, NN/g below or next to the field; keep hints to one line of plain text
+  why: A hint above the input is in view before typing starts.
   check: Inspect DOM order per field; no label sits left of or inside its input, and no hint lives only in the placeholder.
   unless: Short related pairs such as city and postcode may share a row.
 - **INT-37** `must` `std` Set type, inputmode, autocomplete, enterkeyhint and spellcheck to match what each field collects.
@@ -29,11 +29,11 @@ Help people enter data once, in their own format, and never lose it.
   values: Validate on blur and on submit; once invalid, validate on input and remove the message and aria-invalid as soon as the value passes; Baymard: fixed-length values such as postcodes and card numbers may validate once the full length is typed
   why: Errors shown while someone is still typing flag incomplete input, and stale errors after a fix mislead.
   check: Type one character in an empty required field: no error appears. Leave it invalid: the error appears. Fix it: the error clears before blur.
-  unless: Never flag an untouched empty field before submit.
+  unless: Never flag an untouched empty field before submit. Check a new password or user name while it is typed. GOV.UK says to wait until the user submits.
 - **INT-41** `should` `research` Keep the submit button enabled until a request is in flight, and show what to fix when it is pressed.
   why: A disabled submit button gives no clue about what is missing and cannot take focus to explain.
   check: Grep for disabled={!isValid} or similar; load the empty form and confirm the submit button is focusable and reports errors on click.
-  unless: A destructive confirmation whose label states its one requirement, such as typing the object name.
+  unless: A destructive confirmation whose label states its one requirement, such as typing the object name. Native Apple apps, where Apple makes Next or Continue available only once the required data is entered.
 - **INT-42** `must` `consensus` While a submission runs, ignore repeat activations, keep the label visible beside a spinner, and hold the button width.
   values: aria-disabled="true" and aria-busy="true" plus a handler guard; send an idempotency key; stack idle and busy content in one grid cell or keep the label mounted at opacity 0; spinner 16px, one lap per second; optional progressive label such as "Checking out…"; GOV.UK: also reject duplicate submissions on the server, since a script guard fails without JavaScript
   why: This prevents duplicate writes, tells assistive technology which button is busy, and stops the layout from shifting.
@@ -58,9 +58,9 @@ Help people enter data once, in their own format, and never lose it.
   unless: Ambiguous dates: use a date picker, separate fields, or typed entry echoed back with the month named.
 - **INT-47** `should` `research` Mark required and optional fields both, in text or with an explained asterisk, and use one convention across the product.
   values: Required: an asterisk explained once, or the word "Required", plus the required attribute; optional: "(optional)" suffix on the label
-  why: In Baymard testing 32% of users skipped a required field when only optional fields were marked.
+  why: In Baymard checkout testing 32% of users skipped a required field when only optional fields were marked.
   check: Read each form: every required field carries a marker and the required attribute, and every optional field says "(optional)".
-  unless: Sign-in forms need no markers. One-question-per-page services may mark only optional questions, as GOV.UK does.
+  unless: Sign-in forms need no markers, and Baymard found short sign-up and contact forms far less affected. One-question-per-page services may mark only optional questions, as GOV.UK does.
 - **INT-48** `should` `research` Make switches and other toggles take effect immediately, with no separate Save step.
   values: Apply on change and roll back with a message if the request fails; use a checkbox when the value belongs to a form that submits
   why: A switch implies an instant state change, so one that waits for Save breaks its own metaphor.
@@ -70,7 +70,7 @@ Help people enter data once, in their own format, and never lose it.
   why: A button without a type defaults to submit, so an "Add row" or "Show password" click sends the form.
   check: Query "form button:not([type])"; expect zero matches.
 - **INT-90** `should` `research` Pick the choice control by option count: radios for up to four, a select for five to ten, a searchable combobox beyond.
-  values: 2-4: stacked radios; 5-10: select; over 10: combobox with type-ahead; offer a picker over free text whenever valid answers are known; an optional select includes an empty item that clears it
+  values: 2-4: stacked radios; 5-10: select; over 10: combobox with type-ahead; an optional select includes an empty item that clears it
   why: Radios show every option at once, and long selects are slow to scan without search.
   check: Count options per select; flag selects with fewer than five or more than ten options.
   unless: A longer select is acceptable when users cannot guess the options and so cannot type to search.
@@ -81,10 +81,10 @@ Help people enter data once, in their own format, and never lose it.
   unless: Items the user has no permission ever to see. Context menus, which leave out actions that cannot run now (macOS context menus may keep Cut, Copy and Paste dimmed); main and menu-bar menus still dim them (Apple HIG).
 - **INT-92** `should` `research` Give password fields a Show button, drop the Confirm Password field, and never prefill a password value.
   values: <button type="button" aria-controls="pw">Show</button>; revert to type="password" on submit; autocomplete="new-password" or "current-password"; offer an alternative to puzzle CAPTCHAs
-  why: Seeing the password catches typos better than typing it twice, and a prefilled value exposes a secret.
+  why: Seeing the password helps people catch typos, and a prefilled value exposes a secret.
   check: Grep for "confirm" password inputs and for value= on type="password" fields.
 - **INT-93** `should` `research` State a character limit beside the label and let text overflow with a count, instead of cutting input with maxlength.
-  values: Show a live count past 75% of the limit; aria-live="polite" after typing pauses; error reads "12 characters too many"; GOV.UK error wording: "Job description must be 350 characters or less"; add a count only when a real limit exists
+  values: Show a live count, or only past a threshold such as 75% when few users reach the limit; aria-live="polite" after typing pauses; count reads "You have 12 characters too many"; GOV.UK error wording: "Job description must be 350 characters or less"; add a count only when a real limit exists
   why: maxlength silently truncates pasted text, so people lose words without noticing.
   check: Paste text longer than the limit; all of it stays in the field and the count shows the excess.
   unless: Fixed-length codes such as a 6-digit OTP.
@@ -96,7 +96,7 @@ Help people enter data once, in their own format, and never lose it.
   values: <form novalidate> with required, type and pattern kept; form[data-submitted] :user-invalid { ... }; never input:invalid at rest; :user-invalid has been in all major browsers since November 2023
   why: Native attributes still feed assistive technology and the validity API, while :invalid at load paints empty fields red.
   check: Load the form untouched; no field shows error styling. Grep CSS for :invalid without :user-invalid.
-- **INT-96** `should` `consensus` Focus the input when the user clicks anywhere in its visual container, including its icon and padding.
+- **INT-96** `should` `practice` Focus the input when the user clicks anywhere in its visual container, including its icon and padding.
   values: Prefix and suffix icons sit inside the field, cleared by padding-inline; decorative ones get pointer-events: none; interactive ones are separate labelled buttons; reserve about 24px at the trailing edge for clear, error or spinner
   why: A field that looks like one box should behave like one target.
   check: Click the search icon and the padding of each field; the caret appears in the input.
@@ -112,7 +112,7 @@ Help people enter data once, in their own format, and never lose it.
   unless: Dates chosen against a calendar, such as a booking or a date range.
 - **INT-119** `should` `std` Size each field to the length of the answer it expects.
   values: Fixed widths for known lengths: postcode, phone number, year, security code; fluid width for names, email and free text; keep stacked fields in a few consistent widths
-  why: Field width tells people how much to enter before they read the label.
+  why: Field width tells people how much to enter.
   check: Compare each input width with its longest valid value; a 5-character code does not sit in a full-width field.
 - **INT-120** `should` `research` Preselect a radio option only when one safe, common default exists; otherwise leave the group empty and offer a neutral option.
   values: Safe default: the choice most users take with no cost if wrong. No default for consent, personal or legal questions; add "None of these" or "I do not know" when valid
@@ -120,12 +120,12 @@ Help people enter data once, in their own format, and never lose it.
   check: List every radio group that loads with a checked option and confirm a wrong default would cost the user nothing.
 - **INT-121** `should` `std` Prefix address and payment autocomplete tokens with shipping or billing when one form collects both.
   values: autocomplete="shipping street-address", "billing postal-code"; token order: optional section-* name, then shipping or billing, then the detail token, with webauthn last
-  why: Without the prefix a browser cannot tell two address blocks apart and fills both with the same data.
-  check: Autofill a checkout with two saved addresses; each block receives its own address.
+  why: The prefix gives each block its own autocomplete values, so the browser does not have to infer which address a field belongs to.
+  check: Read each field's autocomplete value; every shipping field carries shipping and every billing field carries billing, after any section-* name.
   unless: Forms with a single address.
 - **INT-122** `should` `research` Require at least 8 characters for a new password, set no maximum, and state every restriction before the user types.
-  values: Minimum 8 or more; no maxlength, which silently truncates pasted values; same rules on every screen that takes the password; reject common passwords; after a failed sign-in do not say which of the two fields was wrong
-  why: Length limits and hidden rules block password managers and passphrases and surface only as errors.
+  values: Minimum: GOV.UK 8; NIST SP 800-63B-4 15 when the password is the only factor, 8 with a second factor; no maxlength, which silently truncates pasted values; same rules on every screen that takes the password; reject common passwords; after a failed sign-in do not say which of the two fields was wrong
+  why: Length limits block passphrases, and hidden rules surface only as errors.
   check: Paste a 64-character password into sign-up and sign-in; both accept it whole.
 - **INT-132** `consider` `std` Ask for gender only when the product needs it, and then consider options such as nonbinary, self-identify and decline to state.
   values: Needed for, e.g., health or legal reasons (Apple HIG); self-identify can open a free-text field (ours); optionally let people give the pronouns they want to be addressed by (Apple HIG); when nothing needs the answer, remove the field (UXF-45).

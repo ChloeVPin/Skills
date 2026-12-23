@@ -52,9 +52,9 @@ Every control, image and data graphic needs words that a screen reader can speak
   values: <a href="…" target="_blank" rel="noopener">Docs <span class="sr-only">(opens in new tab)</span></a>; a visible external-link icon with that name also works.
   why: An unannounced new tab breaks the back button and disorients screen reader and magnifier users.
   check: document.querySelectorAll('a[target="_blank"]'): each accessible name mentions the new tab.
-- **A11-87** `should` `std` Leave the role out of accessible names, and give abbreviated or repeated visible labels a full, unique name.
-  values: aria-label="Close", never "Close button". Size chips "S", "M", "L" are named "Small", "Medium", "Large". Repeated links: aria-labelledby="read-more-3 heading-3".
-  why: Screen readers already speak the role, and names such as "S" or "Read more" mean nothing out of context.
+- **A11-87** `should` `std` Leave the role out of accessible names, and give repeated visible labels a full, unique name.
+  values: aria-label="Close", never "Close button". Repeated links: aria-labelledby="read-more-3 heading-3".
+  why: Screen readers already speak the role, and names such as "Read more" mean nothing out of context.
   check: List all accessible names: none ends in button, link or image, and no two different actions share one name.
 - **A11-89** `should` `practice` Keep name, value, state and hint in their own properties; never write state into the name.
   values: Web: name plus aria-checked, aria-invalid, aria-required, aria-busy, aria-valuetext. iOS: accessibilityLabel, accessibilityValue, accessibilityHint and traits. Android: contentDescription and stateDescription. Error and required glyphs fold into the state. Our addition: a toggle button either keeps one fixed label and carries its state in aria-pressed, or changes its label to name the next action (Pause, then Play) and carries no aria-pressed, as MOT-134 asks of a carousel's stop button; doing both announces "Play, pressed". The same holds for a disclosure whose label swaps while aria-expanded changes. Meng To's html-demo, pricing-page, reveal-hover-effect and reveal-ink-on-hover demos show the failure: each rewrites the label and sets aria-pressed in the same handler.

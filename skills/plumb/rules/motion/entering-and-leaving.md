@@ -15,7 +15,7 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   why: Scaling from the centre makes an anchored popup appear to grow out of empty space instead of its trigger.
   check: Inspect computed transform-origin on each open popup; it must not be half the width and half the height (the computed value is in px). Force a flip to the opposite side and confirm the origin follows. Force the popup to flip at a viewport edge; origin and slide direction must flip with it.
 - **MOT-25** `should` `consensus` Move elements only far enough to show direction: 4-16px for UI, the element's own size for edge sheets.
-  values: Text swap 4px. Menus and tooltips 6-8px. Popovers and cards 8-16px. Section entrances 12-24px. Sheets, drawers, toasts: translateY(100%) or translateX(100%), never a pixel guess. Treat any UI travel above about 40px as sluggish and pull it toward 8px. Hover lift above 20px looks flimsy.
+  values: Text swap 4px. Menus and tooltips 6-8px. Popovers and cards 8-16px. Section entrances 12-24px. Sheets, drawers and edge-attached toasts: translateY(100%) or translateX(100%), never a pixel guess. Treat any UI travel above about 40px as sluggish and pull it toward 8px. Hover lift above 20px looks flimsy.
   why: Long travel takes attention and time without adding information about where the element came from.
   check: Grep translate values in enter and exit states; flag pixel values above 24px and hardcoded pixel offsets on variable-height sheets.
 - **MOT-26** `should` `consensus` Send an element out along the path it came in on, with equal or smaller travel and a shorter duration.
@@ -32,11 +32,11 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   why: A modal has no anchor, and a backdrop on a different clock makes the dim and the dialog read as separate events.
   check: Compare transition-duration on dialog and backdrop; inspect dialog start scale.
 - **MOT-29** `should` `consensus` Slide edge-attached drawers and sheets by their full size on a long, strongly decelerating curve.
-  values: transition: transform 450-500ms cubic-bezier(0.32, 0.72, 0, 1); closed state translateY(100%). Small floating drawer: 200ms cubic-bezier(0.165, 0.84, 0.44, 1). Toast: translateY(100%) + opacity, 400ms ease.
+  values: transition: transform 450-500ms cubic-bezier(0.32, 0.72, 0, 1); closed state translateY(100%). Small floating drawer: 200ms cubic-bezier(0.165, 0.84, 0.44, 1). Toast: translateY(100%) + opacity, 400ms.
   why: A sheet covers real distance, so it earns a longer duration, and the iOS-style curve keeps the first frames fast.
   check: Inspect the sheet's transition and closed transform.
 - **MOT-30** `should` `consensus` Give occasional surfaces both an entrance and an exit, and keep the element in the DOM until its exit finishes.
-  values: CSS: transition plus @starting-style and transition-behavior: allow-discrete. Libraries: a presence wrapper with an exit state on every child. After a fade-out also set visibility: hidden (GSAP: autoAlpha) so the element leaves the hit-test and accessibility tree. Keep library dialogs mounted, never behind a conditional. Cancel a pending close when the surface reopens.
+  values: CSS: transition plus @starting-style and transition-behavior: allow-discrete. Firefox does not transition display (December 2026), so an element going to display: none disappears at once there. Libraries: a presence wrapper with an exit state on every child. After a fade-out also set visibility: hidden (GSAP: autoAlpha) so the element leaves the hit-test and accessibility tree. Keep library dialogs mounted, never behind a conditional. Cancel a pending close when the surface reopens.
   why: A surface that pops in or vanishes mid-fade breaks the link between the user's action and the result.
   check: Grep conditional renders of overlays ({open && <Panel/>}) with no exit handling; record a close at 0.1x and confirm the fade completes.
   unless: High-frequency surfaces (MOT-02), list add and delete in dense tools, and reduced motion: remove instantly.
@@ -59,7 +59,7 @@ How surfaces appear, disappear and change size, with one recipe per surface type
 - **MOT-35** `should` `consensus` Animate height only for collapses and accordions, to a measured pixel height, within 200-270ms.
   values: Outer element animates to the measured height of an inner wrapper (ResizeObserver), overflow: hidden, 200ms ease-out with opacity. Fall back to auto while the measurement is 0. No height animation on per-keystroke changes. CSS-only options: :root { interpolate-size: allow-keywords } with block-size 0 to auto (experimental, limited availability: enhancement only), or grid-template-rows: 0fr to 1fr with padding on the inner wrapper. Never max-height. A wrapper around a nested collapse snaps (duration 0) when the child drives the change.
   why: Height forces layout on every frame, so it is tolerable only when short, rare and unavoidable.
-  check: Grep transitions on height, max-height, width, top, left, margin and padding; each hit must be a collapse using a measured value. Grep max-height transitions: each is a failure.
+  check: Grep transitions on height, max-height, width, top, left, margin and padding; each hit must be a collapse using a measured value or interpolate-size. Grep max-height transitions: each is a failure.
   unless: Position and size changes elsewhere: use transforms, FLIP or a view transition.
 - **MOT-36** `should` `consensus` Make hierarchical and step transitions directional: forward enters from the right, back enters from the left.
   values: Full pane: translateX(110% * direction) in, opposite out. Small container: 8px shift with crossfade. Deeper modal layers enter from below. Mirror both directions in RTL. Paginated content: about 14px offset times direction.
@@ -116,7 +116,7 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   why: Non-uniform scaling stretches every glyph and image inside the container for the whole transition.
   check: Switch a desktop preview to a phone preview at 0.1x; text and images keep their proportions on every frame.
 - **MOT-91** `should` `consensus` For FLIP moves, measure immediately before the change and clear inline transforms when the animation lands.
-  values: Read offsetTop and offsetLeft (unaffected by transforms). Fly from the source element's rect to the destination's rect; hide the source as the flyer starts and swap to the real element in one update. Measure after document.fonts.ready.
+  values: Start: getBoundingClientRect() before the change, which includes a running transform. End: clear the transform, change the DOM, then read the rect again. Fly from the source element's rect to the destination's rect; hide the source as the flyer starts and swap to the real element in one update. Measure after document.fonts.ready.
   why: Stale measurements make elements start from the wrong place, and leftover transforms break the next layout.
   check: After a reorder completes, inspect the moved elements: style.transform is empty. Reorder twice quickly: no element starts from a wrong position.
 - **MOT-92** `should` `practice` Keep a collapsing sidebar or panel's content at its open width and clip it, fading labels out before the width changes.

@@ -33,7 +33,7 @@ Each state gets its own short, parallel wording.
   check: Walk the onboarding: each step says what the user can now do, covers one concept, and offers a visible skip. A step that only describes a feature, stacks concepts, or cannot be skipped is a failure.
 - **WRI-78** `should` `std` Write notification bodies as complete sentences without the app name or sensitive details, and supply generic text for hidden previews.
   values: Apple HIG: a short title in title-style capitals with no end punctuation; body in complete sentences, sentence case; hidden-preview text such as "Friend request".
-  why: Notifications show on lock screens next to the app name, where private details are visible to anyone nearby.
+  why: Notifications show on lock screens next to the app icon, where private details are visible to anyone nearby.
   check: Send each notification type to a locked device with previews hidden and with previews shown; read both.
 - **WRI-79** `consider` `opinion` Show a missing value as 'None' or the specific absence, never as a lone dash.
   values: 'None', 'Not set', 'No due date', 'Never'

@@ -44,7 +44,7 @@ Find the real bottleneck under realistic conditions before changing any code.
   values: TBT sums the part of each main-thread task beyond 50ms after First Contentful Paint. Target < 200ms on average mobile hardware. It never replaces field INP.
   why: INP needs real interactions, while blocking time shows the same main-thread congestion in a scripted load.
   check: Lighthouse report on the mobile profile shows Total Blocking Time below 200ms.
-- **PRF-92** `should` `std` Measure CLS across the whole page life, including scrolling and in-page navigation; lab tools stop at load.
+- **PRF-92** `should` `std` Measure CLS across the whole page life, including scrolling and in-page navigation; most lab runs stop at load.
   values: A session window groups shifts less than 1s apart, capped at 5s; CLS is the largest window's score. Shifts within 500ms of a tap, click or key press are excluded; scrolls and drags are not input.
-  why: CLS takes the worst burst of shifts in the visit, and many bursts happen long after load.
+  why: CLS takes the worst burst of shifts in the visit, and shifts can also happen after the initial load.
   check: Field CLS and lab CLS are compared per route; a large gap means post-load shifts.

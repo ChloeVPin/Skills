@@ -10,11 +10,12 @@ Keep per-frame work on the compositor and off the main thread.
   why: transition: all animates layout and paint properties by accident and hides which change is intended.
   check: grep -E 'transition(-property)?:\s*all|transition-all' returns nothing.
 - **PRF-39** `should` `std` Swap layout animation for cheap equivalents: scale for size, translate for position, clip-path for reveals.
-  values: width/height to scale(); top/left/margin to translate(); width reveal to clip-path: inset(0 100% 0 0) to inset(0); show/hide with opacity, then visibility: hidden at the end. Reorder, resize and re-parent with FLIP: measure first and last rects, apply the inverse transform, animate it to none. Expand to content height with grid-template-rows: 0fr to 1fr, or interpolate-size: allow-keywords as an enhancement only; it is experimental and not Baseline. Collapse a scrolling header by translating and fading its content inside a fixed-height clipped box.
+  values: width/height to scale(); top/left/margin to translate(); width reveal to clip-path: inset(0 100% 0 0) to inset(0); show/hide with opacity, then visibility: hidden at the end. Reorder, resize and re-parent with FLIP: measure first and last rects, apply the inverse transform, animate it to none. Collapse a scrolling header by translating and fading its content inside a fixed-height clipped box.
   why: The swap gives the same visual result without recalculating layout on every frame.
   check: The performance trace shows no Layout events repeating during the animation.
-- **PRF-40** `should` `consensus` Animate a shadow by fading a pseudo-element that carries the target shadow.
-  values: .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--shadow-lg); opacity: 0; transition: opacity 200ms } .card:hover::after { opacity: 1 }
+  unless: Expanding to content height with grid-template-rows or interpolate-size, which runs layout on every frame: follow MOT-35.
+- **PRF-40** `should` `practice` Animate a shadow by fading a pseudo-element that carries the target shadow.
+  values: .card { position: relative } .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: var(--shadow-lg); opacity: 0; transition: opacity 200ms } .card:hover::after { opacity: 1 }
   why: Changing box-shadow repaints every frame, while fading a pre-painted layer is compositor work.
   check: grep transition lists for box-shadow.
   unless: A single small element changing shadow on hover costs little; measure before swapping.
@@ -56,7 +57,7 @@ Keep per-frame work on the compositor and off the main thread.
   why: Firing work on every keystroke or scroll event queues more than the main thread can finish.
   check: Type quickly and count network requests: one per pause, not one per key.
 - **PRF-50** `should` `std` Break tasks longer than 50ms into chunks, and move heavy computation to a Web Worker.
-  values: INP <= 200ms. Yield between chunks with scheduler.yield() or setTimeout; run non-critical work in requestIdleCallback; parse, sort and encode large data in a worker. Fall back to setTimeout(0) where scheduler.yield is missing (Safari, as of December 2026). Keep long jobs such as syntax highlighting away from a running transition.
+  values: INP <= 200ms. Yield between chunks with scheduler.yield() or setTimeout; run non-critical work in requestIdleCallback; parse, sort and encode large data in a worker. Fall back to setTimeout(0) where scheduler.yield or requestIdleCallback is missing (Safari, as of December 2026). Keep long jobs such as syntax highlighting away from a running transition.
   why: A long task blocks input handling, which is what INP measures.
   check: The trace of a typical interaction shows no long task above 50ms between input and next paint.
 - **PRF-51** `should` `practice` Mark expensive renders triggered by typing or filtering as non-urgent so input stays responsive.

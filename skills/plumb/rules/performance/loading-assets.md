@@ -9,13 +9,13 @@ Send fewer bytes, in the right order, to the device that asked.
   values: srcset="a-400.jpg 400w, a-800.jpg 800w, a-1200.jpg 1200w" sizes="(max-width: 768px) 100vw, 50vw" A full-bleed hero uses sizes="100vw", never a vh term. Use picture to serve a separate 4:5 phone crop.
   why: One fixed file is either oversized on phones or soft on large screens.
   check: Content images above icon size carry srcset and sizes; currentSrc changes between 390px and 1440px viewports.
-- **PRF-29** `should` `consensus` Serve AVIF or WebP at no more than twice the displayed width, with the hero under about 400 KiB.
-  values: Quality 80 to 85. Full-bleed hero: 2880w at 1440px, 780w at 390px. naturalWidth above 2.2x the rendered width counts as oversized; below 0.75x as upscaled.
-  why: Modern formats at display size cut image weight by half or more with no visible loss.
-  check: For each img compare naturalWidth with clientWidth times devicePixelRatio; list transfer sizes over 350 KiB.
+- **PRF-29** `should` `consensus` Serve AVIF or WebP at no more than twice the displayed width.
+  values: Quality 80 to 85. Full-bleed hero: 2880w at 1440px, 780w at 390px.
+  why: AVIF can save more than 50% against JPEG, and WebP 25 to 34% at equal quality, before any saving from smaller dimensions.
+  check: For each img load currentSrc in a new Image and compare its naturalWidth with twice the clientWidth; naturalWidth on the img itself is density-corrected and hides oversized files.
 - **PRF-30** `should` `std` Serve fonts as woff2, subset to the scripts in use, with the fewest weights and axes that the design needs.
-  values: format('woff2'); unicode-range: U+0020-007F for basic Latin; drop unused variable axes.
-  why: Font files block text rendering, and most ship glyphs and weights the page never uses.
+  values: format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212 for Latin with punctuation; drop unused variable axes.
+  why: Font files block text rendering, and most ship glyphs the page never uses.
   check: The network panel shows only .woff2 fonts; count the files and compare against the weights used in CSS.
 - **PRF-31** `should` `practice` Preconnect to the origins that serve critical fonts, images and API data.
   values: <link rel="preconnect" href="https://cdn.example.com" crossorigin>; keep it to the two or three origins used in the first viewport; browsers close an unused preconnection after 10s. Fonts need the crossorigin attribute.
@@ -54,7 +54,7 @@ Send fewer bytes, in the right order, to the device that asked.
   why: A video or chat embed can cost more script than the rest of the page for a widget most visitors never use.
   check: Load the page without interacting: no requests go to the embed origin.
 - **PRF-83** `should` `consensus` Decode and downsample images to their display size off the main thread, and cache the result.
-  values: A 1718 by 2048 image decodes to about 13 MB. Request thumbnails at about twice the displayed point size: 200 by 200 for a 100pt slot. Web: createImageBitmap for canvas textures and decoding="async" on img.
+  values: A 1718 by 2048 image decodes to about 14 MB at 4 bytes per pixel. Request thumbnails at about twice the displayed point size: 200 by 200 for a 100pt slot. Web: createImageBitmap for canvas textures and decoding="async" on img.
   why: Decoded size follows pixel dimensions, so a full-size photo in a thumbnail costs megabytes and stalls scrolling.
   check: Compare decoded image dimensions with the rendered size in the memory debugger; scroll a photo grid and watch for dropped frames.
 - **PRF-97** `should` `practice` Serve every text response compressed with Brotli, with gzip as the fallback.

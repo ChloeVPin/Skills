@@ -19,7 +19,7 @@ Correct elements, order and document metadata give assistive technology the same
   why: Screen reader users jump between landmarks, and unlabelled duplicates are indistinguishable in that list.
   check: document.querySelectorAll('main').length === 1; every repeated nav or aside has aria-label or aria-labelledby.
 - **A11-05** `should` `std` Use one h1 per page and descend heading levels one step at a time, choosing the level by structure.
-  values: WCAG 1.3.1 (A) requires anything that looks like a heading to be a real heading element. One h1 and unskipped levels are W3C WAI advice, not a success criterion; 2.4.6 (AA) covers descriptive headings. Skipping is acceptable when closing a subsection. Size headings with CSS classes, never by picking a different level. Name a section with a real heading element or leave it unnamed; a small grey div label is no heading.
+  values: WCAG 1.3.1 (A) requires anything that looks like a heading to be marked up as one: h1 to h6, or role="heading" with aria-level. One h1 (MDN) and unskipped levels (W3C WAI) are advice, not a success criterion; 2.4.6 (AA) covers descriptive headings. Skipping is acceptable when closing a subsection. Size headings with CSS classes, never by picking a different level. Name a section with a real heading element or leave it unnamed; a small grey div label is no heading.
   why: Headings are the main way screen reader users scan a page, so a missing level reads as missing content.
   check: List h1 to h6 in DOM order: exactly one h1 and no jump such as h2 to h4.
   unless: Titles inside an embedded demo or illustration use div so they stay out of the host page outline.
@@ -63,6 +63,7 @@ Correct elements, order and document metadata give assistive technology the same
   values: Also keep role="menu" for application menus only; site navigation is a list of links inside nav.
   why: Redundant or broken ARIA is ignored at best and overrides correct native semantics at worst.
   check: grep for aria-label on div/span without a role, role="button" on button, role="navigation" on nav; resolve every aria-labelledby and aria-describedby id.
+  unless: role="list" on a ul or ol whose markers are removed, because some browsers then drop the list semantics.
 - **A11-15** `must` `std` Expose every visual state as a programmatic state: expanded, pressed, selected, current, sorted, invalid.
   values: WCAG 4.1.2 (A). aria-expanded on disclosure and menu buttons; aria-pressed on toggles; aria-selected on tabs; one aria-current per navigation group; aria-sort on sortable column headers. Pair aria-expanded with aria-controls naming the region. aria-checked may be "mixed"; a native checkbox exposes mixed through input.indeterminate = true. Apple HIG suggests the mixed state for a parent checkbox whose group holds differing states; aria-current takes page, step, location, date, time or true. A list of toggle buttons marks the active one with aria-pressed inside role="group" with aria-labelledby.
   why: A state shown only through styling does not exist for a screen reader user.

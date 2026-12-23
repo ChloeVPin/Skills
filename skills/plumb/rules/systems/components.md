@@ -66,8 +66,8 @@ Components carry the system's decisions, so there is one of each, with a small t
   why: A primitive that owns its state cannot be driven by a form or URL, and one that owns none needs wiring on every use.
   check: Render each primitive once with only defaultValue and once with value plus a handler. Both behave correctly.
 - **SYS-84** `should` `std` Make each custom form control submit with its form through a hidden native input or a form-associated custom element.
-  values: hidden input carries name, value and required; or static formAssociated = true with attachInternals(), setFormValue() and setValidity() (Baseline since March 2023)
-  why: Without a native input the value is missing from form submission and native validation.
+  values: an input of type hidden carries name and value but is never validated, so for required fields use a visually hidden native control or setValidity(); or static formAssociated = true with attachInternals(), setFormValue() and setValidity() (Baseline since March 2023)
+  why: Without either one the value is missing from form submission and native validation.
   check: Submit a form that contains the control and inspect FormData for the control's name.
 - **SYS-85** `should` `opinion` Prefix boolean props by meaning: is for state, has for a fixed capability, show for a visibility toggle.
   values: isDisabled, isLoading; hasDivider; showBadge; enums and slots are nouns: validationState, trailingContent; Button takes label, never buttonLabel; variant for visual style, type reserved for the HTML type

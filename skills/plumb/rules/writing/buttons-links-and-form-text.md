@@ -48,15 +48,15 @@ Labels are promises about what happens next.
   check: Disable hover and add one item to each list; every instruction needed to finish the task is still on screen.
 - **WRI-76** `should` `std` Write a tooltip as one verb-first phrase of at most 60 to 75 characters, in sentence case with no final period.
   values: maximum 60-75 characters (Apple HIG, macOS and visionOS); describe only the control under the pointer; leave out the control's own name
-  why: A tooltip is read in the half second before a click, so it has room for one phrase.
+  why: A tooltip is a small, transient view, so it has room for one phrase.
   check: Flag title and tooltip strings over 75 characters or ending in a period.
 - **WRI-77** `consider` `std` Show shortcut modifier keys in the platform's fixed order.
   values: Apple: Control, Option, Shift, Command (⌃⌥⇧⌘), then the key
   why: A shortcut written in a different order on each screen looks like a different shortcut.
   check: List every shortcut hint in the product and compare the modifier order.
 - **WRI-107** `should` `research` Give different destinations different link text, and say in the link when it opens a file or a new tab.
-  values: GOV.UK: 'Application form (PDF, 19.5KB)'; say when a link opens in a new tab or leaves the site; links to one page share one text.
-  why: Identical labels for different pages cannot be told apart in a list of links, and an unannounced download disorients.
+  values: GOV.UK: 'Application form (PDF, 19.5KB)'; say when a link opens in a new tab or leaves the site; links to one page have consistent text.
+  why: Identical labels for different pages cannot be told apart in a list of links, and an unannounced new tab can disorient.
   check: Group links by text: each text maps to one URL. Find target="_blank" and file links with no notice in the text.
 - **WRI-108** `should` `std` Put no full stop at the end of headings, titles, labels, buttons or tooltips.
   values: Microsoft: no period or colon after titles, headings and UI titles. Apple: none on button titles, notification titles and tooltips; an alert title that is a complete sentence keeps its punctuation; in macOS a label that introduces a control, such as a combo box or slider, ends with a colon.

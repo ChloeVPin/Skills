@@ -7,9 +7,9 @@ The visible patterns that mark a page as machine-made, each with its fix.
   check: For each flagged element, state the job it claims to do. No job means a tell.
   unless: The brief or the project's design system asks for it.
 - **PRO-19** `should` `consensus` Remove purple-to-blue and violet-to-pink gradients, gradient text and tinted glow backgrounds; use the product's neutrals plus one accent.
-  values: Tell: gradient ground on a white page, background-clip: text headlines, gradient-tinted cards, radial spotlights behind the hero. One unaudited gallery survey (filipwojda) reports gradient fills on 22% of top-scored sites against 52% of weak ones; gradient text 2% against 13%.
-  why: These gradients are the most recognised signature of generated pages and carry no product meaning.
-  check: grep "linear-gradient|radial-gradient|bg-gradient|background-clip: *text|from-(purple|violet|indigo|fuchsia)". Each hit needs a stated job.
+  values: Tell: gradient ground on a white page, background-clip: text headlines, gradient-tinted cards, radial spotlights behind the hero. One unaudited gallery survey, scored by AI models (filipwojda), reports gradient fills on 22% of top-scored sites against 52% of weak ones; gradient text 2% against 13%.
+  why: These gradients are a signature of generated pages and carry no product meaning.
+  check: grep -E "linear-gradient|radial-gradient|bg-(gradient|linear|radial)|background-clip: *text|bg-clip-text|from-(purple|violet|indigo|fuchsia)". Each hit needs a stated job.
   unless: The brief pins it.
 - **PRO-20** `should` `consensus` Replace grids of identical icon, heading and blurb cards with structure that follows the content, and never nest cards.
   values: Fix: one lead item at larger span, then a list, table or comparison for the rest. Flatten card-in-card to spacing or a single rule.
@@ -23,7 +23,7 @@ The visible patterns that mark a page as machine-made, each with its fix.
 - **PRO-22** `should` `consensus` Delete eyebrow labels and 01/02/03 markers unless they carry real metadata or a real sequence.
   values: Tell: small uppercase letter-spaced text directly above h1 to h3 that restates the heading; numbered section labels on items with no order. Count check: small uppercase tracked labels above headings <= ceil(sectionCount / 3), hero included. Also remove version or beta badges in a hero and "01 / 4" counters on tiles.
   why: Tracked capitals above every heading and numbers on unordered items add texture without information.
-  check: grep "uppercase|text-transform: *uppercase" near headings; grep "0[1-9]" in labels. Confirm each is a date, category, status, step or timeline entry.
+  check: grep -E "uppercase|text-transform: *uppercase" near headings; grep "0[1-9]" in labels. Confirm each is a date, category, status, step or timeline entry.
   unless: The label encodes metadata, or the numbers mark actual steps.
 - **PRO-23** `should` `consensus` Drop the hero-metric template: giant number, tiny label, row of supporting stats, gradient accent.
   why: The template appears on generated pages regardless of whether the product has a number worth leading with.
@@ -53,7 +53,7 @@ The visible patterns that mark a page as machine-made, each with its fix.
 - **PRO-29** `should` `consensus` Strip template chrome: middle-dot meta strings, arrows appended to every link, monospace micro-labels, tinted near-black as the only dark.
   values: "A · B · C" meta lines; "Learn more →"; labels shaped as WORD, spaced dash, fragment; #0B0B0B or #111 standing in for black; monospace for small data labels; decorative grid backgrounds. Allow at most one middle dot per metadata line.
   why: These details appear on any subject, so they mark the page as a template.
-  check: grep "→|&rarr;| · " in markup; inspect font-family on labels under 12px.
+  check: grep -E "→|&rarr;| · " in markup; inspect font-family on labels under 12px.
   unless: The content needs the device, such as monospace for code.
 - **PRO-30** `should` `consensus` Treat the four stock looks of generated interfaces as defaults that need a reason from the brief.
   values: (1) Cream ground near #F4F1EA, high-contrast serif display, terracotta accent near #D97757. (2) Near-black ground, one acid-green, vermilion or neon accent, glowing edges. (3) Broadsheet: hairline rules, border-radius 0, italic serif display, tracked mono labels. (4) Flat saturated colour, black boxes, hard offset shadows, heavy condensed display type.
@@ -71,7 +71,7 @@ The visible patterns that mark a page as machine-made, each with its fix.
   check: Each badge or pill encodes a state, count or category that changes with data. Each decorative layer has a stated job.
 - **PRO-33** `should` `consensus` Give each screen one focal point, then blur the render and confirm it still stands out.
   values: Squint test: filter: blur(6px) on the page, or a 200px-wide thumbnail. Text-mask test: with words blurred, grouping and emphasis still read. Thumbnail: 480px wide for 3 seconds on desktop, 180px for a phone shot. The blurred page should reduce to two or three masses of clearly different size. Delete the hero picture mentally; if the screen says the same thing, the picture is too weak.
-  why: Flat hierarchy, where every block weighs the same, is the highest-ranked compositional tell.
+  why: Flat hierarchy, where every block weighs the same, is a compositional tell.
   check: In the blurred render, the primary element and the section breaks remain visible and nothing else competes.
 - **PRO-34** `must` `consensus` Replace hard-coded colours, div click handlers and transition: all with tokens, native elements and named properties.
   values: Also flag: linear timing on interactive motion, list keys that remount, outline removed with no replacement, images without dimensions, inputs without labels, icon buttons without an accessible name, zoom disabled. WCAG 2.2 backs the access items: a click-only div fails 2.1.1 (A), a removed focus outline fails 2.4.7 (AA, F78), disabled zoom blocks the 200% resize WCAG requires. Tokens and transition: all are practice.

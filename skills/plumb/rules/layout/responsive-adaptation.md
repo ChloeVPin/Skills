@@ -48,7 +48,7 @@ Each width gets its own composition, built from the narrowest upward and driven 
   check: Grep for user-agent checks, isMobile and isTablet flags that switch layout.
 - **LAY-65** `should` `consensus` Test at 320, 375, 768, 1024 and 1440px, between them, in landscape and at 200% zoom.
   values: Sweep the width continuously; rotate a phone; set browser zoom to 200%; 812x375 landscape with no rotate-device prompt; native: Split View, multi-window and fold postures; start with the largest and smallest sizes, longest locale and largest text
-  why: Layouts fail most often at in-between widths and under zoom, where nobody looked.
+  why: Layouts can fail at in-between widths and under zoom, where nobody looked.
   check: Run the overflow check from LAY-41 at each width and screenshot each for misalignment.
 - **LAY-66** `consider` `practice` Write media queries in rem or em.
   values: @media (min-width: 48rem)
@@ -93,10 +93,10 @@ Each width gets its own composition, built from the narrowest upward and driven 
   why: People with a device mounted in one position cannot turn it, so a locked orientation shuts them out.
   check: Rotate a phone or emulate 812x375; content and controls stay usable with no rotate prompt.
   unless: An orientation that is essential, such as a piano keyboard or a bank cheque capture.
-- **LAY-103** `should` `std` Exempt only content that needs two dimensions from reflow: data tables, maps, diagrams and editing toolbars.
+- **LAY-103** `should` `std` Exempt only content that needs two dimensions from reflow, such as data tables, maps, diagrams, video and editors with fixed toolbars.
   values: WCAG 2.2 SC 1.4.10 (AA): 320 CSS px wide for vertical pages, 256 CSS px tall for horizontal ones; the exempt part scrolls inside its own box
-  why: WCAG allows two-way scrolling only where the layout carries the meaning, and each table cell must still reflow.
-  check: At 320px wide, list every element that scrolls sideways and confirm each is a table, map, diagram or toolbar.
+  why: WCAG allows two-way scrolling only where usage or meaning needs a two-dimensional layout, and each table cell must still reflow.
+  check: At 320px wide, list everything that has to be scrolled both ways to be read and confirm each needs a two-dimensional layout.
 - **LAY-104** `should` `std` On Android, switch layouts on window size classes at 600, 840, 1200 and 1600dp of window width.
   values: compact < 600dp; medium 600 to 839dp; expanded 840 to 1199dp; large 1200 to 1599dp; extra-large from 1600dp; height: compact < 480dp, medium 480 to 899dp, expanded from 900dp; no two-pane layout at compact height
   why: Size classes describe the window the app has, which split screen, folding and resizing change while it runs.
@@ -114,7 +114,7 @@ Each width gets its own composition, built from the narrowest upward and driven 
   values: Each caption, label and action stays adjacent to its subject in source order at every breakpoint
   why: Stacking can pull a label, caption or action away from its subject and attach it to the wrong neighbour.
   check: At 320 and 375px, read each stacked section top to bottom and confirm every caption and button follows its own subject.
-- **LAY-112** `should` `std` On TV screens, inset primary content 60pt from the top and bottom and 80pt from the sides.
+- **LAY-112** `should` `std` On tvOS, inset primary content 60pt from the top and bottom and 80pt from the sides.
   values: tvOS safe area: 60pt top and bottom, 80pt left and right; partly hidden items the same width on both sides
   why: Overscan and TV display settings crop the edges of the picture.
   check: Inspect the outermost content frame at 1920x1080.

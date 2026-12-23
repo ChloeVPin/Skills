@@ -36,11 +36,11 @@ Blur, glass and texture need a functional reason.
   values: Sample point: edge centre, 4px inside; strip more than 10px deep; fallback is the body background; colour body only, not html and body differently
   why: An opaque background at each edge gives the browser one clear colour to show. Safari 26 on iOS appears to tint its status and address bars from the element at the centre of each edge, though Apple does not document it.
   check: Read the computed background-color of the fixed or sticky element at each viewport edge: it is set and fully opaque. Where a device with Safari 26 on iOS is to hand, compare the top and bottom browser bars with the header and footer colours; Apple does not document this tinting, so treat a mismatch as a prompt to look, not a failure.
-- **SUR-87** `should` `std` In native Apple apps, keep glass on the control and navigation layer and out of the content layer.
+- **SUR-87** `should` `std` In native Apple apps, keep Liquid Glass on the control and navigation layer and out of the content layer.
   values: Glass: tab bars, toolbars, sidebars, a few key custom controls. Content layer: standard materials (ultra-thin, thin, regular, thick)
   why: Glass marks what floats above content, so glass inside the content blurs that hierarchy.
-  check: List the views that use a glass effect; each one is navigation or a control.
-  unless: Sliders and toggles, which take a glass look while pressed.
+  check: List the views that use a Liquid Glass effect; each one is navigation or a control.
+  unless: Sliders and toggles, which take a glass look while pressed, and tvOS image views and buttons in focus.
 - **SUR-88** `should` `std` Use the more opaque material wherever a translucent surface holds much text or fine detail.
   values: Regular glass for alerts, sidebars and popovers; clear glass only over photos and video, with a 35% dark dimming layer when the content behind is bright
   why: Thicker materials give text more contrast, while thin ones mainly keep the background in view.

@@ -11,7 +11,7 @@ Tell the truth about what is happening, where the user is looking, without movin
   check: For each toast call, ask whether the trigger itself could show the result.
   unless: Use a toast when the trigger leaves the screen or the result needs an Undo.
 - **INT-51** `should` `consensus` Show no loading indicator for the first 300ms, and once one is shown keep it visible for at least 300ms.
-  values: Show delay 150-300ms; minimum visible 300-500ms; after about 5s add a still-working message; past 10s show determinate progress with a cancel or background option
+  values: Show delay 300ms (Vercel: 150-300ms; NN/g: no looped indicator under 1s); minimum visible 300-500ms; after about 5s add a still-working message; past 10s show determinate progress, or a status line where the amount of work is unknown (PRF-10), with a cancel or background option
   why: A loader that flashes for a few frames reads as a glitch on fast responses.
   check: Throttle a request to 100ms and confirm no spinner or skeleton appears; throttle to 400ms and confirm the loader stays at least 300ms.
   unless: Press feedback on the trigger is still immediate.

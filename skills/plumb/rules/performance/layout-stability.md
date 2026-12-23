@@ -29,10 +29,10 @@ Content must arrive at its final size and position, so nothing moves under the u
   values: Pass locale and time zone explicitly to Intl formatters, or render a fixed-width placeholder until the client value is known.
   why: A mismatch re-renders the text after hydration and changes its width.
   check: Set the browser to a different time zone and locale than the server and reload: no text changes after load.
-- **PRF-26** `should` `std` Preload the one or two fonts used above the fold and set font-display to swap or optional.
-  values: <link rel="preload" as="font" type="font/woff2" href="…" crossorigin>; font-display: swap, or optional when a brief fallback is acceptable. Match fallback metrics with size-adjust and ascent-override. Add descent-override and line-gap-override for a closer match. React Native: embed fonts at build time instead of loading them at runtime.
+- **PRF-26** `should` `std` Preload only the fonts used above the fold and set font-display to swap or optional.
+  values: <link rel="preload" as="font" type="font/woff2" href="…" crossorigin>; font-display: swap, or optional when the page may keep the fallback font if the web font arrives late. Match fallback metrics with size-adjust and ascent-override. Add descent-override and line-gap-override for a closer match. React Native: embed fonts at build time instead of loading them at runtime.
   why: Late fonts either hide text or reflow it when they arrive.
-  check: At most two font preloads in head; each @font-face has font-display; the throttled recording shows no reflow at swap.
+  check: Every font preload in head is used above the fold; each @font-face has font-display; the throttled recording shows no reflow at swap.
 - **PRF-77** `should` `std` When debugging a layout shift, find the element that was inserted or resized, not the one that moved.
   values: new PerformanceObserver(…).observe({ type: "layout-shift", buffered: true }); skip entries with hadRecentInput; inspect entry.sources[].node, then look above it in the DOM. Score = impact fraction times distance fraction.
   why: The element that visibly jumps is the victim, and the fix belongs to whatever pushed it.
