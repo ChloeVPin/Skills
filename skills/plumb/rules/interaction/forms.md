@@ -94,7 +94,7 @@ Help people enter data once, in their own format, and never lose it.
   check: Tab to the drop zone and press Enter; the file picker opens. Drag selected text over it; no highlight appears. Drop a file of the wrong type; a message names the file and the reason. Select an image slot and press Cmd/Ctrl+V; the copied image fills it.
 - **INT-95** `should` `practice` On forms that render their own errors, set novalidate, keep the native constraint attributes, and style invalid fields only after interaction.
   values: <form novalidate> with required, type and pattern kept; form[data-submitted] :user-invalid { ... }; never input:invalid at rest; :user-invalid has been in all major browsers since November 2023
-  why: Native attributes still feed assistive technology and the validity API, while :invalid at load paints empty fields red.
+  why: Native attributes still feed assistive technology and the validity API, while :invalid at load paints empty required fields red.
   check: Load the form untouched; no field shows error styling. Grep CSS for :invalid without :user-invalid.
 - **INT-96** `should` `practice` Focus the input when the user clicks anywhere in its visual container, including its icon and padding.
   values: Prefix and suffix icons sit inside the field, cleared by padding-inline; decorative ones get pointer-events: none; interactive ones are separate labelled buttons; reserve about 24px at the trailing edge for clear, error or spinner

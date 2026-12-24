@@ -2,9 +2,9 @@
 Checks an agent can run alone on a rendered screen before any person tests it.
 
 - **UXF-57** `should` `practice` Score the interface against Nielsen's ten heuristics from 0 to 4 each, marking inapplicable ones n/a.
-  values: status visibility, real-world match, user control, consistency, error prevention, recognition over recall, flexibility, minimalism, error recovery, help. Bands out of 40: 36-40 excellent, 28-35 good, 20-27 acceptable, 12-19 poor, 0-11 critical. Renormalise when some are n/a, for example 24/32 Nielsen's own 0 to 4 scale rates the severity of single problems; scoring each heuristic and the bands out of 40 are a house convention. NN/g asks for 3 to 5 independent evaluators.
+  values: status visibility, real-world match, user control, consistency, error prevention, recognition over recall, flexibility, minimalism, error recovery, help. Bands out of 40: 36-40 excellent, 28-35 good, 20-27 acceptable, 12-19 poor, 0-11 critical. Renormalise when some are n/a, for example 24/32. Nielsen's own 0 to 4 scale rates the severity of single problems; scoring each heuristic and the bands out of 40 are a house convention. NN/g asks for 3 to 5 independent evaluators.
   why: A fixed checklist catches common failures that an unstructured review misses.
-  check: Produce a table of ten rows with score and evidence. Most real interfaces land between 20 and 32.
+  check: Produce a table of ten rows with score and evidence.
   unless: A heuristic review finds likely problems. It does not replace testing with users.
 - **UXF-58** `should` `practice` Walk the primary task as two or three archetypes and list the exact elements that fail each.
   values: first-timer: first action obvious in 5 s, all icons labelled; power user: core task under 60 s, shortcuts; mobile: primary action in the bottom half, 44x44pt targets; plus stress tester and assistive-technology user

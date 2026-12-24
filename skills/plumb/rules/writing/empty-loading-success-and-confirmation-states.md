@@ -17,7 +17,7 @@ Each state gets its own short, parallel wording.
   values: 'Saving changes…' then 'Changes saved'. Failure: 'Changes not saved. Check your connection and try again.' Partial: '9 of 12 files uploaded. Retry 3 failed files' Tense matches the moment: never 'Searched' while still searching. An inline approval replaces its buttons with the answer ('Approved') in the same slot.
   why: Parallel phrasing lets the user see one message resolve into the next.
   check: For each async action, list its status strings as a set: working is verb-ing plus object ('Saving changes…'), done is object plus past participle ('Changes saved'), failure offers recovery, partial reports counts ('9 of 12 files uploaded'). Flag tense mismatches. An inline approval replaces its buttons with the answer in the same slot.
-- **WRI-31** `should` `practice` Cut 'successfully' from confirmations and 'please' from routine instructions, and end toasts without a period.
+- **WRI-31** `should` `practice` Cut 'successfully' from confirmations and 'please' from routine instructions.
   values: GOV.UK drops "please" from error messages because it implies a choice.
   why: Those words add length without information.
   check: Case-insensitive search for 'successfully' and 'please' in UI strings.
@@ -37,5 +37,5 @@ Each state gets its own short, parallel wording.
   check: Send each notification type to a locked device with previews hidden and with previews shown; read both.
 - **WRI-79** `consider` `opinion` Show a missing value as 'None' or the specific absence, never as a lone dash.
   values: 'None', 'Not set', 'No due date', 'Never'
-  why: A dash is read aloud as nothing or as 'dash', and gives no reason for the gap.
+  why: A dash gives no reason for the gap.
   check: Render a record with every optional field empty; no cell holds only a dash or hyphen.

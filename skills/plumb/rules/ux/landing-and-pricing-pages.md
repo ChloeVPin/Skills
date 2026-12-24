@@ -8,11 +8,11 @@ Pages that sell follow the same focus rules, with a few fixed structures.
   unless: A multi-product homepage routes visitors and may carry several destinations.
 - **UXF-55** `should` `practice` Fill the first viewport with an outcome headline, a clarifying subheadline, the primary action, one proof signal and the product itself.
   values: 5 items; show a real or clearly labelled sample workflow; place proof beside the claim it supports
-  why: Visitors decide in seconds, and seeing the product at work persuades more than claims.
-  check: At 1280x800 and 375x667, confirm all five items render without scrolling.
+  why: Visitors decide in seconds.
+  check: At 1280x800 and 375x667, confirm all five items are in view without scrolling; the product image may run past the fold.
 - **UXF-56** `should` `consensus` Offer at most three plans, mark exactly one as recommended and show real prices.
-  values: 3 plans; 1 recommended; 3 to 6 limits and 3 to 6 inclusions per plan card; state annual savings as 'Save X%'
-  why: Three options are easy to compare, and a recommendation removes the hardest part of the choice.
+  values: 3 plans; 1 recommended; 3 to 6 limits per plan card; state annual savings as 'Save X%'
+  why: Many options can overwhelm people, and buyers may leave a site that hides its prices.
   check: Count plan cards and recommended markers. At least one plan must show a number as its price.
   unless: A separate enterprise tier may use contact sales if the other plans show prices.
 - **UXF-107** `must` `std` Include logo rows, testimonials, statistics and product screenshots only when real material exists, and omit the section otherwise.
@@ -30,5 +30,5 @@ Pages that sell follow the same focus rules, with a few fixed structures.
   unless: A support FAQ with dozens of entries may collapse answers and add search.
 - **UXF-110** `should` `practice` On venue and event pages, put today's hours and address, or the date and place, in the nav or hero.
   values: restaurant or shop: today's hours and address; event: date and place as the headline with Tickets in the nav; booking sites: repeat the booking action beside the menu or class list
-  why: These are the facts a visitor needs before acting, and hidden or outdated hours are the top failure of local sites.
+  why: These are the facts a visitor needs before acting.
   check: At 375px wide, confirm the hours or date and the address render in the first viewport.

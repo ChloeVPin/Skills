@@ -32,7 +32,7 @@ A theme is a remapping of semantic tokens, applied before paint and checked in e
   why: Enhancement should add fidelity, and a missing feature must never remove access.
   check: Disable the feature or test in the oldest supported browser; the main flow must still work.
 - **SYS-80** `should` `practice` Disable transitions for one frame while the theme switches.
-  values: add *,*::before,*::after{transition:none!important}; read getComputedStyle(document.body).opacity; remove the rule in requestAnimationFrame
+  values: add *,*::before,*::after{transition:none!important}; switch the theme; read getComputedStyle(document.body).opacity; remove the rule in requestAnimationFrame
   why: Otherwise each element fades at its own duration and the switch looks like a slow, uneven wipe.
   check: Record a theme switch and step through frames. All colours change in the same frame.
 - **SYS-81** `should` `std` Write theme selectors so a dark component still resolves dark inside a light page.

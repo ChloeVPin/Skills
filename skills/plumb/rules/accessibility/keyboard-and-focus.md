@@ -63,12 +63,13 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   check: Focus the code editor, press Escape then Tab: focus moves to the next control.
 - **A11-80** `should` `practice` When the focused element is removed, move focus to a logical neighbour instead of letting it fall to body.
   values: Deleted row: the next row, else the previous, else the list heading. Dismissed panel or toast action: the control that opened it. Collapsed section: its toggle.
-  why: Focus that resets to the top of the document forces keyboard users to tab back from the start.
+  why: Browsers otherwise move focus to body, so no control in the interface has focus any more.
   check: Delete a row, close a panel and submit a form by keyboard; after each, document.activeElement is not body.
 - **A11-86** `should` `practice` Move focus only when a new context needs immediate action; never move it because content updated.
-  values: Move focus for a blocking dialog or an error summary. Keep pending controls in the DOM with aria-busy or aria-disabled so focus and layout hold. Hide skeletons from the accessibility tree. Native: post a layout-changed or announcement notification instead.
+  values: Move focus for a blocking dialog or an error summary. Keep pending controls in the DOM with aria-busy or aria-disabled so focus and layout hold. Hide skeletons from the accessibility tree. Native: post an announcement, or a layout-changed notification without a target element, instead.
   why: Unrequested focus jumps lose the user's place and interrupt typing.
   check: Trigger each async update while typing in a field: document.activeElement stays put.
+  unless: Client-side navigation changed the view (A11-35), the focused element was removed (A11-80), or a submit failed (A11-67).
 - **A11-88** `should` `std` Merge a control's label, value and hint into one focus stop; add a separate stop only for an interactive part.
   values: Text field with label and hint: 1 stop, plus 1 for an interactive trailing icon. Checkbox with label: 1. List row with icon, title and subtitle: 1, plus trailing action. iOS: .accessibilityElement(children: .combine) with hidden controls restored as named custom actions. Compose: mergeDescendants = true.
   why: When every static part is its own stop, people have to interact a lot to move across the screen.

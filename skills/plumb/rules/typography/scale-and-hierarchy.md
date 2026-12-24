@@ -17,7 +17,7 @@ Decide the text roles once, then make every element use one of them.
   why: One size can hold three clear tiers, and weight adds presence without taking space.
   check: In a dense panel, count font sizes; three tiers should need at most two sizes. grep text color classes with an opacity suffix (for example text-muted-foreground/60).
 - **TYP-05** `should` `consensus` Use at most two font weights per view in product UI, three on a page with display type.
-  values: 400 with 500 or 600; 700 only at 32px and above
+  values: 400 with 500 or 600
   why: Each extra weight dilutes the contrast that makes emphasis visible.
   check: Collect computed font-weight across the view and count the distinct values.
 - **TYP-06** `should` `consensus` Mark emphasis inside a role with one weight step, and set text beside icons at medium weight.
@@ -41,15 +41,16 @@ Decide the text roles once, then make every element use one of them.
   why: Fluid sizes remove breakpoint jumps on hero text but make dense interfaces unpredictable.
   check: grep clamp( and vw inside font-size; no match should sit inside the app shell. No font-size above 6rem. Flag a bare vw font-size with no clamp bounds. At 320px wide, the longest word of each display heading sits on one line inside its container.
 - **TYP-11** `should` `practice` Scale headings down on small screens and leave body text at its desktop size.
-  values: Phone: h1 32-38px, h2 24-30px, h3 20-24px, body 16px Rule of thumb: phone headings 20 to 30 percent smaller than desktop.
+  values: Phone body: 16px.
   why: Desktop display sizes overflow a phone, while smaller body text becomes unreadable.
-  check: At 390px width read computed sizes: body still 16px, h1 at most 38px, no horizontal scroll.
-- **TYP-12** `should` `consensus` Reserve the largest display size for headlines of a few words, and set sentence-length headlines a step or two smaller.
-  values: By rendered length: up to 20 characters takes the full display size; 21 to 50 a normal display size; 51 to 90 a smaller step; over 90 gets rewritten. About 32 characters (four to six words) fits two lines at every width. Characters per line is roughly line width / (font size x 0.5).
+  check: At 390px width read computed sizes: body still 16px, h1 smaller than at 1440px, no horizontal scroll.
+  unless: Product UI, which keeps fixed rem sizes (TYP-10).
+- **TYP-12** `should` `practice` Reserve the largest display size for headlines of a few words, and set sentence-length headlines a step or two smaller.
+  values: By rendered length: up to 20 characters takes the full display size; 21 to 50 a normal display size; 51 to 90 a smaller step; over 90 gets rewritten. Characters per line is roughly line width / (font size x 0.5).
   why: A long headline at display size fills the viewport and strands words on their own lines.
-  check: At 1440px the h1 wraps to at most three lines and the next element is still above the fold. A headline that wraps to four lines is a size error. Fix by cutting words first, widening the measure second, shrinking last.
+  check: At 1440px the h1 wraps to at most three lines and the next element is still above the fold. Fix by cutting words first, widening the measure second, shrinking last.
 - **TYP-70** `consider` `opinion` On brand and landing pages, set the main headline at least 3.5 times the body size.
-  values: Headline 3.5x to 5x body (16px body gives 56-80px at desktop). Cap the page at five sizes: one very large, one text, one small, plus at most two more. Reference set at 1440: h1 84px, h2 52px, h3 25px, lead 21px, body 16px, label 14px.
+  values: Headline 3.5x to 5x body (16px body gives 56-80px at desktop). Cap the page at five sizes: one very large, one text, one small, plus at most two more.
   why: A large gap between headline and body reads as a deliberate decision, while near-equal sizes read as an unset default.
   check: At 1440px divide the computed h1 size by the body size; under 3.5 on a marketing page is a flag.
   unless: Product UI, dashboards and docs.
@@ -63,10 +64,10 @@ Decide the text roles once, then make every element use one of them.
   why: A heading belongs to the text that follows it, and a hyphenated heading looks broken.
   check: For each h2 and h3 compare the gap above with the gap below; above must be at least 2x.
 - **TYP-73** `should` `practice` Limit heading width in ch on the heading element so lines break where intended.
-  values: h1 { max-width: 20ch } h2 { max-width: 30ch } h3 { max-width: 40ch }; display type over 40px may go down to 14ch
+  values: h1 { max-width: 20ch } h2 { max-width: 30ch } h3 { max-width: 40ch }
   why: A heading that spans the full container breaks at random points and leaves one-word last lines.
-  check: Computed max-width on h1 to h3 is set in ch; resize from 390px to 1440px and count the lines.
-- **TYP-74** `consider` `opinion` Mark up a large intro sentence or pull quote as p or blockquote, below headline size, at about 25 words.
+  check: The max-width declared on h1 to h3 is in ch; resize from 390px to 1440px and count the lines.
+- **TYP-74** `consider` `opinion` Mark up a large intro sentence as p and a pull quote as aside, below headline size, at about 25 words.
   values: At most 36px desktop, 32px tablet, 24px phone; up to 3 lines (4 on phone)
   why: A sentence set at headline scale fills the screen and pollutes the heading outline.
   check: No h1 to h3 element holds more than about 12 words.

@@ -19,7 +19,7 @@ Tokens are the contract between design and code, so their layers, names and sour
   values: --color-{bg|text|border}-{variant}-{state}; pick one of danger, destructive or error; kebab-case CSS, PascalCase components, camelCase props; category, role, variant, then state; design variables slash-separated: color/bg/primary, spacing/md
   why: After seeing one token a reader should be able to guess the next, and synonyms get copied at random.
   check: rg -n -e danger -e destructive -e error over UI directories; more than one form for the same intent fails.
-- **SYS-05** `should` `opinion` In a new system, name the brand colour accent and keep primary for rank within a group.
+- **SYS-05** `should` `practice` In a new system, name the brand colour accent and keep primary for rank within a group.
   values: --color-accent-solid, --color-accent-text; --color-text-primary
   why: With both --color-primary and --color-text-primary in play, every use of primary becomes ambiguous.
   check: Grep token names for primary and confirm it means one thing.
@@ -96,12 +96,12 @@ Tokens are the contract between design and code, so their layers, names and sour
   why: Shrinking one dimension alone leaves cramped text in tall rows or loose icons in tight ones.
   check: Toggle density on a region and confirm control height, font size, icon size and gap all change to the paired values.
 - **SYS-75** `should` `practice` Identify the project's token home from its files before writing styles, and never treat framework defaults as the team's tokens.
-  values: @theme block: Tailwind v4 with tokens in CSS; tailwind.config theme: v3; else :root custom properties, CSS Modules, Sass variables or a CSS-in-JS theme object. When several coexist, state which one new code uses. A :root block counts only if something reads it. Decide the icon library from imports, not the dependency list.
+  values: @theme block: Tailwind v4 with tokens in CSS; tailwind.config theme: v3, or v4 that loads it with @config; else :root custom properties, CSS Modules, Sass variables or a CSS-in-JS theme object. When several coexist, state which one new code uses. A :root block counts only if something reads it. Decide the icon library from imports, not the dependency list.
   why: Code written against the wrong styling system adds a second source of values.
   check: Name the token file and one component that reads it before the first edit.
 - **SYS-76** `should` `practice` Apply token renames from a rename map through one script over stylesheets and code together.
   values: rows: old name, then new name or DELETE; rerun from a clean tree; before choosing a target name, check no other token category already uses it
-  why: A hand rename misses call sites, and a map can be reviewed, rerun and reversed.
+  why: A hand rename misses call sites, and a map can be reviewed and rerun.
   check: Run the script twice. The second run produces no diff, and grep finds no old name.
 - **SYS-77** `must` `std` When the system is scoped under a class, mount portals for overlays inside that scope.
   values: a container element inside the scoped root, passed to the overlay library's portal provider

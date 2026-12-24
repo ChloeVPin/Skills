@@ -23,8 +23,8 @@ Each width gets its own composition, built from the narrowest upward and driven 
   why: A shrunk desktop layout passes overflow checks while its text and targets become too small to use.
   check: At 375px check body text is 16px or more and targets 24px or more, 44px where A11-49 applies; grep for transform: scale on layout wrappers.
 - **LAY-59** `should` `practice` Give navigation a dedicated narrow-width pattern, and keep the primary action outside the menu.
-  values: Bottom tab bar or drawer below the breakpoint; between 640 and 1023px keep the primary button beside a 44x44px menu button; at 390px never leave links past a clipped edge without a menu button, wrap or fade cue
-  why: A desktop link bar that wraps or scrolls off-screen is unusable, and an action hidden in a menu is rarely found.
+  values: Bottom tab bar or drawer below the breakpoint; at 390px never leave links past a clipped edge without a menu button, wrap or fade cue
+  why: A desktop link bar that wraps or scrolls off-screen is unusable, and people are less likely to use what a menu hides.
   check: At 375px and 768px check that no nav link wraps or clips and the primary action is visible.
 - **LAY-60** `should` `consensus` On narrow screens, scroll dense lookup tables sideways in their own wrapper and stack comparison tables into cards.
   values: overflow-x: auto on a wrapper with a visible scroll cue; or rows as labelled cards; hide low-priority columns first; keep the row-naming column and the action column in view; give each table a flexible primary column, a minimum width and a stacked tier; when a table stacks into labelled cards, each cell's label comes from the markup (a data-label copied from its th and shown with attr(), or real text), never from words written in the stylesheet, which translation and content edits miss, and the header cells stay in the accessibility tree (A11-97); this is our rule, and Hallmark's arcade theme shows the failure, writing its column labels as CSS content strings and hiding thead with display: none
@@ -56,7 +56,7 @@ Each width gets its own composition, built from the narrowest upward and driven 
   check: Set the browser default font size to 32px and confirm the layout steps down.
   unless: Codebases whose framework fixes breakpoints in px.
 - **LAY-90** `should` `practice` Lift bottom-pinned inputs above the on-screen keyboard using the visual viewport.
-  values: viewport meta: interactive-widget=resizes-content; fallback on visualViewport resize: covered = innerHeight - visualViewport.height - visualViewport.offsetTop; ignore while scale > 1; interactive-widget works in Chrome and Firefox on Android and has no support in Safari on iOS
+  values: viewport meta: interactive-widget=resizes-content; fallback on visualViewport resize: covered = innerHeight - visualViewport.height - visualViewport.offsetTop; ignore while scale > 1; interactive-widget works in Chrome and Firefox on Android and in Safari from 27.3; older Safari needs the fallback
   why: iOS draws the keyboard over the layout viewport, so a composer pinned to the bottom ends up hidden.
   check: Focus the field on an iPhone and an Android phone; the field and its submit control stay visible.
 - **LAY-91** `should` `practice` Write breakpoints with range syntax or in one direction, never max-width N minus 1 beside min-width N.
@@ -64,7 +64,7 @@ Each width gets its own composition, built from the narrowest upward and driven 
   why: A fractional width such as 767.5px matches neither query, so the layout loses both sets of styles.
   check: Grep for max-width: 767px, 1023px and similar values that sit one below a min-width query.
 - **LAY-92** `should` `practice` Above the wrapper's maximum width, centre the content and let only the gutters grow.
-  values: Wrapper capped at 1280 to 1520px; column counts fixed above 1440px; cap any vw-sized visual; test at 1920 and 2560px
+  values: Column counts fixed above 1440px; cap any vw-sized visual; test at 1920 and 2560px
   why: Content pinned left or stretched across a 2560px monitor loses its measure and its composition.
   check: Load at 2560px: the content column is centred and line lengths match those at 1440px.
 - **LAY-93** `must` `std` At 400% zoom, reflow text with no sideways scroll.
@@ -84,7 +84,7 @@ Each width gets its own composition, built from the narrowest upward and driven 
   why: System containers already handle insets, back behaviour and the change from phone to tablet.
   check: List top-level destinations and test each width class: iOS uses the tab bar for sections (never actions) with five or fewer tabs so no More tab appears; Android uses a navigation bar with 3 to 5 destinations at compact width, a rail on larger windows, and no bottom bar on large screens. Web apps are exempt and follow LAY-59.
   unless: Web apps, which follow LAY-59.
-- **LAY-97** `consider` `std` On foldables keep selection and scroll position across fold changes and keep content off the hinge.
+- **LAY-97** `consider` `std` On foldables keep selection and scroll position across fold changes and keep controls, dialogs and important content off the hinge.
   values: Outer screen as compact width, inner as regular width; partly open: primary and secondary views on either side of the hinge
   why: Opening the device continues one task, so a reset view or a control split by the hinge breaks it.
   check: Fold and unfold with an item selected and a list scrolled; both survive.

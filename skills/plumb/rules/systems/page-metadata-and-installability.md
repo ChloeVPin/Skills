@@ -7,8 +7,8 @@ Metadata and install assets are defined once, agree with each other, and reach c
   check: Fetch the rendered HTML and count title, meta description and canonical tags. Each appears once, and og:url equals the canonical.
 - **SYS-106** `should` `practice` Use absolute URLs for Open Graph and Twitter images, and verify the preview on a deployed URL.
   values: twitter:card=summary_large_image; og:type website or article
-  why: Share crawlers do not resolve relative paths, so a relative image yields a blank card.
-  check: Grep og:image and twitter:image content for values that do not start with https://.
+  why: The Open Graph protocol defines a URL as one that uses http:// or https://, so a relative path is not a valid image value.
+  check: Grep og:image and twitter:image content for values that do not start with http:// or https://.
 - **SYS-107** `must` `std` Add JSON-LD only for content the page renders, and never invent ratings, reviews, prices or organisation details.
   values: JSON-LD is the format Google recommends; several items per page are fine, nested or linked by @id; include every required property of the type
   why: Structured data the page does not show breaks Google's guidelines and can cost the page its rich results.

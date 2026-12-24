@@ -18,10 +18,10 @@ Author colour in a perceptual space and generate ramps by rule.
   values: culori, colorjs.io, chroma.js; interpolate([...], 'oklab')
   why: Perceptual interpolation avoids muddy sRGB midpoints and makes every step measurable.
   check: The ramp is reproducible from a script in the repo.
-- **COL-39** `should` `opinion` Hold hue constant across a ramp, with at most 10 degrees of spread.
-  values: max(H) - min(H) <= 10 across steps
+- **COL-39** `should` `practice` Hold hue constant across a ramp, with at most 10 degrees of spread.
+  values: the hues of all steps span at most 10 degrees around the hue circle: 356 to 4 is 8, not 352
   why: A wandering hue reads as two colours blended and will not sit cleanly against neutrals.
-  check: Convert each step to OKLCH and compute the hue spread.
+  check: Convert each step to OKLCH and compute the hue span around the circle, across 0/360.
   unless: A deliberate hue shift, such as yellows that warm toward orange as they darken.
 - **COL-40** `should` `practice` Let chroma peak in the middle of a ramp and fall toward both ends.
   values: step.C = (chroma% / 100) * maxChroma(step.L, hue)
@@ -40,7 +40,7 @@ Author colour in a perceptual space and generate ramps by rule.
   why: Backgrounds, hovers and subtle borders all need pale steps, and even spacing supplies too few.
   check: Diff L between adjacent steps.
 - **COL-44** `should` `practice` Map each ramp step to a role, and generate only the steps a role consumes.
-  values: Tailwind/Radix: page bg 50/1; component bg 100/3; hover 200/4; subtle border 200/6; border 300/7; solid 600/9; solid hover 700/10; muted text 700/11; strong text 900/12
+  values: Tailwind (light mode; the order inverts in dark)/Radix: page bg 50/1; component bg 100/3; hover 200/4; subtle border 200/6; border 300/7; solid 600/9; solid hover 700/10; muted text 700/11; strong text 900/12
   why: A ramp is a list of jobs, and steps picked by eye get used inconsistently.
   check: Every step has at least one semantic token pointing at it.
 - **COL-45** `should` `consensus` Resolve color-mix() and relative-colour values to computed colours before checking contrast.

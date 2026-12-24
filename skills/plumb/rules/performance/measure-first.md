@@ -20,10 +20,10 @@ Find the real bottleneck under realistic conditions before changing any code.
 - **PRF-05** `should` `practice` Fix any uncaught script error on load before judging anything else.
   why: An exception can stop hydration, lazy loading and animation setup, which distorts every other measurement.
   check: Load the page with the console open: zero uncaught errors and zero failed requests for critical assets.
-- **PRF-06** `should` `practice` Set page weight budgets and fail the build when the upper tier is exceeded.
-  values: Warn / fail: total transfer 1500 / 3000 KiB; images 1200 / 2400 KiB, largest image 350 / 700 KiB; JavaScript 450 / 900 KiB; CSS 120 / 250 KiB. Set Cache-Control on static assets. Stricter starting budget for content and commerce pages: JavaScript < 300 KB compressed, CSS < 100 KB, fonts < 100 KB, third-party < 200 KB, above-fold images < 500 KB, inlined critical CSS < 14 KB, TTFB < 800ms. Images other than the hero stay under 250 KB.
+- **PRF-06** `should` `practice` Set page weight budgets and fail the build when one is exceeded.
+  values: Set Cache-Control on static assets. Starting budget for content and commerce pages: JavaScript < 300 KB compressed, CSS < 100 KB, fonts < 100 KB, third-party < 200 KB, above-fold images < 500 KB, inlined critical CSS < 14 KB, TTFB < 800ms.
   why: Weight creeps one asset at a time unless a number stops it.
-  check: Sum transferSize from performance.getEntriesByType('resource') per type, or run a bundle size check in CI.
+  check: On an uncached load, sum transferSize from performance.getEntriesByType('resource') per type (it is 0 for cross-origin files without Timing-Allow-Origin), or run a bundle size check in CI.
 - **PRF-69** `should` `std` Split a slow LCP into its four parts before fixing it.
   values: TTFB, resource load delay, resource load duration, element render delay. Load delay and render delay each stay under 10% of LCP; TTFB and load duration take about 40% each. These shares are guides relative to each other.
   why: Each part has a different fix, and compressing the image does nothing when discovery is late.

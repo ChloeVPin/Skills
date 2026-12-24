@@ -20,7 +20,7 @@ Sound is optional, rare and always backed by a visible change.
   check: Measure each sound asset or buffer duration; none attached to an instant action exceeds about 50ms.
 - **INT-74** `should` `practice` Create one AudioContext, resume it inside a user gesture before playing, and release finished nodes.
   values: if (ctx.state === "suspended") await ctx.resume(); for HTMLAudioElement set currentTime = 0 before play()
-  why: Browsers cap the number of contexts and suspend audio until a gesture, so the first sound is otherwise silent.
+  why: MDN recommends one reused context, and browsers can block audio until a gesture, so the first sound may otherwise be silent.
   check: Grep for new AudioContext( and confirm one call site; reload and trigger the first sound with a click.
 - **INT-75** `must` `std` Anchor each gain envelope with setValueAtTime, then ramp exponentially to 0.001, never to zero.
   values: gain.gain.setValueAtTime(0.3, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05); the target value must be positive: a ramp to 0 throws

@@ -72,7 +72,7 @@ Real content is longer, shorter and stranger than the mock-up, so sizes come fro
   check: Count elements with overflow-y auto or scroll that are ancestors of one another.
   unless: Independent panes, such as a list beside a detail view, and blocks that scroll sideways.
 - **LAY-85** `should` `practice` Keep a tall table's header sticky and opaque, and pin the row-naming column when the table scrolls sideways.
-  values: thead th { position: sticky; top: 0; background: var(--surface) } th[scope=row] { position: sticky; inset-inline-start: 0 }
+  values: table { isolation: isolate } thead th { position: sticky; top: 0; z-index: 1; background: var(--surface) } th[scope=row] { position: sticky; inset-inline-start: 0; background: var(--surface) } thead th:first-child { inset-inline-start: 0; z-index: 2 }; a table in an overflow-x: auto box needs a height limit on that same box, or its header will not stick
   why: Without the header and the naming column in view, a cell's value loses its meaning.
   check: Scroll the table down and sideways; header and first column stay visible with no rows showing through.
 - **LAY-86** `consider` `std` Set a minimum and maximum size on every resizable pane and adapt the layout across that range.

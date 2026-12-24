@@ -40,7 +40,7 @@ Dark is a second palette with its own tuning.
   unless: Native Apple apps: HIG says to avoid an app-specific appearance setting and follow the system. A media-focused app may be dark only.
 - **COL-61** `should` `practice` Set explicit background-color and color on native select elements.
   values: select{background-color:var(--surface);color:var(--text)}
-  why: Windows dark mode otherwise renders option lists with unreadable contrast.
+  why: Windows dark mode can otherwise render option lists with unreadable contrast.
   check: Open a select on Windows in dark mode.
 - **COL-62** `consider` `practice` Style ::selection from the palette.
   values: ::selection{background:var(--accent-a5);color:var(--text)}

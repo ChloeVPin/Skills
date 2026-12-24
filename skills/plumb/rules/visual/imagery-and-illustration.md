@@ -3,7 +3,7 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
 
 - **VIS-08** `should` `consensus` Use media only as evidence of the product, place or people; remove stock photos, abstract shape filler and icon tiles.
   values: Fill an image slot in this order: the user's own images, captures of the real product, the product built in HTML, verified licensed photographs, generated stills only on request, then type at full scale. Never write an image URL from memory.
-  why: Generic visuals carry no product meaning and are the quickest sign of a generated page.
+  why: Generic visuals carry no product meaning.
   check: For each image ask what fact it shows about this product; grep for rounded grey icon chips repeated across a feature grid.
 - **VIS-09** `should` `consensus` Never assemble a pictorial scene, mascot or fake photograph from SVG or CSS primitives; use real artwork, a photo or abstract graphics.
   values: Authored vector stays fine for marks, icons, diagrams, data graphics, linework and geometric patterns.
@@ -11,7 +11,7 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
   check: Inspect inline SVGs larger than about 200px: dozens of circle, rect and path elements forming people, landscapes or objects fail. Flag any inline SVG 120px or larger with three or more curves or fills and no text, unless it is a chart, map or diagram of real data.
   unless: A written style spec fixes palette, stroke weights and colour coverage, and the output is measured against it (see VIS-10).
 - **VIS-10** `should` `consensus` Define an illustration style as numbers before drawing: outline weights, ink colour, palette size, colour coverage and one shading device.
-  values: Axes: geometric/organic, flat/dimensional, detailed/minimal, abstract/representational, corners, endpoints. Example spec: outlines 2.5/2/1.5px by role, ink #1e1b1b (never #000), colour under 7% of the card, or black masses 20 to 40% of painted area. Palette is a subset of the product palette with dark-mode variants. Technical line drawing: one ink, one stroke weight (1 unit on a 560x440 canvas), hierarchy by opacity (1 primary, 0.32 secondary, 0.18 hatch, 0.14 guides), meaning by dash pattern. Monochrome solids: four tones about 3% apart in luminance with exactly one lit accent.
+  values: Axes: geometric/organic, flat/dimensional, detailed/minimal, abstract/representational, corners, endpoints. Example specs: outlines 2.5/2/1.5px by role in ink #1e1b1b (never #000); one 1.4px outline with colour under 7% of the card; black masses 20 to 40% of painted area. Palette is a subset of the product palette with dark-mode variants. Technical line drawing: one ink, one stroke weight (1 unit on a 560x440 canvas), hierarchy by opacity (1 primary, 0.32 secondary, 0.18 hatch, 0.14 guides), meaning by dash pattern.
   why: Named, measurable axes let several people or several prompts produce a set that matches.
   check: Parse the SVGs: stroke-width values and fill colours must fall inside the spec's lists; measure colour coverage from a rendered bitmap.
 - **VIS-11** `should` `consensus` Keep one light direction, crop logic, colour grade and rendering style across every image and depicted object on a page.
@@ -34,8 +34,8 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
   values: About 90% visual, 10% essential text; no paragraphs; write a short named visual direction before executing. Sparse conceptual illustration: 65 to 95% quiet field, marks covering 2 to 8%. Recompose for a new aspect ratio instead of cropping.
   why: The composition carries the meaning in an art piece, and clipped or colliding elements look careless.
   check: Render the piece and check no text or shape touches or crosses the edge and no two elements overlap by accident.
-- **VIS-54** `should` `practice` Animate a character as separate parts turning on real pivots, with small idle loops on different periods.
-  values: Pivots: stem base, hinge, neck. Breathing 1 to 2% over 3 to 5s; head tilt 2 to 6 degrees over 4 to 5s; blink closes in about 110ms, holds 30 to 50ms, reopens in about 190ms, every 2 to 4.5s at irregular intervals. Child parts follow the parent delayed 60 to 150ms at 0.3 to 0.6 strength. Squash keeps volume: width scale = 1 / sy^0.6. Never mirror left and right limbs. When unsure, halve the amplitude.
+- **VIS-54** `should` `opinion` Animate a character as separate parts turning on real pivots, with small idle loops on different periods.
+  values: Pivots: stem base, hinge, neck. Breathing 1 to 2% over 3 to 5s; head tilt 2 to 6 degrees over 4 to 5s; blink closes in about 110ms, holds 30 to 50ms, reopens in about 190ms, every 2 to 4.5s at irregular intervals. Child parts follow the parent delayed 60 to 150ms at 0.3 to 0.6 strength. Squash roughly keeps volume: width scale = 1 / sy^0.6. Never mirror left and right limbs. When unsure, halve the amplitude.
   why: Parts that slide in straight lines or stop all at once read as a cut-out, and oversized idles read as nervous.
   check: Step the animation frame by frame: no part snaps between drawings, and no frame has every part at rest.
   unless: Reduced motion is requested; then hold the resting pose (see VIS-21).
@@ -50,7 +50,7 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
   unless: An exploded or cutaway view is the stated subject.
 - **VIS-57** `consider` `consensus` Illustrate a concept by drawing the structure it acts on, without stock icon stand-ins or lettering inside the drawing.
   values: Name the one construction relationship first: alignment, proportion, assembly, routing, tangency or intersection. Example: cache key as a pin-tumbler lock. Put names in a short HTML read-out beside the drawing. If text is required: the user's exact words, at most three labels and six words in total, with stroke="none" on SVG text.
-  why: A magnifier or gear only names the idea, while a drawn mechanism shows how it works, and baked-in text cannot be translated or read aloud.
+  why: A magnifier or gear only names the idea, while a drawn mechanism shows how it works.
   check: Remove every label; the drawing should still show the relationship. Search the SVG for <text> and for generic icon shapes.
   unless: The drawing is a product UI illustration (see VIS-33) or a chart.
 - **VIS-58** `should` `consensus` Compose each illustration around one focal mark, and test that it reads at thumbnail width.

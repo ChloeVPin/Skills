@@ -17,7 +17,7 @@ Correct elements, order and document metadata give assistive technology the same
 - **A11-04** `must` `std` Expose one main landmark, wrap site chrome in header, nav and footer, and label any landmark type that appears twice.
   values: WCAG 1.3.1 (A). <main id="main">, <nav aria-label="Primary">, <nav aria-label="Footer">
   why: Screen reader users jump between landmarks, and unlabelled duplicates are indistinguishable in that list.
-  check: document.querySelectorAll('main').length === 1; every repeated nav or aside has aria-label or aria-labelledby.
+  check: document.querySelectorAll('main').length === 1; every repeated nav has aria-label or aria-labelledby, and so does every repeated aside outside an article or section.
 - **A11-05** `should` `std` Use one h1 per page and descend heading levels one step at a time, choosing the level by structure.
   values: WCAG 1.3.1 (A) requires anything that looks like a heading to be marked up as one: h1 to h6, or role="heading" with aria-level. One h1 (MDN) and unskipped levels (W3C WAI) are advice, not a success criterion; 2.4.6 (AA) covers descriptive headings. Skipping is acceptable when closing a subsection. Size headings with CSS classes, never by picking a different level. Name a section with a real heading element or leave it unnamed; a small grey div label is no heading.
   why: Headings are the main way screen reader users scan a page, so a missing level reads as missing content.
@@ -79,7 +79,7 @@ Correct elements, order and document metadata give assistive technology the same
   check: Translate the page in the browser: brand names and code samples stay unchanged.
 - **A11-90** `consider` `opinion` Mark technical readouts with their semantic elements: kbd, samp, data, output and dl.
   values: <kbd>Ctrl</kbd>; <output> for a computed result, which is also a polite live region; <dl> for label and value pairs; <data value="…">.
-  why: These elements carry meaning to assistive technology and translators that a generic span does not.
+  why: output maps to the status role, which a generic span does not have.
   check: grep for keyboard shortcuts and key-value lists rendered as span or div.
 - **A11-93** `must` `std` On native platforms give tappable views the button trait or role and section titles the header trait.
   values: SwiftUI: .accessibilityAddTraits(.isButton), .isHeader. UIKit: insert traits by union, since assignment wipes existing ones. Compose: Modifier.clickable(role = Role.Button), semantics { heading() }; contentDescription = null only for decoration.

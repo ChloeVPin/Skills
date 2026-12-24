@@ -8,7 +8,7 @@ Shadows imitate one light source, quietly.
 - **SUR-12** `should` `practice` Give every shadow the same light direction, with positive y offsets that grow with elevation.
   values: x offset 0; y offset and blur increase per level
   why: Shadows falling in different directions imply several light sources and look broken.
-  check: Parse all shadow tokens; x is 0 and y is positive on every outer layer.
+  check: Parse all shadow tokens; on outer layers x is 0 and y is never negative, and a stack with blurred layers has a positive y on at least one of them.
 - **SUR-13** `should` `consensus` Keep shadow layers at low alpha in a neutral near-black.
   values: alpha 0.03-0.12 per layer; e.g. rgba(17,24,39,.08); on a coloured surface tint toward its hue
   why: Heavy shadows look dated and dirty, and many faint layers read as precise.

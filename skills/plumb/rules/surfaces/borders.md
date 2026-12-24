@@ -12,7 +12,7 @@ Lines carry structure and state.
   unless: Input borders that must reach 3:1.
 - **SUR-24** `should` `practice` Use 1px for resting borders and 2px for selected and focused states.
   values: 1px rest; 2px selected or focused
-  why: Line weight then signals state, and fractional widths render unevenly.
+  why: Line weight then signals state, and browsers round a fractional border down to whole device pixels, so 1.5px paints as 1px on a 1x screen.
   check: Grep border-width for 1.5px and other fractions.
   unless: Half-pixel highlight layers inside a shadow stack on high-density screens.
 - **SUR-25** `should` `practice` Reserve the border's space in every state.
@@ -44,7 +44,7 @@ Lines carry structure and state.
   why: A heavy scrollbar competes with content, while a thin one with a wide hit track stays usable.
   check: Grep ::-webkit-scrollbar and scrollbar-width rules; each sits inside a fine-pointer query.
 - **SUR-70** `consider` `practice` Render keyboard shortcuts as kbd elements in one key-cap style across the product.
-  values: <kbd>: height 18px, radius 4 to 5px, filled or 1px bordered, never bare text
+  values: <kbd>: height 18px, filled or 1px bordered, never bare text
   why: A single cap style lets people recognise a shortcut at a glance in menus, tooltips and docs.
   check: Grep for shortcut text such as Ctrl, Cmd and the command glyph outside a kbd element.
 - **SUR-85** `must` `std` Show each control state, such as selected, checked or focused, with 3:1 contrast against adjacent colours.

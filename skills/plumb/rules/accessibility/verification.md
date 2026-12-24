@@ -24,7 +24,7 @@ Automated tools catch a minority of problems, so every flow also needs a manual 
 - **A11-95** `should` `practice` Count the actions an assistive technology user needs for each core task and compare with the pointer path.
   values: Five swipes where a sighted user needs one is a defect. Close the gap with headings, landmarks, custom actions and skip links.
   why: A flow can pass every criterion and still cost a screen reader user five times the effort.
-  check: Record step counts per task for pointer, keyboard and screen reader; flag any ratio above 3 to 1.
+  check: Record step counts per task for pointer, keyboard and screen reader.
 - **A11-96** `consider` `opinion` Fix audit findings in a fixed order, starting with accessible names and keyboard access.
   values: Order: names, keyboard access, focus and dialogs, semantics, forms and errors, announcements, contrast and states, media and motion.
   why: Names and keyboard access block whole flows, while later items degrade them.

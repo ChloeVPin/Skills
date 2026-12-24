@@ -2,18 +2,18 @@
 Methods a human team runs; an agent can plan them and prepare materials but cannot supply the results.
 
 - **UXF-63** `consider` `research` Run usability tests with about 5 participants per user group on 5 to 8 goal-worded tasks that name no on-screen label.
-  values: start from 3 to 5 research questions; each task has a realistic scenario, a success criterion and an expected time; NN/g: 5 users find about 85% of problems in a model where one user finds 31%; with several distinct groups, 3 to 4 per group; treat success, time and errors as observations, since a score such as SUS (average 68) is imprecise with few users (sample sizes: PRO-137); pilot one session first
-  why: Small samples reveal most serious problems, and tasks that quote the interface give the answer away.
+  values: start from 3 to 5 research questions; each task has a realistic scenario, a success criterion and an expected time; NN/g: 5 users find about 85% of problems in a model where one user finds 31%; with two distinct groups, 3 to 4 per group, and with three or more, 3 per group; treat success, time and errors as observations, since a score such as SUS (average 68) is imprecise with few users (sample sizes: PRO-137); pilot one session first
+  why: Tasks that quote the interface give the answer away.
   check: Search the task script for any string that appears as a button or link label in the product.
   unless: Needs real users, so an agent cannot run it alone. Propose it to the team and do not invent results.
 - **UXF-64** `consider` `research` Validate navigation labels with card sorts, tree tests and first-click tests before building the navigation.
-  values: open card sort to generate, closed sort to validate, then tree test the resulting hierarchy; card sort: at least 15 participants per user group (0.90 correlation with a large sample; 30 give 0.95); first-click test: define correct targets beforehand
-  why: Labels that look obvious to the team often fail with users, and a wrong first click usually means a failed task.
+  values: open card sort to generate, then tree test the resulting hierarchy; card sort: at least 15 participants per user group (0.90 correlation with a large sample; 30 give 0.95); first-click test: define correct targets beforehand
+  why: Labels that look obvious to the team often fail with users, and a wrong first click makes failing the task more likely.
   check: Confirm participants are users, with no colleagues among them, and that target areas were fixed before the test ran.
   unless: Needs real users, so an agent cannot run it alone. Propose it to the team and do not invent results.
 - **UXF-65** `consider` `practice` In interviews, ask about the last real occurrence and remove leading, hypothetical and yes/no questions.
   values: 'When did you last...?', 'What were you trying to do?', 'What happened next?'; order from broad context to specific features; mark each insight as stated or inferred
-  why: People describe past events accurately and predict their own future behaviour poorly.
+  why: People predict their own future behaviour poorly.
   check: Scan the guide for questions starting 'Would you', 'Do you' or 'How much do you like'. Rewrite each.
   unless: Needs real users, so an agent cannot run it alone. Propose it to the team and do not invent results.
 - **UXF-66** `consider` `practice` Build personas only from observed behaviour of real users, and list what remains unknown.
@@ -36,8 +36,8 @@ Methods a human team runs; an agent can plan them and prepare materials but cann
   why: Stopping at the first positive reading produces false wins.
   check: Confirm the written plan predates the launch and lists sample size, primary metric and end date.
   unless: Needs real users, so an agent cannot run it alone. Propose it to the team and do not invent results. Skip A/B tests with very low traffic or when the change is foundational.
-- **UXF-70** `consider` `consensus` Record a baseline before shipping a change and tie each metric to a design hypothesis.
-  values: 3 to 5 primary metrics mixing behavioural (completion, time on task, error rate) and attitudinal (SUS, CSAT); onboarding: activation rate, time to activation, drop-off by step, day-7 and day-30 retention SUS averages 68 across about 500 studies; compare against that, with a confidence interval.
+- **UXF-70** `consider` `practice` Record a baseline before shipping a change and tie each metric to a design hypothesis.
+  values: 3 to 5 primary metrics mixing behavioural (completion, time on task, error rate) and attitudinal (SUS, CSAT); onboarding: activation rate, time to activation, drop-off by step, day-7 and day-30 retention. SUS averages 68 across about 500 studies; compare against that, with a confidence interval.
   why: Without a before-measure, nobody can tell whether the change helped.
   check: Each metric has a definition, source, baseline value, target and owner written down before release. Read what each analytics event really fires on.
   unless: Needs real users, so an agent cannot run it alone. Propose it to the team and do not invent results.

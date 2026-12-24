@@ -24,7 +24,7 @@ Every control, image and data graphic needs words that a screen reader can speak
   check: document.querySelectorAll('img:not([alt])') is empty; no alt starts with "image of" or repeats a file name.
 - **A11-21** `should` `practice` Hide text visually with the clip pattern when it must stay available to screen readers.
   values: .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
-  why: display: none, visibility: hidden and zero size all remove the text from the accessibility tree.
+  why: display: none and visibility: hidden both remove the text from the accessibility tree.
   check: grep the utility class: it uses clip or clip-path with 1px size, and no display: none.
 - **A11-22** `must` `std` Pair every chart with a data table or text alternative and a one-sentence summary of what it shows.
   values: WCAG 1.1.1 (A). A visible or disclosed table with th scope; word clouds, treemaps and 3D plots are supplements to the table. For an SVG chart: aria-hidden on the svg, a label on a figure element around it, and a table that is visible, toggled or visually hidden, never display: none.

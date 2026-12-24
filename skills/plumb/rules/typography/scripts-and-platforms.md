@@ -3,7 +3,7 @@ Latin defaults and fixed sizes break in other scripts and under user text settin
 
 - **TYP-66** `should` `practice` Pick fonts with real glyph coverage for every target script, and never synthesize bold or italic for non-Latin text.
   values: Noto Sans or Serif JP, SC, Hebrew as coverage fallbacks Also Noto KR, TC, Thai and Arabic; Be Vietnam Pro for Vietnamese.
-  why: Fallback glyphs break the type system, and faux styles distort letterforms and ligatures.
+  why: Fallback glyphs break the type system, and faux styles distort letterforms.
   check: Render a sample in each supported language; DevTools Rendered Fonts shows the intended family, never a last-resort font.
 - **TYP-67** `should` `practice` Set size, line-height, tracking and measure separately for Arabic, Hebrew and CJK text.
   values: Arabic and Hebrew body 16px minimum Chinese: reading pages 16-18px; product UI 14-16px; dense tools 13-14px; body line-height 1.6-1.75; multi-line headings 1.2-1.35; no negative tracking on display text; one or two orphaned characters on a last line is a defect. Arabic or Hebrew beside uppercase Latin: about 2pt larger.

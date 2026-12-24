@@ -35,16 +35,16 @@ Perceived speed comes from fast acknowledgement, honest progress and content tha
   values: Server-render the shell and critical content; put each slow region behind its own boundary with a sized placeholder (React: Suspense).
   why: Users can orient and start reading while the slowest query is still running.
   check: Throttle one slow endpoint to 3s: header, navigation and unaffected regions render in the first paint.
-- **PRF-15** `consider` `opinion` Start independent requests in parallel and await them together.
+- **PRF-15** `consider` `practice` Start independent requests in parallel and await them together.
   values: const [user, posts] = await Promise.all([getUser(), getPosts()])
   why: Sequential awaits add each request's latency together for no reason.
   check: In the network waterfall, independent requests start at the same time; grep for consecutive await lines with no dependency.
 - **PRF-16** `consider` `practice` Prefetch a route or heavy component on signs of intent, and never for every link in view.
-  values: Pointer: hover, focus or pointerdown; optionally cursor proximity of about 100px or trajectory with a 20px margin. Touch: touchstart or entering the viewport. Apply where navigation latency is noticeable.
-  why: Intent signals buy 100 to 200ms of head start without downloading pages nobody opens.
+  values: Pointer: hover, focus or pointerdown; optionally cursor trajectory with a 20px margin. Touch: touchstart. Apply where navigation latency is noticeable.
+  why: Intent signals buy a head start without downloading every linked page.
   check: Hover a link with the network panel open: its data request starts before the click.
 - **PRF-17** `should` `practice` Budget create, update and delete requests to finish in under 500ms.
-  values: < 500ms for POST, PATCH and DELETE at the 75th percentile.
+  values: < 500ms for POST, PATCH and DELETE.
   why: Slow writes make every form and toggle feel unreliable, whatever the page load speed.
   check: Read server timing for mutation endpoints; flag any above 500ms.
 - **PRF-18** `consider` `practice` Spin loading indicators quickly.

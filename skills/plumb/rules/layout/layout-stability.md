@@ -18,7 +18,7 @@ Nothing on the page should move unless the user moved it.
   why: The page shifts about 15px when a scrollbar appears or a dialog locks scrolling, and overlay scrollbars hide this on macOS.
   check: Enable always-visible scrollbars, open a modal and navigate between short and long pages; content must not move sideways.
 - **LAY-52** `should` `practice` Keep a sticky header at one height in every scroll state.
-  values: Fixed height token, such as 72px desktop and 56px phone; shrink contents with transform if needed
+  values: Fixed height token; shrink contents with transform if needed
   why: A header that changes its layout height when it sticks moves the content under it.
   check: Scroll past the sticky threshold and compare the header's offsetHeight before and after.
 - **LAY-53** `must` `std` Offset anchor targets by the height of any fixed or sticky bar, and page content by the height of any fixed bar.
@@ -36,7 +36,7 @@ Nothing on the page should move unless the user moved it.
 - **LAY-89** `should` `practice` Offset each stacked sticky element by the combined height of those above it.
   values: top: var(--banner-height) on the second element; z-index from the layer scale (SUR-06)
   why: Two elements pinned at top: 0 overlap, and one hides the other.
-  check: Grep position: sticky; more than one element with top: 0 in the same scroller fails.
+  check: Grep position: sticky; more than one element with top: 0 in the same scroller fails, unless they sit side by side like the cells of a table header.
 - **LAY-101** `must` `std` Keep the focused element at least partly visible beside sticky headers, footers and banners.
   values: WCAG 2.2 SC 2.4.11 (AA); scroll-padding-block equal to the pinned bar heights (technique C43); a bar that fully covers the focused control is failure F110
   why: A keyboard user who cannot see where focus is cannot operate the page.

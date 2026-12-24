@@ -26,13 +26,13 @@ Every action gets an answer, every state has an exit and every flow has an end.
   values: milestone: full confirmation screen with next steps; routine save: inline 'Saved'; transactional completion: reference number, what happens next and when, a downloadable record, and a page that survives reload
   why: People judge an experience largely by its peak and its ending.
   check: Complete each flow and confirm the final render states the outcome. Flows must not end on an error or setup screen.
-- **UXF-42** `should` `consensus` Write each critical flow as numbered steps: happy path first, then decision branches, error recovery and exits.
+- **UXF-42** `should` `practice` Write each critical flow as numbered steps: happy path first, then decision branches, error recovery and exits.
   values: label every transition with its trigger and every decision with its criteria; note background work, async delays and notifications
   why: Branches left undrawn turn into unhandled states in the build.
   check: For each decision in the written flow, find the screen or state that implements each branch.
 - **UXF-43** `should` `consensus` Preserve drafts and typed input across refresh, interruption and tab switches.
   values: autosave drafts; restore on return; resume prompts link to the exact step; save free text longer than one line while typing; show a quiet "Draft restored" marker; never clear a form on a server error
-  why: Interruptions are normal, especially on mobile, and lost input is rarely re-entered.
+  why: Interruptions are normal, especially on mobile.
   check: Fill half a form, reload, switch tabs and return. The input must still be present.
   unless: Do not persist passwords, payment card data or other sensitive fields.
 - **UXF-44** `should` `research` When one error keeps recurring, redesign the step so it cannot occur.
@@ -61,7 +61,7 @@ Every action gets an answer, every state has an exit and every flow has an end.
   why: A toast expires and sits apart from what failed, while an inline error stays beside the gap it explains.
   check: Fail one widget's request with a 500. The error and Retry render inside that widget and the other widgets still work.
 - **UXF-85** `should` `practice` Give each failure kind its own path: offline waits, 5xx offers Retry, 429 counts down, 401 asks to sign in.
-  values: auto-retry reads only on network failure, 5xx or 429: up to 3 tries, jittered backoff from 1 s, honour Retry-After; never retry other 4xx; auto-retry writes only with an idempotency key; 401 keeps typed input; offline resumes on the online event
+  values: auto-retry reads only on network failure, 408, 429 or 5xx: up to 3 tries, jittered backoff from 1 s, honour Retry-After; never retry other 4xx; auto-retry writes only with an idempotency key; 401 keeps typed input; offline resumes on the online event
   why: One generic error gives no way forward, and repeating a bad request fails the same way.
   check: Simulate offline, 500, 429 and 401 on one action and confirm four different messages and recoveries. Grep retry loops for a status check.
 - **UXF-86** `should` `practice` Send the loaded version with each save, and on conflict show who changed the record and when.

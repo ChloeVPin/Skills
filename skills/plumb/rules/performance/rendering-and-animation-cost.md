@@ -52,9 +52,9 @@ Keep per-frame work on the compositor and off the main thread.
   why: A blocking listener makes the browser wait for script before every scroll frame.
   check: grep for wheel, touchstart and touchmove listeners without passive: true, and for handlers that set scroll position on wheel.
   unless: Canvas and WebGL scenes, which cannot take a CSS scroll timeline: read a ViewTimeline's currentTime once per animation frame (clamped), or the section's position once per frame only while an IntersectionObserver reports it on screen (VIS-26).
-- **PRF-49** `should` `practice` Debounce search requests by about 300ms and throttle scroll and resize handlers to about 100ms.
-  values: Search debounce 300ms; scroll throttle 100ms; resize-observer callbacks 100ms. Show cached or local matches at once while the request waits.
-  why: Firing work on every keystroke or scroll event queues more than the main thread can finish.
+- **PRF-49** `should` `practice` Debounce search requests by about 300ms, and throttle scroll and resize handlers that cause jank.
+  values: Search debounce 300ms; scroll throttle 100ms. Show cached or local matches at once while the request waits.
+  why: Heavy work on every keystroke or scroll event can cause jank.
   check: Type quickly and count network requests: one per pause, not one per key.
 - **PRF-50** `should` `std` Break tasks longer than 50ms into chunks, and move heavy computation to a Web Worker.
   values: INP <= 200ms. Yield between chunks with scheduler.yield() or setTimeout; run non-critical work in requestIdleCallback; parse, sort and encode large data in a worker. Fall back to setTimeout(0) where scheduler.yield or requestIdleCallback is missing (Safari, as of December 2026). Keep long jobs such as syntax highlighting away from a running transition.
@@ -82,7 +82,7 @@ Keep per-frame work on the compositor and off the main thread.
   why: Leftover callbacks keep running after their view is gone, which leaks memory and slows every later page.
   check: Navigate between two routes ten times, wait 10 to 30s, then compare heap size and listener counts with the first visit.
 - **PRF-66** `should` `practice` Give every requestAnimationFrame loop a stop condition, and restart it only when something changes.
-  values: Stop when |current - target| < 0.0005 or every effect envelope is below 0.001. Mostly static 3D scenes render on demand (react-three-fiber: frameloop="demand" plus invalidate()). Skip the write when the value did not change.
+  values: Stop when |current - target| < 0.0005. Mostly static 3D scenes render on demand (react-three-fiber: frameloop="demand" plus invalidate()). Skip the write when the value did not change.
   why: A loop that runs after motion has settled burns battery and main-thread time for nothing.
   check: Leave the page idle for 5s and record a trace: no animation frame callbacks fire.
 - **PRF-67** `should` `practice` Use one animation system per component and load one copy of each animation library per page.
@@ -90,8 +90,8 @@ Keep per-frame work on the compositor and off the main thread.
   why: Two systems that both measure and mutate layout fight each other and double the per-frame work.
   check: grep each component for more than one of: transition on the animated property, a library animate call, direct style writes. Count library copies in the bundle.
 - **PRF-74** `consider` `practice` Avoid :has() selectors keyed on state that toggles during interaction, especially on page-level wrappers.
-  values: Read the state in script and set a data attribute on the element that changes. Measure with long-animation-frame forcedStyleAndLayoutDuration.
-  why: Each toggle forces style recalculation across the whole subtree the selector can match.
+  values: Read the state in script and set a data attribute on the element that changes. Measure with a long-animation-frame entry: startTime + duration - styleAndLayoutStart.
+  why: A broad :has() anchor makes the browser re-check the condition on any change inside it, and each toggle restyles everything the rule matches.
   check: grep for :has([data-state, :has(:checked and group-has- on layout wrappers; profile style recalculation on toggle.
 - **PRF-75** `consider` `practice` Never set inherited properties on the root for the length of a gesture; cover the page with a fixed layer.
   values: A position: fixed; inset: 0 overlay carries cursor: grabbing and captures pointer events during the drag.
@@ -103,14 +103,14 @@ Keep per-frame work on the compositor and off the main thread.
   check: The profiler flamegraph before and after shows the memoised component skipped.
 - **PRF-82** `should` `practice` In declarative native UI, keep sorting, filtering and formatting out of view bodies and give list items stable identifiers.
   values: SwiftUI: precompute in the model; ForEach uses a domain id, never \.self on reorderable values. Compose: key lazy items by id, and read animation and scroll state in the layout or draw phase. Triage order: observation fan-out, identity, body work, image decoding, layout.
-  why: A view body reruns on every state change, and unstable identity forces rows to be rebuilt.
+  why: A view body reruns whenever state it reads changes, and unstable identity forces rows to be rebuilt.
   check: Profile a scroll and a single state change with Instruments or the Layout Inspector: untouched rows do not recompose.
 - **PRF-88** `consider` `practice` Animate a wrapper element around an SVG instead of the svg element itself.
   values: <span class="spin"><svg …></svg></span>
-  why: Some browsers do not composite transforms on svg elements, so the animation repaints each frame.
+  why: Vercel reports that many browsers do not accelerate CSS animation on svg elements; current Chromium and WebKit treat the svg and the wrapper alike.
   check: grep for animation or transition classes directly on svg elements.
 - **PRF-89** `should` `practice` On mobile frameworks, run animations and gestures on the UI thread.
-  values: React Native: Reanimated worklets and gesture-handler; fire threshold effects from a UI-thread reaction only when the boolean flips; memoise gesture objects. Flutter: RepaintBoundary around animated subtrees.
+  values: React Native: Reanimated worklets and gesture-handler; fire threshold effects from a UI-thread reaction only when the boolean flips; memoise gesture objects. Flutter: RepaintBoundary around animated subtrees, to limit repainting.
   why: An animation driven from the JavaScript thread stalls whenever that thread is busy.
   check: Block the JavaScript thread for 500ms during a gesture: the animation keeps tracking the finger.
 - **PRF-93** `should` `practice` Keep the DOM small: stay under about 800 nodes in body, and treat 1,400 as the failure line.

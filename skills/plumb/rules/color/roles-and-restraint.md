@@ -37,6 +37,7 @@ Decide what each colour means before choosing any value.
 - **COL-09** `should` `practice` Match the status role to the user's risk: destructive confirmations use danger, never warning.
   why: The wrong severity misreports how much is at stake.
   check: Review each confirm dialog: irreversible actions use danger tokens.
+  unless: An Apple platform alert that confirms an action the person deliberately chose, such as Empty Trash; Apple leaves the destructive style off that button.
 - **COL-10** `should` `practice` Give every status role four variants: tinted background, border, solid fill or icon, and text.
   values: --danger-bg, --danger-border, --danger-solid, --danger-text; tinted fill: color-mix(in srgb, var(--danger) 12-15%, var(--bg)), or a 50-step surface with 700-step text (800 for warning)
   why: One colour per status cannot produce a legible banner, outline and label at the same time.
@@ -52,8 +53,8 @@ Decide what each colour means before choosing any value.
   why: Solid tiers are tuned per theme, while alpha makes contrast depend on whatever sits behind.
   check: Grep for opacity modifiers on text tokens (text-default/50, rgba text).
 - **COL-14** `should` `practice` Give overlapping chips, cards and avatars opaque fills.
-  why: Translucent layers darken where they cross, which shows as a visible seam.
-  check: Overlap two instances and inspect the intersection for a darker patch.
+  why: Translucent layers change colour where they cross, which shows as a visible seam.
+  check: Overlap two instances and inspect the intersection for a patch of another colour.
 - **COL-15** `should` `consensus` Reserve extra hues for tags, charts and categories, and never add one as a one-off UI accent.
   values: a category hue goes in a label word, a chart line or the selected row, never as the fill of a section, card or header
   why: A screen that seems to need a new accent usually needs a different layout.
@@ -78,8 +79,8 @@ Decide what each colour means before choosing any value.
   unless: A brand colour is defined as a named asset with light, dark and increased-contrast variants.
 - **COL-74** `consider` `opinion` Mix the palette for the project; never ship a framework default palette value as a brand token.
   values: flag as tokens: Tailwind indigo-500 #6366f1, violet-600 #7c3aed, slate-900 #0f172a
-  why: Default indigo, violet and slate values are what every unstyled build ships, so they mark a page as untouched.
-  check: grep the token file for framework default hex values and for class names such as bg-indigo-500 used as the brand colour.
+  why: Default indigo, violet and slate values mark a page as untouched.
+  check: grep the token file for framework default values (hex in Tailwind v3, oklch() in v4) and for class names such as bg-indigo-500 used as the brand colour.
   unless: The project already uses those values as its established palette.
 - **COL-88** `must` `std` On Apple platforms, apply system colours through the API and use each dynamic colour only for its named purpose.
   values: Color.blue, UIColor.label, UIColor.separator; never paste the documented RGB values

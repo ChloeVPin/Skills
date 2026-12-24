@@ -52,7 +52,7 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   why: A centred avatar or icon beside three lines of text drifts away from the first line it belongs to.
   check: Render the row with a long string that wraps to three lines and check the icon stays on line one.
   unless: Rows whose text is forced to one line.
-- **LAY-25** `consider` `consensus` Pick one alignment model for a page, left or centred, and hold it in every section.
+- **LAY-25** `consider` `practice` Pick one alignment model for a page, left or centred, and hold it in every section.
   values: Default to left alignment for anything longer than three lines; centre a heading block only over a symmetric body
   why: Mixed centred and left-aligned blocks leave the page without a consistent reading edge.
   check: List text-align and justify values of each section heading block; they should match.
@@ -65,10 +65,10 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   values: align-items: baseline on the row; align-self: center on any button in it
   why: Centre alignment makes the small text float above the line the large text sits on.
   check: Compare the baseline y position of each text run in the row.
-- **LAY-75** `should` `practice` Centre overlays with grid or flex so boxes land on whole pixels, never with translate(-50%, -50%).
-  values: wrapper { position: fixed; inset: 0; display: grid; place-items: center }; round computed sizes: round(down, calc(...), 1px)
-  why: A half-pixel position blurs text and hairlines on any element with an odd width or height.
-  check: getBoundingClientRect() on dialogs and popovers returns integer x, y, width and height.
+- **LAY-75** `should` `practice` Centre overlays with grid or flex so their edges paint on whole pixels, never with translate(-50%, -50%).
+  values: wrapper { position: fixed; inset: 0; display: grid; place-items: center }
+  why: At an odd width or height the translate can stop on a half pixel and smear a 1px border over two, while the browser snaps a laid-out box to whole pixels.
+  check: At 1x, screenshot a dialog with an odd width: each side of its 1px border is exactly one pixel wide.
 - **LAY-76** `should` `practice` Align matching parts across side-by-side cards so titles, prices, lists and buttons share a line.
   values: grid-template-rows: subgrid with grid-row: span 4 on each card, and a fixed grid-row per part when a card can lack one; a flex column with margin-top: auto on the action lines up the action only
   why: Cards with different text lengths otherwise put the same element at a different height in each column.

@@ -30,8 +30,8 @@ Changes that happen away from focus must be announced, and errors must be tied t
   why: Toasts vanish on a timer and are easy to miss with magnification or a screen reader.
   check: Trigger each toast, wait for it to leave, then look for the same information on the page.
 - **A11-82** `should` `practice` Keep a copy button's accessible name fixed while its icon swaps, and announce "Copied" through a polite live region.
-  values: <button aria-label="Copy link">; <span class="sr-only" aria-live="polite">Copied</span>
-  why: Renaming the focused button makes screen readers re-read it or say nothing at all.
+  values: <button aria-label="Copy link">; an empty <span class="sr-only" aria-live="polite"></span> that gets the text "Copied" after the copy succeeds
+  why: A live region lets assistive technology present the result without moving focus.
   check: Activate the copy button with a screen reader: you hear "Copied" once, and the button name is unchanged.
 - **A11-94** `should` `practice` Have exactly one element announce each status message.
   values: When live text announces the state, set aria-hidden on the adjacent animated indicator. In scrolling stories announce the scene only once navigation settles. We never copy a focused native control's own value into a live region: the control already announces its value changes, so the copy doubles every step; announce only a consequence the control does not voice itself, once input settles. Two Meng To demos (falling-leaves, add-mouse-driven-orbit) show the failure, writing each range-input step into a polite status region.

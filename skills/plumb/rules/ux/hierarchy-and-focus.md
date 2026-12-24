@@ -8,7 +8,7 @@ Decide what each screen is for, then make that the most visible thing on it.
   unless: A dense tool with independent regions may carry one primary action per region.
 - **UXF-02** `should` `consensus` Show at most one primary and two secondary actions; move the rest into an overflow menu.
   values: 1 primary + up to 2 secondary visible; remainder in a labelled menu; use a menu only when it holds 3 or more items
-  why: A short visible set keeps the main action findable, and most users only ever need a few actions.
+  why: A short visible set keeps the main action findable.
   check: Count visible buttons in each action group. More than 3 fails.
   unless: Keep an action visible if most users need it in most sessions, even when that exceeds the budget.
 - **UXF-03** `must` `consensus` Rank content as primary, secondary or tertiary, and assign visual weight in that order.

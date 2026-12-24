@@ -12,14 +12,14 @@ Content must arrive at its final size and position, so nothing moves under the u
   unless: The user's own action inserts the content, such as pressing Refresh, and the shift comes right after it.
 - **PRF-21** `should` `practice` Fix layout shift by making the final size known up front; never hide, fade or delay content to mask it.
   values: Reserved space, explicit dimensions, matched fallback font metrics, tabular numbers, same-size skeletons.
-  why: Masking keeps the shift, adds waiting, and often leaves the metric unchanged.
+  why: Masking keeps the shift and adds waiting.
   check: Remove any opacity or visibility delay added near a shifting element and confirm the layout still holds.
 - **PRF-22** `should` `practice` Check for shifts after load: validation errors, changing button labels, counters, hover states, dialogs and appended lists.
   values: Reserve the error line under each field; set min-width on buttons whose label changes; use font-variant-numeric: tabular-nums on counters. Movement the user just caused is expected.
   why: Load-time metrics miss the shifts users hit most often while working.
-  check: Trigger each state while recording; the Layout Instability API ignores shifts within 500ms of input, so judge by eye.
+  check: Trigger each state while recording; CLS leaves out shifts within 500ms of a tap, click or key press (hadRecentInput is true), so judge by eye.
 - **PRF-23** `should` `practice` Watch a slowed recording as well as reading the CLS number.
-  why: The metric misses transform-based movement, cross-origin iframes, in-place growth and off-screen shifts.
+  why: The metric misses transform-based movement, in-place growth and off-screen shifts, and a script in the page cannot see shifts inside cross-origin iframes.
   check: Step through a throttled recording frame by frame at both viewport widths.
 - **PRF-24** `should` `consensus` Resolve theme, auth state, sidebar state and breakpoint layout before first paint.
   values: Read the session on the server and redirect there; keep UI state in a cookie; set data-theme from a small blocking inline script in head; choose layouts with CSS media queries.

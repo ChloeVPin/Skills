@@ -9,10 +9,10 @@ A design file is evidence for the code contract, so both sides name things the s
   values: scope each variable to what it colours (fill, text or stroke), never all scopes; keep a foundations frame whose samples are bound to the tokens; under 50 tokens one collection with light and dark modes, 50 to 200 split primitives from semantic collections
   why: An unbound value cannot follow a token change and reaches code as a raw number.
   check: Inspect a sample of layers for raw hex fills and detached text styles. Expect none.
-- **SYS-94** `should` `practice` Name variants as Property=Value pairs, and give every design property a matching code prop.
-  values: Size=Medium, Style=Primary, State=Default; icons through an instance-swap property, never a variant per icon; split a variant matrix above about 30; resolve nested instances from the component's properties, never from layer names
+- **SYS-94** `should` `practice` Name variants as Property=Value pairs, and match each design property to its code prop where one exists.
+  values: Size=Medium, Style=Primary, State=Default; icons through an instance-swap property, never a variant per icon; split a variant matrix above about 30; resolve a swappable nested instance from its component property, not from its layer name
   why: Matching names let a design-to-code mapping translate properties directly, with no guessing.
-  check: Compare the component's design properties with its code props. Each design property maps to exactly one prop.
+  check: Compare the component's design properties with its code props. Each design property maps to a prop or is recorded as having none.
 - **SYS-95** `should` `practice` Design a component's code API from what an engineer needs, and treat the design file's property names as evidence only.
   values: drop transient states such as hover and pressed from props; expose persistent states as booleans or an enum; promote a nested child setting that changes the parent; check variable modes such as density that do not appear as variants; record each mapping from design name to prop
   why: Design-tool properties encode drawing convenience, such as one State axis, that makes a poor code interface.

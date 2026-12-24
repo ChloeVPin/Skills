@@ -37,7 +37,7 @@ Send fewer bytes, in the right order, to the device that asked.
   why: A video of the same clip is a fraction of the GIF's size and decodes on the GPU.
   check: grep for .gif sources larger than 200 KiB.
 - **PRF-36** `consider` `practice` Import icons and components from their own module paths when the bundler cannot tree-shake a barrel file.
-  values: import Check from 'lucide-react/dist/esm/icons/check'
+  values: import Check from 'lucide-react/icons/check'
   why: A single import from a large index file can pull hundreds of unused modules into the bundle.
   check: Inspect the bundle analyser for whole icon or component libraries in a route chunk.
   unless: The bundler is confirmed to tree-shake the package.

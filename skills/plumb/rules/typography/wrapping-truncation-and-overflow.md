@@ -34,6 +34,7 @@ Text length is unknown at build time, so every slot needs a plan for long conten
 - **TYP-40** `should` `consensus` Set white-space: nowrap on badges, tabs and button labels, and size each control around its text.
   why: A label that wraps looks broken and makes sibling controls uneven in height.
   check: At 320px width no button, tab or badge shows two lines.
+  unless: Translated labels that cannot be shortened, which wrap rather than clip (LAY-40).
 - **TYP-41** `should` `consensus` Join a number to its unit, and the parts of shortcuts and product names, with non-breaking spaces.
   values: 10&nbsp;MB; ⌘&nbsp;K; or white-space: nowrap around number plus unit Also: &copy;&nbsp;2025; Fig.&nbsp;3; Dr.&nbsp;Smith; &sect;&nbsp;12; CJK number plus unit (38 秒).
   why: A value split from its unit across two lines is easy to misread.

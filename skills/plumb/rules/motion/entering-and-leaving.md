@@ -95,21 +95,21 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   values: await img.decode() and data, then startViewTransition. Prefetch the destination route. Chromium skips navigation transitions that take over 4s. Late content gets its own reveal.
   why: The new view is live, so late content pops in during or after the morph.
   check: Throttle the network to slow 3G and run the transition; the destination element must be present in the first new frame.
-- **MOT-86** `should` `practice` Set pointer-events: none on ::view-transition, and move focus to the new content after the transition finishes.
-  values: ::view-transition { pointer-events: none } await transition.finished; then focus the new heading or region. Keep the transition short.
-  why: The snapshot overlay otherwise swallows clicks for the whole duration and focus stays on a removed node.
-  check: Click a link in the incoming page during the transition; it must respond. Check document.activeElement afterwards.
+- **MOT-86** `should` `practice` Where the page must take clicks during a view transition, unname the root and set pointer-events: none on ::view-transition; after a transition to a new view, move focus to its content.
+  values: :root { view-transition-name: none } ::view-transition { pointer-events: none }, which gives up the whole-page crossfade; elements with their own view-transition-name take no clicks until it ends; await transition.finished; then focus the new heading or region. Keep the transition short.
+  why: The snapshot overlay otherwise swallows clicks for the whole duration and focus falls back to body when the focused node is removed.
+  check: With the root unnamed, click an unnamed link during the transition; it must respond. Check document.activeElement afterwards.
 - **MOT-87** `should` `practice` When only size or position changes, morph the frame and show the new content at once; crossfade only when content is replaced.
-  values: ::view-transition-old(card) { display: none }. Do not pair a shared-element morph with a fading page exit.
+  values: ::view-transition-old(card) { display: none } ::view-transition-new(card) { animation: none }. Do not pair a shared-element morph with a fading page exit.
   why: Crossfading identical content produces a ghosted double image during the move.
   check: Step frames at the midpoint of a resize, filter or expand; no frame shows two copies of the same content.
 - **MOT-88** `should` `practice` Choose view-transition variants with an attribute or transition type on the root, and give untyped back and forward navigation a default.
-  values: html[data-vt="morph"]::view-transition-old(card) { display: none }. Forward and back types set on the link or router call. Types (startViewTransition({ types }), :active-view-transition-type()): Chrome and Edge 125, Safari 18.2, Firefox 147, Baseline since 13 January 2026; the :active-view-transition selector alone is Safari 18 and Firefox 144; they are cleared when the transition ends and do not carry across documents.
+  values: html[data-vt="morph"]::view-transition-old(card) { display: none } html[data-vt="morph"]::view-transition-new(card) { animation: none }. Forward and back types set on the link or router call. Types (startViewTransition({ types }), :active-view-transition-type()): Chrome and Edge 125, Safari 18.2, Firefox 147, Baseline since 13 January 2026; the :active-view-transition selector alone is Safari 18 and Firefox 144; they are cleared when the transition ends and do not carry across documents.
   why: Pseudo-classes such as :not() cannot follow ::view-transition pseudo-elements, and browser history moves carry no type.
   check: Grep ::view-transition-*( selectors for trailing :not( or state pseudo-classes. Press the browser back button and confirm a sensible default plays.
-- **MOT-89** `should` `practice` Keep morphs undistorted: put border-radius on the captured element and animate position only where text would stretch.
-  values: border-radius on the element that carries view-transition-name. Motion: layout="position", or layout on direct children and borderRadius as a motion value. Add layout props only where layout changes.
-  why: A morph scales a snapshot, so corners and glyphs warp unless they are corrected.
+- **MOT-89** `should` `practice` Keep morphs undistorted: animate position only where text would stretch.
+  values: Motion: layout="position", or layout on direct children and borderRadius set in the style, animate or another animation prop. Add layout props only where layout changes.
+  why: A morph scales the element or a snapshot of it, so corners and glyphs warp unless they are corrected.
   check: Pause a morph at 50% and compare corner radius and text proportions with the end states.
 - **MOT-90** `consider` `opinion` When a container changes aspect ratio, never tween width and height or scale non-uniformly; use uniform scale plus an animated clip.
   values: transform: scale(0.96) to scale(1) with clip-path: inset(...) computed from the size difference.
@@ -120,13 +120,13 @@ How surfaces appear, disappear and change size, with one recipe per surface type
   why: Stale measurements make elements start from the wrong place, and leftover transforms break the next layout.
   check: After a reorder completes, inspect the moved elements: style.transform is empty. Reorder twice quickly: no element starts from a wrong position.
 - **MOT-92** `should` `practice` Keep a collapsing sidebar or panel's content at its open width and clip it, fading labels out before the width changes.
-  values: Labels: white-space: nowrap; fade out 80-120ms before collapse, fade in about 50ms after expand. Icons stay pinned in place.
-  why: Text that rewraps on every frame of a width change is the most visible jank in app chrome.
+  values: Labels: white-space: nowrap; fade out before the collapse, fade in after the expand. Icons stay pinned in place while it moves; navigation icons do not stay behind without their labels (UXF-28).
+  why: Text that rewraps on every frame of a width change is visible jank.
   check: Collapse the sidebar at 0.1x; no label wraps, truncates or squeezes on any frame.
-- **MOT-93** `should` `practice` In a crossfade, keep outgoing plus incoming opacity between 0.95 and 1.05 at every sample.
-  values: Translucent layer of alpha a fading in by u over a fallback: fallback opacity = (1 - u) / (1 - u * a).
+- **MOT-93** `should` `practice` In a crossfade of opaque layers, keep the outgoing layer opaque under the incoming one, or fade both with opacities that sum to 1 and plus-lighter blending.
+  values: Blending: isolation: isolate on the parent, mix-blend-mode: plus-lighter on both layers. Translucent layer of alpha a fading in by u over a fallback: fallback opacity = (1 - u) / (1 - u * a).
   why: Two half-transparent layers let the background through, which shows as a dip in brightness mid-fade.
-  check: Sample both layers' computed opacity at 25%, 50% and 75%; sum must stay within 0.95-1.05. Watch for a flash of background at the midpoint.
+  check: Crossfade two identical opaque layers over a contrasting background and sample pixels at 25%, 50% and 75%; none of the background shows.
 - **MOT-130** `must` `std` Feature-detect document.startViewTransition and apply the DOM update directly when it is missing.
   values: if (!document.startViewTransition) { update(); return } document.startViewTransition(update). Detect types support separately before passing { update, types }.
   why: Same-document view transitions reached Baseline only in October 2025, so older browsers lack the method.

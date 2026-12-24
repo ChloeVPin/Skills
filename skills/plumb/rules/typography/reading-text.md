@@ -5,9 +5,9 @@ Size, measure and leading decide whether paragraphs get read.
   values: Body 1rem; dense product UI text (controls, menus, table cells) may use 0.875rem Set no px font-size on the root element. Brand-page body may run 16 to 20px. Menu rows, descriptions and facts on public pages: 16px/24px. WCAG sets no minimum font size; 1.4.4 (AA) only requires that text resizes to 200% without loss. Reference points: USWDS body at least 16px; GOV.UK body 19px; Butterick 15 to 25px.
   why: USWDS asks for at least 16px for most text, and rem honors the browser font-size setting.
   check: Computed font-size of p outside controls, menus and table cells is 16px or more at default settings; set the browser default to 20px and confirm text grows. grep html { font-size: ...px }.
-- **TYP-14** `should` `consensus` Set no text below 12px, and keep captions and metadata at 12 to 13px.
+- **TYP-14** `should` `practice` Set no text below 12px, and keep captions and metadata at 12 to 13px.
   values: Floor 12px; caption 13px. Native apps follow the platform minimum: iOS 11pt, macOS 10pt, visionOS and watchOS 12pt, tvOS 23pt; Material label small is 11sp.
-  why: Below 12px legibility collapses for many readers, and shrinking text to fit more reads as a wireframe.
+  why: Shrinking text to fit more reads as a wireframe.
   check: Query all text nodes and flag any computed font-size under 12px.
 - **TYP-15** `must` `consensus` Keep input text at 16px or larger on touch devices.
   values: Scope the bump to touch: @media (pointer: coarse) { input, select, textarea { font-size: 16px } }. Disabling zoom in the viewport meta blocks the resizing that WCAG 1.4.4 (AA) requires.
@@ -42,8 +42,8 @@ Size, measure and leading decide whether paragraphs get read.
   why: Centered paragraphs have ragged starts, which makes each new line harder to find.
   check: Flag text-align: center on any block that renders more than three lines.
 - **TYP-23** `should` `practice` Never shrink or gray out body text to make a layout fit; cut the copy instead.
-  values: Card body at reading size in near-full ink, at most 2 lines; table cells stay at the UI body size (14px) A sentence the person must read (a fee, a limit) takes at least 14px in the secondary text color or stronger.
-  why: Small muted paragraphs are unreadable and mark a layout as generated.
+  values: Card body at reading size in near-full ink; table cells stay at the UI body size (14px).
+  why: Small muted paragraphs are hard to read and mark a layout as generated.
   check: Flag paragraphs with font-size under 14px or text contrast under 4.5:1.
 - **TYP-75** `should` `research` Separate paragraphs with vertical space or a first-line indent, never both, and never with doubled br tags.
   values: p + p { margin-top: 0.75em to 1em } or text-indent: 1.5em with no margin.
@@ -53,7 +53,7 @@ Size, measure and leading decide whether paragraphs get read.
   values: 140 words per minute comfortable; 180-200 is a ceiling; shortest caption event about 1 second; animate per character only on short titles
   why: Captions and animated titles that leave before a reader finishes carry no information.
   check: Count the words, divide by 140 and double it; the hold time in minutes must be at least that.
-  unless: Text that stays on screen after the animation ends.
+  unless: Text that stays on screen after the animation ends, and captions timed to speech, where the BBC recommends 160 to 180 words per minute.
 - **TYP-77** `consider` `practice` Set minimum text size by medium: 24px on a 1920x1080 slide, 10pt in print, 16px on the web.
   values: Slides 24px or more; print body 10 to 12pt; web body 16 to 18px
   why: Viewing distance changes how large a glyph appears, so one floor cannot serve every medium.

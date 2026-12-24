@@ -14,7 +14,7 @@ Marketing and first-run surfaces may spend more on motion, within a fixed budget
   why: A blanket scroll fade delays content the user scrolled to read, and is the most recognisable sign of templated work.
   check: Grep whileInView, data-aos, animate-fade-in, reveal classes, IntersectionObserver class toggles and animation-timeline: view(); count the elements they touch.
 - **MOT-68** `consider` `consensus` Stage a first-load hero entrance as 3-5 semantic chunks, 80-100ms apart, done in about 1.1s.
-  values: Chunk: opacity 0, translateY(12px), filter blur(4px) to rest over 300-600ms ease-out; delays 0, 100, 200ms. Media never hidden: scale 1.05 to 1 at most. First load only. At most four staggered chunks; total 400-800ms including stagger is the common band.
+  values: Chunk: opacity 0, translateY(12px), filter blur(4px) to rest over 300-600ms ease-out; delays 0, 100, 200ms. Media never hidden: scale 1.05 to 1 at most. First load only.
   why: Chunks that follow the reading order introduce the page; per-element animation of one big block does not.
   check: Reload: the sequence runs once, finishes within ~1.1s, and does not replay on client-side navigation back to the page.
   unless: Product and task surfaces (MOT-09).
@@ -30,7 +30,7 @@ Marketing and first-run surfaces may spend more on motion, within a fixed budget
   values: IntersectionObserver to pause; visibilitychange to pause; kill or revert on teardown. Never let two systems animate the same property of one element.
   why: A loop nobody can see still costs battery and main-thread time, and leaked timelines pile up across navigations.
   check: Scroll the loop out of view and check the performance panel for continuing frames; navigate away and back, then count running animations with document.getAnimations(), which does not list requestAnimationFrame loops: check those in the performance panel.
-- **MOT-72** `consider` `consensus` Open a looping demo on a finished frame, hold the payoff about 2 seconds, and hide the reset.
+- **MOT-72** `consider` `practice` Open a looping demo on a finished frame, hold the payoff about 2 seconds, and hide the reset.
   values: Loop 10-16s in 3-5 beats (card-sized loops 2.5-4s). Payoff hold ~2s; nothing still for more than 3s; next cycle starts within ~1s. Reset while hidden or by a visible cause such as undo. Poster frame: the payoff beat. Re-animate only the last step each cycle (under 0.8s). Review by watching 10-15s of uninterrupted repetition at real size and checking the wrap.
   why: A demo must read as a still for anyone who glances at it, and a visible rewind breaks the story.
   check: Pause at a random frame: it works as a screenshot. Watch the seam: no element plays backwards.
@@ -56,7 +56,7 @@ Marketing and first-run surfaces may spend more on motion, within a fixed budget
   why: Two clocks writing one property fight, which shows as jitter and snapping when the scroll direction reverses.
   check: Grep ScrollTrigger configs containing both scrub and toggleActions. Scroll up and down across the trigger point quickly; the value must not jump. Stop scrolling with the heading at mid-viewport: it is fully revealed.
 - **MOT-110** `should` `practice` In a pinned section animate the children, never the pinned element itself, and keep the spacer the pin creates.
-  values: GSAP: pin the wrapper, tween a child; pinSpacing stays true. Horizontal scroll: tween the inner track with ease "none" and pass it as containerAnimation to triggers inside; inner entrances play once and never reverse.
+  values: GSAP: pin the wrapper, tween a child; leave pinSpacing at its default, which is false in a display: flex container and true elsewhere. Horizontal scroll: tween the inner track with ease "none" and pass it as containerAnimation to triggers inside; inner entrances play once and never reverse.
   why: Transforming the pinned node shifts the measurements the pin and every later trigger depend on.
   check: Inspect the pinned element during the scene: its own transform is only what the pin applies. Later sections start where expected.
 - **MOT-111** `should` `practice` Attach a scroll trigger to the top-level timeline or tween, never to tweens nested inside a timeline.

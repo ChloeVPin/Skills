@@ -7,7 +7,7 @@ Charts are evidence, so the encoding must be honest and readable without a looku
   check: Inspect every bar chart: the bars start at 0 on the value axis.
   unless: A clearly marked range view answers the question better; then use dots or lines, not bars.
 - **VIS-40** `should` `consensus` Label chart series directly, state units, period and comparator beside values, and chart only when it beats a table or sentence.
-  values: Table for precise lookup, sentence for one conclusion, chart for a relationship. Comparison: bars. Trend: line. Part-to-whole: stacked bar. Distribution: histogram. Relationship: scatter. Small screens: fewer points or a table. Capacity: one value is a stat tile; a line needs four or more points and at most about six series; pie or donut at most five slices with gaps above 5%; vertical bars under 20 categories, horizontal for 20 to 50, a table beyond. Name series at line ends when the widest name plus 8px fits in a quarter of the width, else in a legend row with reserved height.
+  values: Table for precise lookup, sentence for one conclusion, chart for a relationship. Comparison: bars. Trend: line. Part-to-whole: stacked bar. Distribution: histogram. Relationship: scatter. Small screens: fewer points or a table. One value is a stat tile. A donut has at most three coloured slices plus a grey Other. Name series at line ends when the widest name plus 8px fits in a quarter of the width, else in a legend row with reserved height.
   why: Direct labels remove the legend lookup, and a number without its basis cannot be judged.
   check: Each chart has a caption or labels naming unit and period; no sparkline appears without a labelled metric; no 3D bars or heavy gridlines.
 - **VIS-41** `should` `practice` Lay out a chart at the container's measured pixel width, and never scale a fixed viewBox to fit.
@@ -16,7 +16,7 @@ Charts are evidence, so the encoding must be honest and readable without a looku
   check: Run the layout at 260, 320, 390, 768 and 1040px and assert no label overlaps or leaves the SVG. grep for preserveAspectRatio or a fixed viewBox on chart SVGs.
 - **VIS-42** `should` `practice` When a chart runs out of width, shorten formats and thin labels before dropping data; never rotate labels or go below 11px.
   values: Order: shorter formats, evenly thinned labels, fewer gridlines, labels inside the plot, drop secondary text, names to a legend row, less data. At most about 8 labels per axis. Anchor the first label to start and the last to end. Category labels wider than their band: switch to horizontal bars.
-  why: Rotated or tiny labels are the first thing to fail on a phone, and an ordered ladder keeps the data visible longest.
+  why: An ordered ladder keeps the data visible longest.
   check: Render at 320px wide; grep chart code for rotate( on tick labels and font sizes under 11px.
 - **VIS-43** `should` `practice` Encode missing and future values as null so lines break and bars are absent, never as zero.
   values: Untracked stacked segment: dashed cap, total shown as a lower bound such as "1,150+".
@@ -34,8 +34,8 @@ Charts are evidence, so the encoding must be honest and readable without a looku
   why: The crossing points of two independent scales are artefacts of the axis ranges, and readers take them as meaningful.
   check: grep chart configs for a second y scale, yAxisId, y2 or orientation: "right".
 - **VIS-47** `should` `practice` Aggregate data before drawing when a line exceeds 0.5 points per pixel or bars fall under about 4px wide.
-  values: Heatmap cells at least about 8px. State the bucket size in the tooltip. Live charts: buffer the last 60 to 300 seconds, downsample older data and provide a pause control. At most about 500 candles visible.
-  why: Marks denser than the pixel grid alias into noise and cost render time with no added information.
+  values: Heatmap cells at least about 8px. State the bucket size in the tooltip. Live charts: downsample older data and provide a pause control.
+  why: Marks denser than the pixel grid alias into noise and cost render time.
   check: Compute points / plotWidth and plotWidth / barCount at the narrowest supported width.
 - **VIS-82** `should` `std` Give every chart of one dataset, such as a preview and its expanded view, one chart type and the same colours, marks, annotations and layout.
   values: Apple Health Trends: each small trend chart and the full view it opens share style, colours, marks and annotations. Charts with a similar purpose also share type and style; change type or style only to highlight a meaningful difference between charts. Series colours across charts: COL-67.

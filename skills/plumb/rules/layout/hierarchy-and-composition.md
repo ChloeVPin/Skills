@@ -49,8 +49,8 @@ A layout succeeds when the eye lands on the main thing first and can find the re
   values: One hero tile spanning two columns or rows; shared radius, gap and padding on every tile; varied tile content; as many cells as content items, with spans that tile fully (3 items as 1+2, 5 as 2+3); four to six tiles; text in the same position on every tile
   why: Varied tile sizes claim varied weight, so equal content in a bento is decoration.
   check: Check the grid has exactly one largest tile and that all tiles share radius, padding and gap values.
-- **LAY-79** `should` `practice` Keep desktop navigation on one line, 56 to 80px tall, with three to five links and one action.
-  values: height 64 to 72px by default, 80px at most; about a tenth of the first screen; one row on phones
+- **LAY-79** `should` `practice` Keep desktop navigation on one line, 56 to 80px tall.
+  values: height 80px at most; one row on phones
   why: A tall or wrapped bar takes the space the first screen needs for the offer.
   check: At 1024px wide, measure the header height and confirm no navigation item wraps.
   unless: App shells that navigate from a sidebar.

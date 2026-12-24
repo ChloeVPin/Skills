@@ -11,7 +11,7 @@ Icons are one family, weighted like the text beside them.
   unless: Emoji as user content, such as messages and reactions.
 - **SUR-45** `should` `practice` Ship icons as inline SVG with width and height attributes, never as an icon font.
   values: <svg width='16' height='16' viewBox='0 0 24 24'>
-  why: Icon fonts show letters or boxes until loaded, and unsized SVG renders at 300x150 before CSS arrives.
+  why: Icon fonts show letters or boxes until loaded, and unsized SVG can fill its container, or render at 300x150 without a viewBox, until CSS arrives.
   check: Grep <svg tags without width and height; grep icon-font classes.
 - **SUR-46** `should` `consensus` Draw icons with currentColor in one opaque colour, and fade the whole SVG with opacity.
   values: stroke='currentColor' fill='none'; :disabled{opacity:.4}; strip hard-coded fills on import
@@ -72,9 +72,9 @@ Icons are one family, weighted like the text beside them.
   why: A circle and a square of equal width look unequal, because the circle covers less area.
   check: Overlay the keyline shapes on each icon; every glyph touches one of them.
 - **SUR-75** `should` `practice` Place straight stroke edges on whole pixels at the icon's native size.
-  values: 2px stroke: centres on whole pixels; 1px stroke: centres on half pixels; 1.5px stroke: centres on quarter pixels; anchor points on the set's grid step
+  values: 2px stroke: centres on whole pixels; 1px stroke: centres on half pixels; 1.5px stroke: centres on quarter pixels, so its outer edge lands on a whole pixel; anchor points on the set's grid step
   why: A stroke edge that lands between pixels renders as a soft grey line.
-  check: Render at 100% on a 1x screen and zoom the screenshot; horizontal and vertical strokes show no grey fringe.
+  check: Render at 100% on a 1x screen and zoom the screenshot; horizontal and vertical strokes show no grey fringe, except along one edge of a 1.5px stroke.
 - **SUR-76** `should` `practice` Keep separate parts of an icon at least one stroke width apart, and never under 1px.
   values: Measure from ink, including round caps; one cut width across the set where a badge clips a base
   why: Smaller gaps fill in at small sizes and turn two shapes into one blob.
@@ -88,7 +88,6 @@ Icons are one family, weighted like the text beside them.
   why: Icons work best when they use familiar metaphors, and an unusual glyph forces people to guess.
   check: List icon-only buttons and compare each glyph with the platform's standard for that action.
 - **SUR-79** `should` `practice` Within one menu group give every item an icon or give none.
-  values: Reserve an empty icon slot when a group must mix (LAY-21)
   why: Icons on only some rows push labels out of alignment and imply those rows are special.
   check: In each menu group, count rows with and without a leading icon; one count is zero.
 - **SUR-80** `should` `practice` Show a trailing chevron only on rows that navigate to a new screen.

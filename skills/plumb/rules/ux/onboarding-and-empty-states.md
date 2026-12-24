@@ -32,16 +32,16 @@ First use should reach real value fast and teach in context.
   why: Some tools only make sense with content in them.
   check: Confirm sample items carry a visible label and that a single control deletes them.
   unless: Skip sample data when creating the first real item takes under a minute.
-- **UXF-53** `should` `consensus` Remind users only about tasks they started, show at most two at once, and link each to the exact step.
+- **UXF-53** `should` `practice` Remind users only about tasks they started, show at most two at once, and link each to the exact step.
   values: 1 to 2 unfinished tasks; neutral tone; deep link to the step
-  why: Open loops pull people back only when they are real, few and easy to close.
+  why: Open loops pull people back.
   check: Check each reminder maps to a stored in-progress record and that its link opens the stopped step.
 - **UXF-92** `should` `std` Keep a feature tip to two sentences, show it only to people who have not used the feature, and space tips out.
   values: 1 to 2 action-led sentences; only for features completable in about 3 actions; a set cadence, for example one tip every 24 hours; store dismissal for good
   why: Tips shown in bursts, or to people who already know the feature, become noise.
   check: Use a feature, reload, and confirm its tip never shows. Make two tips eligible and confirm the second waits for the set cadence.
 - **UXF-93** `should` `practice` Show real content first: no preloader, branding splash, entry gate or pop-up before the first screen.
-  values: put branding in the welcome or onboarding screen; show an install or add-to-home-screen hint only after a second visit, never when already installed, never again once dismissed
+  values: put branding in the welcome or onboarding screen; show an install or add-to-home-screen hint only after a second visit or a meaningful interaction, never when already installed, never again once dismissed
   why: A gate before any content delays the task and gives people a reason to leave.
   check: Load the product cold. No overlay, splash or modal precedes the first meaningful content.
   unless: Legally required age or consent gates.

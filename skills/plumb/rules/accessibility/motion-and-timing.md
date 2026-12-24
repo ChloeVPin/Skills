@@ -38,5 +38,5 @@ Movement must be optional, stoppable and never the only way content appears.
   unless: The limit is essential, as in a live auction, or is longer than 20 hours. Controls that fade or minimise while content plays or is read, such as video playback controls or a minimised toolbar, when pointer movement, a tap, a key press or keyboard focus brings them back and they stay while hovered or focused. Controls stay visible where they are essential for navigation or a task.
 - **A11-91** `should` `practice` Respond to accessibility preference changes while the page or app is open, without a reload.
   values: matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", handler). CSS media queries update on their own; script values read once at startup do not.
-  why: People switch reduced motion, contrast and text size mid-session, often because something just made them ill.
+  why: These preferences can change while the page or app is open.
   check: Toggle reduced motion in the OS with the page open: running script animations stop without a refresh.

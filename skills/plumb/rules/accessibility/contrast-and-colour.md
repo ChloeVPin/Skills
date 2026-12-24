@@ -42,5 +42,5 @@ Text and controls must stay legible for low vision, colour blindness and user co
   check: Emulate prefers-contrast: more and prefers-reduced-transparency: reduce: borders appear and blur is removed.
 - **A11-47** `consider` `practice` Gate releases on WCAG 2 ratios and add APCA Lc values as a second reading on mid-tone and dark surfaces.
   values: APCA: compare the absolute Lc value by use; body text aims near Lc 75 to 90. APCA large text starts at 36px regular or 24px bold.
-  why: WCAG 2 is the conformance standard, while APCA predicts perceived legibility better where the ratio misleads.
+  why: WCAG 2 is the conformance standard, while APCA is a newer method made to predict readability.
   check: Record both figures for each text pair; any pair failing WCAG 2 fails regardless of its Lc.

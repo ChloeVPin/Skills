@@ -19,11 +19,12 @@ Measure every pair where it actually renders.
   why: WCAG 1.4.3 also covers hover and focus text, and Apple asks for sufficient contrast in all appearances.
   check: Generate a pair-by-state matrix per theme and measure each cell.
 - **COL-26** `should` `practice` Fix a failing pair by changing lightness only, holding hue and chroma.
-  values: failing oklch(0.65 0.2 250) on oklch(0.75 0.05 250); fixed oklch(0.35 0.2 250)
+  values: failing oklch(0.65 0.09 250) on oklch(0.75 0.05 250), 1.45:1; fixed oklch(0.35 0.09 250), 5.10:1
   why: Lightness drives contrast, and holding hue stops a fix from becoming a palette change.
   check: Diff the fix: only the L channel changed.
+  unless: The new lightness falls outside the gamut; then lower the chroma as well, and still hold the hue.
 - **COL-27** `should` `practice` Choose dark or light text on a fill by measuring both options.
-  values: oklch(65% 0 0): black 6.49:1, white 3.23:1; WCAG 2 neutral crossover near L 0.56; APCA can prefer the other polarity, so check it too; APCA Lc is a second reading, never a pass on its own: white on #f97316 is Lc 58 but 2.8:1. contrast-color() is safe only on fills with luminance under 0.1 or over 0.3; give mid-tone fills an explicit on-colour token APCA is not part of WCAG 2.x. Its own documentation calls it beta and a candidate for WCAG 3, which is not yet a standard, so only the WCAG 2 ratio decides conformance. contrast-color() returns only black or white and is Baseline 2026 (Chrome 147, Firefox 146, Safari 26); MDN shows it picking unreadable black on #2277d3.
+  values: oklch(65% 0 0): black 6.49:1, white 3.23:1; WCAG 2 neutral crossover near L 0.56; APCA can prefer the other polarity, so check it too; APCA Lc is a second reading, never a pass on its own: white on #f97316 is Lc 58 but 2.8:1. contrast-color() reaches 7:1 only on fills with luminance under 0.1 or over 0.3; give mid-tone fills an explicit on-colour token APCA is not part of WCAG 2.x. Its own documentation calls it beta and a candidate for WCAG 3, which is not yet a standard, so only the WCAG 2 ratio decides conformance. contrast-color() returns only black or white and is Baseline 2026 (Chrome 147, Firefox 146, Safari 26); MDN shows it picking unreadable black on #2277d3.
   why: Fixed lightness thresholds miss, because the crossover depends on the metric and the hue.
   check: Compute both ratios in code and pick the higher passing one.
 - **COL-28** `must` `std` Verify button labels against their fill at 4.5:1, and use dark text on light fills such as yellow.
@@ -35,26 +36,25 @@ Measure every pair where it actually renders.
   why: The brand value is often contractual, so change the role it plays and leave the value alone.
   check: The brand hex appears unchanged in the ramp; solid-fill tokens point at a passing step.
 - **COL-30** `should` `practice` Keep body text off mid-lightness backgrounds.
-  values: surfaces behind running text: L above 0.85 or below 0.25
-  why: Near L 0.75 even pure black reaches only about APCA Lc 60, so no text colour can fix it.
-  check: List surface tokens with L between 0.3 and 0.8 and confirm none holds paragraphs.
+  why: Near L 0.75 even pure black reaches only about APCA Lc 60, and APCA asks for at least Lc 75 for body text.
+  check: For each surface token that holds paragraphs, compute the APCA Lc of black and of white text on it; at least one reaches 75.
   unless: Short labels on solid fills that pass 4.5:1.
 - **COL-31** `should` `practice` In tinted callouts, colour the background and icon with the role and keep body copy neutral.
-  why: Tinted prose on a tinted panel fails contrast and reads as decoration.
+  why: Tinted prose on a tinted panel reads as decoration.
   check: Computed text colour inside alerts equals the neutral text token.
 - **COL-32** `must` `std` Place text over photos or gradients only on a calm region, solid box or scrim, and measure the worst spot.
   values: scrim: black or ink at 30-55% opacity under light text, confined to the text area; under dark text over a live 3D scene, a gradient in the page colour between canvas and copy, densest on the side that holds the copy and running top-down when the copy stacks (Meng To's example: near 94% opacity at the edge, 86% at 28% width, 29% at 65%); measure at the lightest image point under light text and the darkest under dark text
   why: Contrast varies across an image, so one measurement does not describe it.
   check: Sample the lightest and darkest pixels under the text at every breakpoint and crop, and over a moving scene with the camera at both extremes.
 - **COL-33** `should` `practice` Give hover, active and focus states more contrast than the resting state.
-  values: WCAG 1.4.11 does not require a 3:1 change on hover, but a state change must never lower the contrast of the component or its focus indicator.
+  values: WCAG 1.4.11 does not require a 3:1 change on hover, but the component must not lose contrast with the colours next to it.
   why: A state change that lowers contrast is hard to notice.
-  check: Compare contrast of rest and hover against the surface; hover is higher.
+  check: Compare contrast of rest and hover against the surface; hover is higher, unless the resting state is already at the maximum, as a black button on white is.
 - **COL-34** `consider` `practice` Use the OKLCH lightness gap as a first estimate, then confirm by calculation.
   values: background L > 0.85 needs foreground L < 0.45; background L < 0.25 needs foreground L > 0.75
   why: The gap predicts contrast quickly but does not replace a measurement.
   check: For each pair judged by the lightness-gap estimate, run the full contrast computation and record estimate beside measured ratio. The pass or fail comes from the computed ratio; the estimate is logged only as the first pass.
-- **COL-75** `should` `practice` Keep gradient text to one hue family, and check contrast at the lightest stop.
+- **COL-75** `should` `practice` Keep gradient text to one hue family, and check contrast at the weakest stop.
   values: stops within 40 degrees of OKLCH hue, both stops tokens; examples: #FFFFFF to #9B9B9B on dark, #000000 to #666666 on light
   why: A gradient is only as readable as its weakest end, and a hue sweep across letters reads as decoration.
   check: grep for background-clip: text; measure each stop against the ground at 4.5:1, or 3:1 for large text.

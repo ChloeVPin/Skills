@@ -10,12 +10,12 @@ Canvas, WebGL, video and big datasets need explicit limits and a fallback.
   why: Compiling shaders at load competes with the content the user came for.
   check: Load the page without scrolling: no WebGL context exists for below-the-fold effects, and their modules are not fetched. Emulate prefers-reduced-motion: reduce, then scroll to the effect: the network panel shows no request for its module.
 - **PRF-58** `should` `practice` Cap canvas pixel ratio at 2, and at 1.5 for full-screen or shader-heavy scenes.
-  values: renderer.setPixelRatio(Math.min(devicePixelRatio, 2)). Buffer size = CSS size times the chosen ratio; about 1.5 megapixels for heavy shaders; noise, particles and ray marching at half resolution and 30fps or less. Pick the cap after the shader is final, and debounce canvas resize by about 120ms.
-  why: A 3x phone screen draws nine times the pixels of 1x for no visible gain in a moving effect.
+  values: renderer.setPixelRatio(Math.min(devicePixelRatio, 2)). Buffer size = CSS size times the chosen ratio; noise, particles and ray marching at half resolution and 30fps or less. Pick the cap after the shader is final, and debounce canvas resize by about 120ms.
+  why: A 3x phone screen draws nine times the pixels of 1x.
   check: Read canvas.width / canvas.clientWidth on a 3x device: 2 or less.
 - **PRF-59** `should` `practice` Limit a page to one hero effect and at most four live WebGL contexts.
   values: <= 4 contexts. Share one renderer across several canvases where possible. Many small instances, such as avatars, render from one shared context into an offscreen canvas and blit into 2D canvases. Past the cap, unmount the context farthest from the viewport and show its poster.
-  why: Browsers cap contexts at about 16 and drop the oldest, and each one holds GPU memory.
+  why: Desktop Chromium and WebKit keep 16 contexts and drop the oldest, and each one holds GPU memory.
   check: Count canvas elements holding a WebGL context after scrolling the full page.
 - **PRF-60** `should` `consensus` Scale effect quality from measured frame time, and simplify when the rate falls below 50fps.
   values: Target 60fps. If frames exceed about 21 to 24ms, lower the pixel ratio first, then particle count and blur layers. Quality changes must never alter behaviour. Downgrade the technique before removing the motion. Use hysteresis: drop to alternate-frame rendering when average frame work passes 14ms and restore below 9ms. On native, also reduce effects under Low Power Mode or a raised thermal state. Meng To's scroll-worlds reference adds: start sampling frame time only after shader warm-up; downgrade on a sustained run of misses, not single frames (its example: 120 frames above 22ms); do not swing between tiers, and raise quality again only after a long stable interval or a reload.
@@ -23,7 +23,7 @@ Canvas, WebGL, video and big datasets need explicit limits and a fallback.
   check: With 4x CPU throttle, watch the effect: the pixel ratio or detail drops and the frame rate recovers.
 - **PRF-61** `should` `practice` Dispose GPU resources on teardown: geometries, materials, textures, render targets and the renderer.
   values: geometry.dispose(); material.dispose(); texture.dispose(); renderer.dispose(). Pool short-lived objects, cap particle counts and avoid allocating inside the frame loop. Disposing a loaded model means traversing it: geometry, each material, and each texture on each material. Raw WebGL: delete programs, buffers, textures and framebuffers, then call WEBGL_lose_context.loseContext(). Decode textures with createImageBitmap and close each bitmap.
-  why: The garbage collector does not free GPU memory, so each revisit leaks until the context is lost.
+  why: three.js does not release these objects on its own, so each revisit can leak GPU memory; in raw WebGL, do not wait for the garbage collector to do it.
   check: Mount and unmount the scene ten times: renderer.info.memory counts return to their starting values.
 - **PRF-62** `should` `practice` Agree target devices and download budgets before building a 3D experience, and ship compressed textures and geometry.
   values: KTX2 textures sized to on-screen pixel coverage, Draco or Meshopt geometry, glTF/GLB, levels of detail switched by screen size with hysteresis. Meshopt is the default geometry codec; use Draco when only triangle meshes need shrinking. KTX2 uses ETC1S or UASTC. Budget textures by decoded GPU memory as well as transfer size, about width x height x 4 bytes x 1.33 with mipmaps (Meng To): a 4K JPEG can still take roughly 85 MB decoded (4096 x 4096 x 4 x 1.33 bytes: about 89 million bytes, or 85 MiB), however small the file; KTX2 stays compressed on the GPU, which changes this materially, so confirm with renderer and browser memory figures.
@@ -42,12 +42,12 @@ Canvas, WebGL, video and big datasets need explicit limits and a fallback.
   why: Unbounded markers and ever-growing series slow rendering a little more every second.
   check: Leave a live chart running for ten minutes: memory and frame time stay flat.
 - **PRF-73** `should` `practice` Estimate fragment shader cost as pixels times samples, and cut samples before resolution.
-  values: Budget about one texture tap plus two noise evaluations per pixel. Avoid 13, 25 and 121-tap kernels; bake costly patterns into a texture; bound ray-march steps. Log gl.getParameter(gl.RENDERER) before trusting a frame time.
+  values: Budget about one texture tap plus two noise evaluations per pixel. Avoid 13, 25 and 121-tap kernels; bake costly patterns into a texture; bound ray-march steps. Log UNMASKED_RENDERER_WEBGL from the WEBGL_debug_renderer_info extension before trusting a frame time.
   why: Every texture tap and noise call runs once per covered pixel, so area multiplies each one.
   check: Count texture2D and noise calls in the fragment shader, including loop iterations.
 - **PRF-84** `consider` `opinion` For scroll-scrubbed video, encode with a short keyframe interval and never seek while a seek is pending.
   values: libx264 -crf 20 -g 8 -keyint_min 8 -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart -an; phones: scale=720:-2 -g 4 -crf 23. Play from a blob URL so video.seekable.end(0) > 0. Set currentTime only after seeked, taking the latest target. Poster is the first frame.
-  why: Long keyframe gaps make each seek decode many frames, and stacked seeks stall the decoder.
+  why: Long keyframe gaps make each seek decode many frames, and a new seek aborts the one still running.
   check: Scrub quickly on a phone: frames follow the scroll with no freeze, and the poster shows until the first frame paints.
   unless: A sequence under about 100 frames, where an image sequence on canvas is simpler.
 - **PRF-85** `consider` `opinion` Cut 3D draw calls by merging static geometry, instancing repeats and switching detail by distance.
@@ -61,4 +61,4 @@ Canvas, WebGL, video and big datasets need explicit limits and a fallback.
 - **PRF-87** `consider` `opinion` Raycast against an explicit list of pickable objects, non-recursively.
   values: raycaster.intersectObjects(pickables, false), or a dedicated layer.
   why: Testing every mesh in the scene on each pointer move scales with scene size.
-  check: grep for intersectObjects(scene.children, true).
+  check: grep for intersectObjects(scene.children: recursive defaults to true, so only an explicit false skips descendants.

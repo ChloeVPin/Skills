@@ -7,7 +7,7 @@ Each rule names a pattern readers associate with machine-written text and the ed
   check: For each fix to generic copy, check the diff: a fact or decision was added, or the section was shortened or removed. A synonym swap, or a swap to another formula (clipped aphorism, tidy triad, dramatic fragment), is a failure. Where the source gives only an abstract benefit, the missing mechanism, owner, metric or evidence is named or requested.
 - **WRI-56** `should` `practice` Ship no generation residue: chatbot phrases, bracketed placeholders, lorem ipsum, template tokens, markdown syntax, TODOs or dead links.
   values: 'Certainly!', '[Company Name]', '{{token}}', '##', '**', 'TODO', 'Coming soon', href="#", a stale copyright year Also: 'Great question', 'I'd be happy to', 'I hope this helps', 'I hope this email finds you well', 'Let me know if'; stacked Moreover, Furthermore, Additionally; sentences addressed to the editor echoed into the output; unrendered markdown in an email, DM or SMS.
-  why: A conversation or template pasted into the page is the strongest single tell.
+  why: A conversation or template pasted into the page is a tell.
   check: Search rendered HTML for: Certainly, lorem, TODO, {{, **, bracketed Title Case words, href="#" and empty href. Also search for: Great question, happy to, hope this, Moreover, Furthermore, Additionally.
   unless: Markdown in a surface that renders it, and "Coming soon" beside a real, dated launch.
 - **WRI-57** `should` `consensus` Replace hype vocabulary with the specific verb, noun or number it stands in for.
@@ -25,13 +25,13 @@ Each rule names a pattern readers associate with machine-written text and the ed
   check: Count the patterns per page; flag three or more.
   unless: A contrast that corrects a real and common misreading; antithesis is ordinary rhetoric and one instance is no defect.
 - **WRI-60** `should` `consensus` Keep em dashes rare in body copy, and rewrite with a period, colon or parentheses.
-  values: Flag 8 or more on a page, or about one per 500 characters Prose: at most one per 500 words; none in short interface or marketing copy.
+  values: Flag 8 or more on a page when there is at least one per 500 characters. Prose: at most one per 500 words; none in short interface or marketing copy.
   why: People use em dashes too, so only density marks a text as generated.
   check: Count U+2014 in body text and divide the character count by it.
   unless: Writers and house styles that use the em dash by habit. It is standard punctuation: Microsoft's style guide uses it unspaced.
-- **WRI-61** `should` `consensus` Remove trailing '-ing' riders, self-answered questions, colon reveals and puffed verbs.
+- **WRI-61** `should` `practice` Remove trailing '-ing' riders, self-answered questions, colon reveals and puffed verbs.
   values: ', ensuring a smooth start'; 'The result? Three hours back.'; 'One thing changed: X'; 'serves as', 'stands as', 'plays a key role' Fixes: a '-ing' rider (highlighting, underscoring, reflecting, showcasing, ensuring) becomes the actual consequence or is cut; a self-answered question becomes a statement; a colon reveal becomes a plain sentence (colons stay for lists, labels and quotes); 'serves as', 'stands as', 'represents' and 'marks' become 'is' or 'has'.
-  why: Models produce these sentence shapes by default, and people rarely do.
+  why: One study found instruction-tuned models use present participial clauses at 2 to 5 times the human rate; the other shapes are editors' observations.
   check: Search for ', [a-z]+ing ' before a sentence end, '? ' followed by a fragment, 'serves as', 'stands as', 'testament'.
   unless: A participial phrase that states a real consequence, and a colon that introduces a list, quote or definition.
 - **WRI-62** `should` `consensus` Replace abstract container words with the concrete noun.
@@ -46,7 +46,7 @@ Each rule names a pattern readers associate with machine-written text and the ed
   unless: An adverb that changes the meaning ("partly refunded") or a quality a named third party attests.
 - **WRI-64** `should` `practice` Remove decorative invented specifics and neat round figures; keep only numbers the source gives, with units.
   values: '3x faster', '10,000+ teams', '98% satisfied', 'Batch No. 047', '6:12 a.m.'
-  why: Models add detail because detail persuades, which makes unsourced detail fabrication.
+  why: Unsourced detail is fabrication.
   check: List every figure on the page and match each to the brief.
   unless: A round figure that is the true figure, such as a 50-seat room.
 - **WRI-65** `should` `opinion` Replace the stock cast of placeholder names with names that fit the product's place and audience.
@@ -129,9 +129,9 @@ Each rule names a pattern readers associate with machine-written text and the ed
   values: Density test: cut the passage by half; a strong passage loses specific ideas at once, a weak one loses little.
   why: A sentence that carries only rhythm or a transition makes the reader work for nothing.
   check: Delete the sentence and reread; if the paragraph says the same thing, leave it out.
-- **WRI-97** `should` `consensus` Use no bold lead-in on every bullet, no bold scattered mid-sentence, no emoji in headings and no decorative arrows.
+- **WRI-97** `should` `practice` Use no bold lead-in on every bullet, no bold scattered mid-sentence, no emoji in headings and no decorative arrows.
   values: Lists only for parallel items. Social posts: no emoji used as bullets, at most 2 emoji and 2 hashtags.
-  why: Bold-first bullets are rarely written by hand and are among the strongest formatting tells.
+  why: Bold-first bullets are a formatting tell.
   check: Search for list items matching ^[-*] \*\*[^*]+:\*\* and for emoji inside h1 to h4.
   unless: Reference docs and definition lists, where a bold run-in term is a normal scanning aid; NN/g recommends highlighted keywords and bullets.
 - **WRI-98** `should` `practice` Put no heading over a two-sentence section, and cap a run of bullets at about seven.

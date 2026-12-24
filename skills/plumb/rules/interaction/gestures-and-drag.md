@@ -72,5 +72,5 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   check: Place the pointer over a landmark and zoom in and out; the landmark stays under the pointer. Zoom in and out past both ends; the scale stops at its limits.
 - **INT-88** `should` `practice` After a drag or pan ends, swallow the click that follows so nothing under the pointer activates.
   values: If movement passed the drag threshold, call preventDefault and stopPropagation on the next click in a capture listener; also covers a dragged switch thumb
-  why: The browser fires click after pointerup, so a drag that ends on a link or button triggers it by accident.
-  check: Drag a canvas or carousel, releasing over a link; no navigation occurs.
+  why: The browser fires click after pointerup, so a drag that starts and ends on the same link or button triggers it by accident.
+  check: Drag a canvas or carousel, pressing and releasing on the same link; no navigation occurs.

@@ -72,7 +72,7 @@ Settle the words and the register before writing any single string.
   unless: Products with no legal duties may keep 'must' for hard constraints such as password rules.
 - **WRI-112** `consider` `research` Write 'for example' and 'that is' in place of 'eg' and 'ie'.
   values: GOV.UK: use 'for example', 'such as', 'like' or 'including'; replace 'ie' with 'meaning' or 'that is', or rewrite the sentence.
-  why: Some screen readers say 'egg' for 'eg', and many readers confuse the two abbreviations.
+  why: Screen readers sometimes say 'egg' for 'eg', and 'ie' is not always well understood.
   check: Search copy for \b(e\.?g\.?|i\.?e\.?)\b.
 - **WRI-113** `consider` `research` Use simple contractions for a conversational voice, and write 'cannot' or 'do not' where a missed negative would mislead.
   values: Microsoft: use it's, you'll, you're, we're, let's. GOV.UK: 'you'll' is fine; avoid can't, don't, should've, could've, would've.

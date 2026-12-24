@@ -58,9 +58,9 @@ Tell the truth about what is happening, where the user is looking, without movin
   why: A blank area or bare table header gives no way forward, and new users meet empty views first.
   check: Load each list, table, chart and search with no data; each shows text and one working action.
 - **INT-62** `should` `practice` Model async UI with one status value so impossible combinations cannot occur.
-  values: status: "idle" | "loading" | "success" | "error"; map each value to exactly one rendering
+  values: status: "idle" | "loading" | "success" | "error"
   why: Separate booleans allow contradictions such as loading and error at once, which then render as broken UI.
-  check: Grep for components holding isLoading, isError and isSuccess as separate flags.
+  check: Grep for components that store isLoading, isError and isSuccess in separate state; flags derived from one status are fine.
 - **INT-97** `should` `practice` Never render an empty state or "No results" until the request has resolved.
   values: unknown -> loading -> ideal | empty | error; async selects show loading while a search runs
   why: A flash of "nothing here" before data arrives reads as data loss.

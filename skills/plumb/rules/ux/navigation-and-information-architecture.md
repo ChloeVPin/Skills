@@ -15,7 +15,7 @@ Structure follows what users do, and navigation always shows where they are.
   check: For each nav link, compare its text with the destination's h1 and any call to action for the same place.
 - **UXF-25** `should` `consensus` Cap top-level destinations at five in a mobile bottom bar and seven in a desktop top bar.
   values: bottom bar: 3 to 5; top bar: 4 to 7, aim for 5; beyond 7, rework the structure
-  why: Short navigation is scannable in one glance and fits without wrapping.
+  why: More than five options are hard to fit in a tab bar with targets of a good size, and a short top bar fits without wrapping.
   check: Count direct children of the primary nav at 375px and 1280px wide. Labels must not wrap.
 - **UXF-26** `should` `consensus` Choose navigation by platform and count: bottom bar on mobile, top bar up to seven, sidebar for more or nested destinations.
   values: bottom bar 3 to 5 (mobile); top bar 4 to 7; sidebar for 8+ or nested; grouped sidebar beyond 10; tabs for 2 to 5 parallel views; segmented control for 2 to 4 views
@@ -69,13 +69,13 @@ Structure follows what users do, and navigation always shows where they are.
   values: segments all text or all icons, noun labels, similar widths; no action segment among selection segments; in-page tabs also take a noun or short noun phrase that predicts the panel, a verb phrase only where it fits better (Apple HIG Tab views); on macOS, switch views in the main window area with a tab view, and keep segmented controls for switching views in a toolbar or inspector pane (Apple HIG Segmented controls)
   why: Mixing actions and destinations in one bar makes both unpredictable.
   check: For each item in a tab bar or segmented control, confirm it changes the view and triggers no create, delete or submit.
-- **UXF-76** `should` `practice` Give every screen of an installed web app its own Back or close control.
+- **UXF-76** `should` `practice` In an installed web app, give every screen past the entry screen its own Back or close control.
   values: detect with matchMedia('(display-mode: standalone)'); applies to every screen reachable from the entry screen
-  why: Standalone display mode removes the browser's Back button, so a screen without one is a dead end.
-  check: Launch in standalone mode and visit each route. Each shows a working Back or close control.
+  why: Standalone display mode removes the browser's Back button.
+  check: Launch in standalone mode and visit each route past the entry screen. Each shows a working Back or close control.
 - **UXF-77** `should` `practice` Make every deep link, notification tap and shortcut work from a cold start, signed out, or with its target deleted.
   values: validate the payload; signed out: sign in, then continue to the target; target gone: explain and link to the parent list; route every entry point through one navigation function
-  why: Entry points arrive when the app is closed, signed out or out of date as often as when it is ready.
+  why: Entry points can arrive when the app is closed, signed out or out of date.
   check: Open each deep link in a fresh signed-out session and with a deleted item id. Expect a sign-in that resumes, or a not-found page with a way back.
 - **UXF-78** `should` `practice` Hold results still while focus is in a filter panel or a cell editor, and on phones apply filters only on an Apply action.
   values: dim the whole result set while refetching; phones: a filter sheet with an Apply button; inline editing: while a cell editor has focus or an open popup, rows keep their sort order, filtering and page, and edits still show; when the editor lets go, its row settles into its sorted, filtered and paged place (fluid-functionalism data-table)
@@ -83,7 +83,7 @@ Structure follows what users do, and navigation always shows where they are.
   check: Change three filters in a row by keyboard. The result list does not scroll, and it dims as one block during refetch. Sort by a column and edit a cell in it so the row would move: it stays until focus leaves the editor, then settles.
 - **UXF-79** `should` `practice` Mark the end of a loaded list, keep loaded items when a later page fails, and hold new items behind a button.
   values: 'Showing 40 of 40'; inline Retry below the last loaded row; a '3 New' button that reveals arrivals; hide pagination when everything fits one page
-  why: A feed that just stops reads as broken, and content inserted above pushes the reader off their place.
+  why: A feed that just stops reads as broken, and content inserted above can push the reader off their place.
   check: Scroll to the end, fail page 2 with a 500, and push a new item. Expect an end marker, an inline Retry with page 1 intact, and no scroll jump.
 - **UXF-80** `consider` `std` Keep menus to one submenu level of about five items, and sidebars to two hierarchy levels.
   values: submenu: 1 level, about 5 items, then make a new menu; sidebar: 2 levels; keep related commands in one group with frequent ones first

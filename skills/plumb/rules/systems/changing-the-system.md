@@ -12,7 +12,7 @@ A shared component has many consumers, so each change states its type, proves it
 - **SYS-41** `should` `practice` Render every documented example in each theme and pixel-diff it against the main branch.
   values: maxDiffPixelRatio: 0.001; snapshots generated in the CI container
   why: Overrides merged without notice and token changes show up only in rendered output.
-  check: The visual regression job runs on every change to tokens or shared components and fails on any diff.
+  check: The visual regression job runs on every change to tokens or shared components and fails on any diff above maxDiffPixelRatio.
 - **SYS-42** `should` `std` Version the system with semver, tag each release and keep a changelog that marks breaking entries.
   values: Patch: fixes. Minor: additions. Major: renamed props, removals, changed behaviour.
   why: The version number tells consumers how risky an upgrade is, and the changelog tells them why.

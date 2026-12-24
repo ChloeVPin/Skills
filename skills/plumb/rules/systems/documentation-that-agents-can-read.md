@@ -6,7 +6,7 @@ An agent builds from what it can load and paste, so the system's answers live in
   why: A design file that no agent loads changes nothing.
   check: Both files exist, and the root agent file contains the pointer.
 - **SYS-53** `should` `consensus` Structure DESIGN.md as token front matter followed by prose sections in a fixed order.
-  values: YAML keys: version, name, description, colors, typography, rounded, spacing, motion, components; omitted lists sections left out on purpose. Section order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion, Voice & Content, Components, Do's and Don'ts. Omit sections that do not apply. Use the spec's heading names or listed aliases only. Exact values live in the front matter and rationale in the prose. The format is alpha; recheck on upgrade.
+  values: YAML keys: version, name, description, colors, typography, rounded, spacing, motion, components; omitted lists sections left out on purpose. Section order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion, Voice & Content Strategy, Components, Do's and Don'ts. Omit sections that do not apply. Use the spec's heading names or listed aliases only. Exact values live in the front matter and rationale in the prose. The format is alpha; recheck on upgrade.
   why: A predictable order lets agents and parsers find values and intent without reading the whole file.
   check: Lint the file with a design-document linter, or check the heading order with a script.
 - **SYS-54** `should` `consensus` Open DESIGN.md with one or two sentences on the intended feel and what the product must not feel like.
@@ -38,8 +38,8 @@ An agent builds from what it can load and paste, so the system's answers live in
   why: A rule that was violated was too weak, and repeating it changes nothing.
   check: Search the rules for two entries on the same subject; merge them and surface contradictions to the owner.
 - **SYS-61** `should` `practice` Keep one vendor-neutral root agent file that is short and routes to path-scoped rules.
-  values: AGENTS.md holds the facts; CLAUDE.md is the single line @AGENTS.md; rules carry a paths or globs scope
-  why: Per-tool copies drift, and an agent holding every rule at once follows none of them well.
+  values: AGENTS.md holds the facts; CLAUDE.md, if some sessions still need one, is the single line @AGENTS.md; rules carry a paths or globs scope
+  why: Per-tool copies drift, and longer instruction files use more context and reduce adherence.
   check: Diff tool-specific agent files; they contain only imports or links.
 - **SYS-62** `should` `practice` Name components and tokens in the rules file as code the agent can paste.
   values: A need-to-component table with import path and key props; a role-to-token table; one example per core component copied from a real call site
@@ -49,10 +49,10 @@ An agent builds from what it can load and paste, so the system's answers live in
   values: status: missing | experimental | needs-review | stable | deprecated; fields: name, type, usage, replacedBy, issue; a component contract also declares tokens, props, states, slots, accessibility and platforms
   why: The when-not note stops an agent picking the wrong one of two neighbours, and free-text statuses break queries.
   check: A generator validates every record and CI fails when a component has none.
-- **SYS-64** `should` `consensus` Render documentation examples from real example files, with no hand-written code samples.
+- **SYS-64** `should` `practice` Render documentation examples from real example files, with no hand-written code samples.
   values: One example per real usage, named after the usage; a UI-kit preview page built from the real components, with props tables from their types, kept out of navigation and marked noindex
   why: Pasted snippets drift from what actually renders.
-  check: rg -n '^\s*```(tsx|jsx)' docs/ returns nothing.
+  check: rg -n '^\s*```(tsx|jsx)' docs/ returns nothing, or only snippets that are not component usage.
 - **SYS-65** `should` `consensus` Move design decisions out of chat, design-file comments and hosted docs into the repository, with reason and date.
   values: A decision log row: decision, rationale, date, link to the original discussion
   why: An agent working in the code cannot read them, and the reason lets later readers judge whether a decision still holds.
@@ -66,9 +66,9 @@ An agent builds from what it can load and paste, so the system's answers live in
   why: Most systems say what to use and leave the missing case open, which is where agents invent.
   check: The root agent file contains the gap instruction and names where gaps are logged.
 - **SYS-68** `consider` `practice` State in DESIGN.md which source wins when two rules conflict.
-  values: Example order: accessibility, then platform convention, then the design file, then imitation of a reference; open the file with usage fit, agent priority rules and the source conflict policy
-  why: Without a stated order an agent resolves conflicts at random.
-  check: The file has a conflict section listing the order.
+  values: Example order: accessibility, then platform convention, then the design file, then imitation of a reference
+  why: Without a stated order an agent has to guess.
+  check: The file states the order, under one of the headings SYS-53 allows.
 - **SYS-69** `should` `consensus` Define tokens before building, and write the design document from what was actually built.
   values: Before: type roles, spacing, palette, radii, shadows, motion. After: record decisions and measured component patterns.
   why: Tokens set first prevent one-off values, while a rulebook written ahead of the work describes wishes.
@@ -77,14 +77,14 @@ An agent builds from what it can load and paste, so the system's answers live in
   values: ledger row: role, value, source, scope, recurrence, confidence; promote a computed style only when a loaded declaration or custom property agrees, or it recurs for the same role; sample up to 3 templates at desktop and mobile widths; a site-wide rule needs 2 templates; usually inferred from a brand book: type scale, spacing scale, radii
   why: A guessed value written as fact gets copied into every later build.
   check: Every token in the file traces to a ledger row with a source. Low-confidence rows are absent.
-- **SYS-100** `should` `practice` In DESIGN.md front matter, reference tokens from components with brace paths, and never let primitives reference each other.
+- **SYS-100** `should` `practice` In DESIGN.md front matter, reference tokens from components with brace paths.
   values: backgroundColor: "{colors.primary}"; rounded: "{rounded.sm}"; variants as sibling keys: button-primary, button-primary-hover; component fields: backgroundColor, textColor, typography, rounded, padding, size, height, width (unknown fields lint as warnings); motion has its own token group; shadows and focus rings go in prose; a flat name and a nested path that flatten to the same name are an error
-  why: Brace references keep one value per token, so a parser can resolve and export every component.
+  why: Brace references keep one value per token, so a parser can resolve every component.
   check: Parse the front matter and resolve every {path}. Fail on an unresolved path or a literal repeated inside a component.
 - **SYS-101** `should` `practice` Lint DESIGN.md and run one token export for the repository's target, and fail on any empty category.
   values: lint: npx @google/design.md lint DESIGN.md; broken-ref is an error; contrast-ratio warns under 4.5:1; export --format css-tailwind (Tailwind v4 @theme), json-tailwind (v3) or dtcg; any CSS colour format is accepted, hex #RRGGBB recommended
   why: An export can exit with code 0 while emitting nothing for a malformed group.
-  check: Count emitted tokens per populated front-matter group. A group with zero output fails.
+  check: Count emitted tokens for colors, typography, rounded and spacing. A populated group with zero output fails.
 - **SYS-102** `consider` `opinion` Write each agent rule with a stable id, a level, the instruction, a because clause and a wrong and right code pair.
   values: 'tokens-only MUST reference tokens by role, never hex, because a raw value keeps its light colour in the dark theme'; cut a rule that no snippet can violate; sharpen a rule whose opposite sounds equally fine
   why: The consequence lets an agent judge edge cases, and the code pair removes doubt about what counts as a violation.

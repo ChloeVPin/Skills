@@ -7,7 +7,7 @@ A rule a machine checks holds every time; a sentence holds only when someone rea
   check: For each written rule ask what command verifies it; rules with a command belong in CI.
   unless: Judgement calls that no pattern can match stay in prose.
 - **SYS-49** `should` `practice` Enforce the system with a raw-value rule and a restricted-import rule, failing the build once the code is clean.
-  values: New rule: warn and report the count; when the count is zero, set to error. CI runs with --max-warnings=0. Adopt per directory.; before adopting, count raw values against token references and report the most repeated raw values
+  values: New rule: warn and report the count; when the count is zero, set to error and run CI with --max-warnings=0. Adopt per directory; before adopting, count raw values against token references and report the most repeated raw values
   why: Written guidance goes stale, and a rule that is red from day one gets switched off.
   check: CI output names both rules; a planted violation fails the build.
   unless: Raw HTML elements where a system component exists: keep at warn, with a required gap reference on any disable comment.

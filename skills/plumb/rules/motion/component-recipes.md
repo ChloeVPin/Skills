@@ -1,8 +1,8 @@
 # Motion: Component recipes
 Exact timings for common components, each consistent with the general rules above.
 
-- **MOT-94** `should` `practice` Delay only the first tooltip in a group; open its neighbours with no delay or animation, and close tooltips immediately.
-  values: First tooltip: 80ms intent delay, 125-150ms from scale 0.97-0.98. Hide: 0-50ms. A shared tooltip may tween position and width to the next trigger over 160ms.
+- **MOT-94** `should` `practice` Delay only the first tooltip in a group; open its neighbours with no delay or animation, and close a tooltip at once when the pointer has left its trigger, the tooltip and any gap between them.
+  values: First tooltip: the delay in INT-65, then 125-150ms from scale 0.97-0.98. Hide: 0-50ms. A shared tooltip may tween position and width to the next trigger over 160ms.
   why: Once the user is scanning a toolbar, each further delay or fade slows reading the labels.
   check: Hover across a toolbar while recording; the second and later tooltips are fully opaque on their first frame.
 - **MOT-95** `should` `consensus` Place a sliding selection indicator with transitions suspended on first render, resize and font load; animate it only on selection change.
@@ -17,19 +17,19 @@ Exact timings for common components, each consistent with the general rules abov
   values: About 260ms total; offsets -6px, 5px, -3px, 0, each segment with its own easing. Message fades in 40ms later in reserved space. Shake class separate from the error class. Stop on first keystroke.
   why: A brief shake points at the field; a long one or a layout jump reads as punishment.
   check: Submit an empty required field twice; the shake replays both times and nothing below the field moves.
-- **MOT-98** `consider` `opinion` On check, fill the box first and then draw the tick after a short delay; on uncheck, fade out fast.
+- **MOT-98** `consider` `practice` On check, fill the box first and then draw the tick after a short delay; on uncheck, fade out fast.
   values: Fill 150ms; tick stroke-dashoffset 180-200ms starting 40-50ms later; box may dip to scale 0.94-0.95; uncheck 120ms fade.
   why: Sequencing fill then stroke reads as one confirming gesture, and undoing should cost less attention than doing.
   check: Toggle at 0.1x: the tick starts drawing after the fill begins and the uncheck has no reverse draw.
 - **MOT-99** `should` `practice` Draw a stroke on with a normalised pathLength and a stroke-dashoffset transition on an inline SVG path.
   values: <path pathLength="1">; stroke-dasharray: 1; stroke-dashoffset: 1 to 0. Without pathLength: Math.ceil(path.getTotalLength()) + 1. The path must be a stroke, not a filled outline. Progress ring: rotate -90deg and hide the round cap at 0%.
-  why: Normalising removes per-path length measurement, and an img-embedded SVG cannot be animated at all.
-  check: Inspect the element: it is an inline path with a stroke and pathLength set. At offset 1 no dot or cap is visible.
+  why: Normalising removes per-path length measurement, and page CSS and scripts cannot reach a path inside an img-embedded SVG.
+  check: Inspect the element: it is an inline path with a stroke, and either pathLength is set or the dash values match the measured length. At offset 1 no dot or cap is visible.
 - **MOT-100** `should` `practice` Reveal streamed text by appending small chunks that fade in; never rewrite the whole message or fake a per-character typewriter.
   values: Chunk: a word or 3-8 characters; fade 180-350ms from opacity 0 with 1px blur or a 3px rise; about 60ms per word. Decide a code block container once; do not flip styles while its fence is incomplete.
   why: Chunks keep earlier text stable and selectable, while a typewriter throttles reading to the animation.
   check: Stream a long answer and inspect the DOM: existing text nodes are not replaced. Select earlier text mid-stream; the selection survives.
-- **MOT-101** `should` `practice` Show at most one looping thinking indicator per conversation, and stop it on the first streamed token.
+- **MOT-101** `should` `opinion` Show at most one looping thinking indicator per conversation, and stop it on the first streamed token.
   values: Three 5px dots, opacity 0.3 to 1 with 2px rise, 140ms phase offset, 1100ms cycle. Status line: shimmer while a state holds, swap states in 150ms inside a box sized to the longest label.
   why: Several loops compete for attention, and a loop that outlives the wait signals work that is not happening.
   check: Count infinite animations in the thread during generation: one. After the first token: zero.
@@ -39,7 +39,7 @@ Exact timings for common components, each consistent with the general rules abov
   check: Throttle the network and record: nothing below the block moves when content lands. Revisit a cached view: no skeleton frame.
 - **MOT-103** `should` `practice` In drag-to-reorder, shift passed rows by exactly one slot and change DOM order only when the drop settles.
   values: Lift: scale 1.02, 180ms. Shift: 220ms. Drop: 260ms. Clear inline transforms in the same frame as the DOM reorder. Rows need position: relative.
-  why: Reordering the DOM mid-drag remounts rows and breaks pointer tracking.
+  why: Reordering the DOM mid-drag can break pointer tracking.
   check: Drag a row past three others and back at 0.25x; DOM order is unchanged until release and no row jumps on drop.
 - **MOT-104** `should` `practice` Advance a carousel by sliding the old and new slides together in one direction, and never auto-advance under reduced motion.
   values: Both slides translate on the same curve and duration. Auto-advancing carousels stop on hover and when focus enters, and carry a stop button first in the tab order; hover or focus pausing alone does not meet WCAG 2.2.2. At the first or last item give a 10-15px bump and return.

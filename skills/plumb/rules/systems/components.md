@@ -69,7 +69,7 @@ Components carry the system's decisions, so there is one of each, with a small t
   values: an input of type hidden carries name and value but is never validated, so for required fields use a visually hidden native control or setValidity(); or static formAssociated = true with attachInternals(), setFormValue() and setValidity() (Baseline since March 2023)
   why: Without either one the value is missing from form submission and native validation.
   check: Submit a form that contains the control and inspect FormData for the control's name.
-- **SYS-85** `should` `opinion` Prefix boolean props by meaning: is for state, has for a fixed capability, show for a visibility toggle.
+- **SYS-85** `should` `practice` Prefix boolean props by meaning: is for state, has for a fixed capability, show for a visibility toggle.
   values: isDisabled, isLoading; hasDivider; showBadge; enums and slots are nouns: validationState, trailingContent; Button takes label, never buttonLabel; variant for visual style, type reserved for the HTML type
   why: A consistent prefix tells the reader what kind of thing a prop controls before they open the docs.
   check: List boolean props across components. Each starts with is, has or show.
@@ -88,7 +88,7 @@ Components carry the system's decisions, so there is one of each, with a small t
   check: Grep for effects that only set state from props or other state. Each becomes a derived value.
 - **SYS-89** `should` `practice` Wrap each independent region in its own error boundary.
   why: One failing widget should blank its own panel and leave the rest of the screen working.
-  check: Throw inside one region in a test build. Only that region shows a fallback.
+  check: Throw while rendering one region in a test build. Only that region shows a fallback.
 - **SYS-90** `should` `practice` Choose the lightest state home that works: local, lifted, context, URL, server cache, then a global store.
   values: lifted for 2 to 3 siblings; context for values read often and written rarely; URL for anything shareable; a server-cache library for remote data; split a component past about 200 lines; stop passing props through more than 3 levels
   why: State placed higher than needed re-renders more of the tree and couples components that share nothing.
@@ -99,8 +99,8 @@ Components carry the system's decisions, so there is one of each, with a small t
   check: After the fix, grep call sites for overrides that targeted the defect and list them in the change description.
 - **SYS-109** `consider` `opinion` Merge classes in the order base, variant, then the consumer's className last.
   values: cn(base, variants({ size, variant }), className)
-  why: The last class wins in a merge, so this order lets a call site place the component without fighting its variants.
-  check: Grep component files for the merge call and confirm className is its final argument.
+  why: tailwind-merge keeps the last conflicting class, so this order lets a call site place the component without fighting its variants. Without it, stylesheet order decides.
+  check: Grep component files for the merge call and confirm className is merged last.
   unless: Placement classes only, as SYS-28 requires.
 - **SYS-122** `should` `research` Review each component inside a full page with real, representative content, as well as in isolation.
   values: Levels: atoms, molecules, organisms, templates, pages; the model is a way of seeing parts and whole together, with no fixed build order

@@ -51,12 +51,12 @@ The mechanics that keep motion accessible, cheap to run and verified in motion i
   why: Removing and re-adding a class in one frame is batched into no change, so the animation never restarts.
   check: Trigger the animation twice in a row; it must play both times.
 - **MOT-120** `should` `practice` Never animate transform on an element that already uses transform for layout; put the animation on an inner element.
-  values: Static wrapper carries translate(-50%, -50%); inner element carries the scale or rotate. Or use the individual translate, scale and rotate properties. An element with display: contents has no box: give animated groups a real box.
+  values: Static wrapper carries the layout transform, such as translate(-50%, -50%), or centres an overlay with grid or flex (LAY-75); inner element carries the scale or rotate. Or use the individual translate, scale and rotate properties. An element with display: contents has no box: give animated groups a real box.
   why: An animated transform replaces the whole property, so the centring or positioning offset is lost mid-animation.
   check: Grep animated elements for layout transforms such as -translate-x-1/2 or translate(-50%, -50%) on the same node. Play the animation: the element must not jump off centre.
 - **MOT-121** `consider` `practice` Express a spring in CSS by sampling it into linear(), with the duration taken where displacement settles.
-  values: 20-30 sample points; settle threshold 0.5% of target; cubic-bezier fallback declared first. Apply duration caps to the visual duration, not the settle time. Gesture releases stay on JS springs because linear() cannot take velocity. linear() is Baseline since December 2023.
-  why: A cubic-bezier cannot overshoot and settle like a spring, and a wrong duration clips the tail.
+  values: settle threshold 0.5% of target; cubic-bezier fallback declared first. Apply duration caps to the visual duration, not the settle time. Gesture releases stay on JS springs because a CSS transition carries no velocity. linear() is Baseline since December 2023.
+  why: A cubic-bezier turns at most twice, so it cannot keep oscillating like a spring, and a wrong duration clips the tail.
   check: Compare the CSS curve with the JS spring at 0.1x. Grep linear( and confirm a fallback transition precedes it.
 - **MOT-122** `should` `practice` When deleting an animation, also delete its start state and everything that waited on it.
   values: Remove initial={{ opacity: 0 }}, opacity: 0 with fill-mode forwards, observer reveal classes, onAnimationEnd and transitionend handlers, and timers such as setTimeout(focusInput, 200).

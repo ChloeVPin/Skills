@@ -7,7 +7,7 @@ Every control must show what it is, what state it is in, and that it heard the u
   check: For each component, grep its styles for :hover, :focus-visible, :active and disabled selectors; render each state in a story or test page.
   unless: Static, non-interactive elements.
 - **INT-02** `consider` `opinion` Resolve overlapping states in one fixed order: disabled, then loading, then active, then focus, then hover, then default.
-  values: disabled > loading > active > focus > hover > default; e.g. .btn:hover:not(:disabled):not([aria-busy="true"]); invalid ranks just below disabled and loading
+  values: disabled > loading > active > focus > hover > default; the :focus-visible ring is outside this order and no other state hides it; e.g. .btn:hover:not(:disabled):not([aria-busy="true"]); invalid ranks just below disabled and loading
   why: A fixed order stops contradictions such as a hover style on a disabled or busy control.
   check: Hover and press a disabled and a loading control; neither may change appearance.
 - **INT-03** `must` `consensus` Wrap hover styles and hover-triggered motion in a media query for hover-capable fine pointers.

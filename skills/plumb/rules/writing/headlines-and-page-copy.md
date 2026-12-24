@@ -15,8 +15,8 @@ On a page that sells or reports, headings carry the content for readers who only
   check: For each benefit claim, check it states a concrete outcome with a number and its unit, that the number is sourced, and that a worded line says what the number means. Flag unsourced figures; where no sourced number exists, the copy states the plain fact without one.
   unless: No sourced number exists; then state the plain fact without one.
 - **WRI-53** `should` `consensus` Hold page copy to a word budget per slot and cut anything beyond it.
-  values: Hero sub-line 1-2 sentences, 15-30 words, saying what it is and for whom; text under a heading 10-40 words; card body up to 25 words; no paragraph over 5 lines at desktop width For a physical place the sub-line gives one fact plus today's hours in 80 characters or fewer. Scroll chapter: headline 3-8 words, body one sentence under 24 words. The budgets are house numbers. Primary guidance gives only: paragraphs of at most 5 sentences (GOV.UK) and about half the words of print (NN/g).
-  why: Short blocks keep one idea per screen, and long tile or card copy goes unread.
+  values: Hero sub-line 1-2 sentences, 15-30 words, saying what it is and for whom; text under a heading 10-40 words; card body up to 25 words; no paragraph over 5 lines at desktop width. For a physical place the sub-line gives one fact plus today's hours in 80 characters or fewer. Scroll chapter: headline 3-8 words, body one sentence under 24 words. The budgets are house numbers. Primary guidance gives paragraphs of at most 5 sentences, sentences split when over 25 words (both GOV.UK), and about half the words of print (NN/g).
+  why: Short blocks keep one idea per screen.
   check: Count words per slot in the rendered page.
 - **WRI-54** `consider` `opinion` Write form errors, confirmations and thank-you lines in the same voice as the page.
   values: A sent message says what happens next and when; a 404 points somewhere useful.

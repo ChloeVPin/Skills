@@ -6,7 +6,7 @@ Blur, glass and texture need a functional reason.
   why: Decorative glass costs contrast and rendering time, and depth without real layering is ornament.
   check: Grep backdrop-filter; each use sits over scrolling or dismissed content.
 - **SUR-37** `should` `practice` Design a translucent panel text-first, with a tinted backing that stays legible when blur is unavailable.
-  values: e.g. fill rgba(15,23,42,.45), text #e2e8f0; body text no darker than #cbd5e1; panel parts: backdrop blur with saturate, translucent fill at alpha 0.08 to 0.18, a hairline edge brighter than the fill, layered shadow
+  values: panel parts: backdrop blur with saturate, translucent fill, a hairline edge brighter than the fill, layered shadow
   why: Glass that depends on blur becomes unreadable when the background changes or the filter is unsupported.
   check: Disable backdrop-filter in dev tools and re-measure text contrast over the busiest background.
 - **SUR-38** `should` `practice` Never stack one translucent surface on another.

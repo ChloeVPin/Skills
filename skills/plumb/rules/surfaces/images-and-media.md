@@ -36,17 +36,17 @@ Every image renders, is framed on purpose and keeps a clean edge.
   values: <style> with @media (prefers-color-scheme: dark) inside the SVG; Safari reads SVG favicons from version 26; keep a PNG or ICO fallback for older Safari
   why: A single-colour favicon disappears against one of the browser themes.
   check: View the tab in light and dark browser themes.
-- **SUR-81** `should` `practice` Never apply invert or brightness filters to raster images for dark mode.
+- **SUR-81** `should` `practice` Never apply invert filters to raster images for dark mode.
   values: Choose images that hold on dark, or seat a light image in a raised well
   why: Inverting a photo or screenshot produces false colours and unreadable interface captures.
-  check: Grep for filter: invert and filter: brightness on img and picture elements.
+  check: Grep for filter: invert on img and picture elements.
 - **SUR-82** `should` `practice` Never hand-draw a browser bar or operating-system window around a mock; use a real screenshot.
   values: Real capture in a figure, or the fragment with no chrome; at most one device frame per page, with real content inside
   why: Fake traffic lights and URL pills mark the content as a mock-up and add chrome with no information.
   check: Grep for three small coloured circles in a row and for a rounded URL bar built in markup.
 - **SUR-83** `should` `practice` Ship a 180x180 opaque PNG touch icon and manifest icons at 192 and 512px plus a maskable one.
   values: <link rel="apple-touch-icon" href="/apple-touch-icon.png"> at 180x180, square and unrounded; manifest: 192 and 512 PNG with purpose "any", one with purpose "maskable"; maskable artwork inside a centred circle with a radius of 40% of the icon width; separate files for "any" and "maskable"
-  why: iOS ignores SVG touch icons and rounds the square itself; Android crops maskable icons to its own shape.
+  why: iOS rounds the square itself; Android crops maskable icons to its own shape.
   check: Fetch the manifest and touch icon; confirm sizes, opaque background and both purpose values.
 - **SUR-93** `should` `std` Keep the artwork of a maskable app icon inside a centred circle with a radius of 40% of its width.
   values: Opaque background to the edge; safe zone: circle of radius 0.4 x width; purpose "maskable" on its own file, never "any maskable"

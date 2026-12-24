@@ -13,7 +13,7 @@ Working memory is small, so reduce what users must weigh, recall and format.
   unless: Never hide primary actions, critical decisions or options that expert users reach for often.
 - **UXF-13** `should` `consensus` Split any flat list of ten or more items into labelled groups of three to five.
   values: 10+ items: group; 3 to 5 items per group; describe a 12-step process as named phases
-  why: Named groups let users skip whole chunks, which a long flat list never allows.
+  why: Groups make a long list easier to scan.
   check: Count direct children of each nav, menu and settings list. 10 or more without group headings fails.
   unless: Lists users scan by a known order, such as alphabetical or chronological.
 - **UXF-14** `should` `consensus` Ship a working default for every setting, pre-fill known values and remember the user's last choice.
