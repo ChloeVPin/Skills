@@ -188,3 +188,14 @@ References added: MOT-77.
 - **MOT-121**: a `linear()` curve can hold velocity, a CSS transition cannot. 20 to 30 points had no source.
 
 References added: MOT-80, MOT-86, MOT-87, MOT-89, MOT-93, MOT-94, MOT-99, MOT-110.
+
+## Fourth round, 23 December 2026
+
+- **MOT-08**: the check failed the idle cue, the glow and the ambient loop that the values allow.
+- **MOT-33**: nested before the open declarations, `@starting-style` does nothing. Nested after them it works.
+- **MOT-49**: a CSS transition retargets smoothly too; only carrying speed is special to a spring. The check flagged springs that also move something.
+- **MOT-70**: an image with extra height shows a gap unless it is centred in its frame, and not every parallax causes discomfort.
+- **MOT-75**: MOT-73 and A11-57, both `must`, show the query on a component, so "never" had to go.
+- **MOT-96**: the source fades to 0.64 at depth 2, a toast does cover content, and the eviction is not in the source.
+- **MOT-116**: one and a half turns pass a test for equal ends and still jump.
+- **MOT-120**: Tailwind 4 writes the `translate` property for that class, so it is a hit only in version 3.

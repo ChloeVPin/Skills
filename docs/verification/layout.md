@@ -174,3 +174,13 @@ References added: LAY-109.
 - **LAY-97**: Apple and Android keep controls and dialogs off the fold; a photo or a map may cross it.
 
 References added: LAY-59, LAY-90, LAY-97.
+
+## Fourth round, 23 December 2026
+
+- **LAY-16**: the check compared the first content, so a centred heading failed in the right wrapper.
+- **LAY-23**: no source sets a maximum, and a play triangle shifts in proportion to its width (SUR-52).
+- **LAY-30**: the check failed a button in a card on a tinted section. It now counts cards and panels only.
+- **LAY-36**: three items cannot be "four to six tiles".
+- **LAY-82**: at 200% text a label that may not wrap runs off a 320px screen.
+
+References added: LAY-91.

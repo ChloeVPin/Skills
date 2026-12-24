@@ -169,3 +169,8 @@ References added: PRF-06, PRF-49, PRF-51, PRF-59, PRF-61, PRF-66, PRF-73, PRF-74
 ## Third round, confirmation, 23 December 2026
 
 - **PRF-06**: Addy Osmani's table has a total too, 1.5 MB. The third check had missed it.
+
+## Fourth round, 23 December 2026
+
+- **PRF-64**: 5,000 circles in one group count as a single child node, so the check passed them.
+- **PRF-69**: a smaller image does help when it is found late. It does not while JavaScript still hides it.

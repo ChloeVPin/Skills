@@ -218,3 +218,12 @@ References added: INT-46.
 - **INT-95**: at load only empty required fields match `:invalid`.
 
 References added: INT-02, INT-53, INT-62, INT-74, INT-88.
+
+## Fourth round, 23 December 2026
+
+- **INT-20**: Safari on iOS ignores `:active` without a touchstart listener. Read in MDN's data, not run on an iPhone.
+- **INT-33**: in a run, pressing a textarea or a select still started the drag.
+- **INT-65**: the vetted sources say 300ms; 350 stood in one unvetted file.
+- **INT-103**: the check removed the toast that carries the Undo, which INT-50 and INT-57 ask for.
+
+References added: INT-20.

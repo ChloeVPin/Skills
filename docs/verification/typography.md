@@ -180,3 +180,18 @@ References added: TYP-26, TYP-29, TYP-66, TYP-72, TYP-74, TYP-76.
 
 - **TYP-60**: `font-synthesis: none` also stops fake super- and subscripts, so the list was not complete.
 - **TYP-89**: two of six measured faces look larger than Helvetica and Arial, which is not "many".
+
+## Fourth round, 23 December 2026
+
+- **TYP-02**: 1.15 failed the 1.125 step that TYP-01 uses.
+- **TYP-03**: Chromium leaves the computed `font` empty for tabular cells, so two sizes passed as one.
+- **TYP-04**: three weights break the limit of two in TYP-05, and heavier text does take more room.
+- **TYP-07**: the check allowed 700 for large headings, outside the rule's own range, and nobody gives the 32px line.
+- **TYP-40**: at 200% text a label that may not wrap runs off a 320px screen.
+- **TYP-43**: INT-07, a `must`, bans a weight change on hover.
+- **TYP-58**: "aligned data" contradicted the values, which put numbers in the text face.
+- **TYP-85**: with the old factors a line in wide capitals reached 193% of the width. The factor is now measured.
+- **TYP-86**: a quoted attribute prints the backslash sequence too.
+- **TYP-91**: of seven wide faces measured, none has capitals of 0.66em.
+
+References added: TYP-86.

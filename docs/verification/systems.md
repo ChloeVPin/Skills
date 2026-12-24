@@ -122,3 +122,10 @@ References added: SYS-42, SYS-84.
 - **SYS-109**: only tailwind-merge keeps the last class, and shadcn's own Button failed the check.
 
 References added: SYS-29, SYS-30, SYS-32, SYS-41, SYS-49, SYS-59, SYS-60, SYS-61, SYS-80, SYS-87, SYS-89, SYS-93, SYS-94, SYS-106.
+
+## Fourth round, 23 December 2026
+
+- **SYS-15**: 32px on touch needs the 44px hit area of A11-49, and the 18px icon had no source.
+- **SYS-40**: the source asks for a note by a person, not a sign-off.
+- **SYS-70**: Tailwind builds without a warning when a class loses its token, so the check has to look for the class.
+- **SYS-71**: the tolerance had no scale. It is OKLab distance times 100.

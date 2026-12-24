@@ -158,3 +158,15 @@ References added: COL-09, COL-30, COL-33, COL-39, COL-44, COL-61.
 ## Third round, confirmation, 23 December 2026
 
 - **COL-51**: blue itself lies between 250 and 270, so the check failed a plain blue fade.
+
+## Fourth round, 23 December 2026
+
+- **COL-12**: "palette tokens" sent components to the layer that SYS-01 and SYS-02 forbid, and the search missed capitals, `rgba()` and `hsl()`.
+- **COL-19**: the check failed captions, hints and navigation, which the rule wants muted.
+- **COL-40**: with that formula a yellow ramp peaks at its lightest step, not in the middle.
+- **COL-41**: at equal chroma cyan and yellow sit nearer their maximum than red, so the example ran backwards.
+- **COL-42**: the 0.95 cap fails Tailwind's 50 steps and the source's own lightest step.
+- **COL-49**: a gradient with an `oklch()`, `lab()` or `color()` stop already blends in OKLab, and the check flagged it.
+- **COL-53**: Google's own pages disagree on whether Material still uses overlays for elevation.
+
+Reference removed: Android's Material 3 page under COL-53.

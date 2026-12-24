@@ -217,3 +217,8 @@ References added: A11-10, A11-37, A11-47, A11-65, A11-75, A11-80, A11-82, A11-86
 ## Third round, confirmation, 23 December 2026
 
 - **A11-86**: focus also moves when a menu, popover or dialog closes, as INT-64 requires.
+
+## Fourth round, 23 December 2026
+
+- **A11-71**: skipped headings and positive tabindex break no criterion, so the check failed good tickets.
+- **A11-84**: the example hid the notice from people who can see the screen, and W3C's test (G201) asks for a visible one.

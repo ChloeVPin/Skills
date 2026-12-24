@@ -164,3 +164,11 @@ References added: WRI-41, WRI-72, WRI-73, WRI-95, WRI-106, WRI-107.
 - **WRI-114**: the reasons are now GOV.UK's and NIST's own.
 
 References added: WRI-61, WRI-71, WRI-81, WRI-114.
+
+## Fourth round, 23 December 2026
+
+- **WRI-32**: the check removed the message that carries the Undo.
+- **WRI-84**: that there is no limit is proven for Google only, and no source gives a length for URLs.
+- **WRI-98**: formatted email does take headings, as GOV.UK Notify shows.
+
+References added: WRI-84.

@@ -148,3 +148,13 @@ References removed: SUR-13.
 - **SUR-83**: Safari 26 supports SVG icons everywhere, the Home Screen included.
 
 References added: SUR-24, SUR-45, SUR-67, SUR-79, SUR-83.
+
+## Fourth round, 23 December 2026
+
+- **SUR-03**: the limit of one raised region is for emphasis only, and a ring drawn as a shadow is an edge (SUR-16).
+- **SUR-15**: the check flagged the inset highlight that SUR-17 recommends.
+- **SUR-33**: the check failed a rounded card in a square section and a link in a docked sidebar.
+- **SUR-34**: progress bars, radio buttons and switches are round by design, and the check failed them.
+- **SUR-80**: the check failed accordions, and only Apple's pages back the promise of a chevron.
+
+References added: SUR-03, SUR-80.
