@@ -6,9 +6,9 @@ Latin defaults and fixed sizes break in other scripts and under user text settin
   why: Fallback glyphs break the type system, and faux styles distort letterforms.
   check: Render a sample in each supported language; DevTools Rendered Fonts shows the intended family, never a last-resort font.
 - **TYP-67** `should` `practice` Set size, line-height, tracking and measure separately for Arabic, Hebrew and CJK text.
-  values: Arabic and Hebrew body 16px minimum Chinese: reading pages 16-18px; product UI 14-16px; dense tools 13-14px; body line-height 1.6-1.75; multi-line headings 1.2-1.35; no negative tracking on display text; one or two orphaned characters on a last line is a defect. Arabic or Hebrew beside uppercase Latin: about 2pt larger.
+  values: Arabic and Hebrew body 16px minimum Chinese: body line-height 1.5 to 2; a single character alone on the last line is a defect. Arabic or Hebrew beside uppercase Latin: about 2pt larger.
   why: Settings tuned for Latin make joined and square scripts hard to read.
-  check: For each Arabic, Hebrew and CJK locale, read the computed type settings: Arabic and Hebrew body at 16px minimum; Chinese 16-18px on reading pages, 14-16px in product UI, 13-14px in dense tools; body line-height 1.6-1.75; multi-line headings 1.2-1.35; no negative tracking on display text. Check last lines for one or two orphaned characters.
+  check: For each Arabic, Hebrew and CJK locale, read the computed type settings: Arabic and Hebrew body at 16px minimum; Chinese body line-height 1.5 to 2. Check the last lines of Chinese paragraphs for a single character.
 - **TYP-68** `should` `std` Set lang and dir correctly and use text-align: start so each paragraph aligns to its own script.
   why: Hyphenation and alignment both depend on the declared language and direction.
   check: html has lang; right-to-left content has dir='rtl' or dir='auto'; grep text-align: left and replace with start.

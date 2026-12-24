@@ -2,7 +2,7 @@
 Size, measure and leading decide whether paragraphs get read.
 
 - **TYP-13** `must` `research` Set reading text at 1rem (16px) or larger, in rem units.
-  values: Body 1rem; dense product UI text (controls, menus, table cells) may use 0.875rem Set no px font-size on the root element. Brand-page body may run 16 to 20px. Menu rows, descriptions and facts on public pages: 16px/24px. WCAG sets no minimum font size; 1.4.4 (AA) only requires that text resizes to 200% without loss. Reference points: USWDS body at least 16px; GOV.UK body 19px; Butterick 15 to 25px.
+  values: Body 1rem; dense product UI text (controls, menus, table cells) may use 0.875rem Set no px font-size on the root element. Brand-page body may run 16 to 20px. Menu rows, descriptions and facts on public pages: 1rem at line-height 1.5. WCAG sets no minimum font size; 1.4.4 (AA) only requires that text resizes to 200% without loss. Reference points: USWDS body at least 16px; GOV.UK body 19px; Butterick 15 to 25px.
   why: USWDS asks for at least 16px for most text, and rem honors the browser font-size setting.
   check: Computed font-size of p outside controls, menus and table cells is 16px or more at default settings; set the browser default to 20px and confirm text grows. grep html { font-size: ...px }.
 - **TYP-14** `should` `practice` Set no text below 12px, and keep captions and metadata at 12 to 13px.
@@ -79,7 +79,7 @@ Size, measure and leading decide whether paragraphs get read.
 - **TYP-100** `should` `research` Space paragraphs 1em to 1.5em apart and list items at least 0.5em apart.
   values: p + p { margin-top: 1em }; li + li { margin-top: 0.5em }
   why: USWDS finds that less than 0.5em fails to separate blocks and more than 1.5em breaks the flow.
-  check: Measure computed styles at rendered size: p + p margin-top sits between 1em and 1.5em; li + li margin-top is at least 0.5em. Flag either bound violated.
+  check: Measure the rendered space, whichever property makes it: 1em to 1.5em between adjacent paragraphs, at least 0.5em between items of a text list. Flag either bound violated.
 - **TYP-111** `should` `std` When a container's width follows the viewport, never set font-size in container query units alone; add a rem term, as TYP-99 requires for viewport units.
   values: Applies to cqi, cqw, cqh, cqb, cqmin and cqmax, and to min(), max() or a custom property where that term wins. font-size: calc(1rem + 1cqi). WCAG failure F94 names viewport units only; container units act the same here because each is 1% of a container that shrinks in CSS pixels as zoom grows (our reading, confirmed by test).
   why: Zoom shrinks a fluid container in CSS pixels, so text sized only by it stays the same size on screen.

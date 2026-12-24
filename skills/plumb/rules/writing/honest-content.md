@@ -6,9 +6,9 @@ Nothing on the page may claim more than the source material supports.
   why: Fabricated proof is deception, and it destroys trust when noticed.
   check: Trace every number, quote and logo on the page to the brief or a cited source.
 - **WRI-44** `should` `practice` Invent demo data freely for product mocks, and label it as sample data.
-  values: One 'Sample data' label per mock; on live pages mark unverified facts for review: <span data-assumed>3.60 €</span> A missing fact gets a visibly marked slot ('time to be announced'), at most two per page, and never a value a visitor could take as true.
+  values: One 'Sample data' label per mock; on live pages a missing or unverified fact gets a visibly marked slot ('time to be announced'), at most two per page, and never a value a visitor could take as true.
   why: Demo content is needed to show a design, but it must never pass as a real claim.
-  check: grep mocks for invented data: each mock carries one 'Sample data' label. On live pages, unverified facts are marked for review (a marked slot such as data-assumed), at most two per page, and no invented value could pass as true. A missing fact reads as a visibly marked placeholder.
+  check: grep mocks for invented data: each mock carries one 'Sample data' label. On live pages, a missing or unverified fact is a visibly marked slot, at most two per page, and no invented value could pass as true.
 - **WRI-45** `should` `practice` Mark data as live only when a current source backs it, and never stage speed or output quality in a demo.
   values: Waitlist counts, subscriber counts, seats left and ratings appear only when current, verified and dated; otherwise omit them.
   why: A fake live feed or a staged demo is deceptive proof.

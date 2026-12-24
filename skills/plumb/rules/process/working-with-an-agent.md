@@ -121,7 +121,7 @@ How to brief, correct and verify an agent that builds UI.
   unless: A page whose concept is the motion; storyboard it first.
 - **PRO-134** `must` `std` Give each skill a SKILL.md whose frontmatter holds a valid name and a description of what it does and when.
   values: name: at most 64 characters, lowercase letters, numbers and hyphens, no "anthropic" or "claude". description: non-empty, at most 1,024 characters, third person, with the key terms that should trigger it. No XML tags in either.
-  why: Only the name and description are loaded at startup, so they alone decide whether Claude picks the skill by itself.
+  why: The name and description are loaded at startup, so they decide whether Claude picks the skill by itself.
   check: Parse the frontmatter; test name against ^[a-z0-9-]{1,64}$ and for the words anthropic and claude, description length <= 1024, and both for XML tags.
 - **PRO-135** `should` `std` Keep a SKILL.md body under 500 lines and move detail into reference files linked one level deep.
   values: Body under 500 lines, about 5k tokens. Reference files load only when read; give any over 100 lines a table of contents. Forward slashes in paths. No time-sensitive statements. One term per concept. Build at least three evaluations and test on each model tier you ship to.

@@ -70,9 +70,9 @@ Each rule names a pattern readers associate with machine-written text and the ed
   check: Compare word counts of sibling cards; identical counts across all cards deserve a second look.
   unless: Three items that are all true and all needed; the list of three is ordinary rhetoric.
 - **WRI-69** `should` `practice` Drop exclamation marks, question headlines, hero greetings and invented capitalized concepts from page copy.
-  values: Budget for prose: at most one exclamation mark per 1,000 words and one ellipsis per piece. Semicolons and colons are fine.
+  values: Semicolons and colons are fine.
   why: Each substitutes tone for information.
-  check: Count per piece: at most one exclamation mark per 1,000 words and one ellipsis. Flag question headlines outside an FAQ, hero greetings, and invented capitalized concepts. Allowed exceptions are recorded: a user-typed question on a help page, one congratulation exclamation.
+  check: Flag exclamation marks, question headlines outside an FAQ, hero greetings, and invented capitalized concepts. Allowed exceptions are recorded: a user-typed question on a help page, one congratulation exclamation.
   unless: Questions inside an FAQ. A congratulation may carry one exclamation mark, as Apple's own Activity message does. A question a user would type is a fair heading on a help page.
 - **WRI-70** `should` `practice` Judge tells by clusters and repetition, and recheck after editing for the habit each fix breeds.
   values: Severity: ban (one is a tell), cap (fine once), context (counts only beside others). Side effects: no em dashes breeds comma splices; 'be specific' breeds invented numbers; short sentences breed a drumbeat of fragments; 'add personality' breeds a joke per section. Leave alone: correct grammar, a real list of three, the client's own wording. Mark exact spans (span, pattern, reason); a critique that cannot point to a span is too vague. For each flagged phrase ask: does cutting it lose meaning, would the author defend it as a choice, does it announce or deliver.

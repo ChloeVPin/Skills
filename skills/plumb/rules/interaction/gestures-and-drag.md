@@ -13,7 +13,7 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
 - **INT-27** `must` `consensus` Call setPointerCapture when a drag starts, and ignore additional pointers until it ends.
   values: el.setPointerCapture(e.pointerId); if (dragging && e.pointerId !== activeId) return
   why: Capture keeps the drag alive when the pointer leaves the element, and a second finger otherwise makes the element jump.
-  check: Drag past the element edge, and over an iframe if the page has one, then add a second finger, and confirm the drag holds.
+  check: Grep drag handlers for setPointerCapture. With a mouse, drag past the element edge, and over an iframe if the page has one; by touch, add a second finger. The drag holds each time.
   unless: The drag listens for moves on the document and still holds in the check; ignore additional pointers there too. A two-finger gesture such as pinch uses the second pointer (INT-87).
 - **INT-28** `must` `consensus` Declare touch-action on every custom drag surface for the axis the browser may still scroll.
   values: Horizontal slider or carousel: touch-action: pan-y pinch-zoom. Vertical sheet: pan-x pinch-zoom. Free pan or zoom canvas: none; chart scrubbing: pan-y pinch-zoom; a horizontally pannable surface also sets overscroll-behavior-x: none while active to stop history swipes; never put touch-action: none on nested scrollable content; MDN warns that touch-action: none can block browser zoom, so scope it to the drag surface only

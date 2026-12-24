@@ -112,10 +112,10 @@ Repos by one person, and packs derived from another pack, count as one voice. So
 
 Most-cited reference sites behind `std` and `research` rules:
 
-- w3.org: 439 references
-- developer.apple.com: 312 references
+- w3.org: 440 references
+- developer.apple.com: 313 references
 - developer.mozilla.org: 253 references
-- nngroup.com: 165 references
+- nngroup.com: 166 references
 - web.dev: 109 references
 - github.com: 82 references
 - design-system.service.gov.uk: 62 references
@@ -123,10 +123,10 @@ Most-cited reference sites behind `std` and `research` rules:
 - guidance.publishing.service.gov.uk: 28 references
 - developer.android.com: 27 references
 - practicaltypography.com: 25 references
-- learn.microsoft.com: 21 references
+- learn.microsoft.com: 23 references
 - designsystem.digital.gov: 16 references
 - google.github.io: 16 references
-- html.spec.whatwg.org: 14 references
+- html.spec.whatwg.org: 15 references
 - lawsofux.com: 13 references
 - developers.google.com: 13 references
 - baymard.com: 12 references

@@ -176,7 +176,7 @@ References added: WRI-84.
 ## Fifth round, 23 December 2026
 
 - **WRI-04**: GOV.UK does not explain abbreviations that are better known than their full wording, and "5 seconds" had no source.
-- **WRI-06**: no source gives 3 to 5 traits, and the advice on registers is one unvetted author's.
+- **WRI-06**: only practitioners give 3 to 5 traits, neither cited guide does, and the advice on registers is one unvetted author's.
 - **WRI-11**: GOV.UK writes "one" as a word by default, and any number that starts a sentence.
 - **WRI-14**: a button with no name at all passed the check.
 - **WRI-27**: a finished list may go without the action, not without the text (UXF-51).

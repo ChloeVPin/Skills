@@ -15,9 +15,9 @@ Labels are promises about what happens next.
   why: Voice-control users speak the visible label, and a glyph name tells nobody what the button does.
   check: Compare each control's accessible name with its visible text in the accessibility tree; a button that shows only an icon, or a symbol such as >, needs a name that states its action.
 - **WRI-15** `should` `std` Label a toggle for what happens when it is on, in positive terms.
-  values: State the setting's scope and whether it applies at once. A menu item that flips uses a changing action label ('Show map' / 'Hide map'); add a verb where the label could read as a state ('Turn HDR on').
+  values: A menu item that flips uses a changing action label ('Show map' / 'Hide map'); add a verb where the label could read as a state ('Turn HDR on').
   why: A negative label turns the switch into a double negative.
-  check: List every toggle label: each states what happens when it is on, in positive terms, and says the setting's scope and whether it applies at once. Flag negative labels. A menu item that flips uses a changing action label ('Show map' / 'Hide map'); add a verb where the label could read as a state.
+  check: List every toggle label: each states what happens when it is on, in positive terms. Flag negative labels. A menu item that flips uses a changing action label ('Show map' / 'Hide map'); add a verb where the label could read as a state.
 - **WRI-16** `should` `std` End labels that open a further step, and in-progress labels, with the ellipsis character.
   values: 'Rename…', 'Export…', 'Saving…' (U+2026)
   why: The ellipsis signals that more input is needed or that work is under way.
@@ -35,6 +35,7 @@ Labels are promises about what happens next.
 - **WRI-20** `should` `std` Link straight to a setting you mention instead of describing the path to it.
   why: A link is one step; a described path is several.
   check: grep copy for described paths to settings ('go to Settings, then Network'). Replace each with a direct link to the setting and verify the link target resolves.
+  unless: The platform offers no link to that setting, such as a browser's own settings from a web page; then name the path.
 - **WRI-21** `should` `research` Explain why a permission or sign-in is needed before the system prompt appears.
   values: NN/g pattern: "[App] would like to access your [resource] so that you can [benefit]", shown when the user picks the feature that needs it. Apple purpose string (the copy the system alert shows): one brief, complete sentence in sentence case and active voice, ending with a period, saying how and why the data is used, such as "The app records during the night to detect snoring sounds."; never a vague reason such as "Microphone access is needed for a better experience." or a bare instruction such as "Turn on microphone access."
   why: Unexplained system prompts get denied.

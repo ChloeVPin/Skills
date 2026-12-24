@@ -202,4 +202,4 @@ References added: MOT-80, MOT-86, MOT-87, MOT-89, MOT-93, MOT-94, MOT-99, MOT-11
 
 ## Fifth round, 23 December 2026
 
-- **MOT-21**: the 80ms had no source, and the check failed staggers and tooltip delays.
+- **MOT-21**: the 80ms is one practitioner's tooltip delay and contradicts INT-65, and the check failed staggers and tooltip delays.

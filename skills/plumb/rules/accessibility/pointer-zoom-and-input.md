@@ -4,7 +4,7 @@ Targets must be large enough to hit, and layouts must survive zoom, text scaling
 - **A11-48** `must` `std` Make every pointer target at least 24 by 24 CSS px, or keep a 24px clear circle around smaller ones.
   values: WCAG 2.5.8 (AA). Spacing exception: a 24px circle centred on each undersized target must not overlap another target or its circle, so 20px targets need a 4px gap.
   why: Small adjacent targets cause wrong activations for users with tremor or limited dexterity.
-  check: Read getBoundingClientRect() for each a, button and input: width and height >= 24, or the spacing test passes.
+  check: Measure the hit area of each a, button and input with elementFromPoint (INT-15): width and height >= 24, or the spacing test passes.
   unless: Links inside a sentence, controls whose size the browser sets, a control with an equivalent 24px alternative on the same page, or an essential presentation.
 - **A11-49** `should` `std` On touch layouts give controls a 44 by 44px hit area, extending small visuals with padding or a pseudo-element.
   values: WCAG 2.5.5 (AAA) 44x44 CSS px; Apple 44pt; Android and Material 48dp, about 9mm, with 8dp between targets. button { position: relative } button::after { content: ""; position: absolute; inset: -12px } turns 24px into 48px. Hit areas must not overlap; keep 8px between neighbours. Apple default and minimum by platform: iOS, iPadOS and watchOS 44pt and 28pt; macOS 28pt and 20pt; tvOS 66pt and 56pt; visionOS 60pt and 28pt. Apple spacing: about 12pt around bezelled controls, 24pt around bezel-less ones.
@@ -23,7 +23,7 @@ Targets must be large enough to hit, and layouts must survive zoom, text scaling
 - **A11-52** `must` `std` Make the page reflow at 320 CSS px wide and at 400% zoom with no horizontal scroll and no clipped text.
   values: WCAG 1.4.10 (AA): no two-dimensional scrolling at a width of 320 CSS px, or at a height of 256 CSS px for horizontally scrolling content. 1.4.4 (AA): text resizes to 200%. Fluid widths, height: auto, unitless line-height, min-width: 0 on flex children. Tables, maps and code may scroll inside their own container.
   why: Zoom users see a narrow viewport, and two-direction scrolling makes every line a chore.
-  check: Set the viewport to 320px, then desktop zoom to 200% and 400%: document.documentElement.scrollWidth <= clientWidth, and nothing overlaps or truncates.
+  check: Set the viewport to 320px, then desktop zoom to 200% and 400%: document.documentElement.scrollWidth <= clientWidth, measured as in LAY-41, and nothing overlaps or truncates.
 - **A11-53** `must` `std` Size text and text-dependent spacing in rem or em, and follow the system text size on native platforms.
   values: WCAG 1.4.4 (AA) requires text to resize to 200% without loss; browser zoom can meet it, and em or rem units are a sufficient technique, not a requirement. rem and em follow the user's default font size; px and viewport units do not. Web: rem for font-size, em or rem for padding around text. iOS: Dynamic Type text styles. Android: sp. Let containers grow; never animate to a hard-coded height. Apple asks for enlargement of at least 200% (140% on watchOS). On iOS text responds mid-session, icons and control sizes scale with @ScaledMetric or UIFontMetrics, and horizontal stacks turn vertical at accessibility sizes.
   why: Users who raise their default font size get no benefit from px-locked text.

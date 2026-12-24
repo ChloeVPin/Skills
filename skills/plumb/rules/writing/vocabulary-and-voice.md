@@ -44,8 +44,8 @@ Settle the words and the register before writing any single string.
 - **WRI-11** `should` `research` Write counts as numerals.
   values: NN/g: use digits even for the first word of a sentence; write big numbers as a numeral plus a word (24 billion).
   why: Digits scan faster than spelled-out numbers.
-  check: grep copy for spelled-out counts: each becomes a numeral, including at the start of a sentence; big numbers read numeral plus word ('24 billion'). Vague quantities stay words ('thousands of users'); GOV.UK copy writes 'one' as a word, except where a numeral makes more sense, such as a step, a date or a point in a list, and writes out a number that starts a sentence.
-  unless: Vague quantities stay as words ("thousands of users"). GOV.UK writes "one" as a word, except where a numeral makes more sense, such as a step, a date or a point in a list, and writes out a number that starts a sentence.
+  check: grep copy for spelled-out counts: each becomes a numeral, including at the start of a sentence; big numbers read numeral plus word ('24 billion'). Vague quantities stay words ('thousands of users'); GOV.UK copy writes 'one' as a word, except where a numeral makes more sense, such as a step, a date or a point in a list, and writes out a number that starts a sentence, except a date or in a heading.
+  unless: Vague quantities stay as words ("thousands of users"). GOV.UK writes "one" as a word, except where a numeral makes more sense, such as a step, a date or a point in a list, and writes out a number that starts a sentence, except a date or in a heading.
 - **WRI-71** `should` `practice` Keep verbs with different consequences distinct: Create makes a new thing, Add places an existing one, Delete destroys, Remove detaches.
   why: A 'Remove' that permanently deletes costs the user data they expected to keep.
   check: For each destructive or creating action, compare the label with what the code does to the record.

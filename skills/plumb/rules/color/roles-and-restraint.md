@@ -56,10 +56,9 @@ Decide what each colour means before choosing any value.
   why: Translucent layers change colour where they cross, which shows as a visible seam.
   check: Overlap two instances and inspect the intersection for a patch of another colour.
 - **COL-15** `should` `consensus` Reserve extra hues for tags, charts and categories, and never add one as a one-off UI accent.
-  values: a category hue goes in a label word, a chart line or the selected row, never as the fill of a section, card or header
   why: A screen that seems to need a new accent usually needs a different layout.
-  check: List every hue in the UI with its role. Each extra hue (beyond the core roles) must appear only in a label word, a chart series or a selected row; a hit on a section, card or header fill is a failure. A screen needing a new accent gets a layout fix instead.
-- **COL-16** `consider` `consensus` Write one sentence naming the colour strategy and the light or dark choice before picking values.
+  check: List every hue in the UI with its role. Each extra hue (beyond the core roles) must mark a tag, a chart series or a category; any other use is a failure. A screen needing a new accent gets a layout fix instead.
+- **COL-16** `consider` `practice` Write one sentence naming the colour strategy and the light or dark choice before picking values.
   values: strategies: restrained (neutrals + 1 accent), committed (one colour on 30-60%), full palette (3-4 roles), drenched; restrained means accent under about 5% of any viewport
   why: A stated strategy and use scene prevent the habit of scattered accents and dark-for-developers defaults.
   check: Open the design note or token README and confirm one sentence names the strategy (restrained, committed, full palette, drenched) and the light or dark choice. For 'restrained', measure accent coverage on a sample viewport: it stays under about 5%.
@@ -85,13 +84,13 @@ Decide what each colour means before choosing any value.
 - **COL-88** `must` `std` On Apple platforms, apply system colours through the API and use each dynamic colour only for its named purpose.
   values: Color.blue, UIColor.label, UIColor.separator; never paste the documented RGB values
   why: Apple HIG warns that documented values change between releases and that repurposed semantic colours break when the appearance changes.
-  check: grep the platform code for hex or RGB literals; compare each against the documented system-colour values it may equal. Zero matches, or each match recorded as a non-semantic brand value. Then toggle appearance (light/dark, Increase Contrast): every semantic colour follows the API and changes with no code edit.
+  check: grep the platform code for hex or RGB literals; compare each against the documented system-colour values it may equal. Zero matches, or each match recorded as a non-semantic brand value. Then toggle appearance (light/dark, Increase Contrast): every semantic colour follows the API and changes with no code edit. Flag a dynamic colour used outside its named purpose, such as the separator colour on text.
 - **COL-89** `should` `std` On Liquid Glass, tint the background of one primary action and leave other bar controls monochrome.
   values: Tint the background, not the symbol or label, for a primary action; over colourful content keep toolbars and tab bars monochrome
   why: Apple HIG reserves colour on glass for emphasis and shows a toolbar of all-tinted buttons as incorrect.
   check: Render the toolbar or tab bar on a Liquid Glass platform: at most one primary action may carry a tinted background, applied to the background and never to the symbol or label. Over colourful content, screenshot the bar and confirm it stays monochrome.
   unless: The selected tab's symbol and label, and status indicators.
 - **COL-90** `must` `std` On Material, pair each container only with its own on-role.
-  values: Five key colours, each a 13-tone palette, often easier to generate from the brand's colours than to set by hand; primary with onPrimary, primaryContainer with onPrimaryContainer, surface or surfaceVariant with onSurface or onSurfaceVariant
+  values: Five key colours, each a 13-tone palette, often easier to generate from the brand's colours than to set by hand; primary with onPrimary, primaryContainer with onPrimaryContainer, every surface role except inverseSurface with onSurface or onSurfaceVariant
   why: Material tone values are chosen so matched roles meet contrast; mixing roles across pairs produces failing combinations.
-  check: List every on-role use and verify pairing: primary with onPrimary, primaryContainer with onPrimaryContainer, surface or surfaceVariant with onSurface or onSurfaceVariant; no cross-pair. Render each pairing and measure its contrast.
+  check: List every on-role use and verify pairing: primary with onPrimary, primaryContainer with onPrimaryContainer, every surface role except inverseSurface with onSurface or onSurfaceVariant; no cross-pair. Render each pairing and measure its contrast.

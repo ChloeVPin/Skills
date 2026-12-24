@@ -30,7 +30,7 @@ Blur, glass and texture need a functional reason.
 - **SUR-71** `consider` `practice` Build a progressive blur from stacked backdrop-filter layers, each masked to its own band.
   values: blur 0.5, 1, 2, 4, 8, 16, 32, 64px; each layer masked over overlapping 12.5% bands; pointer-events: none; z-index below modals
   why: A single blur ends in a hard line, while stacked bands fade the blur into the content.
-  check: Inspect the blur component: stacked backdrop-filter layers stepping through the documented values (0.5, 1, 2, 4, 8, 16, 32, 64px), each masked to its own overlapping band of about 12.5%, pointer-events: none, z-index below modals. Render and confirm no hard blur line. Dense tools and low-power targets may use one solid bar instead.
+  check: Inspect the blur component: stacked backdrop-filter layers with rising blur radii, each masked to its own overlapping band, pointer-events: none, z-index below modals. Render and confirm no hard blur line. Dense tools and low-power targets may use one solid bar instead.
   unless: Dense tools and low-power targets, where one solid bar is cheaper.
 - **SUR-72** `consider` `practice` Give the fixed or sticky element at each viewport edge its own opaque background-color.
   values: Sample point: edge centre, 4px inside; strip more than 10px deep; fallback is the body background; colour body only, not html and body differently
