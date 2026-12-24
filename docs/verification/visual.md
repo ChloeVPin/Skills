@@ -122,3 +122,7 @@ References added: VIS-23.
 - **VIS-57**: assistive technology can read SVG text.
 
 References added: VIS-18, VIS-20, VIS-35, VIS-44.
+
+## Third round, confirmation, 23 December 2026
+
+- **VIS-17**: the sample was the two-stop fade that the rule itself forbids.

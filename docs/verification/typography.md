@@ -175,3 +175,8 @@ References added: TYP-88.
 - **TYP-89**: the 20 percent condition had no vetted source, and Courier New looks smaller, not larger.
 
 References added: TYP-26, TYP-29, TYP-66, TYP-72, TYP-74, TYP-76.
+
+## Third round, confirmation, 23 December 2026
+
+- **TYP-60**: `font-synthesis: none` also stops fake super- and subscripts, so the list was not complete.
+- **TYP-89**: two of six measured faces look larger than Helvetica and Arial, which is not "many".

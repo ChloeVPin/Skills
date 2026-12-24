@@ -165,3 +165,7 @@ References added: PRF-08.
 - **PRF-89**: RepaintBoundary saves painting; it does not choose a thread.
 
 References added: PRF-06, PRF-49, PRF-51, PRF-59, PRF-61, PRF-66, PRF-73, PRF-74, PRF-75, PRF-79, PRF-82, PRF-84, PRF-85, PRF-87, PRF-89.
+
+## Third round, confirmation, 23 December 2026
+
+- **PRF-06**: Addy Osmani's table has a total too, 1.5 MB. The third check had missed it.

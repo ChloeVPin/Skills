@@ -213,3 +213,7 @@ References added: A11-46.
 - **A11-95**: 3 to 1 had no source.
 
 References added: A11-10, A11-37, A11-47, A11-65, A11-75, A11-80, A11-82, A11-86, A11-90, A11-91.
+
+## Third round, confirmation, 23 December 2026
+
+- **A11-86**: focus also moves when a menu, popover or dialog closes, as INT-64 requires.

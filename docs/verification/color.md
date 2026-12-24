@@ -154,3 +154,7 @@ References added: COL-69.
 - **COL-75**: on a dark ground the weakest stop is the darkest one.
 
 References added: COL-09, COL-30, COL-33, COL-39, COL-44, COL-61.
+
+## Third round, confirmation, 23 December 2026
+
+- **COL-51**: blue itself lies between 250 and 270, so the check failed a plain blue fade.

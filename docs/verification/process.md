@@ -153,3 +153,7 @@ References removed: PRO-14.
 - **PRO-119**: `getAnimations()` leaves out animated children, and `finished` never resolves for a paused or endless one.
 
 References added: PRO-114, PRO-119.
+
+## Third round, confirmation, 23 December 2026
+
+- **PRO-107**: Deque calls counting by success criteria a method of measurement, so "not a measurement" was wrong. The two figures count different things.

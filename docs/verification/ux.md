@@ -192,3 +192,7 @@ References added: UXF-74.
 - **UXF-110**: nobody ranked the failures of local sites.
 
 References added: UXF-02, UXF-13, UXF-25, UXF-49, UXF-53, UXF-55, UXF-56, UXF-57, UXF-63, UXF-64, UXF-65, UXF-70, UXF-76, UXF-79, UXF-85, UXF-93.
+
+## Third round, confirmation, 23 December 2026
+
+- **UXF-56**: Meng To's pricing page gives "3–6 max" for the included items, so 3 to 6 inclusions are back.
