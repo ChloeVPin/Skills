@@ -199,8 +199,8 @@ Each entry: the rule, then the positions and the one this pack uses, including c
   Checked against WCAG 2.2: SC 1.4.10 Reflow (AA) sets the 320 CSS px width, equal to 1280px at 400% zoom. Corrected 2026-12-23: the limits on bar height came from one practitioner and are no part of WCAG, so they were cut. WCAG only suggests that fixed bars turn static, or can be hidden, at small viewport sizes.
 - **LAY-96** On native platforms use the system navigation containers and switch them by size class.
   Corrected against Apple HIG (Tab bars): was "tab bar for 2 to 5 top-level sections"; the HIG gives no lower bound and asks to avoid overflow into a More tab.
-- **LAY-97** On foldables keep selection and scroll position across fold changes and keep content off the hinge.
-  Checked against Android foldables guidance: it requires saved state and continuity across folding and content kept off the hinge; scroll position is our reading of that.
+- **LAY-97** On foldables keep selection and scroll position across fold changes and keep controls, dialogs and important content off the hinge.
+  Checked against Android's and Apple's foldables guidance: both ask for the same state across folding, and for controls, dialogs or important content clear of the fold. Android's adaptive app quality tests name the scroll position.
 - **LAY-69** Test each layout with text 40% longer than the English before translations exist.
   Corrected against W3C Internationalization (Text size in translation): was "short labels can grow up to 4x" and "German and Finnish strings run 30 to 40% longer".
 - **LAY-107** On Apple platforms, align a paragraph of three or more lines by its own language, and shorter text by the interface direction.
@@ -261,8 +261,8 @@ Each entry: the rule, then the positions and the one this pack uses, including c
   filipwojda forbids tinting photographs with the brand colour at all; pbakaus only caps the alpha. We keep the cap and require one treatment across all images on a page.
 - **SUR-66** Use an SVG favicon that adapts to the colour scheme.
   Checked against Can I use: SVG favicons work in Chrome 80, Firefox 41 and Safari 26 or later.
-- **SUR-81** Never apply invert or brightness filters to raster images for dark mode.
-  HIG suggests slightly darkening white-background images in dark mode; nutlope forbids any filter on raster images. We ban invert and brightness filters and allow a separate darker asset.
+- **SUR-81** Never apply invert filters to raster images for dark mode.
+  HIG suggests slightly darkening white-background images in dark mode; raphaelsalaja/skill does it with filter: brightness(0.9); nutlope bans invert and brightness filters on raster images. We ban invert filters, and allow a separate darker asset or the slight darkening in COL-64.
 - **SUR-43** Take every icon from one set, at one stroke weight and corner style per product.
   Apple asks for consistent weight, size, detail and perspective, and explicitly allows custom icons beside SF Symbols. Requiring every icon from one set is our stricter reading. Since 2026-12-23 its basis is consensus, on four practitioners, and no longer standard.
 - **SUR-57** Avoid hand gestures and region-specific objects in icons for international products.
@@ -547,8 +547,8 @@ Each entry: the rule, then the positions and the one this pack uses, including c
   impeccable holds LCP to 2.5s; taste-skill warns at 4.5s and fails at 8s for throttled lab loads. We use the Web Vitals targets for field data and treat the looser tiers as lab-only comparisons between pages. Checked against web.dev: Core Web Vitals thresholds confirmed; added the poor tiers for TTFB and FCP and the mobile and desktop split.
 - **PRF-02** Test on a throttled connection with cache disabled, at phone and desktop widths.
   Corrected against Lighthouse config constants: was a 375 by 812 viewport; Lighthouse emulates 412 by 823. The 562.5ms figure is the DevTools-applied form of the 150ms simulated preset.
-- **PRF-06** Set page weight budgets and fail the build when the upper tier is exceeded.
-  taste-skill allows 450 KiB of JavaScript before warning; addyosmani/web-quality-skills starts at 300 KB compressed. We keep the warn and fail tiers as the gate and list the stricter set as the starting budget.
+- **PRF-06** Set page weight budgets and fail the build when one is exceeded.
+  taste-skill allows 450 KiB of JavaScript before warning; addyosmani/web-quality-skills starts at 300 KB compressed. We use the stricter set as the starting budget. Corrected 2026-12-23: the warn and fail tiers came from taste-skill alone and are gone.
 - **PRF-08** Deliver the result of an action within 400ms, or update the interface optimistically and reconcile later.
   userinterface-wiki sets 400ms as the response threshold; kemiljk, Owl-Listener and ui-ux-pro-max require 100ms. We use both: 100ms to acknowledge, 400ms to show the result. Corrected against Nielsen Norman Group: the why claimed flow breaks at 400ms; NN/g sets that limit at 1.0s. Corrected 2026-12-23: we called 400ms the Doherty threshold, but the 1982 paper does not give that number. It is a target that two practitioners set, so the basis is `practice`.
 - **PRF-09** Show a spinner or skeleton only after about 300ms of waiting, then keep it visible for at least 300ms.
@@ -573,7 +573,7 @@ Each entry: the rule, then the positions and the one this pack uses, including c
   Owl-Listener suggests will-change wherever needed and benjitaylor keeps it on moving text through cleanup; Emil Kowalski, raunofreiberg, impeccable and design-plugin add it only after observed jank and remove it. We follow the measured, temporary use. Corrected against MDN will-change: was an unconditional claim that it creates a stacking context and containing block; the effect depends on the property named. MDN calls will-change a last resort.
 - **PRF-46** Keep per-frame work under 16.7ms, and design interactive motion for the 8.3ms budget of 120Hz screens.
   Emil Kowalski designs against 8ms for 120Hz displays; impeccable and ui-ux-pro-max budget 16ms. We fail at 16.7ms and aim for 8.3ms, since most phones sold now refresh at 120Hz. Corrected against web.dev rendering performance: the full 16.7ms was treated as the page's budget; web.dev leaves the page about 10ms of it.
-- **PRF-49** Debounce search requests by about 300ms and throttle scroll and resize handlers to about 100ms.
+- **PRF-49** Debounce search requests by about 300ms, and throttle scroll and resize handlers that cause jank.
   Owl-Listener wants first suggestions within 300ms of typing; impeccable debounces search for 300ms, which spends that whole budget. We debounce the network call and show local or cached matches immediately. Apple HIG (Token fields, macOS) warns that suggestions appearing too quickly can distract while typing and suggests tuning the delay, with no value. We keep local or cached matches immediate, as the system default is, and debounce only the request.
 - **PRF-52** Pause looping animations, videos and render loops when they are off-screen or the tab is hidden.
   taste-skill says an intersection observer may only mount an effect and must never start or stop visible motion; MengTo, impeccable, raunofreiberg and benjitaylor pause off-screen work with one. We pause, with a rootMargin so the toggle happens out of sight. MengTo's capped loops clamp the time step at 80ms (painted-product-showcase) and 100ms (light-threejs-backgrounds). We clamp each frame's delta at 1/30s and, under a 30fps cap, sum the clamped deltas, so a resumed loop moves by one frame and a capped loop still keeps real time.
@@ -795,8 +795,8 @@ Each entry: the rule, then the positions and the one this pack uses, including c
   noemuch bans 'consider' and similar words from agent rules; ibelick grades rules with RFC 2119 keywords, which include optional levels; emilkowalski wants always and never. We allow graded strength and ban only wording that leaves the condition itself open.
 - **SYS-69** Define tokens before building, and write the design document from what was actually built.
   pbakaus writes the system document after the build so it describes reality; MengTo defines a compact system before any polish; Dammyjay93 saves decisions after each task. We split by artefact: tokens first, prose afterwards.
-- **SYS-100** In DESIGN.md front matter, reference tokens from components with brace paths, and never let primitives reference each other.
-  Corrected against the DESIGN.md spec (alpha): was 'motion goes in prose' and a token-name regex the spec does not give. The ban on primitives referencing each other is our own stricter rule; the spec does not state it.
+- **SYS-100** In DESIGN.md front matter, reference tokens from components with brace paths.
+  Corrected against the DESIGN.md spec (alpha): was 'motion goes in prose' and a token-name regex the spec does not give. Corrected 2026-12-23: we banned primitives from referencing each other; the spec allows it, and SYS-01 needs semantic tokens that point to primitives.
 - **SYS-101** Lint DESIGN.md and run one token export for the repository's target, and fail on any empty category.
   Corrected against the DESIGN.md README: was 'the linter accepts hex sRGB and warns on OKLCH, HSL and P3'; the current alpha accepts those formats.
 - **SYS-102** Write each agent rule with a stable id, a level, the instruction, a because clause and a wrong and right code pair.
