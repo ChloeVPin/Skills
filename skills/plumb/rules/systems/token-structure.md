@@ -79,7 +79,7 @@ Tokens are the contract between design and code, so their layers, names and sour
   why: A token used only inside another token's value looks dead when only component files are searched, and deleting it breaks the tokens that read it.
   check: After deletion, grep for var(--name) and the utility classes of each removed token, and build. Expect zero unresolved references.
 - **SYS-71** `should` `practice` Merge two tokens only when their purpose matches and their values agree in every theme.
-  values: tolerances: colour difference 2 (OKLab distance times 100), spacing, size and radius 2px, font size 1px, line-height 0.05, opacity 0.02, duration 30ms; none for border width, font weight, family or easing; never merge a token that is transparent in one mode, or an always-dark surface with a theme-flipping one
+  values: tolerances: colour difference 2 (OKLab distance times 100), spacing, size and radius 2px; never merge a token that is transparent in one mode, or an always-dark surface with a theme-flipping one
   why: Two greys that match in light mode can diverge in dark, and equal values with different jobs drift apart later.
   check: For each merged pair, print both values per theme and confirm every difference sits inside the tolerance.
 - **SYS-72** `should` `practice` Give each role one token name that resolves per theme; never create -light and -dark pairs or per-element dark overrides.

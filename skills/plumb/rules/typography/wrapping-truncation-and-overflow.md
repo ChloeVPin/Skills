@@ -47,8 +47,8 @@ Text length is unknown at build time, so every slot needs a plan for long conten
   values: .tab::after { content: attr(data-text); font-weight: 600; visibility: hidden; display: block; height: 0; overflow: hidden } Layout: .tab { display: inline-grid } with both copies in one cell. Apply any text-box trim to the hidden copy too.
   why: Bold text is wider, so the change shifts every neighbor.
   check: Toggle the selected state and watch the neighbors; nothing moves.
-- **TYP-83** `should` `practice` Never truncate text that names or confirms an action; let it wrap or shorten the copy.
-  values: Order of fallbacks: wrap to two lines, flexible height, a shorter copy variant, then a minimum scale factor on native
+- **TYP-83** `should` `practice` Never truncate text that names or confirms an action; shorten the copy or let it wrap.
+  values: Order of fallbacks: a shorter copy variant, wrap to two lines, flexible height, then a minimum scale factor on native
   why: A clipped label such as "Delete Acc…" hides exactly what the person is about to do.
   check: At the narrowest width and the largest text size, read every button, menu item and dialog title in full.
 - **TYP-84** `should` `practice` Leave text-wrap: balance and pretty off text that streams in, and space streamed blocks with margin-top only.

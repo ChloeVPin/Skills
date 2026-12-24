@@ -57,6 +57,8 @@ Each entry: the rule, then the positions and the one this pack uses, including c
   Corrected against WCAG 1.4.4 Understanding: was "title attribute, tooltip, expand control or a detail view". WCAG accepts truncation only when the full text is available on focus or activation.
 - **TYP-43** Reserve the bold width of tabs and links that become bold when selected.
   raphaelsalaja/skill, arla6ka/skills and filipwojda/regards-skill say never change weight on hover, focus or selection and show state with color, fill or underline. We agree for hover; selected tabs may turn bold only with the width reserved.
+- **TYP-83** Never truncate text that names or confirms an action; shorten the copy or let it wrap.
+  This rule wrapped first, while LAY-82 and TYP-40 keep a button label on one line and LAY-82 shortens it first. Both orders are advice, so no source decides. Settled 2026-12-23 by the owner's decision: shorten first, wrap second.
 - **TYP-85** Size a decorative full-width line in vw from its character count; never size readable text in vw alone.
   Corrected against WCAG failure F94: was "Size a line that must span the screen in vw". Limited to decorative lines.
 - **TYP-45** Align numeric columns with tabular numerals in the interface face before switching to monospace.
@@ -764,7 +766,7 @@ Each entry: the rule, then the positions and the one this pack uses, including c
 - **SYS-15** Define control sizes as one fixed set that ties height, padding, font size and icon size together.
   raphaelsalaja and ibelick use 28/32/40px; nextlevelbuilder uses 32/40/48px; Dammyjay93 ties 32px to dense and 40px to warm products. We pick by input type, since 28px controls suit pointer-only tools and touch needs the larger set. mickadesign/fluid-functionalism uses two density steps at 36 and 28px, Jakubantalik/transitions.dev uses 36, 32 and 28px, and fflurpage/skills uses 40px for websites and 28px for software. We keep the two sets and treat 36px as a valid pointer-only default.
 - **SYS-71** Merge two tokens only when their purpose matches and their values agree in every theme.
-  millionco/skills allows about 5% difference in both modes; arla6ka/skills sets per-property tolerances with a colour difference of 2. We use the per-property table because it is stricter and checkable.
+  millionco/skills allows about 5% difference in both modes; arla6ka/skills sets per-property tolerances with a colour difference of 2. We use its limits for colour, spacing, size and radius. Its finer limits rest on that one unvetted source, so every other value must match exactly. Settled 2026-12-23 by the owner's decision.
 - **SYS-73** Lint the token file for raw values in the semantic layer, unresolved or cyclic aliases, duplicates and missing modes.
   The Design Tokens format makes circular references an error and defines $deprecated; the other lint targets are practice.
 - **SYS-19** Follow the system colour scheme by default and let an explicit choice override it in both directions.

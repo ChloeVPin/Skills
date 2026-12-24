@@ -129,3 +129,7 @@ References added: SYS-29, SYS-30, SYS-32, SYS-41, SYS-49, SYS-59, SYS-60, SYS-61
 - **SYS-40**: the source asks for a note by a person, not a sign-off.
 - **SYS-70**: Tailwind builds without a warning when a class loses its token, so the check has to look for the class.
 - **SYS-71**: the tolerance had no scale. It is OKLab distance times 100.
+
+## Owner's decision, 23 December 2026
+
+- **SYS-71**: the limits for font size, line height, opacity and duration are gone. Only one unvetted source had them.

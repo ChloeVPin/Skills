@@ -195,3 +195,7 @@ References added: TYP-26, TYP-29, TYP-66, TYP-72, TYP-74, TYP-76.
 - **TYP-91**: of seven wide faces measured, none has capitals of 0.66em.
 
 References added: TYP-86.
+
+## Owner's decision, 23 December 2026
+
+- **TYP-83**: shorten first, wrap second, as LAY-82 says. No source decides the order.
