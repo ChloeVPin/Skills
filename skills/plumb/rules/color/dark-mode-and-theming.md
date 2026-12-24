@@ -6,7 +6,7 @@ Dark is a second palette with its own tuning.
   why: Inverting or mirroring the light ramp gives harsh contrast, neon accents and dark steps that collapse together.
   check: No filter: invert; dark tokens are not the light list reversed one for one.
 - **COL-53** `should` `consensus` In dark themes, show elevation with lighter surfaces of one hue.
-  values: base e.g. #121212; raised steps about +7%, +9%, +12% lightness; same hue for all surfaces; about +3% L per elevation level in OKLCH; on iOS use system background sets, which lighten on raised surfaces Apple calls the two sets base and elevated; Material 3 uses tonal overlays that strengthen with elevation, with shadows as a second cue.
+  values: base e.g. #121212; raised steps about +7%, +9%, +12% lightness; same hue for all surfaces; about +3% L per elevation level in OKLCH; on iOS use system background sets, which lighten on raised surfaces (Apple calls the two sets base and elevated).
   why: Shadows barely register on dark grounds, so lightness has to carry depth.
   check: Each higher layer has a higher L than its parent.
 - **COL-54** `should` `consensus` Use a near-black base with tonal steps between page, panel and raised surfaces.

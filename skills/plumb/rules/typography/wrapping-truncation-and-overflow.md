@@ -34,7 +34,7 @@ Text length is unknown at build time, so every slot needs a plan for long conten
 - **TYP-40** `should` `consensus` Set white-space: nowrap on badges, tabs and button labels, and size each control around its text.
   why: A label that wraps looks broken and makes sibling controls uneven in height.
   check: At 320px width no button, tab or badge shows two lines.
-  unless: Translated labels that cannot be shortened, which wrap rather than clip (LAY-40).
+  unless: Translated labels that cannot be shortened, and labels at enlarged text sizes, which wrap rather than clip (LAY-40, LAY-108).
 - **TYP-41** `should` `consensus` Join a number to its unit, and the parts of shortcuts and product names, with non-breaking spaces.
   values: 10&nbsp;MB; ⌘&nbsp;K; or white-space: nowrap around number plus unit Also: &copy;&nbsp;2025; Fig.&nbsp;3; Dr.&nbsp;Smith; &sect;&nbsp;12; CJK number plus unit (38 秒).
   why: A value split from its unit across two lines is easy to misread.
@@ -43,7 +43,7 @@ Text length is unknown at build time, so every slot needs a plan for long conten
 - **TYP-42** `must` `consensus` Test every text slot with real long content at each breakpoint and fix all overflow.
   why: Placeholder copy hides the overflow that real names, numbers and translations cause.
   check: Insert a 60-character name, a German translation and a 12-digit number; scan 320px to 1440px for clipped or overflowing text.
-- **TYP-43** `should` `consensus` Reserve the bold width of tabs and links that become bold when selected or hovered.
+- **TYP-43** `should` `consensus` Reserve the bold width of tabs and links that become bold when selected.
   values: .tab::after { content: attr(data-text); font-weight: 600; visibility: hidden; display: block; height: 0; overflow: hidden } Layout: .tab { display: inline-grid } with both copies in one cell. Apply any text-box trim to the hidden copy too.
   why: Bold text is wider, so the change shifts every neighbor.
   check: Toggle the selected state and watch the neighbors; nothing moves.
@@ -56,7 +56,7 @@ Text length is unknown at build time, so every slot needs a plan for long conten
   why: Balanced wrapping recomputes every line as tokens arrive, so words jump between lines while the person reads.
   check: Stream a long reply at slow speed and watch earlier lines; no word may move after it is painted.
 - **TYP-85** `consider` `opinion` Size a decorative full-width line in vw from its character count; never size readable text in vw alone.
-  values: font-size is about container width / (characters x k); k is 0.40 condensed, 0.50 grotesques and serifs, 0.58 wide or all caps
+  values: font-size is about container width / (characters x k); k is the line's own width in em divided by its character count, measured in the chosen face
   why: A screen-wide line that wraps or overflows at one width destroys the effect it exists for.
   check: View at 390px and 1440px; the line stays on one row and its container clips any excess.
   unless: Any text people need to read: viewport-only sizes ignore zoom and fail WCAG 1.4.4 (F94).

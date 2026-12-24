@@ -16,12 +16,12 @@ Corners form one family and nest concentrically.
   check: Collect distinct border-radius values; all belong to the scale.
 - **SUR-33** `should` `consensus` Keep one radius family per view, and never give a child a rounder corner than its container.
   why: Mixed sharp and round corners on neighbours look accidental.
-  check: On each screen, a nested element's radius is at most its parent's.
+  check: On each screen, a nested element's radius is at most that of the card, floating panel or dialog it sits in.
   unless: Fully round avatars and pills.
 - **SUR-34** `should` `consensus` Use pill shapes only for compact statuses, tags, filters and small actions.
   values: menus and popups stay at the rounded step even in a pill-shaped theme
   why: Pills imply status or interactivity, so wrapping plain metadata in them misleads.
-  check: List every 9999px radius; each is a tag, badge, filter, avatar or small button.
+  check: List every 9999px radius; each is a tag, badge, filter, avatar, small button, progress bar or a control part such as a switch track.
 - **SUR-35** `consider` `practice` Pick the radius family to fit the product's tone.
   values: sharp: fintech and developer tools; soft: default; round: consumer apps
   why: Sharp corners read precise and technical, and round ones read friendly.

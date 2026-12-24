@@ -32,7 +32,8 @@ Charts are evidence, so the encoding must be honest and readable without a looku
   check: Count distinct hues in the rendered chart; inspect gridline stroke against label and series colours; adjacent stacked segments show a gap between their colours.
 - **VIS-46** `should` `practice` Never plot two units on dual y-axes; give each unit its own small chart on a shared x-axis.
   why: The crossing points of two independent scales are artefacts of the axis ranges, and readers take them as meaningful.
-  check: grep chart configs for a second y scale, yAxisId, y2 or orientation: "right".
+  check: grep chart configs for yAxisId, y2 or orientation: "right"; a hit fails only if it draws on a second y scale.
+  unless: Both axes show the same measure in two units, such as °C and °F.
 - **VIS-47** `should` `practice` Aggregate data before drawing when a line exceeds 0.5 points per pixel or bars fall under about 4px wide.
   values: Heatmap cells at least about 8px. State the bucket size in the tooltip. Live charts: downsample older data and provide a pause control.
   why: Marks denser than the pixel grid alias into noise and cost render time.

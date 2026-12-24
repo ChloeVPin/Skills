@@ -14,7 +14,7 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
 - **LAY-16** `should` `practice` Use one content wrapper for the header, every section and the footer.
   values: .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto } with --max between 1120px and 1280px; app sections keep one page width, with reading content narrowed inside it
   why: Different wrapper widths per section make the left and right edges jump as the page scrolls.
-  check: Read the x position of the first content element in header, each section and footer; all must match.
+  check: Read the x position of the content wrapper in header, each section and footer; all must match.
   unless: Prose inside the wrapper, which takes a narrower measure (LAY-20).
 - **LAY-17** `should` `consensus` Lay regions out on a shared column grid: 12 columns on desktop, 8 on tablet, 4 on phones.
   values: Gutter 24px desktop, 16px phone; spans such as 6+6, 4+4+4, 3+3+3+3; grid-template-columns: repeat(12, minmax(0, 1fr))
@@ -43,10 +43,11 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   values: td.num, th.num { text-align: right; font-variant-numeric: tabular-nums }, in right-to-left pages too; identifying column first, actions last
   why: Numbers aligned on the right edge compare by magnitude, and a header must sit over the values it names.
   check: Inspect text-align on numeric cells and their headers; fail centred headers over right-aligned values.
-- **LAY-23** `consider` `consensus` Correct optical alignment after geometric alignment, by one or two pixels at most.
-  values: Icon side of a text button: 2px less padding (16px and 14px). Play triangle: 2px toward its point. Tracked text: remove trailing letter-spacing.; Centre an icon on its label's cap height, not the line box.
+- **LAY-23** `consider` `consensus` Correct optical alignment after geometric alignment, by one or two pixels.
+  values: Icon side of a text button: 2px less padding (16px and 14px). Tracked text: remove trailing letter-spacing.; Centre an icon on its label's cap height, not the line box.
   why: Icons and triangles carry less visual mass than their boxes, so strict box alignment can look off.
   check: Screenshot the control at 2x and compare the visible ink margins on both sides.
+  unless: Play triangles, which shift in proportion to their width (SUR-52).
 - **LAY-24** `should` `consensus` Top-align the contents of a row as soon as any text in it can wrap.
   values: align-items: flex-start; align small icons with the first line of text
   why: A centred avatar or icon beside three lines of text drifts away from the first line it belongs to.

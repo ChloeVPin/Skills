@@ -8,13 +8,13 @@ Decide the text roles once, then make every element use one of them.
 - **TYP-02** `should` `consensus` Generate sizes from one ratio and keep adjacent roles visibly apart.
   values: Ratio 1.2 for dense product UI, 1.25 by default, 1.333 for expressive pages. 16px base at 1.25: 16 / 20 / 25 / 31 / 39 / 49. At least one step between body and the main heading is 1.25x or more. Full 1.25 ladder in rem: 0.64, 0.8, 1, 1.25, 1.563, 1.953, 2.441, 3.052. If two sizes look nearly alike, make them the same size.
   why: Steps like 15, 16 and 17px cannot signal different jobs, so the hierarchy reads flat.
-  check: Sort the computed font sizes and divide each by the one below; flag any ratio under 1.15 between two different roles.
+  check: Sort the computed font sizes and divide each by the one below; flag any ratio under 1.125 between two different roles.
 - **TYP-03** `should` `practice` Give every element of the same kind the same type style, and never resize one peer to fit its text.
   why: A size difference between peers implies a difference in importance that does not exist.
-  check: Compare the computed font shorthand across all card titles, all form labels and all table cells; each group must return one value.
+  check: Compare the computed font-family, font-size, font-weight and line-height across all card titles, all form labels and all table cells, leaving out monospace cells (TYP-58); each group must return one value for each.
 - **TYP-04** `should` `consensus` Separate levels with weight and text color before reaching for a bigger size.
-  values: At 14px: value 600 in primary color, label 500 in secondary, meta 400 in muted. Define four text colors: primary, secondary, tertiary, disabled. Use named text colors, never opacity steps on a text color. Secondary list text keeps the body size in a muted color.
-  why: One size can hold three clear tiers, and weight adds presence without taking space.
+  values: At 14px: value 600 in primary color, label in secondary, meta 400 in muted. Define four text colors: primary, secondary, tertiary, disabled. Use named text colors, never opacity steps on a text color. Secondary list text keeps the body size in a muted color.
+  why: One size can hold three clear tiers.
   check: In a dense panel, count font sizes; three tiers should need at most two sizes. grep text color classes with an opacity suffix (for example text-muted-foreground/60).
 - **TYP-05** `should` `consensus` Use at most two font weights per view in product UI, three on a page with display type.
   values: 400 with 500 or 600
@@ -25,9 +25,9 @@ Decide the text roles once, then make every element use one of them.
   why: A size change breaks the scale, and medium weight balances an icon's stroke.
   check: List emphasis spans inside each role: emphasis differs by exactly one weight step (400 to 500 range) and no size change. Text beside icons computes to medium weight. Flag any emphasis that changes size.
 - **TYP-07** `should` `opinion` Set UI headings at weight 500 to 600 and large display headings at 400 to 600.
-  values: UI headings 500-600; display 400-600 with negative tracking; no 700 or heavier below 32px
+  values: UI headings 500-600; display 400-600 with negative tracking
   why: That range reads as a heading without shouting, and heavy weights at large sizes dominate the page.
-  check: Read computed font-weight on h1 to h4; flag 700+ under 32px and 800+ anywhere.
+  check: Read computed font-weight on h1 to h4; flag anything above 600.
 - **TYP-08** `should` `practice` Map heading levels to descending scale steps and keep every heading at or above body size.
   why: A subordinate heading that outweighs its parent misreports the document structure.
   check: Computed size of h1 >= h2 >= h3 >= body in every template.

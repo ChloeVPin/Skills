@@ -10,7 +10,7 @@
   unless: Single reversible motions keep one duration both ways: tab pill, accordion, icon swap, page slide.
 ```
 
-Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,396 of the 1,491 also give exact values, and an `unless` marks an exception.
+Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,394 of the 1,491 also give exact values, and an `unless` marks an exception.
 
 ## Level
 
@@ -44,6 +44,13 @@ Only `std`, `research` and `consensus` rules can be `must`.
 8. **Checked by two.** On 23 December 2026 two checkers tested 191 `must` rules against their sources, and by running code where a rule could be run. The second wrote down a verdict on each rule before reading the first's. Only what both supported was changed: 158 rules were cut back, corrected or relabelled, 31 gained only a reference and 2 stayed as they were. Ten of them went from `must` to `should`. Findings made by one checker alone went to a third, who proved all but three of them. That changed 40 rule texts, 12 of them for the first time. The logs in [verification](verification/) give the reason for each change.
 9. **Second round.** On the same day one checker read 328 `should` rules marked `std`, `research` or `consensus`, and a second tested the 179 where the first wanted a change. Findings made by one checker alone went to a third, who proved 55 of 61. In all, 158 rules were cut back, corrected or relabelled, 20 changed only in their references and 150 stayed as they were. Ten got another basis and none changed level. Twelve rules outside the list repeated or contradicted a corrected claim and changed with them. Four conflicts between rules were settled by the third checker and confirmed by another.
 10. **Third round.** Also on 23 December, one checker read the last 493 rules that had not been checked a second time, most of them `practice` and `opinion`. A second tested the 188 where the first wanted a change or could not decide, and a third settled 94 points: findings of one checker alone, disagreements between the two, and rules that contradicted each other. Another checker then read the third's 76 edits: 68 stood, seven were reworded and one was taken back. In all, 166 rules were cut back, corrected or relabelled, 23 changed only in their references and 308 stayed as they were. Nineteen got another basis and none changed level. Four of the 166 were outside the list.
+11. **Fourth round.** The last pass of 23 December read a second time the 454 rules from the second and third rounds that only one checker had read. That second reading kept 392 and wanted a change in 62. Another checker tested those 62 and one more rule, writing down a verdict on each before reading the first's. A third settled 35 rules: disagreements between the two, points only one of them had seen, and three rules outside the list that the changes touched. In all, 62 rules were cut back or corrected and one changed only in its references. None got another level or basis. Two of the 62 were not among those 63 rules.
+
+## How many checkers read each rule
+
+- 1,011 of the 1,491 rules were read by two checkers or more in the four rounds of 23 December.
+- 125, of which 124 are `must`, were read there by one checker, who found nothing to change. Apart from A11-04, which a later checker corrected, none of them has had a second reading.
+- 355 were not on the lists of those rounds. For 260 of them step 7 records two readings: 223 rules with a changed fact and the 37 new ones. For the other 95 no second reading is on record.
 
 ## How an agent loads it
 
@@ -54,6 +61,8 @@ Three modes: **build** applies rules while writing, **review** is read-only and 
 ## Limits
 
 - Checked in December 2026. Browser support and standards move.
+- The fourth round ran code in headless Chromium, and for two of its lists in WebKit as well. Nothing was run in Firefox, in Safari itself or on an iPhone. That Safari on iOS needs a touch listener for `:active` (INT-20) is read from MDN and Jakub Antalik, not tried on a device.
+- Three points were tested and stayed without proof either way: idle periods that divide the loop length (VIS-55), an up-right arrow for external links (SUR-80) and a spring that follows the pointer (MOT-49).
 - Material Design 3's site was read first hand only for easing, durations and motion physics. Its other values were confirmed through Google's Android documentation where possible.
 - Not every rule was fetched against a source. Rules without a reference in [Evidence](evidence.md) rest on practitioner agreement and are labelled that way.
 - Some authors' employment history is self-reported.

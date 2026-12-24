@@ -19,7 +19,7 @@ Shadows imitate one light source, quietly.
 - **SUR-15** `consider` `practice` Avoid hard offset shadows outside a deliberately neobrutalist design.
   values: box-shadow: 4px 4px 0
   why: Out of context they are a recognisable template look.
-  check: Grep shadows with zero blur and non-zero offset.
+  check: Grep outer shadows with zero blur and non-zero offset.
 - **SUR-16** `should` `consensus` Draw the edge of a shadowed surface as a translucent 1px ring in the same box-shadow declaration.
   values: light: 0 0 0 1px oklch(0 0 0 / .06), 0 1px 2px -1px oklch(0 0 0 / .06), 0 2px 4px oklch(0 0 0 / .04); hover alphas .08/.08/.06; three-layer floating recipe: 0 4px 42px rgba(0,0,0,.06), 0 2px 6px rgba(0,0,0,.05), 0 0 0 1px rgba(0,0,0,.06)
   why: An opaque border under a wide soft shadow sits as a separate flat layer and produces a muddy ghost card.

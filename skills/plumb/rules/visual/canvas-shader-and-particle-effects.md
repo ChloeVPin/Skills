@@ -30,13 +30,13 @@ Run the cheapest renderer that fits, stop it when unseen, and keep the real page
   why: A pure function of progress can reverse, seek, loop and freeze for screenshots; chained timers cannot.
   check: grep setTimeout and setInterval in effect code; scrub scroll backward and confirm the effect reverses exactly. Fling the page past the effect in both directions: every element rests at 0 or 1.
 - **VIS-27** `should` `practice` Keep refraction and distortion on the curved edge of a glass surface, and leave the flat face clear.
-  values: Rounded-box SDF lens, index about 1.46; offsetPx = thicknessPx * ray.xy / max(-ray.z, 0.15); chromatic split only at the shoulder; rim reflection stronger at grazing angles. Fresnel: F = 0.04 + 0.96 * pow(1 - dot(N, V), 5.0); dispersion from 8 to 16 wavelength taps. SVG route: feTurbulence plus feDisplacementMap at scale 8 to 14, on one hero element only.
+  values: Rounded-box SDF lens, index about 1.46; offsetPx = thicknessPx * ray.xy / max(-ray.z, 0.15); chromatic split only at the shoulder; rim reflection stronger at grazing angles. Fresnel: F = 0.04 + 0.96 * pow(1 - dot(N, V), 5.0); dispersion from several wavelength taps.
   why: Distortion across the face makes labels behind or on the panel unreadable.
   check: Place a thin diagonal line, a bright frame and a dark area behind the panel: the line stays straight through the face and bends only at the rim, on both dark and bright grounds.
 - **VIS-50** `consider` `opinion` Fade every shader term to exactly zero before it reaches a branch, a bounding shape or the canvas edge.
   values: Replace step() and if masks with smoothstep envelopes; use branches only where the term is provably near zero. Cell noise: offset + wobble + radius + tail under 0.5 cell, or sample the 3x3 neighbours. Fade periodic detail whose wavelength falls under 2.5 to 5 device pixels.
   why: Any term still non-zero at a boundary shows as a hard rectangle or seam where the canvas meets the page.
-  check: Read back the outer 10 rows and columns of the canvas; every pixel must be 0.
+  check: Read back the outer 10 rows and columns of the canvas in the same frame as the draw; every pixel must be 0, unless the canvas fills the whole viewport.
 - **VIS-51** `consider` `opinion` Confine a shader to the hero or one framed visual, and place interface only over even, subject-free fields.
   values: Never position: fixed, never behind body text, never one page-long canvas. Quiet fields can hold UI: grain gradient, mesh, silk. Focal effects stay clear of UI: orb, god rays, aurora, caustics.
   why: A moving field behind body copy lowers reading contrast and keeps the GPU busy for the whole page.
@@ -73,10 +73,10 @@ Run the cheapest renderer that fits, stop it when unseen, and keep the real page
   values: #ifdef GL_FRAGMENT_PRECISION_HIGH / precision highp float; / #else / precision mediump float; / #endif; highp for integers passed between shaders; highp sampler2D for float textures on iOS; never test #ifdef GL_ES, which is always true. The GL_FRAGMENT_PRECISION_HIGH fallback is for WebGL1 (GLSL ES 1.00) shaders, where fragment highp float is optional (MDN). In a WebGL2 shader (#version 300 es), highp floats are IEEE 754 single precision in both stages, so precision highp float; alone is correct; it must still be declared, because the GLSL ES 3.00 fragment language has no default float precision. Meng To's WebGL2 shaders (painted-product-showcase, paper-cinder-transition) declare highp with no fallback.
   why: Fragment highp is optional in WebGL 1, and precision mistakes work on desktop but fail on Android and iOS.
   check: Run the shader on a real Android and iOS device; grep shaders for GL_ES.
-- **VIS-71** `should` `std` In 2D canvas, draw at whole-pixel coordinates and cache repeated shapes on an offscreen canvas.
-  values: Math.floor() positions; pre-scale images once, never inside drawImage; separate canvases for static, slow and fast layers; avoid shadowBlur and per-frame text; batch paths into one stroke
+- **VIS-71** `should` `std` In 2D canvas, draw images at whole-pixel coordinates and cache repeated shapes on an offscreen canvas.
+  values: Math.floor() on drawImage() positions; pre-scale images once, never inside drawImage; separate canvases for static, slow and fast layers; avoid shadowBlur and per-frame text; batch paths into one stroke
   why: Fractional coordinates force extra anti-aliasing, and redrawing identical primitives every frame wastes the budget.
-  check: Profile a frame in the Performance panel and look for drawImage scaling, shadowBlur and fillText in the loop.
+  check: Read the draw loop: no scaled drawImage, shadowBlur or fillText in it.
 - **VIS-72** `consider` `std` Set alpha: false on an opaque 2D canvas, and keep the default alpha on a WebGL canvas.
   values: canvas.getContext('2d', { alpha: false }); in WebGL write alpha 1.0 from the shader; prefer RGBA8 textures over RGB8; a decorative effect's WebGL context asks for powerPreference: 'low-power', so a background does not wake a discrete GPU, and a full-screen 2D shader turns off what it does not use: antialias: false, depth: false, stencil: false (Meng To's painted-product-showcase water; light-threejs-backgrounds also asks for 'low-power')
   why: An opaque 2D context skips blending with the page, while alpha: false on WebGL can be expensive on some platforms.

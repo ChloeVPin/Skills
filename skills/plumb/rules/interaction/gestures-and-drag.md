@@ -38,7 +38,7 @@ Custom gestures must track the finger exactly, end honestly, and always have a b
   why: Stuck drag state breaks the next gesture.
   check: Grep each pointerdown handler for matching pointercancel and lostpointercapture handlers; start a drag, switch apps, return, and drag again.
 - **INT-33** `should` `consensus` Mark buttons, inputs and scrollers inside a draggable surface so pressing them does not start the drag.
-  values: if (e.target.closest("button, a, input, [data-no-drag]")) return; one primary gesture per region
+  values: if (e.target.closest("button, a, input, textarea, select, [data-no-drag]")) return; one primary gesture per region
   why: Nested tap and drag handlers otherwise steal input from each other and trigger the wrong action.
   check: Press and move slightly on a button inside a draggable sheet; the button activates and the sheet stays still.
 - **INT-34** `should` `std` Fire at most one haptic per meaningful event, and never as the only feedback.

@@ -44,10 +44,10 @@ Small settings that separate finished text from default text.
   values: text-box: trim-both cap alphabetic on a display: block span inside the control (Chrome 133, Safari 18.2, Firefox 154; Baseline newly available in 2026). Trim the flex item, never the flex container. Fallback: balance top and bottom padding by eye.
   why: Fonts reserve space above and below glyphs, so labels sit low in tight containers.
   check: For buttons and badges whose labels sit low, confirm text-box: trim-both cap alphabetic on a display: block span inside the control, never on the flex container. Check browser support against the target list (Chrome 133, Safari 18.2, Firefox 154); where unsupported, balance padding by eye and measure the difference.
-- **TYP-86** `should` `practice` In JSX text, write typographic characters as real UTF-8 or as a braced string expression.
+- **TYP-86** `should` `practice` In JSX text and quoted attributes, write typographic characters as real UTF-8 or as a braced string expression.
   values: <p>Don’t</p> or <p>Don{"\u2019"}t</p>
-  why: A bare \uXXXX escape in a JSX text node prints the backslash sequence literally on the page.
-  check: grep JSX text nodes for \u20 outside braces and quotes; search the rendered page for the literal string \u.
+  why: A bare \uXXXX escape in a JSX text node or quoted attribute prints the backslash sequence literally on the page.
+  check: grep JSX text nodes and quoted attributes for \u20 outside braces; search the rendered page for the literal string \u.
 - **TYP-87** `should` `research` Use the closing single quote for every apostrophe, and keep foot, inch and arc marks as straight quotes.
   values: ’70s and rock ’n’ roll take U+2019; 6'&nbsp;10" stays straight; dimensions use × (U+00D7); subtraction uses − (U+2212)
   why: Smart-quote engines turn word-initial apostrophes the wrong way and curl measurement marks into quotes.

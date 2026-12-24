@@ -25,6 +25,7 @@ Each state gets its own short, parallel wording.
   values: For an action with no visible effect (copy, background save, send), the message states the result itself: 'Copied: sk-…4f2a'. An undo label names what it reverses ('Undo typing').
   why: Confirming something the user can already see is noise.
   check: Enumerate action confirmations: any action whose effect is already visible on screen gets no success message. Actions with no visible effect (copy, background save, send) show a message stating the result itself and offering undo or the next step; an undo label names what it reverses.
+  unless: The message carries an Undo.
 - **WRI-33** `should` `consensus` Name the real operation in loading text for waits long enough to notice, and never invent progress.
   why: Honest loading text sets expectations; text that flashes or progress that is faked does the opposite.
   check: grep loading strings for waits long enough to notice: each names the real operation. Flag generic text that does not say what is happening. Inspect progress indicators for faked or time-based fills not tied to real progress; invented progress is a failure.

@@ -17,13 +17,13 @@ Pick few faces, give each a job, and match the choice to the kind of surface.
 - **TYP-58** `should` `consensus` Use monospace only for literal values: code, commands, paths, IDs and keyboard shortcuts.
   values: Body text and headings never default to mono. Numbers take tabular figures in the text face.
   why: Monospace tells the reader a value is literal and can be copied; used everywhere it means nothing.
-  check: List elements with a monospace family; each should hold code, an identifier or aligned data.
+  check: List elements with a monospace family; each should hold code, a command, a path, an ID or a shortcut, or aligned numbers where the text face has no tabular figures (TYP-45).
   unless: Mono is the declared material of the whole design.
 - **TYP-59** `should` `practice` Restrict display and script faces to large headlines, and set body text in a text face.
   values: Where a family ships Display and Text cuts, use Display at large sizes and Text at small ones Condensed all-caps faces, fat faces, scripts and pixel fonts: headlines only. No display face on labels, buttons or data.
   why: Display faces are drawn for large sizes and lose legibility at text sizes.
   check: List each font and the sizes and roles it renders at. Display cuts, scripts, condensed all-caps, fat and pixel faces appear only on large headlines; body text uses the text face. Where a family ships Display and Text cuts, Display is used at large sizes and Text at small ones. No display face on labels, buttons or data.
 - **TYP-91** `consider` `practice` When matching type from a screenshot, measure cap height and compare candidate faces at that size.
-  values: font-size is about cap height / 0.7 (0.66 for wide faces) after dividing by the capture scale; line-height is the baseline-to-baseline distance
+  values: font-size is about cap height / 0.7 after dividing by the capture scale; line-height is the baseline-to-baseline distance
   why: Naming a font by resemblance is a guess; measured cap height, width and weight can be checked.
   check: Overlay the candidate render on the crop with the same words; stems and widths align.

@@ -63,8 +63,8 @@ What a demo needs before it can ship, and how to hand it over.
   why: Running the full matrix on a colour tweak wastes time, and skipping it on a form that writes data ships bugs.
   check: The report states the risk class and the matrix that was run.
 - **PRO-124** `should` `consensus` Write a hand-off plan that an executor with no conversation context can run, pinned to a commit hash with a stop rule.
-  values: Include: why it matters, exact file paths, current code excerpts, one exemplar of the repo's conventions, ordered steps each with a verification command and expected output, in-scope and out-of-scope files, done criteria a machine can check. Stop rule: if git diff --stat <hash> -- <scope> lists any file, abort. One plan per change, never per symptom. The advisor stays read-only; the executor works in an isolated worktree.
-  why: A plan that leans on chat history fails silently when another agent or a later session picks it up.
+  values: Include: why it matters, exact file paths, current code excerpts, one exemplar of the repo's conventions, ordered steps each with a verification command and expected output, in-scope and out-of-scope files, done criteria a machine can check. Stop rule, run before any edit: if git diff --stat <hash> -- <scope> lists any file, abort. One plan per change, never per symptom. The advisor stays read-only; the executor works in an isolated worktree.
+  why: A plan that leans on chat history fails when another agent or a later session picks it up.
   check: A fresh context given only the plan can state the first command and the done condition.
 - **PRO-125** `consider` `opinion` Treat mockups at fixed breakpoints as samples and specify the rule between them for every element.
   values: Per element: fixed, fill, hug, min and max, wrapping, clipping, order.

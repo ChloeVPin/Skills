@@ -24,9 +24,9 @@ Size and space targets for fingers, and stop the browser fighting touch input.
   why: It tells the browser the element never needs double-tap zoom, which removes the tap delay.
   check: Inspect the computed touch-action and display of buttons and links; touch-action has no effect on one that computes to display: inline, so leave out links inside a sentence.
 - **INT-20** `should` `consensus` Replace the mobile tap highlight with your own :active style on every tappable element.
-  values: html { -webkit-tap-highlight-color: transparent } plus an :active style
+  values: html { -webkit-tap-highlight-color: transparent } plus an :active style; Safari on iOS applies :active only while a touchstart listener exists, for example on body
   why: The default translucent flash looks unstyled and competes with designed press feedback.
-  check: Grep for -webkit-tap-highlight-color; if it is transparent, confirm every tappable component has an :active rule.
+  check: Grep for -webkit-tap-highlight-color; if it is transparent, confirm every tappable component has an :active rule and the page has a touchstart listener.
   unless: Keep the default highlight if you ship no :active styles.
 - **INT-21** `should` `consensus` Set overscroll-behavior: contain on modals, drawers, menus and other inner scroll containers.
   values: .sheet-content { overflow-y: auto; overscroll-behavior: contain }; never lock scroll with a touchmove preventDefault; if legacy iOS code must, let through multi-touch, drags in inputs and range sliders, and the overlay's own scrollers; contain stops scroll chaining but keeps the bounce; none removes both

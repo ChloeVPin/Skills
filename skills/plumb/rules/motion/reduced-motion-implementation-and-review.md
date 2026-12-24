@@ -9,7 +9,7 @@ The mechanics that keep motion accessible, cheap to run and verified in motion i
   values: Bypass smooth scrolling and scrubbed timelines. Demos: the payoff frame, never a mid-change frame. Marquee: static wrapped list. Pinned narrative: stacked document, class applied before paint, return before any animation code runs. Meng To's scroll-worlds recipe treats a scroll-driven 3D camera this way: it holds the authored pose of the chapter in view and changes pose at chapter boundaries, snapping to the nearest camera waypoint with stagger and blur removed. Clear inline animation styles (GSAP clearProps). No carousel auto-advance. Give each moment the same still on phones under 640px.
   why: A shortened animation is still motion; the user asked for the result without the journey.
   check: With Reduce Motion on, load each marketing page: hero, pinned sections and demos render their end state and nothing auto-plays.
-- **MOT-75** `should` `practice` Handle reduced motion in one place, through tokens or a shared media query, never per component.
+- **MOT-75** `should` `practice` Handle reduced motion in one place, through tokens or a shared media query.
   values: @media (prefers-reduced-motion: reduce) { :root { --travel: 0px; --scale-from: 1 } }, or wrap all movement in @media (prefers-reduced-motion: no-preference).
   why: Per-component handling is forgotten on the next component, leaving the preference half honoured.
   check: Grep prefers-reduced-motion: it should appear in the token layer or a shared utility, and every transform animation should resolve through it.
@@ -53,7 +53,7 @@ The mechanics that keep motion accessible, cheap to run and verified in motion i
 - **MOT-120** `should` `practice` Never animate transform on an element that already uses transform for layout; put the animation on an inner element.
   values: Static wrapper carries the layout transform, such as translate(-50%, -50%), or centres an overlay with grid or flex (LAY-75); inner element carries the scale or rotate. Or use the individual translate, scale and rotate properties. An element with display: contents has no box: give animated groups a real box.
   why: An animated transform replaces the whole property, so the centring or positioning offset is lost mid-animation.
-  check: Grep animated elements for layout transforms such as -translate-x-1/2 or translate(-50%, -50%) on the same node. Play the animation: the element must not jump off centre.
+  check: Grep animated elements for layout transforms such as translate(-50%, -50%), or -translate-x-1/2 in Tailwind 3, on the same node. Play the animation: the element must not jump off centre.
 - **MOT-121** `consider` `practice` Express a spring in CSS by sampling it into linear(), with the duration taken where displacement settles.
   values: settle threshold 0.5% of target; cubic-bezier fallback declared first. Apply duration caps to the visual duration, not the settle time. Gesture releases stay on JS springs because a CSS transition carries no velocity. linear() is Baseline since December 2023.
   why: A cubic-bezier turns at most twice, so it cannot keep oscillating like a spring, and a wrong duration clips the tail.

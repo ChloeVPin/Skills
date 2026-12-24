@@ -16,7 +16,7 @@ Automated tools catch a minority of problems, so every flow also needs a manual 
 - **A11-71** `should` `practice` Log each issue with its location, WCAG criterion, severity, user impact and a concrete fix.
   values: Severity: critical blocks access; major causes significant difficulty; minor has a workaround; enhancement goes beyond conformance. Contrast findings state measured and required ratios. Code review tiers: critical covers missing alt, unnamed icon buttons, unlabelled fields, click handlers on div or span and anchors without href; serious covers removed focus outlines, colour-only status and targets under 24px; moderate covers skipped heading levels and positive tabindex.
   why: A finding without a criterion and a remedy is hard to prioritise and easy to dismiss.
-  check: Every ticket carries a criterion number and a severity, and work is ordered by severity.
+  check: Every ticket carries a severity, and a criterion number unless it goes beyond conformance; work is ordered by severity.
 - **A11-83** `should` `std` Audit against WCAG 2.2: drop 4.1.1 Parsing and cover the nine criteria it added.
   values: Added: 2.4.11 (AA), 2.4.12 (AAA), 2.4.13 (AAA), 2.5.7 (AA), 2.5.8 (AA), 3.2.6 (A), 3.3.7 (A), 3.3.8 (AA), 3.3.9 (AAA). Removed: 4.1.1.
   why: Checklists written for 2.1 miss the new target size, focus, dragging and authentication criteria.

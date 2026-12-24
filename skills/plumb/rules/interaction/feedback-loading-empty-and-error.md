@@ -89,6 +89,7 @@ Tell the truth about what is happening, where the user is looking, without movin
   values: Visible result: nothing. Light action off screen: toast. Result that affects later decisions: persistent inline confirmation. Consequential flow: dedicated completion view
   why: Confirming what people can already see adds noise and trains them to ignore messages.
   check: List every success toast; remove each one whose effect is visible where the user acted.
+  unless: The toast carries an Undo.
 - **INT-104** `consider` `opinion` When the user stops a streaming response, cancel the request at once, keep the partial text, and mark it as stopped.
   values: AbortController.abort() on click; button returns to Send; show streamed text plainly, without per-word fades, shimmer sweeps or a blinking caret at rest
   why: A stop button that keeps printing, or that erases what was read, removes the user from control.

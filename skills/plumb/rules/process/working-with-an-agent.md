@@ -47,7 +47,7 @@ How to brief, correct and verify an agent that builds UI.
   why: Screenshots vary with pixel ratio and scaling.
   check: Every size in a report is in CSS pixels with the property it came from.
 - **PRO-73** `should` `consensus` Replay motion at a tenth of normal speed and step through frames before accepting it.
-  values: document.getAnimations().forEach(a => a.playbackRate = 0.1). Also reverse it mid-flight and repeat with reduced motion on. Look for content popping while its container moves, clipping, 1 to 2px jumps and centre-origin popups. Frames establish poses and clearances only; judge rhythm from real-time playback, and say review is pending when none was watched. Capture before, first, middle, last and settled frames in both normal and reduced-motion runs.
+  values: Run document.getAnimations().forEach(a => a.playbackRate = 0.1) right after the trigger; it reaches only CSS transitions, CSS animations and Web Animations already in effect. Also reverse it mid-flight and repeat with reduced motion on. Look for content popping while its container moves, clipping, 1 to 2px jumps and centre-origin popups. Frames establish poses and clearances only; judge rhythm from real-time playback, and say review is pending when none was watched. Capture before, first, middle, last and settled frames in both normal and reduced-motion runs.
   why: Wrong origins, popping content and out-of-sync properties are invisible at full speed.
   check: A frame strip (start, first animated, middle, last animated, settled) exists for each animation changed.
 - **PRO-74** `should` `consensus` Fix everything one look reveals before capturing again, and stop after three rounds that change nothing.
@@ -83,7 +83,7 @@ How to brief, correct and verify an agent that builds UI.
 - **PRO-113** `should` `practice` When a build or dev server fails, diagnose the first error in the log and never edit tracked files to bypass it.
   values: Do not regenerate a stale lockfile, run audit fix, edit version pins or registry config, disable a type check or write an auth bypass. Report the first error verbatim with cause and fix. Stop after two attempts at the same error. If the first load hangs while the log still compiles, wait and load once more.
   why: Regenerated lockfiles and disabled checks hide the real fault and land in the user's diff.
-  check: git status shows no tracked-file change from setup.
+  check: git status shows no tracked-file change from setup, except files the framework rewrote itself, which the report names.
 - **PRO-114** `should` `practice` Before adding a dependency, confirm its name from official docs, its maintenance, and that no installed library already does the job.
   values: npm view <name> deprecated dist-tags.latest; last release within 12 months; repository not archived. Read the installed major version from the lockfile and use that version's API. Verify with the project's existing test, lint and type commands.
   why: Agents invent package names and reach for APIs from a different major version.

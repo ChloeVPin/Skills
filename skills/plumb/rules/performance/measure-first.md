@@ -26,7 +26,7 @@ Find the real bottleneck under realistic conditions before changing any code.
   check: On an uncached load, sum transferSize from performance.getEntriesByType('resource') per type (it is 0 for cross-origin files without Timing-Allow-Origin), or run a bundle size check in CI.
 - **PRF-69** `should` `std` Split a slow LCP into its four parts before fixing it.
   values: TTFB, resource load delay, resource load duration, element render delay. Load delay and render delay each stay under 10% of LCP; TTFB and load duration take about 40% each. These shares are guides relative to each other.
-  why: Each part has a different fix, and compressing the image does nothing when discovery is late.
+  why: Each part has a different fix, and compressing the image does nothing while JavaScript still hides it.
   check: Read the LCP breakdown in the DevTools Performance panel and name the largest part in the change note.
 - **PRF-72** `should` `std` Keep pages eligible for the back/forward cache.
   values: Back and forward are about 1 in 10 desktop and 1 in 5 mobile navigations. No unload listeners (use pagehide), and no Cache-Control: no-store on pages that do not need it. Our addition: pagehide is not teardown. When its event.persisted is true the page may come back from the back/forward cache, so pause loops and keep GPU resources, then resume them in a pageshow handler whose event.persisted is true; dispose (PRF-61) only when persisted is false, or rebuild everything on pageshow. Meng To's three.js demos show the failure: four of them dispose their renderer on pagehide and have no pageshow handler.

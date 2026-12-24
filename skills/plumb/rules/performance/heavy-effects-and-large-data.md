@@ -36,7 +36,7 @@ Canvas, WebGL, video and big datasets need explicit limits and a fallback.
 - **PRF-64** `consider` `opinion` Choose the chart renderer by data volume: SVG below about 1,000 points, canvas above, aggregation above 10,000.
   values: < 1,000 SVG; >= 1,000 canvas with downsampling; > 10,000 aggregate or sample and offer drill-down. Scatter: < 500 SVG, 500 to 5,000 canvas at 0.6 to 0.8 opacity, > 5,000 hexbin. Network graphs: SVG up to 100 nodes.
   why: Each SVG mark is a DOM node, and thousands of them make pan, zoom and hover sluggish.
-  check: Count child nodes of the chart's svg; above 1,000 means the wrong renderer.
+  check: Count all elements inside the chart's svg, nested ones included; above 1,000 means the wrong renderer.
 - **PRF-65** `consider` `opinion` Cluster dense map points at low zoom, and cap streaming charts to the last 60 to 300 seconds.
   values: Clustering on the map source; large geodata as vector tiles (MVT, PMTiles); streaming charts on canvas with a ring buffer and a pause control.
   why: Unbounded markers and ever-growing series slow rendering a little more every second.

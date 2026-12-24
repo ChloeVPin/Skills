@@ -10,9 +10,9 @@ Exact timings for common components, each consistent with the general rules abov
   why: An indicator that slides in from 0,0 on load or drifts on resize reads as a glitch.
   check: Reload and resize the window while recording; the indicator never travels. Select another tab; it slides once.
 - **MOT-96** `consider` `consensus` Lift a toast a short distance from its docking edge, dismiss it faster, and move the rest of the stack with transforms.
-  values: Enter: 12-16px rise, opacity, scale 0.96-0.97, 300-350ms. Exit: 250ms toward the same edge. Stack: 12px peek, scale down 0.06 and fade 0.4 per depth, evict at the fourth. Native: offset by the safe-area inset.
-  why: A short rise shows where the toast lives without covering content, and transform-only stacking avoids reflow.
-  check: Fire four toasts in a row at 0.25x; older toasts shift by transform only and the fourth evicts the first.
+  values: Enter: 12-16px rise, opacity, scale 0.96-0.97, 300-350ms. Exit: 250ms toward the same edge. Stack: 12px peek, scale down 0.06 per depth, fade 0.4 at depth 1 and 0.64 at depth 2. Native: offset by the safe-area inset.
+  why: A short rise shows where the toast lives, and transform-only stacking avoids reflow.
+  check: Fire four toasts in a row at 0.25x; older toasts shift by transform only.
 - **MOT-97** `consider` `practice` Signal an invalid field with a small decaying horizontal shake, and show the message without shifting the layout below.
   values: About 260ms total; offsets -6px, 5px, -3px, 0, each segment with its own easing. Message fades in 40ms later in reserved space. Shake class separate from the error class. Stop on first keystroke.
   why: A brief shake points at the field; a long one or a layout jump reads as punishment.

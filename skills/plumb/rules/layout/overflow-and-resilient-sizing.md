@@ -61,7 +61,7 @@ Real content is longer, shorter and stranger than the mock-up, so sizes come fro
   values: Fix in this order: shorten the label, set white-space: nowrap, collapse the row into a menu
   why: A two-line button or nav link breaks the row height and reads as a layout bug.
   check: Sweep 320 to 1920px and compare each button's height with its single-line height.
-  unless: Translated labels that cannot be shortened, which wrap rather than clip (LAY-40).
+  unless: Translated labels that cannot be shortened, and labels at enlarged text sizes, which wrap rather than clip (LAY-40, LAY-108).
 - **LAY-83** `consider` `opinion` Never let a box scroll by only a few pixels.
   values: Give the content room, or set overflow: clip
   why: A 1 to 2px overflow draws a scrollbar and captures wheel input for nothing.

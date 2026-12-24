@@ -135,7 +135,7 @@ Each rule names a pattern readers associate with machine-written text and the ed
   check: Search for list items matching ^[-*] \*\*[^*]+:\*\* and for emoji inside h1 to h4.
   unless: Reference docs and definition lists, where a bold run-in term is a normal scanning aid; NN/g recommends highlighted keywords and bullets.
 - **WRI-98** `should` `practice` Put no heading over a two-sentence section, and cap a run of bullets at about seven.
-  values: Bullets of uneven length, 5 to 7 at most in a row; if it fits a sentence, write a sentence. No headings, bold or asterisks in email, DM, SMS or social posts.
+  values: Bullets of uneven length, 5 to 7 at most in a row; if it fits a sentence, write a sentence. No headings, bold or asterisks in plain-text email, DM, SMS or social posts.
   why: Structure heavier than its content fragments an argument that a paragraph would carry.
   check: Count sentences under each heading; flag sections of two or fewer.
   unless: Reference pages built for lookup, where short headed sections help scanning.

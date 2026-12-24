@@ -8,7 +8,7 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
 - **VIS-09** `should` `consensus` Never assemble a pictorial scene, mascot or fake photograph from SVG or CSS primitives; use real artwork, a photo or abstract graphics.
   values: Authored vector stays fine for marks, icons, diagrams, data graphics, linework and geometric patterns.
   why: Piles of primitive shapes read as placeholder clip art however much grain is added.
-  check: Inspect inline SVGs larger than about 200px: dozens of circle, rect and path elements forming people, landscapes or objects fail. Flag any inline SVG 120px or larger with three or more curves or fills and no text, unless it is a chart, map or diagram of real data.
+  check: Inspect inline SVGs larger than about 200px: dozens of circle, rect and path elements forming people, landscapes or objects fail. Flag any inline SVG 120px or larger with three or more curves or fills and no text, unless it is a chart, map or diagram of real data, a logo, or linework or a geometric pattern that depicts nothing.
   unless: A written style spec fixes palette, stroke weights and colour coverage, and the output is measured against it (see VIS-10).
 - **VIS-10** `should` `consensus` Define an illustration style as numbers before drawing: outline weights, ink colour, palette size, colour coverage and one shading device.
   values: Axes: geometric/organic, flat/dimensional, detailed/minimal, abstract/representational, corners, endpoints. Example specs: outlines 2.5/2/1.5px by role in ink #1e1b1b (never #000); one 1.4px outline with colour under 7% of the card; black masses 20 to 40% of painted area. Palette is a subset of the product palette with dark-mode variants. Technical line drawing: one ink, one stroke weight (1 unit on a 560x440 canvas), hierarchy by opacity (1 primary, 0.32 secondary, 0.18 hatch, 0.14 guides), meaning by dash pattern.
@@ -39,10 +39,10 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
   why: Parts that slide in straight lines or stop all at once read as a cut-out, and oversized idles read as nervous.
   check: Step the animation frame by frame: no part snaps between drawings, and no frame has every part at rest.
   unless: Reduced motion is requested; then hold the resting pose (see VIS-21).
-- **VIS-55** `should` `practice` Close every loop: make the last frame equal the first and choose idle periods that divide the loop length.
+- **VIS-55** `should` `practice` Close every loop: end in the state it started in and choose idle periods that divide the loop length.
   values: Everything that leaves, extends or is thrown must retract, settle or fade before the end. When chaining rendered clips, start each from the previous clip's real last frame.
   why: A mismatch at the seam shows as a visible jump on every repeat.
-  check: Difference the first and last frames of the export; the result should be blank.
+  check: The step from the last frame to the first looks like the steps just before and after it.
 - **VIS-56** `should` `practice` Draw a technical or isometric figure as opaque solids painted back to front, with no see-through edges.
   values: Fill faces with the ground colour when the style is line-only. Keep parts convex, split concave shapes, and order each overlapping pair by a separating plane. Reorder groups when depth changes instead of redrawing. No stroked art under a translucent fill.
   why: Visible far edges make a solid ambiguous, so the reader cannot tell which face is in front.
@@ -68,7 +68,7 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
 - **VIS-63** `should` `std` Serve photographs as AVIF or WebP with a fallback, icons and diagrams as SVG, and screenshots as lossless PNG or WebP.
   values: <picture> with two or three <source type> entries and a final <img> carrying width, height and alt; PNG as the transparent fallback, JPEG as the photo fallback
   why: Modern formats compress far better than JPEG or PNG, vectors stay sharp at any size, and lossy compression smears interface text.
-  check: List image requests by type in the Network panel; no photograph ships as PNG and no icon as a raster file.
+  check: List image requests by type in the Network panel; no photograph ships as PNG and no interface icon as a raster file.
 - **VIS-64** `should` `practice` Ship looping animation as a muted inline video, never as an animated GIF.
   values: <video autoplay loop muted playsinline> with a WebM source first and an MP4 source second; a video counts for LCP by its poster or its first frame, whichever paints first
   why: Video codecs cut the file by most of its size: web.dev's sample 3.7 MB GIF became a 551 KB MP4 and a 341 KB WebM.

@@ -90,10 +90,10 @@ Icons are one family, weighted like the text beside them.
 - **SUR-79** `should` `practice` Within one menu group give every item an icon or give none.
   why: Icons on only some rows push labels out of alignment and imply those rows are special.
   check: In each menu group, count rows with and without a leading icon; one count is zero.
-- **SUR-80** `should` `practice` Show a trailing chevron only on rows that navigate to a new screen.
+- **SUR-80** `should` `practice` In a list, show a trailing forward chevron only on rows that navigate to a new screen.
   values: Navigation row: chevron. Dialog or sheet: no glyph or an ellipsis in the label. External link: an up-right arrow.
-  why: A chevron promises a push forward, so on a row that opens a dialog or toggles a value it misleads.
-  check: Click every row that carries a chevron; each one changes the view or route.
+  why: On Apple platforms a chevron in a row reveals the next level of a hierarchy, so on a row that opens a dialog or toggles a value it misleads.
+  check: Click every list row that carries a forward chevron; each one changes the view or route.
 - **SUR-84** `must` `std` Give every icon and graphic needed to understand the content at least 3:1 contrast against adjacent colours.
   values: WCAG 2.2 SC 1.4.11 (AA): 3:1, not rounded; applies to text characters used as symbols such as x and >; decorative and disabled icons are exempt
   why: People with low contrast sensitivity cannot make out a pale status icon or dropdown arrow.

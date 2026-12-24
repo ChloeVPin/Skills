@@ -11,7 +11,7 @@ Greys do most of the work, so keep them consistent and readable.
   check: Inspect secondary text on tinted panels: it takes the panel's hue or the panel's own ink, never the neutral muted token.
 - **COL-19** `should` `practice` Set body copy in the primary text colour and keep muted tiers for labels and metadata.
   why: Greying paragraphs to separate them from headings costs readability.
-  check: Computed color of p and li equals the primary text token.
+  check: Computed color of p and li in body copy equals the primary text token.
 - **COL-20** `should` `consensus` Use a near-black ink for text and reserve the lightest grey for disabled states.
   values: ink e.g. #171717 or oklch(0.2 0.01 H); never #000000
   why: Pure black on white is harsh.

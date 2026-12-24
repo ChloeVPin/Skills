@@ -6,7 +6,7 @@ A shared component has many consumers, so each change states its type, proves it
   why: A declared type stops unrequested improvements and gives each change evidence that can be checked.
   check: Refactor: render every example on base and branch and diff the HTML. Extend: diff the public types; every changed line is an addition.
 - **SYS-40** `should` `practice` Count a component's consumers before changing it and scale the evidence to that count.
-  values: 0 to 10 consumers: standard checks. 11 to 50: screenshots of 3 consumers. Over 50: 5 consumers and a human sign-off.
+  values: 0 to 10 consumers: standard checks. 11 to 50: screenshots of 3 consumers. Over 50: 5 consumers and a human note in the pull request.
   why: A change to a component used twice differs in risk from one used three hundred times.
   check: Count imports of the component; attach before and after views of representative consumers with real content.
 - **SYS-41** `should` `practice` Render every documented example in each theme and pixel-diff it against the main branch.

@@ -21,7 +21,7 @@ A layout succeeds when the eye lands on the main thing first and can find the re
 - **LAY-30** `should` `consensus` Use a card only for an item that is acted on as a unit, and never nest cards.
   values: At most two levels of visible container on any path from page to text
   why: Boxes used for plain layout add borders and shadows with no meaning and flatten the hierarchy.
-  check: Walk up from a text node and count ancestors with a border, shadow or fill; more than two fails.
+  check: Walk up from a text node and count the cards and panels around it, leaving out the page, full-width sections and controls such as buttons and badges; more than two, or a card inside a card, fails.
 - **LAY-31** `should` `consensus` Give unequal content unequal space, with the more important item larger.
   values: Primary and secondary columns such as 8+4; one tile spanning two columns or rows in a feature grid
   why: Equal cells claim equal importance, which misleads when one finding or feature clearly matters more.
@@ -46,7 +46,7 @@ A layout succeeds when the eye lands on the main thing first and can find the re
   why: Keyboard focus and screen readers follow the DOM, so reordering with CSS alone sends them on a different path.
   check: Tab through the page and compare focus order with visual order; grep for order: and -reverse.
 - **LAY-36** `consider` `consensus` Use a bento grid only when items differ in importance, with one tile clearly larger.
-  values: One hero tile spanning two columns or rows; shared radius, gap and padding on every tile; varied tile content; as many cells as content items, with spans that tile fully (3 items as 1+2, 5 as 2+3); four to six tiles; text in the same position on every tile
+  values: One hero tile spanning two columns or rows; shared radius, gap and padding on every tile; varied tile content; as many cells as content items, with spans that tile fully (5 items as 2+3); four to six tiles; text in the same position on every tile
   why: Varied tile sizes claim varied weight, so equal content in a bento is decoration.
   check: Check the grid has exactly one largest tile and that all tiles share radius, padding and gap values.
 - **LAY-79** `should` `practice` Keep desktop navigation on one line, 56 to 80px tall.

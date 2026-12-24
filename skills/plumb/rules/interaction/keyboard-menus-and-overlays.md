@@ -11,7 +11,7 @@ Floating surfaces and shortcuts must behave the same for keyboard, pointer and t
   check: Open each overlay from the keyboard, press Escape, and read document.activeElement; it is the trigger.
   unless: When the trigger was removed, focus the nearest logical element. When an outside click moved focus to another control, leave it there.
 - **INT-65** `should` `consensus` Delay the first tooltip, then open neighbouring tooltips at once with no animation while one is already showing.
-  values: First open delay 300-500ms; zero delay and 0ms transition while warm; put transition-delay on the :hover rule only; warm window about 350ms; no delay on keyboard focus; close a trigger's tooltip while its menu is open
+  values: First open delay 300-500ms; zero delay and 0ms transition while warm; put transition-delay on the :hover rule only; warm window about 300ms; no delay on keyboard focus; close a trigger's tooltip while its menu is open
   why: The first delay prevents accidental tooltips, and after that it only slows someone scanning a toolbar.
   check: Hover along a toolbar; the first tooltip waits, the rest appear instantly.
 - **INT-66** `should` `consensus` Use a safe triangle between a menu item and its submenu so diagonal pointer travel keeps the submenu open.

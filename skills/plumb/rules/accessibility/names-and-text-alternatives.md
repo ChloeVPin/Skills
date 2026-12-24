@@ -49,9 +49,9 @@ Every control, image and data graphic needs words that a screen reader can speak
   why: One stop with arrow keys gives keyboard and screen reader users the same readout as the hover tooltip.
   check: Focus the chart and press the arrow keys: the screen reader speaks date and value, and a focus ring is visible. On a very large dataset each press moves to the next subset, not the next point. The scrubber is an input element, or the custom slider passes INT-68.
 - **A11-84** `should` `practice` Tell users when a link opens a new tab, in text that is part of the link.
-  values: <a href="…" target="_blank" rel="noopener">Docs <span class="sr-only">(opens in new tab)</span></a>; a visible external-link icon with that name also works.
+  values: <a href="…" target="_blank" rel="noopener">Docs (opens in new tab)</a>; a visible external-link icon with that name also works.
   why: An unannounced new tab breaks the back button and disorients screen reader and magnifier users.
-  check: document.querySelectorAll('a[target="_blank"]'): each accessible name mentions the new tab.
+  check: document.querySelectorAll('a[target="_blank"]'): each accessible name mentions the new tab, and the words or an icon are visible.
 - **A11-87** `should` `std` Leave the role out of accessible names, and give repeated visible labels a full, unique name.
   values: aria-label="Close", never "Close button". Repeated links: aria-labelledby="read-more-3 heading-3".
   why: Screen readers already speak the role, and names such as "Read more" mean nothing out of context.

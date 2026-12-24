@@ -14,9 +14,9 @@ Keep colours inside what the screen can show, and blend them in a perceptual spa
   why: On a current baseline the fallback is dead code.
   check: grep stylesheets for hex fallbacks sitting beside oklch() values. Compare the project's declared browser list against oklch() support (Chrome 111, Firefox 113, Safari 15.4): if every target supports it, remove the fallback as dead code; if any target predates it, keep it.
 - **COL-49** `should` `practice` Interpolate gradients in OKLab, and switch to OKLCH or add a middle stop if the centre turns grey.
-  values: linear-gradient(in oklab, #3b82f6, #ec4899); in oklch shorter hue Gradients between hex, rgb() or hsl() stops still interpolate in sRGB unless a space is named. Interpolation spaces in gradients: Chrome 111, Safari 16.2, Firefox 127.
+  values: linear-gradient(in oklab, #3b82f6, #ec4899); in oklch shorter hue. Gradients between hex, rgb() or hsl() stops still interpolate in sRGB unless a space is named. Interpolation spaces in gradients: Chrome 111, Safari 16.2, Firefox 127.
   why: sRGB midpoints darken and mute; OKLab keeps brightness even; OKLCH stays vivid but can pass through unexpected hues.
-  check: Grep gradients for a missing 'in oklab' or 'in oklch'.
+  check: Grep gradients for a missing 'in oklab' or 'in oklch', unless a stop resolves to something other than hex, rgb() or hsl().
 - **COL-50** `consider` `practice` Reduce banding on large subtle gradients by widening the stop contrast, shrinking the area or adding fine noise.
   values: fade to transparent with about six stops along an ease-out curve
   why: 8-bit displays show visible steps across big low-contrast gradients.

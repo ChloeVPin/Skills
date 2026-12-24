@@ -14,8 +14,8 @@ Motion the user drives directly must follow the hand, keep its velocity and chan
   check: Grep animationend, transitionend and onAnimationComplete; no state update, focus move or unmount may depend on them alone. Test with animations disabled.
 - **MOT-49** `should` `consensus` Use springs where the user supplies velocity or the object has weight; use duration curves for system state, colour and opacity.
   values: Spring: drag release, swipe, sheet settle, slider thumb, morphing shape. Easing: toast arriving, banner, toggle, hover, colour. None: high-frequency. Linear: progress. A discrete choice (which item) takes a tween; a continuous input (where the pointer is) takes a spring. Keep a spring as a real spring primitive; never flatten it to a guessed bezier.
-  why: A spring can inherit velocity and retarget smoothly, which a fixed curve cannot; on a colour change that ability is wasted.
-  check: Grep spring transitions on opacity, color and background-color; grep fixed-duration tweens in drag-end handlers.
+  why: A spring can inherit velocity, which a fixed curve cannot; on a colour change that ability is wasted.
+  check: Grep springs on transitions that change only opacity or colour; grep fixed-duration tweens in drag-end handlers.
 - **MOT-50** `should` `consensus` Default springs to zero bounce; allow bounce 0.1-0.3 only after a drag release or on a rare celebratory moment.
   values: { type: "spring", duration: 0.3-0.5, bounce: 0 }. In Motion a spring set with duration ignores velocity; after a gesture or an interruption use visualDuration or the physics form. Physics form: stiffness 300-500, damping 25-30, mass 1. Apple form: damping ratio 1.0, response 0.3-0.4. After a flick: bounce 0.2 or damping ratio 0.8. A spring that feels odd: raise damping first. Overshoot scales inversely with area: pages and panels at most 1-2%, badges and checkmarks 10-20%. Routine curves keep cubic-bezier y values within 0-1. Dismissal off screen: critically damped with overshoot clamped.
   why: Overshoot implies the user threw the object; on a menu that merely opened it looks childish and delays settling.

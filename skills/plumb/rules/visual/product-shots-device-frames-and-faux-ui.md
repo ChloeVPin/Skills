@@ -9,10 +9,10 @@ Depict the real product, simplified to the story, inside chrome with true propor
   values: Real: title, the item acted on, what is typed, the result. Bar widths vary row to row (60, 45, 70, 52). List: 2 or 3 real rows and at most as many placeholder rows. Keep domain content such as avatars, album art and thumbnails.
   why: Real text everywhere competes with the story, and too little makes a wireframe.
   check: Count text nodes in the illustration: 3 to 7. No placeholder bar sits at the focal point or beside a real value as its label.
-- **VIS-34** `should` `opinion` Put the darkest ink, strongest colour and largest number on the subject of the scene, and recede everything else.
-  values: One large number per scene; inactive windows at about 40% opacity with weaker shadow; hero control stays at real-screen proportion. Launch imagery: saturation 0.6 to 0.8 with at most two signal hues; review at full size and at about 600px wide. A product render fills 80 to 100% of its frame on the long side or crops off the edge.
+- **VIS-34** `should` `opinion` Put the strongest contrast, strongest colour and largest number on the subject of the scene, and recede everything else.
+  values: One large number per scene; inactive windows at about 40% opacity with weaker shadow; hero control stays at real-screen proportion. Launch imagery: at most two signal hues, and saturation 0.6 to 0.8 when the interface itself is colourful; review at full size and at about 600px wide. A product render fills 80 to 100% of its frame on the long side or crops off the edge.
   why: Weight on filler pulls the eye away from the story.
-  check: Blur the screenshot by about 8px: the remaining dark or saturated blob must be the subject.
+  check: Blur the screenshot by about 8px: the blob that stands out most must be the subject.
 - **VIS-35** `should` `practice` Never draw device frames, status bars, window chrome or message bubbles from memory; copy geometry from a kit or real screenshot.
   values: macOS window chrome 38px tall (64px only with a real icon-and-label toolbar); iOS banner width = screen width minus 18pt each side; nothing under the Dynamic Island; one home indicator; clock and notifications at true size. Logical points: iPhone Pro 402x874, Pro Max 440x956, iPad Pro 11in 834x1210, MacBook Pro 14in 1512x982, Studio Display 2560x1440. Build the device as separate vector layers (case, bezel, glass, camera, screen), clip the screen to its outline, scale uniformly and fit media with object-fit, never stretch. Label any frame not compared against a front-view reference as approximate.
   why: Remembered proportions are wrong in ways viewers notice at once.
@@ -26,9 +26,9 @@ Depict the real product, simplified to the story, inside chrome with true propor
   check: Resize the container: internal layout never reflows, only scales; calling the view with the same t twice gives the same pixels.
   unless: The demo is the live product embedded and interactive.
 - **VIS-38** `should` `consensus` Add an annotation line only to resolve one ambiguous relationship, as a fine line with two clear ends.
-  values: 1px line (1.5px at hero scale), straight or one bend, stops 4 to 6px short of the object, ends in a 4px dot; never crosses another surface; shared segments drawn once; one meaning per line style (solid request, dashed acknowledgement). Every line ends on a face, another line or a terminal dot. Arrows mean movement or direction only. A card-sized node diagram holds at most 8 spokes and 12 nodes with labels of one to three words; beyond that use a list.
+  values: 1px line (1.5px at hero scale), straight or one bend, stops 4 to 6px short of the object, ends in a 4px dot; never crosses another surface; shared segments drawn once; one meaning per line style (solid request, dashed acknowledgement). Arrows mean movement or direction only.
   why: Thick or tangled leaders compete with the thing they explain.
-  check: Each leader's endpoints come from measured element edges (VIS-24); no line passes through a card or runs along a border.
+  check: Each leader's endpoints come from measured element edges (VIS-25); no line passes through a card or runs along a border.
 - **VIS-60** `consider` `opinion` In a product film join shots with hard cuts while the camera is moving, and change scale or angle at every cut.
   values: Zoom changes by at least 1.5x, or roll by 15 degrees, per cut. One idea per shot; alternate close and wide. Ease in over the first quarter of a shot, then hold speed to the last frame. No flash, dip or overshoot; dissolve 0.3s only on request. Scroll on camera at 150 to 350 CSS px/s. Cut to a close-up 0.3 to 0.5s before the tap.
   why: A cut between two resting frames of similar scale reads as a glitch, while motion across the cut hides it.

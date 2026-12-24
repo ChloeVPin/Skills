@@ -45,9 +45,9 @@ Decide what each colour means before choosing any value.
 - **COL-11** `must` `std` Pair every colour signal with a second cue: icon, label, shape or pattern.
   why: Colour alone fails for colour-vision deficiencies, in print and across cultures.
   check: View the page in greyscale; every state and category must still be identifiable.
-- **COL-12** `should` `consensus` Use only palette tokens in component code.
+- **COL-12** `should` `consensus` Use only semantic colour tokens in component code.
   why: One-off hex values accumulate and escape theme changes.
-  check: Grep component styles for #[0-9a-f]{3,8}, rgb( and oklch( outside the token file.
+  check: Grep component styles for '#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(' outside the token file.
 - **COL-13** `should` `consensus` Build text hierarchy from solid tier tokens, never from opacity on one token.
   values: text: default, secondary, tertiary, quaternary
   why: Solid tiers are tuned per theme, while alpha makes contrast depend on whatever sits behind.

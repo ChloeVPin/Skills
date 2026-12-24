@@ -23,8 +23,8 @@ Marketing and first-run surfaces may spend more on motion, within a fixed budget
   why: Scripted scroll breaks keyboard scrolling, anchors, restoration and every user's learned sense of speed.
   check: Grep wheel listeners with preventDefault and accumulated delta counters; test Space, Page Down, Home, anchor links and back-navigation restoration.
 - **MOT-70** `should` `practice` Cap parallax displacement at 5% of the element's size and never apply it to body text.
-  values: <= 5%. Image gets extra height (115%) inside an overflow: hidden frame so no edge shows.
-  why: Layers moving at different speeds cause discomfort and make text hard to track.
+  values: <= 5%. Image gets extra height (115%), centred in an overflow: hidden frame so no edge shows.
+  why: Layers moving at different speeds can cause discomfort and make text hard to track.
   check: Scroll slowly past each parallax layer and measure offset against layer height; confirm no text node is inside a parallax layer.
 - **MOT-71** `must` `consensus` Stop looping and continuous animations when off screen, when the tab is hidden and on unmount.
   values: IntersectionObserver to pause; visibilitychange to pause; kill or revert on teardown. Never let two systems animate the same property of one element.
@@ -83,7 +83,7 @@ Marketing and first-run surfaces may spend more on motion, within a fixed budget
 - **MOT-116** `should` `practice` Render a canvas or scripted loop as a pure function of time, with whole turns per cycle and seeded randomness.
   values: phase p in 0-1; angle = p * n * 2 * Math.PI with integer n; seeded generator, never Math.random(); render(t) sets every property from t alone.
   why: The same time then always gives the same pixels, so the loop closes exactly and can be scrubbed or paused.
-  check: Render the frames at t = 0 and t = loop length and diff them; they must be identical. Grep the render path for Math.random.
+  check: Render the last frame before the loop ends and the frame at t = 0; the change between them must be no larger than between other neighbouring frames. Grep the render path for Math.random.
 - **MOT-117** `must` `std` Give anything that moves on its own for more than 5 seconds beside other content a visible pause control.
   values: Carousels and marquees also stop on hover and focus. The control is a real button, outside the moving track. Pausing only while hovered or focused does not count as the mechanism. Motion started by hover, focus or scrolling into view counts as starting automatically.
   why: WCAG 2.2.2 requires a way to pause, stop or hide it at Level A, so that it does not distract people using the page.

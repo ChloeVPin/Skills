@@ -24,15 +24,13 @@ Author colour in a perceptual space and generate ramps by rule.
   check: Convert each step to OKLCH and compute the hue span around the circle, across 0/360.
   unless: A deliberate hue shift, such as yellows that warm toward orange as they darken.
 - **COL-40** `should` `practice` Let chroma peak in the middle of a ramp and fall toward both ends.
-  values: step.C = (chroma% / 100) * maxChroma(step.L, hue)
   why: Full chroma at the extremes is out of gamut or garish: the lightest step glows and the darkest looks like ink.
   check: Plot C per step; the curve is a single hump.
 - **COL-41** `should` `practice` Across hues, use the same share of each hue's maximum chroma at matched lightness.
   values: 80% of sRGB max at L 0.623: blue (hue 260) 0.163, green (hue 145) 0.157, red (hue 29) 0.204
-  why: Hues differ in peak vividness, so equal chroma numbers make yellow and cyan look weak beside red and blue.
+  why: Hues differ in peak vividness.
   check: Compare C / maxC per hue at each step; values match.
 - **COL-42** `should` `practice` Stop ramps short of pure white and pure black.
-  values: clamp L to 0.05-0.95; minL = max(0.05, baseL - 0.4); maxL = min(0.95, baseL + 0.4)
   why: At the extremes chroma is zero, so the ramp loses its identity exactly where backgrounds live.
   check: Check L of the first and last step.
 - **COL-43** `should` `practice` Space the light end of a ramp more finely than the middle.

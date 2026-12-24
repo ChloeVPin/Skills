@@ -36,7 +36,7 @@ Most motion decisions are made before any value is chosen: whether this element 
 - **MOT-08** `should` `consensus` Remove decorative infinite loops; loop only for loading, for live changing data, or inside one deliberate demo.
   values: Idle attention cue, if one is justified: first run after ~2.5s, repeat delay ~6s, paused during interaction. At most one loop per screen. Animated border or glow: only while hovered or focused. Hard limits if loops are allowed at all: one small loop of 4s or less, or one declared ambient loop of 8s or slower; a caret blinks at most 5 times; loaders avoid slow sway near 0.2Hz.
   why: Perpetual movement in peripheral vision competes with reading and with the controls the user is aiming at.
-  check: Grep for animation-iteration-count: infinite, the infinite keyword, repeat: Infinity and repeat: -1; each hit must be a loader, a live-data indicator or the single demo loop.
+  check: Grep for animation-iteration-count: infinite, the infinite keyword, repeat: Infinity and repeat: -1; each hit must be a loader, a live-data indicator, the single demo loop or an exception within the limits in the values.
 - **MOT-09** `should` `consensus` On task and reading surfaces, render the page complete on load with no entrance sequence, loader animation or intro gate.
   values: Cached or restored views render with no fade and no skeleton. If an app screen gets any load motion, limit it to a 40-60ms-step opacity stagger.
   why: People open product screens to act, and load choreography makes them wait for content that already exists.

@@ -10,10 +10,10 @@ Decide how the product shows layers before styling any edge.
   why: Each cue then carries one meaning, so a shadow always says this floats.
   check: List every element with box-shadow and every element with a border. Floating surfaces (menus, popovers, dialogs, toasts, dragged items) carry a shadow and no visible structural border; structural elements (inputs, dividers, table cells, selected states) carry a border and no elevation shadow. A visible border together with an elevation shadow is a failure. A transparent border under a ring (SUR-18) and a focus ring do not count.
 - **SUR-03** `should` `practice` Keep resting surfaces flat and reserve shadows for things that float or lift on hover.
-  values: planes: default (flat), raised (at most one region per screen), overlay (menus, dialogs, toasts, tooltips), sunken (wells)
+  values: planes: default (flat), raised (cards that can be moved; for emphasis, at most one region per screen), overlay (menus, dialogs, toasts, tooltips), sunken (wells)
   why: A shadow on every resting card adds noise and leaves nothing to mark real overlays.
   check: Grep box-shadow on static cards and list rows.
-  unless: A product whose chosen strategy is layered shadows.
+  unless: A product whose chosen strategy is layered shadows, or a ring that draws the card's edge (SUR-16).
 - **SUR-04** `must` `consensus` Define elevation as named shadow tokens and never hand-write box-shadow in a component.
   values: --shadow-1: 0 1px 2px rgba(0,0,0,.05) card; --shadow-2: 0 2px 8px rgba(0,0,0,.08) dropdown; --shadow-3: 0 8px 24px rgba(0,0,0,.12) dialog
   why: Shadow size communicates height, so it has to come from one scale.
