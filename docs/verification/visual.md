@@ -105,3 +105,20 @@ References added: VIS-62.
 - **VIS-68**: these are best practices on MDN, and the specification allows the calls, so the basis is `practice`.
 
 References added: VIS-23.
+
+## Third round, 23 December 2026
+
+- **VIS-08**: the ranking was never measured.
+- **VIS-10**: the example mixed two styles, and the monochrome one had no vetted source.
+- **VIS-17**: eased stops do not cure banding, noise does. Most of the numbers had no vetted source.
+- **VIS-18**: a blur reaches about three times its radius, not once.
+- **VIS-20**: `requestAdapter()` returns a promise, so a test for null never fails.
+- **VIS-29**: the focal lengths had no vetted source and missed the rule's own formula. Only metals need reflections.
+- **VIS-31**: two voices, so the basis is `practice`. A directional light's shadow does not shrink with height.
+- **VIS-40**: the capacity numbers had no vetted source and contradicted Disagreements.
+- **VIS-42**: "the first thing to fail" was never measured.
+- **VIS-47**: two limits had no vetted source, and an average does hide peaks.
+- **VIS-54**: the numbers are one unverified author's, so the basis is `opinion`.
+- **VIS-57**: assistive technology can read SVG text.
+
+References added: VIS-18, VIS-20, VIS-35, VIS-44.

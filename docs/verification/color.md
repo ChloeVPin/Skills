@@ -136,3 +136,21 @@ References added: COL-69.
 
 - **COL-04**: no vetted source gives the 60% and 30%. The 10% is in the rule itself.
 - **COL-55**: #E0E0E0 lies outside the lightness range that stood beside it.
+
+## Third round, 23 December 2026
+
+- **COL-09**: Apple leaves the destructive style off when the person chose that very action.
+- **COL-14**: translucent layers get lighter, not darker, on a dark ground.
+- **COL-26**: the example colours do not exist in sRGB, and some fixes have to lower chroma to stay in gamut.
+- **COL-27**: 0.1 and 0.3 are the limits for 7:1, which the values did not say.
+- **COL-30**: the lightness limits banned dark cards where white text reads 14.6:1. The check now measures the text.
+- **COL-31**: a 700 step on a 50 step of the same hue passes 4.5:1 in all 26 Tailwind ramps.
+- **COL-33**: WCAG asks that contrast is not lost against the colours beside it, and a black button cannot go higher.
+- **COL-39**: subtracting hues breaks at 0/360. Jakub Krehel gives the 10 degrees, so the basis is `practice`.
+- **COL-44**: the Tailwind order inverts in dark, the Radix order does not.
+- **COL-51**: the hue range counts in HSL, the check missed purple to blue, and "weaken trust" had no source.
+- **COL-61**: Vercel describes a bug that can occur, not one that always does.
+- **COL-74**: Tailwind v4 ships OKLCH values, so a search for the hex codes misses them.
+- **COL-75**: on a dark ground the weakest stop is the darkest one.
+
+References added: COL-09, COL-30, COL-33, COL-39, COL-44, COL-61.

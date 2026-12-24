@@ -167,3 +167,24 @@ References added: MOT-77.
 ## Second round, confirmation, 23 December 2026
 
 - **MOT-133**: the source calls feedback under 1 second not necessary, which does not forbid it, so INT-51 may show a loader from 300ms.
+
+## Third round, 23 December 2026
+
+- **MOT-68**: "at most four chunks" contradicted three to five, and 400 to 800ms had no source.
+- **MOT-72**: all of it is one practitioner's, so the basis is `practice`.
+- **MOT-86**: `pointer-events: none` works only with the root unnamed, and focus moves only for a new view.
+- **MOT-87**: with only the old image hidden, the new one still faded in.
+- **MOT-88**: the same half recipe as in MOT-87.
+- **MOT-89**: a radius on the captured element did not keep corners in Chromium, and Motion needs no motion value.
+- **MOT-92**: neither time had a source, and a rail of bare icons breaks UXF-28.
+- **MOT-93**: two layers whose opacities sum to 1 still let the background through with plain blending.
+- **MOT-94**: closing at once took the tooltip away before the pointer could cross the gap (WCAG 1.4.13).
+- **MOT-98**: one vetted practitioner, so the basis is `practice`.
+- **MOT-99**: animations inside an SVG file do play in an `img`, and the check failed the rule's own alternative.
+- **MOT-101**: the limit of one loop is only in an unverified file, so the basis is `opinion`.
+- **MOT-103**: moving the dragged row can break the drag; moving its neighbours does not.
+- **MOT-110**: GSAP turns `pinSpacing` off by default in a flex container.
+- **MOT-120**: LAY-75 bans the translate trick for overlays.
+- **MOT-121**: a `linear()` curve can hold velocity, a CSS transition cannot. 20 to 30 points had no source.
+
+References added: MOT-80, MOT-86, MOT-87, MOT-89, MOT-93, MOT-94, MOT-99, MOT-110.

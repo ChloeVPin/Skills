@@ -100,3 +100,25 @@ References added: SYS-42, SYS-84.
 ## Second round, third check, 23 December 2026
 
 - **SYS-42**: semver allows breaking changes before 1.0.0, and the check failed them.
+
+## Third round, 23 December 2026
+
+- **SYS-05**: Jakub Krehel says exactly this, so the basis is `practice`.
+- **SYS-41**: "any diff" contradicted the tolerance in the values.
+- **SYS-49**: with `--max-warnings=0` a rule at `warn` blocks from day one.
+- **SYS-53**: the spec's heading is "Voice & Content Strategy".
+- **SYS-61**: Claude Code now reads AGENTS.md without a CLAUDE.md.
+- **SYS-64**: two voices, so the basis is `practice`. Snippets that are no component example may stay.
+- **SYS-68**: SYS-53 and SYS-54 set another opening for the file.
+- **SYS-75**: Tailwind v4 still loads a JavaScript config through `@config`.
+- **SYS-76**: deleted and merged names cannot be reversed.
+- **SYS-80**: the values did not say when the theme changes. Switched after the read, two transitions still ran.
+- **SYS-85**: one vetted practitioner, so the basis is `practice`.
+- **SYS-89**: error boundaries do not catch errors in event handlers, so the test must throw while rendering.
+- **SYS-94**: a State=Default property has no prop to match.
+- **SYS-100**: the format lets primitives reference each other, and exports leave components out.
+- **SYS-101**: a valid file with a component failed the old check.
+- **SYS-106**: ogp.me accepts http:// addresses, and "a blank card" had no source.
+- **SYS-109**: only tailwind-merge keeps the last class, and shadcn's own Button failed the check.
+
+References added: SYS-29, SYS-30, SYS-32, SYS-41, SYS-49, SYS-59, SYS-60, SYS-61, SYS-80, SYS-87, SYS-89, SYS-93, SYS-94, SYS-106.

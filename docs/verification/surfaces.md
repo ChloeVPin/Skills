@@ -134,3 +134,17 @@ References removed: SUR-13.
 ## Second round, third check, 23 December 2026
 
 - **SUR-87**: Apple puts alerts and popovers in the glass layer too, and the check failed them.
+
+## Third round, 23 December 2026
+
+- **SUR-12**: the check failed Fluent's own shadows and the dark ring of SUR-17.
+- **SUR-24**: browsers round a 1.5px border down to 1px on a 1x screen.
+- **SUR-37**: the example measures 2.38:1 over white without blur, so it failed the rule's own check. No vetted source gives 0.08 to 0.18.
+- **SUR-45**: an svg without a size fills a div and collapses to nothing in a button.
+- **SUR-70**: the same author gives two radii for the badge.
+- **SUR-75**: a 1.5px stroke gives one sharp and one grey edge, which the check failed.
+- **SUR-79**: Apple allows icons for all items or none, so the empty slot broke the rule.
+- **SUR-81**: COL-64 allows slight darkening.
+- **SUR-83**: Safari 26 supports SVG icons everywhere, the Home Screen included.
+
+References added: SUR-24, SUR-45, SUR-67, SUR-79, SUR-83.

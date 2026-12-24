@@ -148,3 +148,19 @@ References added: WRI-41, WRI-72, WRI-73, WRI-95, WRI-106, WRI-107.
 ## Second round, confirmation, 23 December 2026
 
 - **WRI-106**: names the case of one error and the choice of focus in A11-67.
+
+## Third round, 23 December 2026
+
+- **WRI-31**: Microsoft and Hallmark put a period after every full sentence.
+- **WRI-53**: GOV.UK also gives a sentence length, and nobody measured cards or tiles.
+- **WRI-56**: "the strongest" was one unverified author's view.
+- **WRI-60**: both conditions must hold, not one of them.
+- **WRI-61**: only one of the sentence shapes was measured. No shape has three voices, so the basis is `practice`.
+- **WRI-64**: why models add detail is a guess.
+- **WRI-79**: how a dash is read aloud had no source.
+- **WRI-81**: most non-Latin names survive the cut; emoji and a few names do not.
+- **WRI-97**: no vetted source for how rare they are by hand, so the basis is `practice`.
+- **WRI-112**: GOV.UK says "ie" is not always understood, not that people confuse the two.
+- **WRI-114**: the reasons are now GOV.UK's and NIST's own.
+
+References added: WRI-61, WRI-71, WRI-81, WRI-114.

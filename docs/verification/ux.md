@@ -168,3 +168,27 @@ References added: UXF-115.
 - **UXF-63**: MeasuringU says that a SUS score from few users is imprecise, not that it needs a quantitative study. The site refuses scripts, so the Internet Archive's copy was read.
 
 References added: UXF-74.
+
+## Third round, 23 December 2026
+
+- **UXF-02**: no source says how many actions people need.
+- **UXF-13**: nothing shows that a long flat list never allows scanning.
+- **UXF-25**: the real reason is room for touch targets, not one glance.
+- **UXF-42**: two voices, so the basis is `practice`.
+- **UXF-43**: nobody measured how often lost input is typed again.
+- **UXF-53**: one voice, so the basis is `practice`. The study shows a tendency to resume, and none of the conditions.
+- **UXF-55**: the check failed good pages whose image runs past the fold.
+- **UXF-56**: "3 to 6 inclusions" and "the hardest part of the choice" had no source.
+- **UXF-57**: "between 20 and 32" had no data behind it.
+- **UXF-63**: Nielsen Norman Group asks for 3 to 4 people only with two groups, and 3 each with more.
+- **UXF-64**: after a wrong first click 46% still succeed, which is no "usually". Tree tests replace the closed sort.
+- **UXF-65**: people do not recall the past accurately, though asking for one occasion helps.
+- **UXF-70**: one voice, so the basis is `practice`.
+- **UXF-76**: the entry screen needs no Back control.
+- **UXF-77**: an entry point can arrive in these states; how often is unknown.
+- **UXF-79**: browsers often hold the scroll position by themselves.
+- **UXF-85**: a request may also be repeated after a 408.
+- **UXF-93**: Joe Bell names a second trigger, a meaningful interaction.
+- **UXF-110**: nobody ranked the failures of local sites.
+
+References added: UXF-02, UXF-13, UXF-25, UXF-49, UXF-53, UXF-55, UXF-56, UXF-57, UXF-63, UXF-64, UXF-65, UXF-70, UXF-76, UXF-79, UXF-85, UXF-93.

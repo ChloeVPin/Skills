@@ -159,3 +159,18 @@ References added: LAY-77.
 - **LAY-58**: an unlabelled icon rail went against UXF-28. Nielsen Norman Group and Material both put a label with each icon.
 
 References added: LAY-109.
+
+## Third round, 23 December 2026
+
+- **LAY-25**: two voices at most, so the basis is `practice`.
+- **LAY-52**: 72px and 56px had no vetted source.
+- **LAY-59**: 640 to 1023px had no vetted source, and "rarely found" is more than Nielsen Norman Group says.
+- **LAY-75**: the smeared border looks different in WebKit, and `translate` can smear even at whole numbers.
+- **LAY-79**: the link count, the 64 to 72px default and the tenth of the screen had no vetted source.
+- **LAY-85**: the header sticks only if its scroll box has a height limit, and its layers must stay inside the table.
+- **LAY-89**: header cells side by side share `top: 0` and hide nothing.
+- **LAY-90**: Safari supports `interactive-widget` from 27.3.
+- **LAY-92**: LAY-16 sets the same wrapper to another width.
+- **LAY-97**: Apple and Android keep controls and dialogs off the fold; a photo or a map may cross it.
+
+References added: LAY-59, LAY-90, LAY-97.

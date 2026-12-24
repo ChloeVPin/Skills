@@ -199,3 +199,17 @@ References added: A11-46.
 ## Second round, confirmation, 23 December 2026
 
 - **A11-67**: GOV.UK moves focus to the summary even for one error, and "on long forms" was in neither source.
+
+## Third round, 23 December 2026
+
+- **A11-04**: an `aside` inside an article or section is no landmark, and a label would turn it into one.
+- **A11-21**: text in a box of zero size stays in Chromium's accessibility tree.
+- **A11-47**: that APCA predicts readability better is its author's claim, and no independent study was opened.
+- **A11-80**: in a run, Tab went on to the next button, not back to the start.
+- **A11-82**: a live region has to be there, and empty, before the message arrives (ARIA22).
+- **A11-86**: the rule left out the three cases where other rules move focus.
+- **A11-90**: only `output` is proven to have a role that a span lacks; `dl` is not settled.
+- **A11-91**: no page says when people change these settings, only that they can change while the page is open.
+- **A11-95**: 3 to 1 had no source.
+
+References added: A11-10, A11-37, A11-47, A11-65, A11-75, A11-80, A11-82, A11-86, A11-90, A11-91.

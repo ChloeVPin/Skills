@@ -148,3 +148,30 @@ References added: TYP-22, TYP-47, TYP-48, TYP-49, TYP-62, TYP-75, TYP-80, TYP-87
 - **TYP-88**: G183 is the page that accepts 3:1 contrast in place of an underline. A full stop was missing.
 
 References added: TYP-88.
+
+## Third round, 23 December 2026
+
+- **TYP-05**: "700 only at 32px and above" had no vetted source here; TYP-07 keeps it as opinion.
+- **TYP-11**: a page that never shrank its headline passed. The check now compares two widths.
+- **TYP-12**: two voices, so the basis is `practice`. "A size error" contradicted cutting words first.
+- **TYP-14**: one vetted person names 12px, others allow 11px, so the basis is `practice`.
+- **TYP-23**: the line count and the 14px floor had no vetted source, and small muted text can still be read.
+- **TYP-24**: two limits applied to the same headline, and +0.01em had no vetted source.
+- **TYP-26**: we read letters, not word shapes, and the study says wide spacing can slow reading.
+- **TYP-28**: "most common" was never measured.
+- **TYP-29**: the reason about word shapes is disproven. The rule itself holds.
+- **TYP-30**: two voices, so the basis is `practice`. Screen readers dropped out for want of proof.
+- **TYP-40**: a long German label ran off a 320px screen.
+- **TYP-60**: "4 files, 160 KiB" had no vetted source, and `font-synthesis: none` also stops fake small caps.
+- **TYP-66**: nothing opened names ligatures.
+- **TYP-70**: the reference sizes had no vetted source.
+- **TYP-73**: a computed max-width is always in px, so no page could pass. 14ch had no source.
+- **TYP-74**: `blockquote` is for quotes from another source, so a pull quote belongs in an `aside`.
+- **TYP-76**: the BBC advises 160 to 180 words a minute for subtitles.
+- **TYP-78**: plain capitals first touch at about 0.75. Accented ones can touch just below 1.0.
+- **TYP-79**: current browsers read -2% as -0.02em. The trap is a percent line-height, which is inherited as a length.
+- **TYP-81**: some system fonts do have small caps.
+- **TYP-82**: measured, a diagonal letter has no such gap at its left.
+- **TYP-89**: the 20 percent condition had no vetted source, and Courier New looks smaller, not larger.
+
+References added: TYP-26, TYP-29, TYP-66, TYP-72, TYP-74, TYP-76.

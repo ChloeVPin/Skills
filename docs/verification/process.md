@@ -145,3 +145,11 @@ References added: PRO-19, PRO-44, PRO-59, PRO-72, PRO-102, PRO-108, PRO-132, PRO
 References added: PRO-137.
 
 References removed: PRO-14.
+
+## Third round, 23 December 2026
+
+- **PRO-107**: 20 to 30% is a common belief that nobody measured, and WCAG-EM asks for examples with "should".
+- **PRO-114**: the ban on new tools had no source, and small finished packages may stay quiet longer.
+- **PRO-119**: `getAnimations()` leaves out animated children, and `finished` never resolves for a paused or endless one.
+
+References added: PRO-114, PRO-119.

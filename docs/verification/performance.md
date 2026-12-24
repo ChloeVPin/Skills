@@ -140,3 +140,28 @@ References added: PRF-09, PRF-26.
 - **PRF-94**: the same correction as MOT-133.
 
 References added: PRF-08.
+
+## Third round, 23 December 2026
+
+- **PRF-06**: the warn and fail sizes and the 250 KB stand in one unverified repository. Addy Osmani's budget stays.
+- **PRF-15**: Vercel has the rule, so the basis is `practice`.
+- **PRF-16**: 100px is a line of sample code, prefetching on view broke the rule itself, and 100 to 200ms had no source.
+- **PRF-17**: the source names no percentile.
+- **PRF-21**: hiding content does change the metric.
+- **PRF-22**: only a tap, click or key press leaves a shift out of CLS. A hover does not.
+- **PRF-23**: the metric counts shifts inside iframes; only the script interface misses them.
+- **PRF-36**: the old import path no longer exists in lucide-react.
+- **PRF-49**: scroll events do not queue up, and 100ms for resize observers had no source.
+- **PRF-58**: 1.5 megapixels had no vetted source.
+- **PRF-59**: 16 contexts is the limit of Chromium and WebKit on the desktop; Firefox allows far more.
+- **PRF-61**: the garbage collector does free GPU objects in the end; three.js does not do it for you.
+- **PRF-66**: nobody gives 0.001 for effect envelopes.
+- **PRF-73**: plain `RENDERER` hides the real GPU name.
+- **PRF-74**: `forcedStyleAndLayoutDuration` stayed at zero during a 200ms restyle.
+- **PRF-82**: a view body reruns only when state it reads changes.
+- **PRF-84**: a new seek aborts the one before it; seeks do not stack.
+- **PRF-87**: `recursive` is true by default, so the check missed the plain call.
+- **PRF-88**: in Chromium and WebKit the svg and its wrapper behaved alike, so the claim is now Vercel's.
+- **PRF-89**: RepaintBoundary saves painting; it does not choose a thread.
+
+References added: PRF-06, PRF-49, PRF-51, PRF-59, PRF-61, PRF-66, PRF-73, PRF-74, PRF-75, PRF-79, PRF-82, PRF-84, PRF-85, PRF-87, PRF-89.
