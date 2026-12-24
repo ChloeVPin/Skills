@@ -168,3 +168,11 @@ References added: SUR-03, SUR-80.
 - **SUR-100**: on a divider without `position: relative` the drag area took the width of the page.
 
 References added: SUR-53.
+
+## Fifth round, confirmation, 23 December 2026
+
+- **SUR-53**: "Round is the default" contradicted the sentence before it.
+
+## Sixth round, 23 December 2026
+
+- **SUR-71**: the eight radii are one person's recipe. In Chromium four layers hid the edge as well.

@@ -179,3 +179,13 @@ Reference removed: Android's Material 3 page under COL-53.
 - **COL-90**: Android calls generating the scheme easier, not required, and allows `onSurface` on `surfaceVariant`.
 
 References added: COL-70.
+
+## Fifth round, confirmation, 23 December 2026
+
+- **COL-90**: Google puts `onSurface` on the container surfaces too, and the check called that a cross-pair. On `inverseSurface` it reaches only 1.3:1.
+
+## Sixth round, 23 December 2026
+
+- **COL-15**: no source gives the list of places for an extra hue, and the check failed a tinted tag, which the rule allows.
+- **COL-16**: two vetted voices, so the basis is `practice`.
+- **COL-88**: the check passed the separator colour on text, which Apple rules out.

@@ -232,3 +232,15 @@ References added: A11-10, A11-37, A11-47, A11-65, A11-75, A11-80, A11-82, A11-86
 ## Owner's decision, 23 December 2026
 
 - **A11-107**: a menu or select may open on press. W3C has not settled it, so the rule calls it our reading. INT-76 and A11-107 now agree.
+
+## Fifth round, confirmation, 23 December 2026
+
+- **A11-24**: INT-115 allows sound the person started with a labelled button, and this check failed it. The exception covers autoplay only, so a podcast behind such a button still needs its transcript.
+- **A11-48**: `getBoundingClientRect` leaves out pseudo-elements. The check failed a 16px icon extended to 24px and passed a 24px target half covered by its neighbour.
+- **A11-52**: `overflow-x: hidden` on both `html` and `body` made the check pass a broken page, as in LAY-41.
+
+## Sixth round, 23 December 2026
+
+- **A11-04**: HTML allows a second `main` that is hidden, and the check failed it. It passed two navs with one name and different links.
+
+References added: A11-04.

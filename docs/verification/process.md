@@ -167,3 +167,8 @@ References added: PRO-114, PRO-119.
 ## Fifth round, 23 December 2026
 
 - **PRO-134**: the check missed the reserved words and XML tags, and a person can also call a skill by name.
+
+## Fifth round, confirmation, 23 December 2026
+
+- **PRO-81**: same correction as A11-52.
+- **PRO-134**: Claude Code also shows Claude the `when_to_use` field, and a skill can be closed to Claude, so "only" and "alone" were too strong.

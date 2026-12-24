@@ -239,3 +239,8 @@ References added: INT-20.
 - **INT-124**: the pattern marks these keys as optional.
 
 References added: INT-27, INT-115.
+
+## Fifth round, confirmation, 23 December 2026
+
+- **INT-27**: the browser captures a touch by itself, so a drag without `setPointerCapture` passed on a touch screen. The check now asks for a mouse.
+- **INT-115**: W3C's sentence is about sound, so it cannot lift the pause control.

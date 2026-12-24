@@ -187,3 +187,20 @@ References added: WRI-84.
 - **WRI-110**: GOV.UK itself writes "must" for an input limit.
 
 References added: WRI-04, WRI-14, WRI-49, WRI-110.
+
+## Fifth round, confirmation, 23 December 2026
+
+- **WRI-11**: GOV.UK exempts dates and headings from writing out a number that starts a sentence.
+
+## Sixth round, 23 December 2026
+
+- **WRI-03**: only the reference changed. The words about selling had none.
+- **WRI-07**: only the reference changed. The words about money had none. A proposed exception for a total outage was turned down, because its source speaks of novelty and not of jokes.
+- **WRI-15**: no source asks a label to state its scope or when it applies, and the check failed "Airplane Mode".
+- **WRI-20**: a web page cannot link to a browser's own settings, so there the path is the only help.
+- **WRI-24**: only the reference changed. The ban on exclamation marks had none.
+- **WRI-32**: the check failed "Copied" where there is nothing to undo and no next step.
+- **WRI-44**: a mark in the markup alone is invisible to visitors, who take the value as true.
+- **WRI-69**: the two budgets came from one unvetted author, and the check passed "Built for teams!".
+
+References added: WRI-03, WRI-07, WRI-24, WRI-69.

@@ -215,3 +215,14 @@ References added: TYP-86.
 - **TYP-105**: macOS has no Dynamic Type, and the values did not say how to read the Bold Text setting.
 
 References added: TYP-06, TYP-41, TYP-105.
+
+## Fifth round, confirmation, 23 December 2026
+
+- **TYP-13**: 16px/24px is a px pair, against TYP-17 and the rule's own rem units. The size stays the same.
+
+## Sixth round, 23 December 2026
+
+- **TYP-67**: the Chinese sizes came from one unvetted author, who calls them starting points. W3C gives a line gap of 50% to 100%, which is a line-height of 1.5 to 2, and names a single character on the last line as the fault.
+- **TYP-100**: the check read `margin-top` only, so it failed the right space made with `margin-bottom` or `gap`.
+
+References added: TYP-67.
