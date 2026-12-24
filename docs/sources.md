@@ -123,7 +123,7 @@ Most-cited reference sites behind `std` and `research` rules:
 - developer.android.com: 28 references
 - guidance.publishing.service.gov.uk: 27 references
 - practicaltypography.com: 25 references
-- learn.microsoft.com: 19 references
+- learn.microsoft.com: 21 references
 - designsystem.digital.gov: 16 references
 - google.github.io: 16 references
 - html.spec.whatwg.org: 14 references

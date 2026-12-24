@@ -41,8 +41,8 @@ Let the platform format values, and write strings that survive other languages.
   values: Intl.Segmenter(locale, { granularity: 'grapheme' }); skip Jr, Sr, II, III
   why: Indexing a string by code unit splits emoji and some characters, such as 𠮷, into broken halves.
   check: Test '👩🏽‍💻 Priya', 'dana' (D), '王秀英' (王), ' Sam Lee ' (SL) and an empty string.
-- **WRI-114** `consider` `research` Write ranges of dates, times and numbers with 'to', and write times as 5:30pm, midday or midnight.
+- **WRI-114** `consider` `research` In running text, write ranges of dates and times with 'to', and write times as 5:30pm, midday or midnight.
   values: GOV.UK: '10am to 11am'; '5:30pm', not '1730hrs'; 'midday' and 'midnight'; '11:59pm' for a deadline; '2 June 2026' with no ordinal and no comma.
   why: GOV.UK rules out dashes in date ranges, and NIST calls 12 a.m. and 12 p.m. ambiguous.
-  check: Search copy for a digit, a hyphen or dash, then a digit, and for '12am' and '12pm'.
-  unless: Locales and products on the 24-hour clock; format those with Intl.DateTimeFormat.
+  check: Search running text for two dates or times joined by a hyphen or dash, and for '12am' and '12pm'.
+  unless: Tables, schedules and tight labels, which take an en dash (TYP-49). Locales and products on the 24-hour clock; format those with Intl.DateTimeFormat.

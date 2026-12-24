@@ -2,7 +2,7 @@
 
 # Skills
 
-Interface design rules for coding agents, with the sources behind them. It is one skill, called plumb: 1,492 rules in 13 topics. Every rule gives its reason, a way to check it and the kind of evidence it rests on, and an exact value where there is one.
+Interface design rules for coding agents, with the sources behind them. It is one skill, called plumb: 1,491 rules in 13 topics. Every rule gives its reason, a way to check it and the kind of evidence it rests on, and an exact value where there is one.
 
 ## Install
 

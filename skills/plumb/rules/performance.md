@@ -17,7 +17,7 @@ Sections. Open only the ones the task touches.
 | `rules/performance/response-and-waiting.md` | Response and waiting: Perceived speed comes from fast acknowledgement, honest progress and content that stays on screen. | 17 | 1 |
 | `rules/performance/layout-stability.md` | Layout stability: Content must arrive at its final size and position, so nothing moves under the user's eyes or finger. | 10 | 2 |
 | `rules/performance/loading-assets.md` | Loading assets: Send fewer bytes, in the right order, to the device that asked. | 17 | 2 |
-| `rules/performance/rendering-and-animation-cost.md` | Rendering and animation cost: Keep per-frame work on the compositor and off the main thread. | 28 | 5 |
+| `rules/performance/rendering-and-animation-cost.md` | Rendering and animation cost: Keep per-frame work on the compositor and off the main thread. | 27 | 5 |
 | `rules/performance/heavy-effects-and-large-data.md` | Heavy effects and large data: Canvas, WebGL, video and big datasets need explicit limits and a fallback. | 15 | 1 |
 
 Quick tells:

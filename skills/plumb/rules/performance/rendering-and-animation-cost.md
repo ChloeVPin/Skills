@@ -105,10 +105,6 @@ Keep per-frame work on the compositor and off the main thread.
   values: SwiftUI: precompute in the model; ForEach uses a domain id, never \.self on reorderable values. Compose: key lazy items by id, and read animation and scroll state in the layout or draw phase. Triage order: observation fan-out, identity, body work, image decoding, layout.
   why: A view body reruns whenever state it reads changes, and unstable identity forces rows to be rebuilt.
   check: Profile a scroll and a single state change with Instruments or the Layout Inspector: untouched rows do not recompose.
-- **PRF-88** `consider` `practice` Animate a wrapper element around an SVG instead of the svg element itself.
-  values: <span class="spin"><svg …></svg></span>
-  why: Vercel reports that many browsers do not accelerate CSS animation on svg elements; current Chromium and WebKit treat the svg and the wrapper alike.
-  check: grep for animation or transition classes directly on svg elements.
 - **PRF-89** `should` `practice` On mobile frameworks, run animations and gestures on the UI thread.
   values: React Native: Reanimated worklets and gesture-handler; fire threshold effects from a UI-thread reaction only when the boolean flips; memoise gesture objects. Flutter: RepaintBoundary around animated subtrees, to limit repainting.
   why: An animation driven from the JavaScript thread stalls whenever that thread is busy.

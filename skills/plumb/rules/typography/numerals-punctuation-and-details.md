@@ -22,7 +22,7 @@ Small settings that separate finished text from default text.
   why: The font's designer tuned them, and turning them off degrades spacing and stroke weight.
   check: grep font-kerning: none, font-optical-sizing: none and 'opsz'.
 - **TYP-49** `should` `research` Use typographic characters: curly quotes, the single ellipsis character and an en dash for ranges.
-  values: “ ” ‘ ’; … (U+2026); 2010–2020; straight quotes stay in code and in foot and inch marks. Em dash only for a sentence break; hyphen for compounds; write "from 1 to 10", never "from 1–10"; never a double hyphen. Real ©, ™ and ® characters. Loading and progress labels end with the ellipsis character (Loading…).
+  values: “ ” ‘ ’; … (U+2026); 2010–2020 in tables, schedules, page ranges and tight labels; in running text, ranges of dates and times take 'to' (WRI-114); straight quotes stay in code and in foot and inch marks. Em dash only for a sentence break; hyphen for compounds; write "from 1 to 10", never "from 1–10"; never a double hyphen. Real ©, ™ and ® characters. Loading and progress labels end with the ellipsis character (Loading…).
   why: Keyboard stand-ins look unfinished.
   check: grep UI strings for three consecutive periods and for straight quotes outside code and foot or inch marks.
 - **TYP-50** `should` `consensus` Move link underlines clear of descenders and keep skip-ink on.

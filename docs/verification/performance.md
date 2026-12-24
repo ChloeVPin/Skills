@@ -29,7 +29,7 @@ Confirmed exact: LCP 2.5s / 4.0s, INP 200ms / 500ms, CLS 0.1 / 0.25, 75th percen
 - PRF-76: speculation-rules syntax and document.prerendering confirmed in Chrome docs; the meaning of "moderate" was not on the fetched page. Support outside Chromium not checked.
 - PRF-23: the claim that CLS misses cross-origin iframes and in-place growth. Only the transform part is confirmed.
 - PRF-83: 13 MB decoded size is arithmetic (1718 x 2048 x 4 bytes); no source fetched.
-- PRF-29 (AVIF/WebP, 2x cap, quality 80 to 85), PRF-35 "decodes on the GPU", PRF-88 (SVG compositing), PRF-74 (:has cost), PRF-43 (inherited variable cost): no primary source fetched.
+- PRF-29 (AVIF/WebP, 2x cap, quality 80 to 85), PRF-35 "decodes on the GPU", a rule on SVG compositing (removed on 2026-12-23), PRF-74 (:has cost), PRF-43 (inherited variable cost): no primary source fetched.
 - All WebGL, Three.js, shader, chart and scroll-video rules (PRF-57 to 65, 73, 84 to 87) and native rules PRF-82, PRF-89: practitioner technique, no standard exists.
 - web.dev/articles/third-party-facades failed to load; PRF-80 cites the Lighthouse facade page, which notes the audit was removed in Lighthouse 13.
 
@@ -161,7 +161,7 @@ References added: PRF-08.
 - **PRF-82**: a view body reruns only when state it reads changes.
 - **PRF-84**: a new seek aborts the one before it; seeks do not stack.
 - **PRF-87**: `recursive` is true by default, so the check missed the plain call.
-- **PRF-88**: in Chromium and WebKit the svg and its wrapper behaved alike, so the claim is now Vercel's.
+- The rule on animating a wrapper around an svg was removed: in Chromium and WebKit the svg and its wrapper behaved alike.
 - **PRF-89**: RepaintBoundary saves painting; it does not choose a thread.
 
 References added: PRF-06, PRF-49, PRF-51, PRF-59, PRF-61, PRF-66, PRF-73, PRF-74, PRF-75, PRF-79, PRF-82, PRF-84, PRF-85, PRF-87, PRF-89.

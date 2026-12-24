@@ -10,7 +10,7 @@
   unless: Single reversible motions keep one duration both ways: tab pill, accordion, icon swap, page slide.
 ```
 
-Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,397 of the 1,492 also give exact values, and an `unless` marks an exception.
+Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,396 of the 1,491 also give exact values, and an `unless` marks an exception.
 
 ## Level
 
@@ -27,7 +27,7 @@ Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,3
 | `std` | A specification or the platform owner's guideline | 395 |
 | `research` | Published usability research or a recognised reference text | 141 |
 | `consensus` | Three or more independent vetted practitioners | 441 |
-| `practice` | One or two vetted practitioners, or platform advice that is not a standard | 448 |
+| `practice` | One or two vetted practitioners, or platform advice that is not a standard | 447 |
 | `opinion` | Taste, or unverified sources only | 67 |
 
 Only `std`, `research` and `consensus` rules can be `must`.

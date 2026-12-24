@@ -9,6 +9,7 @@ Size, measure and leading decide whether paragraphs get read.
   values: Floor 12px; caption 13px. Native apps follow the platform minimum: iOS 11pt, macOS 10pt, visionOS and watchOS 12pt, tvOS 23pt; Material label small is 11sp.
   why: Shrinking text to fit more reads as a wireframe.
   check: Query all text nodes and flag any computed font-size under 12px.
+  unless: Chart labels, which may go down to 11px (VIS-42).
 - **TYP-15** `must` `consensus` Keep input text at 16px or larger on touch devices.
   values: Scope the bump to touch: @media (pointer: coarse) { input, select, textarea { font-size: 16px } }. Disabling zoom in the viewport meta blocks the resizing that WCAG 1.4.4 (AA) requires.
   why: iOS Safari zooms the page when a focused input has smaller text.
