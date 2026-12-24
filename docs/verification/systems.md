@@ -133,3 +133,10 @@ References added: SYS-29, SYS-30, SYS-32, SYS-41, SYS-49, SYS-59, SYS-60, SYS-61
 ## Owner's decision, 23 December 2026
 
 - **SYS-71**: the limits for font size, line height, opacity and duration are gone. Only one unvetted source had them.
+
+## Fifth round, 23 December 2026
+
+- **SYS-17**: the old pattern found 2 of 7 faulty templates, the new one 5.
+- **SYS-22**: a missing token can also have no value at all, and some pairs stay readable.
+- **SYS-25**: the old pattern found one of four clickable elements.
+- **SYS-27**: 95% and 10% come from one voice.

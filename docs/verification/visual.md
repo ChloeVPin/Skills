@@ -140,3 +140,7 @@ References added: VIS-18, VIS-20, VIS-35, VIS-44.
 - **VIS-71**: whole pixels sharpen images but blur a 1px line, and a profile does not show scaling or `shadowBlur`.
 
 References added: VIS-46.
+
+## Fifth round, 23 December 2026
+
+- **VIS-14**: the check asked to hide charts drawn on a canvas.

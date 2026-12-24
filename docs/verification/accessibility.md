@@ -222,3 +222,13 @@ References added: A11-10, A11-37, A11-47, A11-65, A11-75, A11-80, A11-82, A11-86
 
 - **A11-71**: skipped headings and positive tabindex break no criterion, so the check failed good tickets.
 - **A11-84**: the example hid the notice from people who can see the screen, and W3C's test (G201) asks for a visible one.
+
+## Fifth round, 23 December 2026
+
+- **A11-49**: without `position: relative` on the button, the sample stretched the hit area over the whole page.
+- **A11-79**: other editors leave with another key, and WCAG 2.1.2 names none.
+- **A11-107**: undo counts only where the action completes on the up-event. A menu may open on press, which is the owner's decision.
+
+## Owner's decision, 23 December 2026
+
+- **A11-107**: a menu or select may open on press. W3C has not settled it, so the rule calls it our reading. INT-76 and A11-107 now agree.

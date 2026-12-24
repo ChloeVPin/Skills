@@ -196,3 +196,12 @@ References added: UXF-02, UXF-13, UXF-25, UXF-49, UXF-53, UXF-55, UXF-56, UXF-57
 ## Third round, confirmation, 23 December 2026
 
 - **UXF-56**: Meng To's pricing page gives "3–6 max" for the included items, so 3 to 6 inclusions are back.
+
+## Fifth round, 23 December 2026
+
+- **UXF-01**: a screen that asks for no action needs no primary button, and Apple allows two.
+- **UXF-46**: no study shows that new users stay.
+- **UXF-82**: a full stop was missing.
+- **UXF-95**: the timeline and the paywall advice are one practitioner's. Apple asks for the length of the trial and the price after it.
+
+References added: UXF-33, UXF-95.

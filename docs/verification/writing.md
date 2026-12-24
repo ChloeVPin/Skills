@@ -172,3 +172,18 @@ References added: WRI-61, WRI-71, WRI-81, WRI-114.
 - **WRI-98**: formatted email does take headings, as GOV.UK Notify shows.
 
 References added: WRI-84.
+
+## Fifth round, 23 December 2026
+
+- **WRI-04**: GOV.UK does not explain abbreviations that are better known than their full wording, and "5 seconds" had no source.
+- **WRI-06**: no source gives 3 to 5 traits, and the advice on registers is one unvetted author's.
+- **WRI-11**: GOV.UK writes "one" as a word by default, and any number that starts a sentence.
+- **WRI-14**: a button with no name at all passed the check.
+- **WRI-27**: a finished list may go without the action, not without the text (UXF-51).
+- **WRI-39**: both recipes mix precision, which the rule forbids. One voice, so the basis is `practice`.
+- **WRI-49**: Baymard measured abandoned carts, not trust, and left out people who were just browsing. The check named only one fault.
+- **WRI-51**: only one voice gives six words.
+- **WRI-52**: the cited study is about neutral wording, not numbers. Three practitioners ask for them, so the basis is `consensus`.
+- **WRI-110**: GOV.UK itself writes "must" for an input limit.
+
+References added: WRI-04, WRI-14, WRI-49, WRI-110.

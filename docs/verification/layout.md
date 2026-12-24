@@ -184,3 +184,11 @@ References added: LAY-59, LAY-90, LAY-97.
 - **LAY-82**: at 200% text a label that may not wrap runs off a 320px screen.
 
 References added: LAY-91.
+
+## Fifth round, 23 December 2026
+
+- **LAY-14**: a centred block has several left edges and one centre. No source gives two or three anchors.
+- **LAY-41**: `overflow-x: hidden` on both `html` and `body` made the check pass a broken page.
+- **LAY-78**: a last row that is not full leaves a block of line colour.
+
+References added: LAY-61.

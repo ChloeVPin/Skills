@@ -227,3 +227,15 @@ References added: INT-02, INT-53, INT-62, INT-74, INT-88.
 - **INT-103**: the check removed the toast that carries the Undo, which INT-50 and INT-57 ask for.
 
 References added: INT-20.
+
+## Fifth round, 23 December 2026
+
+- **INT-15**: `getBoundingClientRect` leaves out pseudo-elements, so the check failed the rule's own sample. That sample also needed `position: relative`, and WCAG 2.5.8 has more exceptions than two.
+- **INT-27**: a drag on document listeners also works, except over an iframe, and a pinch needs the second pointer.
+- **INT-49**: Nielsen Norman Group asks for no feedback between 0.1 and 1 second, and a visible result is an answer (INT-103).
+- **INT-61**: a finished list, or a view the person cannot fill, needs no action. It still needs a line.
+- **INT-63**: a question mark needs Shift, so an exact match never fired it.
+- **INT-115**: a video the person started from a clear label may play with sound.
+- **INT-124**: the pattern marks these keys as optional.
+
+References added: INT-27, INT-115.

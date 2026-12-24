@@ -199,3 +199,7 @@ References added: MOT-80, MOT-86, MOT-87, MOT-89, MOT-93, MOT-94, MOT-99, MOT-11
 - **MOT-96**: the source fades to 0.64 at depth 2, a toast does cover content, and the eviction is not in the source.
 - **MOT-116**: one and a half turns pass a test for equal ends and still jump.
 - **MOT-120**: Tailwind 4 writes the `translate` property for that class, so it is a hit only in version 3.
+
+## Fifth round, 23 December 2026
+
+- **MOT-21**: the 80ms had no source, and the check failed staggers and tooltip delays.

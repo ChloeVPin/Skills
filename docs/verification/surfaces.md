@@ -158,3 +158,13 @@ References added: SUR-24, SUR-45, SUR-67, SUR-79, SUR-83.
 - **SUR-80**: the check failed accordions, and only Apple's pages back the promise of a chevron.
 
 References added: SUR-03, SUR-80.
+
+## Fifth round, 23 December 2026
+
+- **SUR-02**: the check failed the translucent borders that Vercel recommends beside a shadow.
+- **SUR-31**: each number has two voices, so the basis is `practice`.
+- **SUR-53**: a path that sets neither value gets butt and miter, and the check passed it.
+- **SUR-85**: W3C asks for the colours from the styles, not from the screen, and hover effects need no 3:1.
+- **SUR-100**: on a divider without `position: relative` the drag area took the width of the page.
+
+References added: SUR-53.

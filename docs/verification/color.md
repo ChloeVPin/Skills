@@ -170,3 +170,12 @@ References added: COL-09, COL-30, COL-33, COL-39, COL-44, COL-61.
 - **COL-53**: Google's own pages disagree on whether Material still uses overlays for elevation.
 
 Reference removed: Android's Material 3 page under COL-53.
+
+## Fifth round, 23 December 2026
+
+- **COL-66**: nobody gives eight hues or three steps, and no third voice was found, so the basis is `practice`.
+- **COL-70**: green stands for a rise in Hong Kong, so "Chinese" and `zh` were too wide.
+- **COL-89**: a bar without a primary action is fine, and Apple's own picture colours the selected tab.
+- **COL-90**: Android calls generating the scheme easier, not required, and allows `onSurface` on `surfaceVariant`.
+
+References added: COL-70.

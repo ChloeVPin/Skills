@@ -163,3 +163,7 @@ References added: PRO-114, PRO-119.
 - **PRO-73**: `getAnimations()` returns only what runs at that moment, and no loop driven by requestAnimationFrame.
 - **PRO-113**: Next.js rewrites some tracked files by itself, and the check blamed the agent for it.
 - **PRO-124**: no source says such a plan fails silently, and the stop rule did not say when to run it.
+
+## Fifth round, 23 December 2026
+
+- **PRO-134**: the check missed the reserved words and XML tags, and a person can also call a skill by name.

@@ -199,3 +199,19 @@ References added: TYP-86.
 ## Owner's decision, 23 December 2026
 
 - **TYP-83**: shorten first, wrap second, as LAY-82 says. No source decides the order.
+- **TYP-17**: line-height stays unitless everywhere, role tokens of a fixed-size scale included. The rule already said so; only Disagreements changed.
+
+## Fifth round, 23 December 2026
+
+- **TYP-06**: only Atlassian sets text beside icons at medium weight, and SUR-47 matches the icon to the text instead.
+- **TYP-17**: a full stop was missing.
+- **TYP-19**: serif faces and light text have one voice each, so the basis is `practice`.
+- **TYP-27**: Butterick gives 5 to 12 percent. Neither 0.08em nor the line on display type had a source.
+- **TYP-34**: MDN says that `pretty` costs more than `balance`, not less.
+- **TYP-50**: the check failed underlines that skip descenders, which the rule asks for.
+- **TYP-54**: in four of six faces measured the label sits high, not low.
+- **TYP-56**: only system fonts need no download.
+- **TYP-77**: a 12px caption failed the check, and TYP-13 allows more than 18px.
+- **TYP-105**: macOS has no Dynamic Type, and the values did not say how to read the Bold Text setting.
+
+References added: TYP-06, TYP-41, TYP-105.

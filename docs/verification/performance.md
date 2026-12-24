@@ -174,3 +174,7 @@ References added: PRF-06, PRF-49, PRF-51, PRF-59, PRF-61, PRF-66, PRF-73, PRF-74
 
 - **PRF-64**: 5,000 circles in one group count as a single child node, so the check passed them.
 - **PRF-69**: a smaller image does help when it is found late. It does not while JavaScript still hides it.
+
+## Fifth round, 23 December 2026
+
+- **PRF-46**: almost empty animations have frame intervals over 16.7ms, so the check now measures the work. A 50ms frame is three times the rule's own limit.
