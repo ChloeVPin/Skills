@@ -17,10 +17,10 @@ Let the platform format values, and write strings that survive other languages.
   values: W3C, citing IBM, new length as a share of the English: up to 10 characters 200 to 300%; 11 to 20: 180 to 200%; 21 to 30: 160 to 180%; 31 to 50: 140 to 160%; 51 to 70: 151 to 170%; over 70: 130%
   why: Translated text expands and breaks fixed-width buttons, headings and column headers.
   check: Pseudo-localize: pad long strings by 30% and double strings under 20 characters, then scan for clipped or wrapped controls.
-- **WRI-39** `should` `std` Show currency as whole units or with the currency's full minor units, the same throughout one context.
-  values: Intl.NumberFormat takes the digits from ISO 4217: 2 for USD and EUR, 0 for JPY, 3 for KWD. { trailingZeroDisplay: 'stripIfInteger' } drops '.00'. GOV.UK: '£75.50 but not £75.00'.
+- **WRI-39** `should` `practice` Show currency as whole units or with the currency's full minor units, the same throughout one context.
+  values: Intl.NumberFormat takes the digits from ISO 4217: 2 for USD and EUR, 0 for JPY, 3 for KWD.
   why: Mixed precision looks inconsistent and misaligns columns.
-  check: List currency renderings per context: minor-unit digits follow the currency's ISO 4217 value (2 for USD and EUR, 0 for JPY, 3 for KWD), and the trailing-zero policy is consistent throughout (stripIfInteger or fixed). Mixed precision inside one context is a failure.
+  check: List currency renderings per context: minor-unit digits follow the currency's ISO 4217 value (2 for USD and EUR, 0 for JPY, 3 for KWD), or are left out throughout. Mixed precision inside one context is a failure.
 - **WRI-40** `should` `std` Wrap brand names, code tokens and identifiers in translate="no".
   why: Browser auto-translation otherwise rewrites them.
   check: Turn on browser translation; product names, commands and IDs stay unchanged.

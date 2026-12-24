@@ -8,7 +8,7 @@ Text length is unknown at build time, so every slot needs a plan for long conten
   unless: Text that streams in (TYP-84).
 - **TYP-34** `should` `consensus` Apply text-wrap: pretty to paragraphs, list items and captions.
   values: p, li, figcaption, blockquote { text-wrap: pretty } Support: Chrome 117, Safari 26; Firefox has no support and falls back to normal wrapping. MDN warns that pretty is slower than the default algorithm.
-  why: It avoids a lone last word without the cost of balancing every line.
+  why: It avoids a lone last word.
   check: grep for text-wrap: pretty on p, li, figcaption and blockquote; confirm code, pre and very long articles are skipped and streamed text is excluded. Note Firefox has no support and falls back to normal wrapping, and check rendering cost on long pages as MDN warns.
   unless: Skip code, pre and very long articles. Text that streams in (TYP-84).
 - **TYP-35** `should` `consensus` Place manual line breaks in headings only between phrases, and check them at every width.

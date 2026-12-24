@@ -12,10 +12,10 @@ Spacing and weight need different settings at different sizes.
 - **TYP-26** `should` `consensus` Leave body text at normal tracking, and never exceed 0.05em on running text.
   why: Wide tracking can slow reading.
   check: Computed letter-spacing on p, li and td is 0 or normal.
-- **TYP-27** `should` `research` Track short uppercase labels at 0.05em to 0.08em.
-  values: letter-spacing: 0.05em on a 12px uppercase label Uppercase display type over 40px: 0 to +0.03em.
+- **TYP-27** `should` `research` Track short uppercase labels at 0.05em to 0.12em.
+  values: letter-spacing: 0.05em on a 12px uppercase label
   why: Capitals set at default spacing look cramped at small sizes.
-  check: grep uppercase label styles: letter-spacing computes between 0.05em and 0.08em; uppercase display type over 40px sits at 0 to +0.03em. Flag values outside either band.
+  check: grep uppercase label styles: letter-spacing computes between 0.05em and 0.12em. Flag values outside that band.
 - **TYP-28** `should` `consensus` Default labels, buttons and headings to sentence case, and use uppercase labels sparingly, never above every heading.
   values: Default label: body face, one step smaller, sentence case, no tracking.
   why: A tracked uppercase eyebrow over each section is a template signature.

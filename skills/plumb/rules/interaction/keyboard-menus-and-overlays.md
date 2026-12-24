@@ -2,7 +2,7 @@
 Floating surfaces and shortcuts must behave the same for keyboard, pointer and touch.
 
 - **INT-63** `must` `std` Ignore single-key shortcuts while focus is in a text field, and fire a shortcut only on an exact modifier match.
-  values: Skip when the target is input, textarea, select or contenteditable; compare ctrlKey, metaKey, altKey and shiftKey exactly; Escape still closes overlays; let users remap or switch off single-character shortcuts; also skip events that are already defaultPrevented; WCAG 2.1.4 (A): a single-character shortcut must be switchable off, remappable, or active only on focus
+  values: Skip when the target is input, textarea, select or contenteditable; compare ctrlKey, metaKey, altKey and shiftKey exactly, but skip shiftKey for a symbol such as ?, which needs Shift on US and UK keyboards; Escape still closes overlays; let users remap or switch off single-character shortcuts; also skip events that are already defaultPrevented; WCAG 2.1.4 (A): a single-character shortcut must be switchable off, remappable, or active only on focus
   why: Otherwise typing triggers actions, and Ctrl+K also fires a plain K shortcut.
   check: Type the shortcut letters into a text field and confirm nothing fires; press Ctrl+K and confirm the K action does not run.
 - **INT-64** `must` `std` Return focus to the trigger when a menu, popover or dialog closes.
@@ -71,8 +71,8 @@ Floating surfaces and shortcuts must behave the same for keyboard, pointer and t
   why: Repurposing Cmd+Z, Cmd+C or Cmd+F breaks habits people bring from every other application.
   check: Grep keydown handlers for standard combinations and confirm each performs the standard command. Focus a media player and press Space: playback toggles; with focus outside it, Space scrolls the page.
 - **INT-124** `must` `std` Open a menu button with Enter, Space or Down Arrow, focus the first item, and move between items with the arrow keys.
-  values: Button: aria-haspopup="menu", aria-expanded; Up Arrow may open on the last item; Home and End jump; typing a letter moves to a matching item; Enter activates and closes; Escape closes and refocuses the button; Tab closes the menu and moves on
-  why: These are the keys that keyboard and screen reader users already know from every native menu.
+  values: Button: aria-haspopup="menu", aria-expanded; optional in the APG: Down Arrow to open, Up Arrow to open on the last item, typing a letter to reach a matching item; Home and End jump, needed only when the arrow keys do not wrap; Enter activates and closes; Escape closes and refocuses the button; Tab closes the menu and moves on
+  why: These are the keys that keyboard and screen reader users already know from native menus.
   check: Operate each menu with the keyboard alone: open, arrow through, Escape; focus lands back on the button.
   unless: Navigation lists of plain links, which need no menu role.
 - **INT-125** `should` `std` Move between tabs with arrow keys that wrap, and activate a tab on focus only when its panel appears without delay.

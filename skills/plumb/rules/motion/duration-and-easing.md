@@ -46,9 +46,9 @@ A small fixed set of durations and curves, chosen by what the element does and h
   why: Parts on different timings separate visually and the surface reads as two objects.
   check: Compare transition values on a surface and its scrim, arrow and inner containers.
 - **MOT-21** `consider` `practice` When an animation feels slow, shorten its duration before changing its curve.
-  values: If motion feels late, shorten the duration; do not add delay. The only useful delay is about 80ms to filter accidental hover triggers.
+  values: If motion feels late, shorten the duration; do not add delay.
   why: Duration dominates perceived speed, and an extreme curve on a long duration still drags through its tail.
-  check: For each animation flagged as slow, check the diff: duration was shortened before any curve change. grep for animation-delay or transition-delay additions: zero new delays, except one hover debounce of about 80ms. Record the before and after durations.
+  check: For each animation flagged as slow, check the diff: duration was shortened before any curve change. grep for animation-delay or transition-delay additions: zero new delays, except for stagger, hover intent or deliberate sequencing. Record the before and after durations.
 - **MOT-131** `consider` `std` When building for Material Design 3, take durations from its 16-step token scale.
   values: Short 50, 100, 150, 200ms. Medium 250, 300, 350, 400ms. Long 450, 500, 550, 600ms. Extra long 700, 800, 900, 1000ms. Material now calls this duration system legacy: still used for transitions, no longer maintained; M3 Expressive components move with springs.
   why: Material defines duration as tokens and lengthens them as the animated area or distance grows.

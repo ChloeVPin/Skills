@@ -50,13 +50,13 @@ Lines carry structure and state.
 - **SUR-85** `must` `std` Show each control state, such as selected, checked or focused, with 3:1 contrast against adjacent colours.
   values: WCAG 2.2 SC 1.4.11 (AA); checkbox tick, radio dot, toggle thumb, selected-tab marker and focus ring each reach 3:1; an unmodified browser focus ring is exempt
   why: A state shown only by a faint edge or tint is invisible to people with low vision.
-  check: Screenshot each state and measure the indicator against the colour beside it.
-  unless: Disabled controls.
+  check: For each state, take the indicator's colour and the colour beside it from the computed styles, not from a screenshot, and compare them.
+  unless: Disabled controls, and hover effects, which do not need 3:1 themselves.
 - **SUR-97** `should` `std` Give a custom scrollbar thumb clear contrast against its track and a hit area large enough for touch.
   values: scrollbar-color: <thumb> <track>; scrollbar-width: thin at the narrowest; forced-colors mode resets scrollbar-color to auto
   why: A scrollbar is a control, and a faint or hair-thin thumb cannot be seen or grabbed.
   check: Measure thumb against track contrast, and drag the thumb with a finger on a touch screen.
 - **SUR-100** `consider` `std` Divide resizable panes with a 1px line and a wider invisible drag area, and use a thicker line only for a specific need.
-  values: painted divider 1px (Apple HIG, macOS: the thin divider is 1pt); a specific need is, for example, table rows with strong lines on both sides that make a thin divider hard to see (Apple HIG, macOS); hit area at least 24px across (WCAG 2.5.8, INT-15), 44px on touch (A11-49), e.g. ::before { content: ""; position: absolute; inset: 0 -12px }; a focusable divider is role="separator" with aria-valuenow, moved with the arrow keys (APG window splitter, A11-50); pane limits: LAY-86
+  values: painted divider 1px (Apple HIG, macOS: the thin divider is 1pt); a specific need is, for example, table rows with strong lines on both sides that make a thin divider hard to see (Apple HIG, macOS); hit area at least 24px across (WCAG 2.5.8, INT-15), 44px on touch (A11-49), e.g. ::before { content: ""; position: absolute; inset: 0 -12px } on a divider with position: relative; a focusable divider is role="separator" with aria-valuenow, moved with the arrow keys (APG window splitter, A11-50); pane limits: LAY-86
   why: A thin line leaves the most room for content, and the wide hit area keeps it easy to grab.
   check: Measure the divider: 1px painted and at least 24px of hit area. Drag it, then focus it and move it with the arrow keys. Beside ruled tables, confirm it is still visible.

@@ -2,7 +2,7 @@
 First use should reach real value fast and teach in context.
 
 - **UXF-46** `must` `consensus` Name the first action that proves the product's value and make onboarding the shortest path to it.
-  why: New users stay when they see value early, and lessons delay it.
+  why: Lessons delay the moment a new user sees what the product does for them.
   check: Count screens and required fields between sign-up and the first-value action. Justify each one.
 - **UXF-47** `should` `research` Defer account creation details, profile, billing and preferences until after the first value.
   values: explain why each requested item is needed at the point of asking. Baymard: 18% of US shoppers abandoned a cart because the site wanted an account.

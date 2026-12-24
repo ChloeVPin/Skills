@@ -13,17 +13,17 @@ Settle the words and the register before writing any single string.
   why: Interface vocabulary is navigation, and internal names or marketing terms slow recognition.
   check: List every user-visible noun (navigation, buttons, menu items, settings rows) beside the term the code or team uses for it. Flag internal names, marketing adjectives and sales phrasing; each label must name what the thing is or does in the user's words.
 - **WRI-04** `should` `research` Write in plain words a tired reader understands on first pass, and cut idioms, jargon and filler.
-  values: Test: a stranger understands the line in 5 seconds Expand an acronym on first use. Present tense. GOV.UK: check any sentence over 25 words. NN/g: aim at grade 6 to 8 for general audiences. WCAG 3.1.5 (AAA) asks for a lower secondary reading level or a simpler version.
+  values: Expand an acronym on first use, unless it is better known than its full wording (URL, HTML) or names a file type (PDF). Present tense. GOV.UK: check any sentence over 25 words. NN/g: aim at grade 6 to 8 for general audiences. WCAG 3.1.5 (AAA) asks for a lower secondary reading level or a simpler version.
   why: Interface text is read while doing something else, and plain copy survives translation.
-  check: Score body copy with a readability formula against grade 6 to 8 for general audiences; flag sentences over 25 words; list idioms, jargon and filler for cutting; expand each acronym on first use; keep present tense. Spot-check: a stranger understands a sample line within 5 seconds.
+  check: Score body copy with a readability formula against grade 6 to 8 for general audiences; flag sentences over 25 words; list idioms, jargon and filler for cutting; expand each acronym on first use, unless it is better known than its full wording or names a file type; keep present tense. Spot-check: a stranger understands a sample line on first pass.
 - **WRI-05** `should` `research` Write instructions in active voice, imperative mood, addressed to 'you'.
   values: Never mix 'my' and 'your' in one flow; drop the possessive where the noun works alone ('Favorites') 'We' is for something a person on the team does; otherwise drop it ('Couldn't save').
   why: Active imperatives are shorter and say who does what.
   check: grep instructions for passive constructions and mixed person ('my' beside 'your' in one flow): rewrite in active voice, imperative mood, addressed to 'you'. 'We' appears only where a person on the team acts; a possessive is dropped where the noun works alone.
 - **WRI-06** `should` `std` Hold voice constant and set tone by stakes: warm for success, neutral for routine, calm and plain for errors.
-  values: Record voice as 3 to 5 traits, each with a limit ('confident, not arrogant'), plus person, sentence length and banned words One register per page: do not mix telemetry-style fragments, editorial prose and sales punch. Pick the register from the buyer, the price and the client's character, and borrow at most one move from a second.
+  values: Record voice as traits, each with a limit ('confident, not arrogant'), plus person, sentence length and banned words
   why: Voice is the product's identity, while tone answers the user's state in the moment.
-  check: Confirm a voice record exists: 3 to 5 traits, each with a limit, plus person, sentence length and banned words. Sample strings per stake: success reads warm, routine neutral, errors calm and plain. Flag a page mixing registers (telemetry fragments, editorial prose, sales punch) or borrowing more than one move from a second register.
+  check: Confirm a voice record exists: traits, each with a limit, plus person, sentence length and banned words. Sample strings per stake: success reads warm, routine neutral, errors calm and plain.
 - **WRI-07** `must` `research` Never joke in messages about loss, money, privacy or blocked work.
   values: Humor, where used, is aimed at the product itself, stays in asides, and is absent from money and health purchases.
   why: Humor trivializes a moment the user experiences as serious.
@@ -44,8 +44,8 @@ Settle the words and the register before writing any single string.
 - **WRI-11** `should` `research` Write counts as numerals.
   values: NN/g: use digits even for the first word of a sentence; write big numbers as a numeral plus a word (24 billion).
   why: Digits scan faster than spelled-out numbers.
-  check: grep copy for spelled-out counts: each becomes a numeral, including at the start of a sentence; big numbers read numeral plus word ('24 billion'). Vague quantities stay words ('thousands of users'); GOV.UK copy spells 'one' where a digit reads oddly.
-  unless: Vague quantities stay as words ("thousands of users"). GOV.UK spells "one" where a digit reads oddly.
+  check: grep copy for spelled-out counts: each becomes a numeral, including at the start of a sentence; big numbers read numeral plus word ('24 billion'). Vague quantities stay words ('thousands of users'); GOV.UK copy writes 'one' as a word, except where a numeral makes more sense, such as a step, a date or a point in a list, and writes out a number that starts a sentence.
+  unless: Vague quantities stay as words ("thousands of users"). GOV.UK writes "one" as a word, except where a numeral makes more sense, such as a step, a date or a point in a list, and writes out a number that starts a sentence.
 - **WRI-71** `should` `practice` Keep verbs with different consequences distinct: Create makes a new thing, Add places an existing one, Delete destroys, Remove detaches.
   why: A 'Remove' that permanently deletes costs the user data they expected to keep.
   check: For each destructive or creating action, compare the label with what the code does to the record.
@@ -69,7 +69,7 @@ Settle the words and the register before writing any single string.
   values: GOV.UK: 'must' for a legal duty, 'need' for an administrative step with no criminal consequence, 'can' for an optional action.
   why: Readers decide what to do from these words, so each has to signal one level of obligation.
   check: List obligation words in copy: 'must' appears only for a legal requirement (or a recorded hard-constraint exception such as a password rule), 'need to' for administrative steps, 'can' for options. Flag each misuse.
-  unless: Products with no legal duties may keep 'must' for hard constraints such as password rules.
+  unless: 'Must' may also state a hard constraint on input, such as a password rule or GOV.UK's 'Summary must be 400 characters or less'.
 - **WRI-112** `consider` `research` Write 'for example' and 'that is' in place of 'eg' and 'ie'.
   values: GOV.UK: use 'for example', 'such as', 'like' or 'including'; replace 'ie' with 'meaning' or 'that is', or rewrite the sentence.
   why: Screen readers sometimes say 'egg' for 'eg', and 'ie' is not always well understood.

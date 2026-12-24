@@ -7,7 +7,7 @@ Consequential choices stay honest, symmetric and reversible, and every interrupt
   check: Count steps and compare button styles for each pair: accept and refuse, subscribe and cancel, grant and revoke.
   unless: Keep friction that guards a concrete risk, is the least restrictive option and leaves a clear exit, such as confirming account deletion.
 - **UXF-95** `must` `research` Show total cost, renewal terms, data use and conditions before the commitment step.
-  values: trial timeline before it starts: today, reminder date, charge date; one line of terms under a 'Start free' button; a paywall keeps its close button visible and sits beside the paid feature, never at launch
+  values: before a free trial, how long it lasts and the price billed after it; one line of terms under a 'Start free' button
   why: Information revealed after commitment cannot inform the decision.
   check: Read the screen that holds the final Pay or Subscribe button. Total, recurrence and cancellation terms are on it.
 - **UXF-96** `must` `std` Leave opt-ins, data sharing, marketing messages and paid add-ons unchecked until the user chooses them.

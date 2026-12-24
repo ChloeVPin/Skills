@@ -32,8 +32,8 @@ Latin defaults and fixed sizes break in other scripts and under user text settin
   values: macOS size/leading: Large Title 26/32, Title1 22/26, Title2 17/22, Title3 15/20, Headline 13/16 bold, Body 13/16, Callout 12/15, Subheadline 11/14, Footnote 10/13. tvOS: Title1 76/96, Title2 57/66, Title3 48/56, Headline 38/46, Body 29/36, Caption1 25/32. macOS has no Dynamic Type. Mockups of SF Pro need size-specific tracking (17pt: -0.026em; 12pt: 0; 10pt: +0.012em). tvOS also defines Callout 31/38 and Caption2 23/30; macOS Caption1 and Caption2 are 10/13.
   why: Sizes copied from iOS look oversized on a Mac and unreadable from a sofa.
   check: Compare each platform mockup's text sizes against that platform's ramp (macOS runs smaller, tvOS far larger than iOS): flag iOS sizes copied to macOS or tvOS. Where SF Pro is mocked, check size-specific tracking (17pt: -0.026em; 12pt: 0; 10pt: +0.012em).
-- **TYP-105** `must` `std` Make custom fonts on Apple platforms follow Dynamic Type and the Bold Text setting.
-  values: UIFontMetrics(forTextStyle:).scaledFont(for:); SwiftUI .custom(_:size:relativeTo:). Use sizes above the platform minimum when the custom face is thin.
+- **TYP-105** `must` `std` Make custom fonts on Apple platforms follow Dynamic Type, where the platform has it, and the Bold Text setting.
+  values: UIFontMetrics(forTextStyle:).scaledFont(for:); SwiftUI .custom(_:size:relativeTo:). Read Bold Text from UIAccessibility.isBoldTextEnabled or SwiftUI legibilityWeight. Use sizes above the platform minimum when the custom face is thin.
   why: System fonts respond to those settings automatically; a custom face that ignores them locks out people who need larger or heavier text.
   check: Turn on Larger Text and Bold Text; custom-font text grows and thickens with system text.
 - **TYP-106** `should` `std` Keep the order and relative emphasis of content the same at every text size, enlarging important content first.

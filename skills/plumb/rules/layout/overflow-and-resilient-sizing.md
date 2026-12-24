@@ -21,7 +21,7 @@ Real content is longer, shorter and stranger than the mock-up, so sizes come fro
 - **LAY-41** `must` `std` Allow no horizontal page scroll at any supported width, and never mask it with overflow-x: hidden on body.
   values: img, video { max-width: 100%; height: auto }; wide tables in their own overflow-x: auto wrapper; pre { white-space: pre; overflow-x: auto }
   why: Sideways scroll is a layout failure users hit at once, and hiding it clips content instead of fixing the cause.
-  check: At 320, 375, 768, 1024 and 1440px assert document.documentElement.scrollWidth <= clientWidth.
+  check: At 320, 375, 768, 1024 and 1440px assert document.documentElement.scrollWidth <= clientWidth, with any overflow rule on html and body switched off first, because hidden on both makes that test pass.
   unless: A wrapper around off-screen entrance animations may use overflow-x: clip (LAY-80).
 - **LAY-42** `should` `std` Use width: 100% for full-width elements, never 100vw.
   values: width: 100%; or inset-inline: 0 for fixed bars

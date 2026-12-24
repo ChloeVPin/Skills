@@ -21,7 +21,7 @@ A theme is a remapping of semantic tokens, applied before paint and checked in e
   unless: theme-color is not Baseline; browsers that ignore it lose nothing.
 - **SYS-22** `must` `consensus` Define every semantic token in every theme, and test that with an automated check.
   values: Test: same key set per theme; status tokens alias the right scale; foreground and background pairs meet the contrast floor
-  why: A token missing from one theme falls back to the other theme's value and produces unreadable pairs.
+  why: A token missing from one theme takes the base theme's value, or none at all, and can produce unreadable pairs.
   check: Run the token test; also confirm some selector or script actually applies the dark values.
 - **SYS-23** `must` `std` Hold every theme and style to one accessibility floor: 4.5:1 text contrast, keyboard operation, visible focus, reduced motion.
   values: WCAG 2.2 AA: 4.5:1 body text, 3:1 large text (18pt, or 14pt bold) and whatever visual detail is needed to identify a control or its state; disabled controls are exempt; honouring reduced motion is our floor and goes beyond AA

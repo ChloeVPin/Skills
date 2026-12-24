@@ -7,7 +7,7 @@ Targets must be large enough to hit, and layouts must survive zoom, text scaling
   check: Read getBoundingClientRect() for each a, button and input: width and height >= 24, or the spacing test passes.
   unless: Links inside a sentence, controls whose size the browser sets, a control with an equivalent 24px alternative on the same page, or an essential presentation.
 - **A11-49** `should` `std` On touch layouts give controls a 44 by 44px hit area, extending small visuals with padding or a pseudo-element.
-  values: WCAG 2.5.5 (AAA) 44x44 CSS px; Apple 44pt; Android and Material 48dp, about 9mm, with 8dp between targets. button::after { content: ""; position: absolute; inset: -12px } turns 24px into 48px. Hit areas must not overlap; keep 8px between neighbours. Apple default and minimum by platform: iOS, iPadOS and watchOS 44pt and 28pt; macOS 28pt and 20pt; tvOS 66pt and 56pt; visionOS 60pt and 28pt. Apple spacing: about 12pt around bezelled controls, 24pt around bezel-less ones.
+  values: WCAG 2.5.5 (AAA) 44x44 CSS px; Apple 44pt; Android and Material 48dp, about 9mm, with 8dp between targets. button { position: relative } button::after { content: ""; position: absolute; inset: -12px } turns 24px into 48px. Hit areas must not overlap; keep 8px between neighbours. Apple default and minimum by platform: iOS, iPadOS and watchOS 44pt and 28pt; macOS 28pt and 20pt; tvOS 66pt and 56pt; visionOS 60pt and 28pt. Apple spacing: about 12pt around bezelled controls, 24pt around bezel-less ones.
   why: Apple sets 44pt and Android 48dp, about 9mm, as the comfortable touch size, and compact visuals can keep a larger hit area.
   check: At 390px width, measure each control's hit box including pseudo-elements; confirm no two boxes intersect.
   unless: Dense desktop tools used with a mouse may keep 32px controls, never below 24px.
@@ -51,10 +51,10 @@ Targets must be large enough to hit, and layouts must survive zoom, text scaling
   check: grep for screen.orientation.lock and an orientation key in the web manifest or app config; rotate the device on each screen.
   unless: A single orientation is essential, as for a piano keyboard or a cheque capture.
 - **A11-107** `must` `std` Trigger actions on pointer up or click, never on pointer down, so a slip can be cancelled.
-  values: WCAG 2.5.2 (A). Use the click event. If the down-event must act, let the up-event reverse it or offer undo.
+  values: WCAG 2.5.2 (A). Use the click event. If the down-event must act, let the up-event reverse it.
   why: People with tremor or low vision touch the wrong target, and sliding off before release is their undo.
   check: grep pointerdown, mousedown and touchstart handlers that run an action instead of starting a press state.
-  unless: Completing the action on the down-event is essential.
+  unless: Completing the action on the down-event is essential. Starting a drag. Opening a menu or select, which is our reading: W3C has not settled it.
 - **A11-108** `must` `std` Give every shake, tilt or device-motion feature an on-screen control and a setting that disables the motion response.
   values: WCAG 2.5.4 (A). Shake to undo also has an Undo button; tilt to scroll also has ordinary scrolling.
   why: A mounted device cannot be shaken, and tremor triggers motion features by accident.

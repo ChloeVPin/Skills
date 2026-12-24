@@ -49,7 +49,7 @@ Every action gets an answer, every state has an exit and every flow has an end.
   check: Load each route and expect no open dialog. Trigger every dialog and confirm none opens a second dialog above it, other than a single alert.
   unless: A single alert that warns about or confirms an action inside the open modal may appear above it (INT-67); never more than one alert at a time.
 - **UXF-82** `must` `research` Show the empty state only after the first fetch has resolved with zero items.
-  values: condition: status === 'success' && rows.length === 0 NN/g: a 'no records' message shown while content loads misleads; use a progress indicator until the fetch resolves.
+  values: condition: status === 'success' && rows.length === 0. NN/g: a 'no records' message shown while content loads misleads; use a progress indicator until the fetch resolves.
   why: A length of zero is also true before data arrives, so the empty message flashes on every load.
   check: Throttle the network and reload each list. The empty state never appears before the response.
 - **UXF-83** `should` `practice` Never render undefined, null, NaN or Invalid Date, and never show an unknown count as 0.

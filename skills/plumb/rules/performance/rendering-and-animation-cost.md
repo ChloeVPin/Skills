@@ -40,9 +40,9 @@ Keep per-frame work on the compositor and off the main thread.
   why: A read after a write forces a synchronous layout, and doing it in a loop multiplies the cost.
   check: The performance trace shows no "Forced reflow" warnings; grep for layout reads inside loops that also set styles.
 - **PRF-46** `should` `std` Keep per-frame work under 16.7ms, and design interactive motion for the 8.3ms budget of 120Hz screens.
-  values: 60Hz: 16.7ms per frame, of which the page gets about 10ms after browser overhead. 120Hz: 8.3ms. Drive script animation with requestAnimationFrame. While anything moves, no animation frame may exceed 50ms.
+  values: 60Hz: 16.7ms per frame, of which the page gets about 10ms after browser overhead. 120Hz: 8.3ms. Drive script animation with requestAnimationFrame.
   why: Work that overruns the frame budget shows as stutter, most visibly during drags and scrolls.
-  check: In a trace of the animation, no frame exceeds 16.7ms and no long task overlaps it.
+  check: In a trace of the animation, the work in no frame exceeds 16.7ms and no long task overlaps it.
 - **PRF-47** `should` `std` Run animations that play during navigation, data fetching or hydration in CSS or the Web Animations API.
   values: CSS transitions and keyframes, or element.animate(), on transform and opacity. In animation libraries, layout animation, per-frame callbacks and drag inertia always run on the main thread.
   why: Script-driven animation freezes when the main thread is busy, which is exactly when these play.

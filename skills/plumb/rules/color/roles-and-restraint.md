@@ -89,8 +89,9 @@ Decide what each colour means before choosing any value.
 - **COL-89** `should` `std` On Liquid Glass, tint the background of one primary action and leave other bar controls monochrome.
   values: Tint the background, not the symbol or label, for a primary action; over colourful content keep toolbars and tab bars monochrome
   why: Apple HIG reserves colour on glass for emphasis and shows a toolbar of all-tinted buttons as incorrect.
-  check: Render the toolbar or tab bar on a Liquid Glass platform: exactly one primary action may carry a tinted background, applied to the background and never to the symbol or label. Over colourful content, screenshot the bar and confirm it stays monochrome.
-- **COL-90** `must` `std` On Material, generate the scheme from key colours and tonal palettes, and pair each container only with its own on-role.
-  values: Five key colours, each a 13-tone palette; primary with onPrimary, primaryContainer with onPrimaryContainer, surface with onSurface or onSurfaceVariant
+  check: Render the toolbar or tab bar on a Liquid Glass platform: at most one primary action may carry a tinted background, applied to the background and never to the symbol or label. Over colourful content, screenshot the bar and confirm it stays monochrome.
+  unless: The selected tab's symbol and label, and status indicators.
+- **COL-90** `must` `std` On Material, pair each container only with its own on-role.
+  values: Five key colours, each a 13-tone palette, often easier to generate from the brand's colours than to set by hand; primary with onPrimary, primaryContainer with onPrimaryContainer, surface or surfaceVariant with onSurface or onSurfaceVariant
   why: Material tone values are chosen so matched roles meet contrast; mixing roles across pairs produces failing combinations.
-  check: Read the theme source: the scheme must come from a key-colour generator over tonal palettes, not hand-picked hex. List every on-role use and verify pairing: primary with onPrimary, primaryContainer with onPrimaryContainer, surface with onSurface or onSurfaceVariant; no cross-pair. Render each pairing and measure its contrast.
+  check: List every on-role use and verify pairing: primary with onPrimary, primaryContainer with onPrimaryContainer, surface or surfaceVariant with onSurface or onSurfaceVariant; no cross-pair. Render each pairing and measure its contrast.

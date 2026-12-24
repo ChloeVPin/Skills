@@ -30,3 +30,4 @@ Sound is optional, rare and always backed by a visible change.
   values: <video autoplay muted playsinline> plus a pause button; never assume autoplay succeeded: check the play() promise; WCAG 1.4.2 (A) permits longer automatic audio when a pause, stop or separate volume control exists
   why: Unexpected audio startles people and talks over screen readers; WCAG 1.4.2 requires a stop or volume control past three seconds.
   check: Grep for autoplay without muted; load each page with sound on and listen.
+  unless: Playback the person started with a link or button whose label says so.

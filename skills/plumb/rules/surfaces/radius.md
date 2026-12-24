@@ -6,7 +6,7 @@ Corners form one family and nest concentrically.
   why: Equal radii on parent and child pinch the inner corner and make the gap uneven.
   check: For each nested pair, compute outer - inner; it equals padding plus border width.
   unless: Gaps over about 24px or uneven padding (SUR-31), and inner radii held at their floor.
-- **SUR-31** `consider` `consensus` Skip concentric maths when the gap exceeds about 24px or padding is deliberately uneven, and floor inner radii at 2px.
+- **SUR-31** `consider` `practice` Skip concentric maths when the gap exceeds about 24px or padding is deliberately uneven, and floor inner radii at 2px.
   values: gap > 24px: independent radii; inner radius >= 2px
   why: Layers far apart read as separate surfaces, and tiny computed radii look sharp by accident.
   check: For each nested radii pair, compute inner = outer minus the gap. Flag any computed inner radius below 2px, and any gap above 24px that still uses concentric maths instead of independent radii.

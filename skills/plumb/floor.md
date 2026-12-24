@@ -3,7 +3,7 @@
 The two `must` rules from each topic that the most independent vetted practitioners agree on. They apply to all UI work, before any topic file is loaded.
 
 - **TYP-17** `must` `research` Set line-height unitless and by role: tight for display, moderate for headings, open for body.
-  values: Display 1.0-1.1; headings 1.1-1.3; body 1.5 (range 1.4-1.6); long-form up to 1.75 UI labels 1.2-1.4.
+  values: Display 1.0-1.1; headings 1.1-1.3; body 1.5 (range 1.4-1.6); long-form up to 1.75. UI labels 1.2-1.4.
   why: The best leading shrinks as type grows, and unitless values scale with font size.
   check: grep line-height values in px; divide computed line-height by font-size for each role.
 - **TYP-16** `must` `research` Cap prose at 45 to 75 characters per line, aiming for about 65.
@@ -46,10 +46,10 @@ The two `must` rules from each topic that the most independent vetted practition
   why: Ease-out moves most in its first frames, so the interface appears to react the instant the user acts.
   check: Grep timing functions; ease-in-out must not appear on elements arriving from off screen or from opacity 0.
 - **INT-15** `must` `std` Give every target a hit area of at least 24x24 CSS px, extending small visuals with padding or pseudo-elements.
-  values: Web minimum 24x24 CSS px (WCAG 2.5.8, Level AA); on touch aim for 44x44 CSS px (A11-49, a should), which is WCAG 2.5.5 (Level AAA), not an AA requirement; Apple HIG 44x44pt (visionOS 60x60pt); Android 48x48dp, about 9mm; .icon-btn::before { content: ""; position: absolute; inset: -12px }; aim for 40x40 on dense desktop; inset -4px turns a 16px glyph into 24px, -12px into 40px, -14px into 44px; React Native: hitSlop={12}
+  values: Web minimum 24x24 CSS px (WCAG 2.5.8, Level AA); on touch aim for 44x44 CSS px (A11-49, a should), which is WCAG 2.5.5 (Level AAA), not an AA requirement; Apple HIG 44x44pt (visionOS 60x60pt); Android 48x48dp, about 9mm; .icon-btn { position: relative } .icon-btn::before { content: ""; position: absolute; inset: -12px }; aim for 40x40 on dense desktop; inset -4px turns a 16px glyph into 24px, -12px into 40px, -14px into 44px; React Native: hitSlop={12}
   why: Small targets cause missed taps, and extending the hit area keeps the visual design unchanged.
-  check: Measure getBoundingClientRect of each control including pseudo-elements; flag anything under 24px. Under 44px inside @media (pointer: coarse), report A11-49 instead.
-  unless: Links inside a sentence of body text, and native controls the browser sizes, both exempt under WCAG 2.5.8.
+  check: Measure each control's hit area with elementFromPoint, because getBoundingClientRect leaves out pseudo-elements; flag anything under 24px. Under 44px inside @media (pointer: coarse), report A11-49 instead.
+  unless: Exempt under WCAG 2.5.8: links inside a sentence of body text, native controls the browser sizes, a target whose function another control of full size on the page offers, and a target whose size or place is essential, such as a map pin.
 - **INT-43** `must` `std` Show each error as text next to its field, linked with aria-describedby and aria-invalid.
   values: aria-invalid="true" aria-describedby="email-error"; reserve one line of height for the message; WCAG 3.3.1 (A) requires the field in error to be identified and described in text; it requires neither a summary (WRI-106) nor a focus move (A11-67)
   why: Screen readers announce the problem together with the field.

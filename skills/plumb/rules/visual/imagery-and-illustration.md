@@ -29,7 +29,7 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
 - **VIS-14** `must` `std` Give informative images a text equivalent and hide decorative ones from assistive technology.
   values: Informative: alt text or adjacent caption. Decorative img: alt="". Decorative canvas, SVG or overlay: aria-hidden="true" and pointer-events: none. Never omit alt: some screen readers then read the file name. role="presentation" has narrower support than alt="". Prefer a CSS background for pure decoration.
   why: Meaning carried only by a picture is lost to screen reader users and when the image fails to load.
-  check: Query img:not([alt]), and canvas or decorative svg without aria-hidden; each empty state or error illustration has adjacent text saying the same thing.
+  check: Query img:not([alt]), and decorative canvas or svg without aria-hidden; each empty state or error illustration has adjacent text saying the same thing.
 - **VIS-15** `should` `opinion` In posters and static art keep text near 10% of the composition and every element inside the canvas margins.
   values: About 90% visual, 10% essential text; no paragraphs; write a short named visual direction before executing. Sparse conceptual illustration: 65 to 95% quiet field, marks covering 2 to 8%. Recompose for a new aspect ratio instead of cropping.
   why: The composition carries the meaning in an art piece, and clipped or colliding elements look careless.

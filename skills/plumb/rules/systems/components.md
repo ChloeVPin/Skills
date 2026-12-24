@@ -4,13 +4,13 @@ Components carry the system's decisions, so there is one of each, with a small t
 - **SYS-25** `must` `consensus` Pick controls in this order: native element, proven headless primitive, hand-built last.
   values: <button>, <a>, <input>, <select>, <dialog>; a headless library for combobox, menu, tabs, date picker, drawer; prefer what is installed
   why: Native elements and primitives bring focus, keyboard and ARIA behaviour that hand-built versions usually miss.
-  check: rg -n '<div[^>]*onClick|role="button"' and review each hit.
+  check: rg -nU '<(div|span|li)\b[^<]*?onClick|role="button"' and review each hit.
 - **SYS-26** `should` `practice` Import the repository's wrapper component, never the underlying library component.
   values: Restricted-import lint rule on the library path, scoped to feature code
   why: The wrapper holds the system's styling and API decisions, which a direct import skips.
   check: Grep feature code for imports from the underlying library; expect none outside the wrapper directory.
 - **SYS-27** `must` `consensus` Keep one canonical component per intent at one import path.
-  values: 0 unresolved duplicate groups; 95% or more of imports on the canonical path; 10% or less raw-element bypass
+  values: 0 unresolved duplicate groups
   why: Agents and people copy the code beside them, so two buttons imported three ways multiply.
   check: Count components by name and by import path; list duplicates and their consumers.
 - **SYS-28** `should` `consensus` Expose visual options as typed variants, and accept only placement classes from call sites.

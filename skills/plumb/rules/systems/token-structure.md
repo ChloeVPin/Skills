@@ -72,7 +72,7 @@ Tokens are the contract between design and code, so their layers, names and sour
 - **SYS-17** `must` `std` Write utility class names as complete strings, never assembled at runtime.
   values: A lookup map from variant to full class string
   why: The compiler only emits classes it can find whole, and assembled names are invisible to search and lint.
-  check: rg -n '`[a-z]+-\$\{' and string concatenation ending in a hyphen inside class attributes.
+  check: rg -n '[a-z]-\[?\$\{' and string concatenation ending in a hyphen, both wherever the string ends up as a class.
   unless: Codebases that use no utility-class compiler.
 - **SYS-70** `should` `practice` Before deleting tokens, compute the live set transitively, counting class use, var() references and references inside other live tokens.
   values: scan .ts, .tsx, .css and .mdx; iterate until the live set stops growing; report the honest reduction and never shrink the count by inlining tokens as arbitrary values

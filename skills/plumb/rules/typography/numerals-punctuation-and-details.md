@@ -28,7 +28,7 @@ Small settings that separate finished text from default text.
 - **TYP-50** `should` `consensus` Move link underlines clear of descenders and keep skip-ink on.
   values: text-underline-offset: 3px; text-decoration-thickness: from-font or 1px; text-decoration-skip-ink: auto Relative alternative: text-underline-offset: 0.18em; text-decoration-thickness: 0.07em. text-underline-position: from-font.
   why: An underline that touches descenders looks accidental.
-  check: grep link styles for the three properties: text-underline-offset (about 3px, or 0.18em relative), text-decoration-thickness (from-font or 1px, or 0.07em), and text-decoration-skip-ink kept on. Render words with descenders (g, y, p) and confirm the underline clears them.
+  check: grep link styles for the three properties: text-underline-offset (about 3px, or 0.18em relative), text-decoration-thickness (from-font or 1px, or 0.07em), and text-decoration-skip-ink kept on. Render words with descenders (g, y, p) and confirm the underline clears or skips them.
 - **TYP-51** `should` `practice` Keep text selectable, and keep selected text legible, including gradient-filled text.
   values: user-select: none only on drag surfaces; ::selection { -webkit-text-fill-color: <solid color> } on gradient text Optional: ::selection { background: var(--accent); color: var(--accent-ink) }. Never set pointer-events: none on copy so that an effect behind it receives the pointer; our fix is to listen on a shared ancestor, with pointer-events: none on the effect layer itself (INT-12).
   why: Selection is a reading and copying tool.
@@ -42,8 +42,8 @@ Small settings that separate finished text from default text.
   check: No img, and no svg with outlined text, shows words, apart from logotypes, essential presentations and pictures with significant other visual content.
 - **TYP-54** `consider` `consensus` Trim text boxes to cap height and baseline to center labels in buttons and badges, as an enhancement.
   values: text-box: trim-both cap alphabetic on a display: block span inside the control (Chrome 133, Safari 18.2, Firefox 154; Baseline newly available in 2026). Trim the flex item, never the flex container. Fallback: balance top and bottom padding by eye.
-  why: Fonts reserve space above and below glyphs, so labels sit low in tight containers.
-  check: For buttons and badges whose labels sit low, confirm text-box: trim-both cap alphabetic on a display: block span inside the control, never on the flex container. Check browser support against the target list (Chrome 133, Safari 18.2, Firefox 154); where unsupported, balance padding by eye and measure the difference.
+  why: Fonts reserve space above and below glyphs, so labels can sit off-center in tight containers.
+  check: For buttons and badges whose labels sit off-center, confirm text-box: trim-both cap alphabetic on a display: block span inside the control, never on the flex container. Check browser support against the target list (Chrome 133, Safari 18.2, Firefox 154); where unsupported, balance padding by eye and measure the difference.
 - **TYP-86** `should` `practice` In JSX text and quoted attributes, write typographic characters as real UTF-8 or as a braced string expression.
   values: <p>Don’t</p> or <p>Don{"\u2019"}t</p>
   why: A bare \uXXXX escape in a JSX text node or quoted attribute prints the backslash sequence literally on the page.

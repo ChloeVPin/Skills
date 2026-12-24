@@ -24,10 +24,10 @@ Each rule has a stable ID, a level, an evidence basis, a reason and a check. 1,3
 
 | Basis | Rests on | Rules |
 | --- | --- | --- |
-| `std` | A specification or the platform owner's guideline | 395 |
-| `research` | Published usability research or a recognised reference text | 141 |
-| `consensus` | Three or more independent vetted practitioners | 441 |
-| `practice` | One or two vetted practitioners, or platform advice that is not a standard | 447 |
+| `std` | A specification or the platform owner's guideline | 394 |
+| `research` | Published usability research or a recognised reference text | 140 |
+| `consensus` | Three or more independent vetted practitioners | 439 |
+| `practice` | One or two vetted practitioners, or platform advice that is not a standard | 451 |
 | `opinion` | Taste, or unverified sources only | 67 |
 
 Only `std`, `research` and `consensus` rules can be `must`.
@@ -44,13 +44,16 @@ Only `std`, `research` and `consensus` rules can be `must`.
 8. **Checked by two.** On 23 December 2026 two checkers tested 191 `must` rules against their sources, and by running code where a rule could be run. The second wrote down a verdict on each rule before reading the first's. Only what both supported was changed: 158 rules were cut back, corrected or relabelled, 31 gained only a reference and 2 stayed as they were. Ten of them went from `must` to `should`. Findings made by one checker alone went to a third, who proved all but three of them. That changed 40 rule texts, 12 of them for the first time. The logs in [verification](verification/) give the reason for each change.
 9. **Second round.** On the same day one checker read 328 `should` rules marked `std`, `research` or `consensus`, and a second tested the 179 where the first wanted a change. Findings made by one checker alone went to a third, who proved 55 of 61. In all, 158 rules were cut back, corrected or relabelled, 20 changed only in their references and 150 stayed as they were. Ten got another basis and none changed level. Twelve rules outside the list repeated or contradicted a corrected claim and changed with them. Four conflicts between rules were settled by the third checker and confirmed by another.
 10. **Third round.** Also on 23 December, one checker read the last 493 rules that had not been checked a second time, most of them `practice` and `opinion`. A second tested the 188 where the first wanted a change or could not decide, and a third settled 94 points: findings of one checker alone, disagreements between the two, and rules that contradicted each other. Another checker then read the third's 76 edits: 68 stood, seven were reworded and one was taken back. In all, 166 rules were cut back, corrected or relabelled, 23 changed only in their references and 308 stayed as they were. Nineteen got another basis and none changed level. Four of the 166 were outside the list.
-11. **Fourth round.** The last pass of 23 December read a second time the 454 rules from the second and third rounds that only one checker had read. That second reading kept 392 and wanted a change in 62. Another checker tested those 62 and one more rule, writing down a verdict on each before reading the first's. A third settled 35 rules: disagreements between the two, points only one of them had seen, and three rules outside the list that the changes touched. In all, 62 rules were cut back or corrected and one changed only in its references. None got another level or basis. Two of the 62 were not among those 63 rules. The owner then decided two points that no source settles: a label that does not fit is shortened before it wraps (TYP-83), and tokens merge only within the limits for colour, spacing, size and radius (SYS-71). Last, another checker read 25 texts that only one person had written: 17 stood, seven were reworded and one cut was taken back. Four more rules were edited because they contradicted a corrected one or their own check (MOT-120, SUR-08, SUR-33 and SYS-46).
+11. **Fourth round.** The next pass of 23 December read a second time the 454 rules from the second and third rounds that only one checker had read. That second reading kept 392 and wanted a change in 62. Another checker tested those 62 and one more rule, writing down a verdict on each before reading the first's. A third settled 35 rules: disagreements between the two, points only one of them had seen, and three rules outside the list that the changes touched. In all, 62 rules were cut back or corrected and one changed only in its references. None got another level or basis. Two of the 62 were not among those 63 rules. The owner then decided two points that no source settles: a label that does not fit is shortened before it wraps (TYP-83), and tokens merge only within the limits for colour, spacing, size and radius (SYS-71). Last, another checker read 25 texts that only one person had written: 17 stood, seven were reworded and one cut was taken back. Four more rules were edited because they contradicted a corrected one or their own check (MOT-120, SUR-08, SUR-33 and SYS-46).
+12. **Fifth round.** The last pass of 23 December read the 219 rules with no second reading on record: 124 that one checker had read in step 8, and 95 that had been on no list. It kept 133. In 86 the reader wanted a change or could not decide. For 31 of these the only request was a lower level, after a stricter test for `must` than the table above gives, so all requests of that kind were set aside. Another checker tested the other 55 and two rules outside the list, writing down a verdict on each before reading the first's. A third took up 38 rules: disagreements between the two, points only one of them had seen, and a question for the owner. In all, 53 rules were cut back, corrected or relabelled and three changed only in their references. Five got another basis and none changed level. Three of the 56 were outside the list (INT-15, SUR-100 and WRI-27). The owner then decided two points that no source settles: a menu or select may open on press (A11-107), and line-height stays unitless everywhere (TYP-17).
 
 ## How many checkers read each rule
 
-- 1,011 of the 1,491 rules were read by two checkers or more in the four rounds of 23 December.
-- 125, of which 124 are `must`, were read there by one checker, who found nothing to change. Apart from A11-04, which a later checker corrected, none of them has had a second reading.
-- 355 were not on the lists of those rounds. For 260 of them step 7 records two readings: 223 rules with a changed fact and the 37 new ones. For the other 95 no second reading is on record.
+Counted from all 1,491 rules and the verdict tables of the five rounds of 23 December (steps 8 to 12):
+
+- 1,163 rules have a verdict from two checkers or more in those rounds.
+- 260 rest on the checks of 22 December (step 7). For 223 rules with a changed fact, the first check opened the sources behind each changed fact, and the second read the rule once more without seeing the first. The other 37 are the new rules, each passed by two checkers or more before it was added. No verdict per rule was kept for these 260; which rules they are was worked out from the history of this repository.
+- 68 have a verdict from one checker in those rounds. For 12 of them the reference had also been read sentence by sentence on 8 December (step 5). For the other 56 it is the only full reading on record. Three of the 56 had one point tested by others as well (A11-04, TYP-29 and WRI-32).
 
 ## How an agent loads it
 
@@ -61,8 +64,8 @@ Three modes: **build** applies rules while writing, **review** is read-only and 
 ## Limits
 
 - Checked in December 2026. Browser support and standards move.
-- The fourth round ran code in headless Chromium, and for two of its lists in WebKit as well. Nothing was run in Firefox, in Safari itself or on an iPhone. That Safari on iOS needs a touch listener for `:active` (INT-20) is read from MDN and Jakub Antalik, not tried on a device.
-- Three points were tested and stayed without proof either way: idle periods that divide the loop length (VIS-55), an up-right arrow for external links (SUR-80) and a spring that follows the pointer (MOT-49).
+- The fourth and fifth rounds ran code in headless Chromium, and in part in WebKit as well. Nothing was run in Firefox, in Safari itself or on an iPhone. That Safari on iOS needs a touch listener for `:active` (INT-20) is read from MDN and Jakub Antalik, not tried on a device.
+- Five points were tested and stayed without proof either way: idle periods that divide the loop length (VIS-55), an up-right arrow for external links (SUR-80), a spring that follows the pointer (MOT-49), `text-wrap: pretty` on captions (TYP-34) and the 8.3ms budget as a design target (PRF-46).
 - Material Design 3's site was read first hand only for easing, durations and motion physics. Its other values were confirmed through Google's Android documentation where possible.
 - Not every rule was fetched against a source. Rules without a reference in [Evidence](evidence.md) rest on practitioner agreement and are labelled that way.
 - Some authors' employment history is self-reported.

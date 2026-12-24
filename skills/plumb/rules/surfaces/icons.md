@@ -46,7 +46,7 @@ Icons are one family, weighted like the text beside them.
 - **SUR-53** `consider` `practice` Use round line caps on stroked icons.
   values: stroke-linecap: round; stroke-linejoin: round
   why: Butt caps look clipped at stroke ends.
-  check: grep icon SVGs for stroke-linecap and stroke-linejoin: flag butt or square values. Round is the default; a set designed with square caps is recorded as the rule's stated exception.
+  check: grep icon SVGs for stroke-linecap and stroke-linejoin: flag butt or square values, and stroked icons that set neither, because the SVG defaults are butt and miter. Round is the default; a set designed with square caps is recorded as the rule's stated exception.
   unless: A set designed with square caps.
 - **SUR-54** `consider` `practice` Place even-sized glyphs in even-sized boxes.
   why: An odd icon in an even box lands on a half pixel and renders soft or snaps after motion.

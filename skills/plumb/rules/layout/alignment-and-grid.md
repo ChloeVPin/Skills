@@ -2,10 +2,10 @@
 Shared edges make a page look deliberate; a single wrapper and grid produce those edges.
 
 - **LAY-14** `must` `consensus` Align every element to a shared edge, baseline or grid line.
-  values: One leading edge per column; one indent step (16px) per nesting level; first baselines aligned across a split; two or three anchor x-positions per page, reused by headings, figures and footer links
+  values: One leading edge per column; one indent step (16px) per nesting level; first baselines aligned across a split
   why: An element that lines up with nothing reads as a mistake even when it is mathematically centred.
   check: Draw vertical guides at each distinct left edge in a screenshot; a column should produce one or two guides.
-  unless: A deliberate break that marks a new section or level, made with a full indent step.
+  unless: A deliberate break that marks a new section or level, made with a full indent step; a short centred block (TYP-22), whose parts share a centre line instead.
 - **LAY-15** `must` `consensus` Align two neighbouring edges exactly or separate them clearly, never by 1 to 3px.
   values: 1 to 3px offsets are defects
   why: Edges that sit 1 to 3px apart look like a failed attempt at alignment.
@@ -82,3 +82,4 @@ Shared edges make a page look deliberate; a single wrapper and grid produce thos
   values: display: grid; gap: 1px; background: var(--line) on the parent; background: var(--surface) on each cell
   why: Borders on every cell double up where cells meet and leave uneven outer edges.
   check: Inspect the cell grid's CSS: the parent carries display: grid, gap: 1px and the line colour as background; each cell carries the surface colour. No cell may also set a border. Render and measure: gridlines are exactly 1px with even outer edges.
+  unless: A grid whose last row is not full, because the empty tracks show as a block of line colour.

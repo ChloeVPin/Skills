@@ -6,12 +6,12 @@ On a page that sells or reports, headings carry the content for readers who only
   why: A visitor must learn what is offered before anything else.
   check: Show the hero to someone for 5 seconds; they can say what is sold.
 - **WRI-51** `should` `std` Write headings that name the thing or state the finding, never a genre title or a line that needs the body.
-  values: Section heads of at most 6 words. Accepted forms: the section's name plus a one-line claim beneath, a verb and its object, a plain claim with its noun, or a figure. Questions stay in the FAQ. Name steps by their verb ('Install'), never 'Step 1' or 'Phase 02'. WCAG 2.4.6 (AA): headings and labels describe topic or purpose. GOV.UK: avoid generic headings such as "Introduction" and question headings.
+  values: Accepted forms: the section's name plus a one-line claim beneath, a verb and its object, a plain claim with its noun, or a figure. Questions stay in the FAQ. Name steps by their verb ('Install'), never 'Step 1' or 'Phase 02'. WCAG 2.4.6 (AA): headings and labels describe topic or purpose. GOV.UK: avoid generic headings such as "Introduction" and question headings.
   why: Headings are the scan path and must carry content alone.
-  check: List every heading: flag genre titles, questions outside an FAQ, and 'Step 1' or 'Phase 02' numbering; steps are named by their verb. Section heads run at most 6 words. Each heading must state its topic or purpose and read alone, without the body (WCAG 2.4.6).
-- **WRI-52** `should` `research` State each benefit as a concrete outcome with a sourced number and its unit.
+  check: List every heading: flag genre titles, questions outside an FAQ, and 'Step 1' or 'Phase 02' numbering; steps are named by their verb. Each heading must state its topic or purpose and read alone, without the body (WCAG 2.4.6).
+- **WRI-52** `should` `consensus` State each benefit as a concrete outcome with a sourced number and its unit.
   values: Describe a feature as a mechanism in verb-led steps or as an outcome in a concrete moment. A hero figure always sits beside a worded line saying what the number means. Values are stated as behaviors with numbers ('We pay growers twice the market price'). NN/g 1997: objective wording in place of promotional claims raised measured usability by 27%.
-  why: Specific outcomes persuade, and abstract verbs fit any product.
+  why: Abstract verbs fit any product.
   check: For each benefit claim, check it states a concrete outcome with a number and its unit, that the number is sourced, and that a worded line says what the number means. Flag unsourced figures; where no sourced number exists, the copy states the plain fact without one.
   unless: No sourced number exists; then state the plain fact without one.
 - **WRI-53** `should` `consensus` Hold page copy to a word budget per slot and cut anything beyond it.

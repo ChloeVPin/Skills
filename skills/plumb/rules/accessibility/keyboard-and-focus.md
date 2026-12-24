@@ -61,6 +61,7 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   values: WCAG 2.1.2 (A). Visible hint: "Press Esc then Tab to leave the editor."
   why: An editor that swallows Tab with no documented exit is a keyboard trap under WCAG 2.1.2 (A).
   check: Focus the code editor, press Escape then Tab: focus moves to the next control.
+  unless: Another keyboard exit works and is named beside the editor.
 - **A11-80** `should` `practice` When the focused element is removed, move focus to a logical neighbour instead of letting it fall to body.
   values: Deleted row: the next row, else the previous, else the list heading. Dismissed panel or toast action: the control that opened it. Collapsed section: its toggle.
   why: Browsers otherwise move focus to body, so no control in the interface has focus any more.

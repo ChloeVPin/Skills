@@ -1,10 +1,10 @@
 # Interaction: Feedback, loading, empty and error
 Tell the truth about what is happening, where the user is looking, without moving the page.
 
-- **INT-49** `must` `research` Answer every action visibly: pressed state at once, progress after one second, then a confirmation or an error with a next step.
-  values: Press under 100ms; progress indicator past 1s; confirmation on completion; error plus recovery on failure; raphaelsalaja/skill sets 400ms as the limit for any response without interim feedback
+- **INT-49** `must` `research` Answer every action visibly: pressed state at once, progress after one second, then the result, a confirmation, or an error with a next step.
+  values: Press under 100ms; progress indicator past 1s; the visible result or a confirmation on completion; error plus recovery on failure; raphaelsalaja/skill sets 400ms as the limit for any response without interim feedback
   why: Silence after an action reads as failure and makes users repeat it.
-  check: Trigger each action on a throttled network; at no moment does the screen look the same as before the click.
+  check: Trigger each action on a throttled network: a pressed state shows at once, progress shows if there is no result after one second, and then the result, a confirmation, or an error with a next step follows.
 - **INT-50** `should` `consensus` Show feedback at the element that caused it before reaching for a toast.
   values: Order of preference: inline at the control, then the component, then a page banner, then a toast or system notification
   why: Feedback where the user is already looking needs no shift of attention and ties the result to its cause.
@@ -57,6 +57,7 @@ Tell the truth about what is happening, where the user is looking, without movin
   values: Zero search results: repeat the query, suggest a correction, offer a way to clear filters or browse; treat first use, user-cleared, no results, failed load and denied access as five different states with different text and actions
   why: A blank area or bare table header gives no way forward, and new users meet empty views first.
   check: Load each list, table, chart and search with no data; each shows text and one working action.
+  unless: The action may be left out where the work is done or the person cannot fill the view; the line stays.
 - **INT-62** `should` `practice` Model async UI with one status value so impossible combinations cannot occur.
   values: status: "idle" | "loading" | "success" | "error"
   why: Separate booleans allow contradictions such as loading and error at once, which then render as broken UI.

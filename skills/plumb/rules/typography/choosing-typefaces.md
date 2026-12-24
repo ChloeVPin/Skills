@@ -7,7 +7,7 @@ Pick few faces, give each a job, and match the choice to the kind of surface.
   unless: A wordmark in the nav and footer may use its own face.
 - **TYP-56** `should` `consensus` In product UI, use the product's existing face or the system font stack.
   values: font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif
-  why: System and workhorse faces load instantly, carry tuned metrics and keep dense screens scannable.
+  why: System faces load instantly, carry tuned metrics and keep dense screens scannable.
   check: grep font-family declarations: every family must be the product's existing face or the system stack (system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif). A diff of a polish pass shows no family swap; a specified brand face is exempt.
   unless: A brand face is already specified; never swap the family during a polish pass.
 - **TYP-57** `should` `opinion` On brand and marketing surfaces, choose the typeface for this project and justify any generator-default face.

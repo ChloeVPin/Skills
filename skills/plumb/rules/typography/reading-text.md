@@ -20,7 +20,7 @@ Size, measure and leading decide whether paragraphs get read.
   check: Count characters in a full rendered line of real copy at each breakpoint; recount when the face or size changes.
   unless: Tables and code blocks may run wider.
 - **TYP-17** `must` `research` Set line-height unitless and by role: tight for display, moderate for headings, open for body.
-  values: Display 1.0-1.1; headings 1.1-1.3; body 1.5 (range 1.4-1.6); long-form up to 1.75 UI labels 1.2-1.4.
+  values: Display 1.0-1.1; headings 1.1-1.3; body 1.5 (range 1.4-1.6); long-form up to 1.75. UI labels 1.2-1.4.
   why: The best leading shrinks as type grows, and unitless values scale with font size.
   check: grep line-height values in px; divide computed line-height by font-size for each role.
 - **TYP-18** `must` `consensus` Give any text that wraps a line-height of at least 1.3, and 1.4 once it reaches three lines.
@@ -28,7 +28,7 @@ Size, measure and leading decide whether paragraphs get read.
   why: Tight leading suits a single line; wrapped lines at tight leading collide.
   check: Find elements taller than one line whose line-height to font-size ratio is under 1.3, other than display headings of exactly two lines.
   unless: A display heading of up to two lines may keep TYP-17's 1.0-1.1; at three lines this rule applies.
-- **TYP-19** `should` `consensus` Increase line-height for longer lines, serif faces and light text on dark backgrounds.
+- **TYP-19** `should` `practice` Increase line-height for longer lines, serif faces and light text on dark backgrounds.
   values: On dark surfaces also add slight tracking, or one weight step if strokes look thin
   why: Each of those makes the next line harder to find or the text look tighter.
   check: For each of the three conditions (lines longer than the body default, a serif face, light text on a dark background), compare the computed line-height with the base body value: it must be increased, or on dark surfaces tracking or one weight step added. Record per case.
@@ -55,10 +55,10 @@ Size, measure and leading decide whether paragraphs get read.
   why: Captions and animated titles that leave before a reader finishes carry no information.
   check: Count the words, divide by 140 and double it; the hold time in minutes must be at least that.
   unless: Text that stays on screen after the animation ends, and captions timed to speech, where the BBC recommends 160 to 180 words per minute.
-- **TYP-77** `consider` `practice` Set minimum text size by medium: 24px on a 1920x1080 slide, 10pt in print, 16px on the web.
-  values: Slides 24px or more; print body 10 to 12pt; web body 16 to 18px
+- **TYP-77** `consider` `practice` Set minimum body text size by medium: 24px on a 1920x1080 slide, 10pt in print, 16px on the web.
+  values: Slides 24px or more; print body 10 to 12pt; web body 16px or more (TYP-13)
   why: Viewing distance changes how large a glyph appears, so one floor cannot serve every medium.
-  check: Measure the smallest text per medium: a 1920x1080 slide keeps text at 24px or more, print body stays within 10 to 12pt, web body at 16 to 18px. Flag anything below its medium's floor.
+  check: Measure the smallest body text per medium: a 1920x1080 slide keeps text at 24px or more, print body stays within 10 to 12pt, web body at 16px or more. Flag anything below its medium's floor.
 - **TYP-96** `must` `std` Make all text resize to 200 percent without clipping, overlap or lost functionality.
   values: Size text and its containers in rem or em; no fixed-height text boxes. Captions and images of text are exempt.
   why: WCAG 1.4.4 (AA) requires it, and people with low vision rely on browser zoom and text-size settings.

@@ -13,7 +13,7 @@ Labels are promises about what happens next.
 - **WRI-14** `must` `std` Name icon-only buttons for their action, and make each accessible name contain the visible label.
   values: WCAG 2.5.3 (A): the accessible name contains the visible label text, best at its start.
   why: Voice-control users speak the visible label, and a glyph name tells nobody what the button does.
-  check: Compare each control's accessible name with its visible text in the accessibility tree.
+  check: Compare each control's accessible name with its visible text in the accessibility tree; a button that shows only an icon, or a symbol such as >, needs a name that states its action.
 - **WRI-15** `should` `std` Label a toggle for what happens when it is on, in positive terms.
   values: State the setting's scope and whether it applies at once. A menu item that flips uses a changing action label ('Show map' / 'Hide map'); add a verb where the label could read as a state ('Turn HDR on').
   why: A negative label turns the switch into a double negative.

@@ -26,9 +26,9 @@ Nothing on the page may claim more than the source material supports.
   why: Real content exposes length problems, and mismatched placeholder content breaks belief faster than a visual flaw.
   check: Read every visible string in order; title, body and metrics describe the same product.
 - **WRI-49** `must` `research` State the unit, billing period, inclusions and all fees in pricing, and use 'Starting at' only for variable prices.
-  values: Show the actual monthly and annual totals and the real saving. Price each perk literally ('Late checkout until 14:00 for 15 euro'). State a risk reversal beside the button only if it is true. Baymard: 40% of US shoppers who abandoned a cart cited extra costs, and 12% could not see the total up front.
-  why: Surprise costs destroy trust at checkout.
-  check: Flag a pricing table where every tier reads 'Contact sales'.
+  values: Show the actual monthly and annual totals and the real saving. Price each perk literally ('Late checkout until 14:00 for 15 euro'). State a risk reversal beside the button only if it is true. Baymard, on US shoppers who abandoned a cart and were not just browsing: 40% cited extra costs, and 12% could not see the total up front.
+  why: Extra costs and a total that is not shown up front make people abandon the cart.
+  check: On a pricing page or table, each price shows its unit, inclusions and all fees, and its billing period if it recurs. Flag a pricing table where every tier reads 'Contact sales'.
 - **WRI-82** `consider` `opinion` Set a testimonial as a real before-and-after in at most 40 words, attributed with full name and role.
   values: At most 3 lines or 40 words; no praise words; name plus role, company optional; typographic quote marks or none; leave a real quote rough
   why: Praise words with a first name read as invented; a concrete change with a named role can be checked.

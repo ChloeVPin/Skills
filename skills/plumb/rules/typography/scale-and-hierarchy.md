@@ -20,10 +20,10 @@ Decide the text roles once, then make every element use one of them.
   values: 400 with 500 or 600
   why: Each extra weight dilutes the contrast that makes emphasis visible.
   check: Collect computed font-weight across the view and count the distinct values.
-- **TYP-06** `should` `consensus` Mark emphasis inside a role with one weight step, and set text beside icons at medium weight.
-  values: 400 to 500; never a size change
-  why: A size change breaks the scale, and medium weight balances an icon's stroke.
-  check: List emphasis spans inside each role: emphasis differs by exactly one weight step (400 to 500 range) and no size change. Text beside icons computes to medium weight. Flag any emphasis that changes size.
+- **TYP-06** `should` `consensus` Mark emphasis inside a role with one weight step, never with a change of size.
+  values: 400 to 500. Atlassian also sets text beside line icons at medium weight.
+  why: A size change breaks the scale.
+  check: List emphasis spans inside each role: emphasis differs by exactly one weight step (400 to 500 range) and no size change. Flag any emphasis that changes size.
 - **TYP-07** `should` `opinion` Set UI headings at weight 500 to 600 and large display headings at 400 to 600.
   values: UI headings 500-600; display 400-600 with negative tracking
   why: That range reads as a heading without shouting, and heavy weights at large sizes dominate the page.

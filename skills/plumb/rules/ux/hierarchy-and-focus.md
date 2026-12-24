@@ -2,10 +2,10 @@
 Decide what each screen is for, then make that the most visible thing on it.
 
 - **UXF-01** `must` `consensus` Give each screen one primary action and make every other action visibly weaker at rest.
-  values: 1 filled primary per view; secondary as outline or ghost; tertiary as text; destructive in the danger colour Apple HIG allows one or two prominent buttons per view.
+  values: 1 filled primary per view; secondary as outline or ghost; tertiary as text; destructive in the danger colour. Apple HIG allows one or two prominent buttons per view.
   why: Two equally loud actions force the user to stop and choose before doing anything.
-  check: Count elements with the primary button style in each rendered view. Expect exactly 1.
-  unless: A dense tool with independent regions may carry one primary action per region.
+  check: Count elements with the primary button style in each rendered view. Expect exactly 1, or none where the screen asks for no action.
+  unless: A dense tool with independent regions may carry one primary action per region. Native Apple apps, where Apple allows up to two prominent buttons per view.
 - **UXF-02** `should` `consensus` Show at most one primary and two secondary actions; move the rest into an overflow menu.
   values: 1 primary + up to 2 secondary visible; remainder in a labelled menu; use a menu only when it holds 3 or more items
   why: A short visible set keeps the main action findable.
