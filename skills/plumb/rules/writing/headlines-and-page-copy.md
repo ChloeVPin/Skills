@@ -23,7 +23,7 @@ On a page that sells or reports, headings carry the content for readers who only
   why: A tuned hero above stock form messages exposes a template.
   check: Read form errors, confirmations and thank-you lines next to the page's own copy: flag a voice or register mismatch. A sent message says what happens next and when; a 404 points somewhere useful.
 - **WRI-84** `consider` `practice` Treat title and description lengths as lint hints, about 60 and 160 characters, since Google sets no limit.
-  values: title 50-60 characters (GOV.UK: 65 or less including spaces); description 150-160; Google states no length limit for either and truncates to fit the device width; URLs lowercase, hyphenated
+  values: title 50-60 characters (GOV.UK: 65 or less including spaces); description 150-160; Google states no length limit for either and truncates to fit the device width; URLs lowercase, hyphenated, under 75 characters
   why: Search results cut long text to fit the device, so the cut point varies and no fixed length is safe.
   check: Read document.title.length and the content length of meta[name=description].
 - **WRI-85** `consider` `practice` Write a changelog entry with the new name as subject and the new state first, in at most two sentences.

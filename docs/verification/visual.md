@@ -134,7 +134,7 @@ References added: VIS-18, VIS-20, VIS-35, VIS-44.
 - **VIS-34**: on a dark ground the strongest contrast is the lightest part, not the darkest.
 - **VIS-38**: the ban on free ends is from a checklist for pipes, and the node limit is one unvetted author's.
 - **VIS-46**: `y2` is also an ordinary attribute, and two units of one measure may share a chart.
-- **VIS-50**: a canvas that fills the viewport has no edge to hide, and its pixels must be read in the frame that draws them.
+- **VIS-50**: a canvas fixed behind the page has no edge that meets it, and its pixels must be read in the frame that draws them.
 - **VIS-55**: two equal end frames are a stutter. A clean loop differs by one normal step.
 - **VIS-63**: the check failed the PNG touch and manifest icons that SUR-83 asks for.
 - **VIS-71**: whole pixels sharpen images but blur a 1px line, and a profile does not show scaling or `shadowBlur`.

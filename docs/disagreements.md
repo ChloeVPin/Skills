@@ -222,7 +222,7 @@ Each entry: the rule, then the positions and the one this pack uses, including c
 - **SUR-16** Draw the edge of a shadowed surface as a translucent 1px ring in the same box-shadow declaration.
   Vercel and design-plugin say combine a border with a shadow; impeccable and MengTo say pick one. We use a translucent ring inside the shadow declaration, which gives the crisp edge the first group wants without the doubled line the second rejects.
 - **SUR-17** In dark themes, replace depth shadows with one translucent white ring or a lighter fill.
-  wshobson keeps the light-theme shadow geometry in dark themes and raises alpha to 0.3 to 0.5; jakubkrehel, nutlope, Jakubantalik and Dammyjay93 swap to rings, highlights or lighter fills (nutlope's skill text does; 5 of its 14 dark Hallmark themes still set heavy drop shadows beside an inset highlight, checked 2026-12-08). We swap, because a darker shadow barely shows on a dark ground. Checked: Material 3 shows elevation in dark themes mainly with tonal overlays, which supports the swap; Microsoft Fluent 2 keeps shadows in dark themes at higher opacity, as wshobson does.
+  wshobson keeps the light-theme shadow geometry in dark themes and raises alpha to 0.3 to 0.5; jakubkrehel, nutlope, Jakubantalik and Dammyjay93 swap to rings, highlights or lighter fills (nutlope's skill text does; 5 of its 14 dark Hallmark themes still set heavy drop shadows beside an inset highlight, checked 2026-12-08). We swap, because a darker shadow barely shows on a dark ground. Checked: Material 3 shows elevation in dark themes mainly with tonal surface colours, which supports the swap; Microsoft Fluent 2 keeps shadows in dark themes at higher opacity, as wshobson does.
 - **SUR-18** Keep a 1px transparent border under any box-shadow ring.
   Checked against MDN: forced-colors mode forces box-shadow to none. MDN shows a system-colour border inside @media (forced-colors: active); the transparent border is the practitioner shortcut for the same result.
 - **SUR-21** Transition box-shadow by name when a surface lifts on hover.
@@ -790,7 +790,7 @@ Each entry: the rule, then the positions and the one this pack uses, including c
 - **SYS-109** Merge classes in the order base, variant, then the consumer's className last.
   Level lowered from should to consider: no credible or primary source backs it.
 - **SYS-46** During cleanup, apply only exact token matches and list every other swap for review.
-  arla6ka/skills sets per-property tolerances (colour difference 2, spacing 2px, font size 1px); millionco/skills allows about 5% in both modes. We keep the tighter values, detailed in SYS-71.
+  arla6ka/skills sets per-property tolerances (colour difference 2, spacing 2px, font size 1px); millionco/skills allows about 5% in both modes. We keep its limits for colour, spacing, size and radius, detailed in SYS-71.
 - **SYS-49** Enforce the system with a raw-value rule and a restricted-import rule, failing the build once the code is clean.
   modeinspect sets system rules to error; noemuch keeps the raw-element rule at warn because a hard ban produces a styled div with role=button. We use error for raw values and imports, and warn plus a logged gap for raw elements.
 - **SYS-53** Structure DESIGN.md as token front matter followed by prose sections in a fixed order.

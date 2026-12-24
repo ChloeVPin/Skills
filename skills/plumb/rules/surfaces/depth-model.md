@@ -33,7 +33,7 @@ Decide how the product shows layers before styling any edge.
 - **SUR-08** `should` `consensus` Limit container nesting to two levels and never place a text card inside a card.
   values: max 2 levels, e.g. card > media panel
   why: Three nested boxes read as frames within frames and flatten the hierarchy.
-  check: Count nested elements that each have their own background, border and radius.
+  check: Count nested elements, controls such as buttons and badges left out, that each have their own background, border and radius.
 - **SUR-09** `consider` `practice` Keep a card within one small tonal step of the page, and keep sidebars on the canvas colour.
   values: light: white card on #f3f3f1, or white page with 1px bordered cards; dark: #151517 on #070708; sidebar: canvas colour plus a subtle border
   why: Strong contrast between page and cards splits the screen into competing regions.

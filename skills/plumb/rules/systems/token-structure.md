@@ -62,7 +62,7 @@ Tokens are the contract between design and code, so their layers, names and sour
   why: A documented token that does not exist gets used and fails without warning.
   check: Diff the token names in the design document against the token source; every documented name must exist there.
 - **SYS-15** `should` `consensus` Define control sizes as one fixed set that ties height, padding, font size and icon size together.
-  values: Touch or mixed input: 32, 40, 48px with a 44px hit area (A11-49). Pointer-only dense tools: 28, 32, 40px. Example default: 40px high, 16px padding, 14px text.
+  values: Touch or mixed input: 32, 40, 48px with a 44px hit area (A11-49). Pointer-only dense tools: 28, 32, 40px. Example default: 40px high, 16px padding, 14px text (16px in fields on touch, INT-18).
   why: Shared heights let buttons, inputs and selects sit in one row and align.
   check: Place a button, input and select of the same size in a row; computed heights must be equal.
 - **SYS-16** `must` `consensus` Treat an unintended difference between elements of the same type as a bug.
@@ -79,7 +79,7 @@ Tokens are the contract between design and code, so their layers, names and sour
   why: A token used only inside another token's value looks dead when only component files are searched, and deleting it breaks the tokens that read it.
   check: After deletion, grep for var(--name) and the utility classes of each removed token, and build. Expect zero unresolved references.
 - **SYS-71** `should` `practice` Merge two tokens only when their purpose matches and their values agree in every theme.
-  values: tolerances: colour difference 2 (OKLab distance times 100), spacing, size and radius 2px; never merge a token that is transparent in one mode, or an always-dark surface with a theme-flipping one
+  values: tolerances: colour difference 2 (OKLab distance times 100), spacing, size and radius 2px; every other value, font size included, must match exactly; never merge a token that is transparent in one mode, or an always-dark surface with a theme-flipping one
   why: Two greys that match in light mode can diverge in dark, and equal values with different jobs drift apart later.
   check: For each merged pair, print both values per theme and confirm every difference sits inside the tolerance.
 - **SYS-72** `should` `practice` Give each role one token name that resolves per theme; never create -light and -dark pairs or per-element dark overrides.

@@ -30,7 +30,7 @@ A shared component has many consumers, so each change states its type, proves it
   why: Regeneration discards decisions that a person made on purpose.
   check: Check for an existing file before writing; the write path requires an explicit flag or confirmation.
 - **SYS-46** `should` `practice` During cleanup, apply only exact token matches and list every other swap for review.
-  values: Grade each proposal: exact, within tolerance (2px or a colour difference of 2 or less), or gap; keep state prefixes and opacity
+  values: Grade each proposal: exact, within tolerance (SYS-71), or gap; keep state prefixes and opacity
   why: A swap to a near value, or a raw element replaced by a component, is a visual change in disguise.
   check: The cleanup diff contains exact swaps only; a separate list holds the rest.
 - **SYS-47** `should` `practice` Name the system's owner, who may contribute and how changes are proposed, reviewed and released.

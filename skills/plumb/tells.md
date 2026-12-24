@@ -142,7 +142,7 @@ Visible or searchable signs of careless work, by topic. Use for a first pass, th
 - Invented dashboard screenshot filled with made-up names and numbers.
 - Images on one page lit from different directions or mixing flat and glossy 3D styles.
 - setInterval particle emitters, constant-factor lerps and hard-coded effect coordinates.
-- Chart with rotated tick labels, dual y-axes or zeros drawn where data is missing.
+- Chart with rotated tick labels, dual y-axes for different measures or zeros drawn where data is missing.
 - Hard rectangular edge where a shader glow meets the canvas boundary.
 
 ## Process (`rules/process.md`)

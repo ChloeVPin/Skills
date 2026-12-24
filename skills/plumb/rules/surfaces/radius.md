@@ -16,7 +16,7 @@ Corners form one family and nest concentrically.
   check: Collect distinct border-radius values; all belong to the scale.
 - **SUR-33** `should` `consensus` Keep one radius family per view, and never give a child a rounder corner than its container.
   why: Mixed sharp and round corners on neighbours look accidental.
-  check: On each screen, a nested element's radius is at most that of the card, floating panel or dialog it sits in.
+  check: On each screen, a nested element's radius is at most that of the card, floating panel or floating dialog it sits in.
   unless: Fully round avatars and pills.
 - **SUR-34** `should` `consensus` Use pill shapes only for compact statuses, tags, filters and small actions.
   values: menus and popups stay at the rounded step even in a pill-shaped theme

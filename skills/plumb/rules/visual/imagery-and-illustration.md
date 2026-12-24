@@ -42,7 +42,7 @@ Use pictures as evidence, hold one style across the set, and inspect anything ge
 - **VIS-55** `should` `practice` Close every loop: end in the state it started in and choose idle periods that divide the loop length.
   values: Everything that leaves, extends or is thrown must retract, settle or fade before the end. When chaining rendered clips, start each from the previous clip's real last frame.
   why: A mismatch at the seam shows as a visible jump on every repeat.
-  check: The step from the last frame to the first looks like the steps just before and after it.
+  check: The step from the last frame to the first looks like the steps just before and after it, or, in a loop drawn in held steps, like its other steps.
 - **VIS-56** `should` `practice` Draw a technical or isometric figure as opaque solids painted back to front, with no see-through edges.
   values: Fill faces with the ground colour when the style is line-only. Keep parts convex, split concave shapes, and order each overlapping pair by a separating plane. Reorder groups when depth changes instead of redrawing. No stroked art under a translucent fill.
   why: Visible far edges make a solid ambiguous, so the reader cannot tell which face is in front.

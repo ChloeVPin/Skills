@@ -36,7 +36,7 @@ Run the cheapest renderer that fits, stop it when unseen, and keep the real page
 - **VIS-50** `consider` `opinion` Fade every shader term to exactly zero before it reaches a branch, a bounding shape or the canvas edge.
   values: Replace step() and if masks with smoothstep envelopes; use branches only where the term is provably near zero. Cell noise: offset + wobble + radius + tail under 0.5 cell, or sample the 3x3 neighbours. Fade periodic detail whose wavelength falls under 2.5 to 5 device pixels.
   why: Any term still non-zero at a boundary shows as a hard rectangle or seam where the canvas meets the page.
-  check: Read back the outer 10 rows and columns of the canvas in the same frame as the draw; every pixel must be 0, unless the canvas fills the whole viewport.
+  check: Read back the outer 10 rows and columns of the canvas in the same frame as the draw; every pixel must be 0, except along an edge that never meets the page.
 - **VIS-51** `consider` `opinion` Confine a shader to the hero or one framed visual, and place interface only over even, subject-free fields.
   values: Never position: fixed, never behind body text, never one page-long canvas. Quiet fields can hold UI: grain gradient, mesh, silk. Focal effects stay clear of UI: orb, god rays, aurora, caustics.
   why: A moving field behind body copy lowers reading contrast and keeps the GPU busy for the whole page.
