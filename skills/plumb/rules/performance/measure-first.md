@@ -21,7 +21,7 @@ Find the real bottleneck under realistic conditions before changing any code.
   why: An exception can stop hydration, lazy loading and animation setup, which distorts every other measurement.
   check: Load the page with the console open: zero uncaught errors and zero failed requests for critical assets.
 - **PRF-06** `should` `practice` Set page weight budgets and fail the build when one is exceeded.
-  values: Set Cache-Control on static assets. Starting budget for content and commerce pages: JavaScript < 300 KB compressed, CSS < 100 KB, fonts < 100 KB, third-party < 200 KB, above-fold images < 500 KB, inlined critical CSS < 14 KB, TTFB < 800ms.
+  values: Set Cache-Control on static assets. Starting budget for content and commerce pages: total page weight < 1.5 MB, JavaScript < 300 KB compressed, CSS < 100 KB, fonts < 100 KB, third-party < 200 KB, above-fold images < 500 KB, inlined critical CSS < 14 KB, TTFB < 800ms.
   why: Weight creeps one asset at a time unless a number stops it.
   check: On an uncached load, sum transferSize from performance.getEntriesByType('resource') per type (it is 0 for cross-origin files without Timing-Allow-Origin), or run a bundle size check in CI.
 - **PRF-69** `should` `std` Split a slow LCP into its four parts before fixing it.

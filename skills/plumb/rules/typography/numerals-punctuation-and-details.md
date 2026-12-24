@@ -59,7 +59,7 @@ Small settings that separate finished text from default text.
   unless: Navigation, tabs and card titles where position marks the link.
 - **TYP-89** `should` `practice` Set inline code at about 0.9em of the surrounding text.
   values: code { font-size: 0.9em }
-  why: Many monospace faces look larger than sans faces at the same font-size, so unscaled inline code shouts.
+  why: Some monospace faces look larger than sans faces at the same font-size, so unscaled inline code shouts.
   check: Compare x-height of inline code with the words around it at 400% zoom.
 - **TYP-90** `consider` `practice` Use lining figures for UI data, and check that a display face does not ship old-style figures by default.
   values: font-variant-numeric: lining-nums tabular-nums on data; old-style (oldstyle-nums) only in long-form prose. If the face ignores lining-nums, set figures in the body face.

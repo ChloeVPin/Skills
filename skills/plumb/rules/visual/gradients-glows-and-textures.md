@@ -6,7 +6,7 @@ A few parameters decide whether a CSS light effect looks clean or cheap.
   why: Blurred filled boxes band visibly and cost a large filter pass.
   check: grep filter: blur( on elements with a solid background-color used as a glow.
 - **VIS-17** `should` `practice` Soften long fades with eased multi-stop gradients, dither them against banding, and fade to dark with a gradient layer instead of a mask.
-  values: Generate about 6 stops from an ease-out curve. Fade to a dark ground: overlay background-image: linear-gradient(transparent, <bg>); other scroll edges may use a mask (SUR-28). Banding on a large area: overlay a subtle noise texture.
+  values: Generate about 6 stops from an ease-out curve. Fade to a dark ground: overlay a background-image gradient from transparent to <bg>; other scroll edges may use a mask (SUR-28). Banding on a large area: overlay a subtle noise texture.
   why: A two-stop fade leaves a visible line where it meets the solid colour, and long dark fades show steps on an 8-bit display.
   check: View the fade on a dark theme at 100% zoom on an 8-bit display; visible stripes fail.
 - **VIS-18** `should` `practice` Size a blurred decorative layer larger than its container so the blur's soft edge never shows.

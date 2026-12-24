@@ -4,7 +4,7 @@ A font that loads late, shifts the layout or silently fails undoes every other c
 - **TYP-60** `should` `consensus` Load every weight and style the design uses, and nothing else.
   values: font-synthesis: none only on display and icon faces. Define weight tokens only for weights the loaded files contain.
   why: Missing faces get synthesized with distorted letterforms, and unused files cost bytes.
-  check: Compare font-weight values in CSS with the weights declared in @font-face; check the network panel for font files no element uses. Set font-synthesis: none in a test build; any text that changes was using a synthesized bold, italic or small caps.
+  check: Compare font-weight values in CSS with the weights declared in @font-face; check the network panel for font files no element uses. Set font-synthesis: none in a test build; any text that changes was using a synthesized form, such as bold, italic or small caps.
 - **TYP-61** `should` `std` Declare font-display on every @font-face: swap by default, optional where any layout shift is unacceptable.
   values: swap: a very short block period (the spec recommends 100ms or less; web.dev's table lists 0ms), then swaps whenever the font arrives. fallback: about 100ms block, 3s swap window. optional: about 100ms block, no swap. block: 2 to 3s of invisible text. web.dev suggests swap for brand type and optional for body text.
   why: Without it text can stay invisible while the font downloads.

@@ -11,7 +11,7 @@ Pages that sell follow the same focus rules, with a few fixed structures.
   why: Visitors decide in seconds.
   check: At 1280x800 and 375x667, confirm all five items are in view without scrolling; the product image may run past the fold.
 - **UXF-56** `should` `consensus` Offer at most three plans, mark exactly one as recommended and show real prices.
-  values: 3 plans; 1 recommended; 3 to 6 limits per plan card; state annual savings as 'Save X%'
+  values: 3 plans; 1 recommended; 3 to 6 limits and 3 to 6 inclusions per plan card; state annual savings as 'Save X%'
   why: Many options can overwhelm people, and buyers may leave a site that hides its prices.
   check: Count plan cards and recommended markers. At least one plan must show a number as its price.
   unless: A separate enterprise tier may use contact sales if the other plans show prices.

@@ -130,6 +130,7 @@ Most-cited reference sites behind `std` and `research` rules:
 - lawsofux.com: 13 references
 - developers.google.com: 13 references
 - baymard.com: 11 references
+- react.dev: 9 references
 - ftc.gov: 8 references
 - designtokens.org: 8 references
 - carbondesignsystem.com: 8 references

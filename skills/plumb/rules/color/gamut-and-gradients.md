@@ -24,7 +24,7 @@ Keep colours inside what the screen can show, and blend them in a perceptual spa
 - **COL-51** `should` `opinion` Avoid purple-to-blue or violet-to-cyan gradients and neon cyan on near-black unless the brand owns those hues.
   values: also spent: yellow-cream ground (HSL hue 22-62, saturated) with a terracotta or clay accent; near-black with one neon accent; a hue picked by category cliche. Warm ground HSL saturation under about 15%
   why: These are palette signatures of generated interfaces.
-  check: Grep gradients for OKLCH hues between 250 and 330 paired with blue, cyan or pink; grep #7c3aed, #8b5cf6, #06b6d4.
+  check: Grep gradients for OKLCH hues between 270 and 330 paired with blue, cyan or pink; grep #7c3aed, #8b5cf6, #06b6d4.
   unless: The brand's confirmed colours are in that range. A third-party logo keeps its own colours.
 - **COL-91** `consider` `std` Test the palette on sRGB and P3 displays and in bright and dim surroundings.
   values: macOS: switch the display profile between Display P3 and sRGB in System Settings; check True Tone devices

@@ -69,7 +69,7 @@ Everything a pointer can do must be reachable, visible and predictable from the 
   values: Move focus for a blocking dialog or an error summary. Keep pending controls in the DOM with aria-busy or aria-disabled so focus and layout hold. Hide skeletons from the accessibility tree. Native: post an announcement, or a layout-changed notification without a target element, instead.
   why: Unrequested focus jumps lose the user's place and interrupt typing.
   check: Trigger each async update while typing in a field: document.activeElement stays put.
-  unless: Client-side navigation changed the view (A11-35), the focused element was removed (A11-80), or a submit failed (A11-67).
+  unless: Client-side navigation changed the view (A11-35), the focused element was removed (A11-80), a menu, popover or dialog closed (INT-64), or a submit failed (A11-67).
 - **A11-88** `should` `std` Merge a control's label, value and hint into one focus stop; add a separate stop only for an interactive part.
   values: Text field with label and hint: 1 stop, plus 1 for an interactive trailing icon. Checkbox with label: 1. List row with icon, title and subtitle: 1, plus trailing action. iOS: .accessibilityElement(children: .combine) with hidden controls restored as named custom actions. Compose: mergeDescendants = true.
   why: When every static part is its own stop, people have to interact a lot to move across the screen.
