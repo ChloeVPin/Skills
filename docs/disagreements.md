@@ -55,7 +55,7 @@ Each entry: the rule, then the positions and the one this pack uses, including c
   ibelick clamps long titles; kemiljk and nextlevelbuilder wrap titles and cut metadata first. We wrap by default and clamp titles only where a fixed-height card or row demands it.
 - **TYP-38** Give truncated text a way to be read in full.
   Corrected against WCAG 1.4.4 Understanding: was "title attribute, tooltip, expand control or a detail view". WCAG accepts truncation only when the full text is available on focus or activation.
-- **TYP-43** Reserve the bold width of tabs and links that become bold when selected or hovered.
+- **TYP-43** Reserve the bold width of tabs and links that become bold when selected.
   raphaelsalaja/skill, arla6ka/skills and filipwojda/regards-skill say never change weight on hover, focus or selection and show state with color, fill or underline. We agree for hover; selected tabs may turn bold only with the width reserved.
 - **TYP-85** Size a decorative full-width line in vw from its character count; never size readable text in vw alone.
   Corrected against WCAG failure F94: was "Size a line that must span the screen in vw". Limited to decorative lines.
@@ -635,7 +635,7 @@ Each entry: the rule, then the positions and the one this pack uses, including c
   filipwojda/regards-skill caps the supporting line at about 22 words and nutlope/hallmark at 12; Leonxlnx/taste-skill asks for 15 to 30 with one mechanism. We keep 15 to 30 as the ceiling range and accept shorter.
 - **WRI-54** Write form errors, confirmations and thank-you lines in the same voice as the page.
   No credible repo backs this rule. Apple HIG and Mailchimp ask for one voice with tone set by context, which WRI-06 already covers. Level lowered from should.
-- **WRI-84** Treat title and description lengths as lint hints, about 60 and 160 characters, since search engines set no limit.
+- **WRI-84** Treat title and description lengths as lint hints, about 60 and 160 characters, since Google sets no limit.
   Corrected against Google Search Central: was phrased as targets to aim at; Google says there is no limit on title or meta description length.
 - **WRI-55** Fix generic copy by adding a fact or a decision, never by swapping in a synonym.
   No standard defines this tell. Level lowered from must: one credible voice.
